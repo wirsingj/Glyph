@@ -62,6 +62,61 @@ def send_artifact(info, artifact, data):
         response.read(1024 * 1024 + 1)
 
 
+def has_capable_agent(info, kind):
+    with HTTP.open(info["url"].rstrip("/") + "/api/state", timeout=2) as response:
+        raw = response.read(1024 * 1024 + 1)
+    if len(raw) > 1024 * 1024:
+        return False
+    state = json.loads(raw)
+    return state.get("token") == info["token"] and any(
+        agent.get("online") and kind in agent.get("capabilities", [])
+        for agent in state.get("agents", []))
+
+
+def ensure_local_agent(info, kind):
+    """Reuse a capable agent or start this checkout's verified image adapter.
+
+    Missing capability still opens the file; the reader explains that no fresh
+    realization was made. This helper never opens or controls a window.
+    """
+    if kind != "image":
+        return False
+    try:
+        if has_capable_agent(info, kind):
+            return True
+        status_path = STATE / "codex-worker.json"
+        status = {}
+        if status_path.is_file():
+            with status_path.open("rb") as stream:
+                raw = stream.read(8193)
+            if len(raw) <= 8192:
+                status = json.loads(raw)
+        alive = isinstance(status, dict) and status.get("status") in ("starting", "ready", "busy") \
+            and time.time() - status.get("updated_at", 0) < 45
+        process = None
+        if not alive:
+            STATE.mkdir(parents=True, exist_ok=True)
+            python = Path(sys.executable)
+            if os.name == "nt":
+                python = python.with_name("pythonw.exe")
+            command = [str(python), "-I", str(ROOT / "scripts" / "start_worker.py"),
+                       "--state-dir", str(STATE)]
+            with (STATE / "codex-worker.log").open("ab") as log:
+                process = subprocess.Popen(command, cwd=ROOT, stdout=log, stderr=log,
+                                           creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+        for _ in range(100):
+            if has_capable_agent(info, kind):
+                return True
+            if process is not None and process.poll() is not None:
+                # Another opener may already own the worker lock. Check once
+                # more, then let the reader report missing capability honestly.
+                return has_capable_agent(info, kind)
+            time.sleep(.1)
+    except (OSError, ValueError, KeyError, TypeError, AttributeError, urllib.error.URLError):
+        pass
+    return False
+
+
 def show_reader(url, data):
     if not webbrowser.open(url):
         raise RuntimeError(f"The reader is running at {url}, but Windows could not open the browser.")
@@ -94,9 +149,11 @@ def main():
         # Validate before starting or changing a live reader.
         sys.path.insert(0, str(ROOT))
         from glyph import decode
-        decode(data)
+        records = decode(data)
+        kind = next(record.args[0] for record in records if record.op == "REALIZE")
         info = connect()
         if info:
+            ensure_local_agent(info, kind)
             send_artifact(info, artifact, data)
             show_reader(info["url"], data)
             return 0
@@ -118,6 +175,10 @@ def main():
         for _ in range(80):
             info = connect()
             if info:
+                ensure_local_agent(info, kind)
+                # Loading cached state starts the server; the user's file-open
+                # action separately requests a fresh realization.
+                send_artifact(info, artifact, data)
                 show_reader(info["url"], data)
                 return 0
             if process.poll() is not None:

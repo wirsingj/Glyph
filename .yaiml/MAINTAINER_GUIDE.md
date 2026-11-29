@@ -1,5 +1,5 @@
 ---
-yaiml-revision: "0.23.015853b3f9531e7a"
+yaiml-revision: "0.24.c4c2bd29f8d1d48f"
 role: maintainer-guide
 purpose: Own local maintenance procedures and setup evidence.
 not-here: Detailed history or duplicated project brief.
@@ -21,10 +21,10 @@ The [reader guide](../docs/READER.md) owns current-user Windows setup, runtime s
 
 YAIML — Yet Another AI Markup Language, by Jeff Wirsing: https://github.com/wirsingj/YAIML. Official `refs/tags/latest` resolved to `b9b53e8b3725d25da64dfd4c51e209f9ffb7bfd7`; applied guidance is 0.6.0 experimental. Only reusable reference resources and the root license were acquired. [YAIML_NOTICE.md](YAIML_NOTICE.md) covers copied material, not Glyph's project license.
 
-Thirteen acquired methods retain upstream bodies and stamps. The catalog has a separately labeled Glyph-local addition, `yaiml-concept-review`; fourteen native routes point to canonical methods. Templates are writing aids, not project facts. No upstream project memory/history was imported. Local history starts at a prospective baseline; earlier iterations remain unknown.
+Thirteen acquired methods retain upstream bodies and stamps. Glyph owns `yaiml-concept-review` and `yaiml-glyph-realize`; fifteen native routes point to canonical methods. The realization method arose from repeated actual file/agent transfers; detailed commands remain in the reader guide. Templates are writing aids, not project facts. No upstream project memory/history was imported. Local history starts at a prospective baseline; earlier iterations remain unknown.
 
 ## Verified capability and limits
 
-Local destinations, discovery, native metadata pairs, revision records and preservation checks passed; milestone pushes were verified. Coordinator host metadata exposes all fourteen skills. Concept-review passed structural validation and was used for all ten requested rounds. Interactive menu activation and independently launched project-session startup remain unobserved.
+Local destinations, discovery, native metadata pairs, revision records and preservation checks passed; earlier milestone pushes were verified. Coordinator host metadata exposed the original fourteen skills. Concept-review passed validation and was used for ten review rounds. The new realization skill and route pass structural checks; a fresh recipient used the method for one text realization. Native discovery of that new route, menu activation and independently launched project-session startup remain unobserved.
 
 The review records 100 original-panel contributions, two child research reviews and peer corrections. These establish participation and conceptual analysis, not independent human expertise, transfer performance or demand. Check documentation links, current-state consistency, exact revision receipts, changed paths and retained history after material edits. Run meaningful importer/interpreter and artifact tests as implementation arrives; documentation checks do not establish semantic fidelity. Detailed verification remains in change records rather than accumulating here.

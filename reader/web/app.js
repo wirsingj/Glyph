@@ -24,7 +24,10 @@ let resultLoadId = 0;
 let polling = false;
 
 const busyStatuses = new Set(["queued", "pending", "running", "claimed"]);
+const noFreshOpeningStatuses = new Set(["no_capable_agent", "unsupported", "blocked"]);
 const busyJob = () => state?.latest_job && busyStatuses.has(state.latest_job.status);
+const currentOpening = () => state?.open_outcome?.creation_id === state?.creation?.id ? state?.open_outcome : null;
+const openingWithoutFresh = () => noFreshOpeningStatuses.has(currentOpening()?.status) ? currentOpening() : null;
 const kindName = (kind) => ({image: "image", text: "story", conversation: "conversation", video: "animation"}[kind] || "creation");
 const supportedKind = () => (state?.supported_kinds || ["image", "text", "conversation"]).includes(state?.creation?.kind);
 const capableAgents = () => supportedKind() ? (state?.agents || []).filter((agent) => agent.online && agent.capabilities?.includes(state?.creation?.kind)) : [];
@@ -120,6 +123,8 @@ function updateAgents() {
 function updateStatus(canRealize) {
   const job = state.latest_job;
   const busy = Boolean(busyJob());
+  const opening = currentOpening();
+  const noFreshOpening = openingWithoutFresh();
   let title, detail, tone = "quiet";
   if (connectionLost) {
     title = "Reader connection interrupted";
@@ -127,10 +132,28 @@ function updateStatus(canRealize) {
   } else if (!state.creation) {
     title = "Ready to open a creation";
     detail = "Choose a .glf file or drop one onto this page.";
+  } else if (noFreshOpening) {
+    title = "No fresh realization for this opening";
+    if (noFreshOpening.status === "no_capable_agent") {
+      detail = canRealize
+        ? `No capable agent was available when the file opened. One is connected now; choose ${state.result ? "Realize again" : "Realize this"} to make a fresh realization.`
+        : "No capable agent was available when the file opened. Connect one to make a fresh realization.";
+    } else if (noFreshOpening.status === "unsupported") {
+      detail = "This reader has no renderer for this kind of creation. No fresh realization was made.";
+    } else {
+      detail = noFreshOpening.message || "The reader could not request a fresh realization for this opening. Try again when the agent is available.";
+    }
+    if (state.result) detail += " The displayed realization is from before this opening.";
   } else if (busy) {
     const agent = (state.agents || []).find((item) => item.id === job.agent_id);
-    title = job.status === "queued" || job.status === "pending" ? "Requested a fresh realization" : "A new realization is being made";
-    detail = `${agent?.name || "Your agent"} is working from the captured state. The current view stays available.`;
+    const queued = job.status === "queued" || job.status === "pending";
+    title = queued
+      ? opening?.status === "coalesced" ? "A fresh realization is already requested" : "Fresh realization requested"
+      : "Your agent is realizing the creation";
+    detail = queued
+      ? `Waiting for ${agent?.name || "your agent"} to pick up this request.`
+      : `${agent?.name || "Your agent"} has picked up the request and is working from the captured state.`;
+    if (state.result) detail += " The previous realization stays visible while you wait.";
     tone = "working";
   } else if (job?.status === "failed" || job?.status === "expired") {
     title = "That realization did not finish";
@@ -151,12 +174,12 @@ function updateStatus(canRealize) {
   ui["status-detail"].textContent = detail;
   ui["status-block"].dataset.tone = tone;
   ui.stage.setAttribute("aria-busy", String(busy || requestPending));
-  ui["working-note"].hidden = !busy;
-  ui["working-label"].textContent = job?.status === "queued" ? "Your fresh realization is queued for the agent." : "A fresh realization is on its way.";
+  ui["working-note"].hidden = !busy || Boolean(noFreshOpening);
+  ui["working-label"].textContent = job?.status === "queued" ? "Waiting for your agent to start a fresh realization." : "Your agent has picked up this realization.";
   const disabled = !state.creation || !canRealize || busy || requestPending || connectionLost;
   ui.realize.disabled = disabled;
   ui["image-action"].disabled = disabled;
-  ui["realize-label"].textContent = busy ? "Realizing…" : state.result ? "Realize again" : "Realize this";
+  ui["realize-label"].textContent = busy ? job.status === "queued" ? "Requested…" : "Realizing…" : state.result ? "Realize again" : "Realize this";
   ui["connection-state"].textContent = connectionLost ? "Reader disconnected" : canRealize ? "Reader connected · agent available" : "Reader connected · waiting for agent";
   announce(title);
 }
@@ -166,17 +189,30 @@ async function showResult(result, historical = false) {
   const key = url ? `${url}|${result.kind}|${historical}` : "empty";
   const belongsToLatest = state?.latest_job?.status === "completed"
     && mediaURL(state.latest_job.result) === url;
-  const fresh = Boolean(result && !historical && !result.existing && !result.cached && belongsToLatest);
-  ui["realization-label"].textContent = historical ? "Earlier realization" : fresh ? "Fresh agent realization" : result ? "Existing realization" : "Not realized yet";
+  const noFreshOpening = openingWithoutFresh();
+  const fresh = Boolean(result && !historical && !result.existing && !result.cached && belongsToLatest && !noFreshOpening);
+  ui["realization-label"].textContent = historical ? "Earlier realization" : fresh ? "Fresh agent realization" : result ? "Previous realization" : "Not realized yet";
   ui["image-caption"].textContent = historical
     ? "An earlier realization. Creating again still uses the captured file, not this image."
+    : result && noFreshOpening
+      ? "You’re viewing a previous realization. No fresh realization was made for this opening."
     : result && busyJob()
-      ? "An existing realization stays visible while your agent makes the next one."
+      ? state.latest_job.status === "queued"
+        ? "A previous realization is shown while the fresh request waits for your agent."
+        : "A previous realization stays visible while your agent makes a new one."
       : fresh
         ? "A new realization from the captured file. Similarity to the original is something to assess, not assume."
         : result
-          ? "An existing realization of this creation. Click to ask a connected agent for a fresh one."
+          ? "A previous realization of this creation. Click to ask a connected agent for a fresh one."
+          : noFreshOpening ? "No fresh realization was made for this opening. The Glyph is available to save or open with a capable agent."
           : "The captured creation stays the reference. Each realization can be different.";
+  if (!url) {
+    ui["empty-title"].textContent = state?.creation ? "The creation is here." : "A file is the beginning.";
+    ui["empty-detail"].textContent = noFreshOpening
+      ? "No fresh realization was made for this opening. A capable renderer is needed."
+      : state?.creation ? "Choose a capable agent and realize it for the first time." : "Open a creation to see what it can become.";
+    ui["empty-open"].hidden = Boolean(state?.creation);
+  }
   if (key === renderedResultKey) return;
   renderedResultKey = key;
   const loadId = ++resultLoadId;
@@ -184,12 +220,7 @@ async function showResult(result, historical = false) {
   ui["realization-text"].hidden = true;
   ui["realization-video"].hidden = true;
   ui["empty-stage"].hidden = Boolean(url);
-  if (!url) {
-    ui["empty-title"].textContent = state?.creation ? "The creation is here." : "A file is the beginning.";
-    ui["empty-detail"].textContent = state?.creation ? "Choose a capable agent and realize it for the first time." : "Open a creation to see what it can become.";
-    ui["empty-open"].hidden = Boolean(state?.creation);
-    return;
-  }
+  if (!url) return;
   if (result.kind === "image") {
     ui["realization-image"].alt = `Realization of ${state.creation?.title || "this Glyph"}`;
     ui["realization-image"].src = url;
@@ -258,7 +289,8 @@ function updateHistory() {
 function applyState(next) {
   const creationChanged = state?.creation?.id !== next.creation?.id;
   const freshResult = state?.result?.url !== next.result?.url;
-  if (creationChanged || freshResult) selectedHistory = null;
+  const openingChanged = Boolean(next.open_outcome?.open_id && next.open_outcome.open_id !== state?.open_outcome?.open_id);
+  if (creationChanged || freshResult || openingChanged) selectedHistory = null;
   if (creationChanged) renderedResultKey = "";
   state = next;
   ui["creation-title"].textContent = state.creation?.title || "Open something worth keeping.";
@@ -269,6 +301,7 @@ function applyState(next) {
   updateStatus(available);
   if (!selectedHistory) showResult(state.result);
   updateHistory();
+  if (openingChanged) announce(`Opened ${state.creation?.title || "the Glyph"}. ${ui["status-title"].textContent}. ${ui["status-detail"].textContent}`);
 }
 
 async function refresh() {
@@ -324,7 +357,7 @@ async function openFile(file) {
     requestPending = false;
     renderedResultKey = "";
     applyState(next);
-    announce(`Opened ${next.creation?.title || file.name}`);
+    if (!next.open_outcome) announce(`Opened ${next.creation?.title || file.name}`);
   } catch (error) {
     requestPending = false;
     setError(error.message);

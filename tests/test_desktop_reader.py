@@ -157,6 +157,7 @@ class DesktopReaderTests(unittest.TestCase):
         queued = self.realize()
         claimed = self.claim("image-worker")
         self.assertEqual(claimed["id"], queued["id"])
+        self.assertEqual(claimed["creation_id"], hashlib.sha256(incoming).hexdigest())
         self.assertEqual(Path(claimed["artifact_path"]).read_bytes(), incoming)
         request_path = Path(claimed["request_path"])
         self.assertTrue(request_path.resolve().is_relative_to((self.base / "state").resolve()))
@@ -262,6 +263,9 @@ class DesktopReaderTests(unittest.TestCase):
         self.assertEqual(status, 403, response)
 
     def test_rejected_upload_preserves_the_current_creation(self):
+        status, response = self.request("POST", "/api/open", raw=self.input.read_bytes(),
+                                        headers={"X-Filename": "current.glf"})
+        self.assertEqual(status, 200, response)
         before = self.state()
         for invalid in (b"", b"not a glyph", self.input.read_bytes()[:-1]):
             with self.subTest(size=len(invalid)):
@@ -272,6 +276,7 @@ class DesktopReaderTests(unittest.TestCase):
                 self.assertEqual(after["creation"], before["creation"])
                 self.assertEqual(after["latest_job"], before["latest_job"])
                 self.assertEqual(after["result"], before["result"])
+                self.assertEqual(after["open_outcome"], before["open_outcome"])
 
     def test_text_request_and_result_use_text_capability(self):
         incoming = artifact("text", "A qualified relationship")
@@ -300,6 +305,8 @@ class DesktopReaderTests(unittest.TestCase):
                                         headers={"X-Filename": "video.glf"})
         self.assertEqual(status, 200, response)
         self.assertEqual(self.state()["creation"]["kind"], "video")
+        self.assertEqual(self.state()["open_outcome"]["status"], "unsupported")
+        self.assertIsNone(self.state()["open_outcome"]["job_id"])
         self.register("declared-video", ["video"])
         status, response = self.request("POST", "/api/realize", {"agent_id": "declared-video"})
         self.assert_rejected(status, response)
@@ -385,6 +392,47 @@ class DesktopReaderTests(unittest.TestCase):
         self.assertIsNone(self.claim("worker"))
         self.assertTrue(self.state()["agents"][0]["online"])
         self.assertIsNotNone(self.realize())
+
+    def test_explicit_offline_preserves_claims_but_stops_new_dispatch_until_registration(self):
+        self.register("worker", ["image"])
+        self.realize()
+        claimed = self.claim("worker")
+        before = self.state()
+        status, response = self.request("POST", "/api/agent/offline", {"id": "worker"})
+        self.assertEqual(status, 200, response)
+        self.assertEqual(response["offline"], "worker")
+        offline = self.state()
+        self.assertFalse(offline["agents"][0]["online"])
+        self.assertEqual(offline["latest_job"], before["latest_job"])
+        self.assertEqual(offline["history"], before["history"])
+        self.assertIsNone(offline["result"])
+        incoming = artifact(title="A different creation opened while worker is offline")
+        status, opened = self.request("POST", "/api/open", raw=incoming,
+                                      headers={"X-Filename": "offline.glf"})
+        self.assertEqual(status, 200, opened)
+        self.assertEqual(opened["open_outcome"]["status"], "no_capable_agent")
+        self.assertIsNone(opened["latest_job"])
+        self.assertEqual(set(self.server.app.data["jobs"]), {claimed["id"]})
+        self.assertEqual(self.server.app.data["jobs"][claimed["id"]]["status"], "claimed")
+        self.register("worker", ["image"])
+        self.assertTrue(self.state()["agents"][0]["online"])
+        status, opened = self.request("POST", "/api/open", raw=incoming,
+                                      headers={"X-Filename": "revived.glf"})
+        self.assertEqual(status, 200, opened)
+        self.assertEqual(opened["open_outcome"]["status"], "requested")
+        self.assertNotEqual(opened["latest_job"]["id"], claimed["id"])
+
+    def test_offline_rejects_unknown_agents_and_malformed_bodies_without_changes(self):
+        self.register("worker", ["image"])
+        before = self.state()
+        for body in ({}, {"id": "unknown"}, {"id": []}, {"id": "worker", "extra": True}):
+            with self.subTest(body=body):
+                status, response = self.request("POST", "/api/agent/offline", body)
+                self.assert_rejected(status, response)
+                after = self.state()
+                self.assertEqual(after["agents"], before["agents"])
+                self.assertEqual(after["history"], before["history"])
+                self.assertEqual(after["latest_job"], before["latest_job"])
 
     def test_expired_claim_cannot_complete_or_attach_to_a_later_job(self):
         self.register("worker", ["image"])
@@ -474,8 +522,114 @@ class DesktopReaderTests(unittest.TestCase):
         reopened = self.state()
         self.assertTrue(reopened["result"]["cached"])
         self.assertEqual(reopened["result"]["job_id"], job["id"])
-        self.assertEqual(reopened["latest_job"]["status"], "completed")
-        self.assertEqual(len(reopened["history"]), 1)
+        self.assertEqual(reopened["latest_job"]["status"], "queued")
+        self.assertNotEqual(reopened["latest_job"]["id"], job["id"])
+        self.assertEqual(reopened["open_outcome"]["status"], "requested")
+        self.assertEqual(reopened["open_outcome"]["job_id"], reopened["latest_job"]["id"])
+        self.assertEqual(len(reopened["history"]), 2)
+        fresh = self.claim("worker")
+        self.assertEqual(Path(fresh["request_path"]).read_bytes(),
+                         Path(job["request_path"]).read_bytes())
+        status, response = self.complete("worker", fresh)
+        self.assertEqual(status, 200, response)
+        self.assertFalse(self.state()["result"]["cached"])
+        self.assertEqual(self.state()["result"]["job_id"], fresh["id"])
+
+    def test_explicit_open_queues_a_fresh_request_from_exact_artifact_bytes(self):
+        self.register("first", ["image"])
+        self.register("preferred", ["image"])
+        status, response = self.request("POST", "/api/preference", {"agent_id": "preferred"})
+        self.assertEqual(status, 200, response)
+        incoming = artifact(title="Deliberate opening is an action")
+        status, response = self.request("POST", "/api/open", raw=incoming,
+                                        headers={"X-Filename": "new.glf"})
+        self.assertEqual(status, 200, response)
+        outcome = response["open_outcome"]
+        self.assertEqual(outcome["status"], "requested")
+        self.assertEqual(outcome["job_status"], "queued")
+        self.assertEqual(outcome["creation_id"], hashlib.sha256(incoming).hexdigest())
+        self.assertTrue(outcome["open_id"])
+        self.assertIsNone(self.claim("first"))
+        job = self.claim("preferred")
+        self.assertEqual(job["id"], outcome["job_id"])
+        self.assertEqual(Path(job["artifact_path"]).read_bytes(), incoming)
+        self.assertEqual(Path(job["request_path"]).read_bytes(),
+                         realization_request(decode(incoming)).encode("utf-8"))
+        status, downloaded = self.request("GET", f"/glyph/{outcome['creation_id']}.glf")
+        self.assertEqual(status, 200)
+        self.assertEqual(downloaded, incoming)
+        self.assertEqual(len(self.state()["history"]), 1)
+
+    def test_repeated_open_coalesces_queued_and_claimed_requests(self):
+        self.register("worker", ["image"])
+        raw = self.input.read_bytes()
+
+        def open_file():
+            status, state = self.request("POST", "/api/open", raw=raw,
+                                         headers={"X-Filename": "same.glf"})
+            self.assertEqual(status, 200, state)
+            return state["open_outcome"]
+
+        first = open_file()
+        queued = open_file()
+        self.assertEqual(queued["status"], "coalesced")
+        self.assertEqual(queued["job_status"], "queued")
+        self.assertEqual(first["job_id"], queued["job_id"])
+        self.assertNotEqual(first["open_id"], queued["open_id"])
+        job = self.claim("worker")
+        claimed = open_file()
+        self.assertEqual(claimed["status"], "coalesced")
+        self.assertEqual(claimed["job_status"], "claimed")
+        self.assertEqual(claimed["job_id"], job["id"])
+        self.assertNotEqual(claimed["open_id"], queued["open_id"])
+        self.assertEqual(len(self.state()["history"]), 1)
+        status, response = self.complete("worker", job)
+        self.assertEqual(status, 200, response)
+        self.assertEqual(self.state()["open_outcome"]["job_status"], "completed")
+        self.assertFalse(self.state()["result"]["cached"])
+
+    def test_open_without_a_capable_agent_reports_no_fresh_result_until_manual_request(self):
+        self.register("text-only", ["text"])
+        status, opened = self.request("POST", "/api/open", raw=self.input.read_bytes(),
+                                      headers={"X-Filename": "needs-image.glf"})
+        self.assertEqual(status, 200, opened)
+        self.assertEqual(opened["open_outcome"]["status"], "no_capable_agent")
+        self.assertIn("No fresh realization", opened["open_outcome"]["message"])
+        self.assertIsNone(opened["open_outcome"]["job_id"])
+        self.assertIsNone(opened["latest_job"])
+        self.assertEqual(self.state()["open_outcome"], opened["open_outcome"])
+        self.register("image-worker", ["image"])
+        self.assertIsNone(self.state()["latest_job"])
+        self.realize("image-worker")
+        self.assertIsNone(self.state()["open_outcome"])
+
+    def test_open_without_an_online_agent_distinguishes_the_old_completed_result(self):
+        self.register("worker", ["image"])
+        self.realize()
+        job = self.claim("worker")
+        status, response = self.complete("worker", job)
+        self.assertEqual(status, 200, response)
+        with self.server.app.lock:
+            self.server.app.data["agents"]["worker"]["last_seen"] = 0
+        status, opened = self.request("POST", "/api/open", raw=self.input.read_bytes(),
+                                      headers={"X-Filename": "same-without-agent.glf"})
+        self.assertEqual(status, 200, opened)
+        self.assertEqual(opened["open_outcome"]["status"], "no_capable_agent")
+        self.assertIsNone(opened["open_outcome"]["job_id"])
+        self.assertEqual(opened["latest_job"]["id"], job["id"])
+        self.assertTrue(opened["result"]["cached"])
+        self.assertEqual(len(opened["history"]), 1)
+
+    def test_passive_startup_polling_and_saving_do_not_dispatch_jobs(self):
+        self.register("worker", ["image"])
+        current = self.state()["creation"]
+        for path in ("/", "/api/state", "/api/state", f"/glyph/{current['id']}.glf"):
+            status, response = self.request("GET", path)
+            self.assertEqual(status, 200, response)
+        state = self.state()
+        self.assertIsNone(state["latest_job"])
+        self.assertIsNone(state["open_outcome"])
+        self.assertEqual(state["history"], [])
 
     def test_two_servers_cannot_own_one_persisted_store(self):
         with self.assertRaises(ReaderError):
@@ -531,6 +685,7 @@ class DesktopReaderTests(unittest.TestCase):
         queued = self.realize("cli-worker")
         claimed = invoke("next", "--id", "cli-worker")["job"]
         self.assertEqual(claimed["id"], queued["id"])
+        self.assertEqual(claimed["creation_id"], queued["creation_id"])
         self.assertRegex(claimed["lease_token"], r"\A[0-9a-f]{48}\Z")
         result_file = self.base / "agent-result.png"
         result_file.write_bytes(PNG)

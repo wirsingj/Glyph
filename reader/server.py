@@ -113,6 +113,9 @@ class ReaderApp:
         self.token = secrets.token_urlsafe(32)
         self.session = secrets.token_hex(16)
         self.view = secrets.token_hex(16)
+        # The current open action belongs to this server session, not saved intent
+        # to dispatch again after a restart or a passive browser refresh.
+        self.open_outcome = None
         self.url = ""
         self._file_lock = (self.state_dir / "reader.lock").open("a+b")
         try:
@@ -188,7 +191,51 @@ class ReaderApp:
         self.data["creations"][identifier] = {"id": identifier, "title": title, "kind": kind, "filename": filename}
         self.data["current"] = identifier
         self.view = secrets.token_hex(16)
+        self.open_outcome = None
         self.save()
+
+    def open_and_realize(self, raw: bytes, filename: str):
+        """Handle an explicit open action, without treating cached media as output.
+
+        Startup and passive loading use open_artifact instead. The launcher or
+        browser deliberately POSTs /api/open when the user opens a creation.
+        Repeated opens share an unfinished request; completed work is never
+        relabeled as a new realization merely because the file was opened.
+        """
+        self.open_artifact(raw, filename)
+        self.expire()
+        current = self.data["current"]
+        creation = self.data["creations"][current]
+
+        def outcome(status, message, job=None):
+            self.open_outcome = {"open_id": self.view, "creation_id": current,
+                                 "status": status, "message": message,
+                                 "job_id": job["id"] if job is not None else None}
+
+        if creation["kind"] not in DELIVERY_KINDS:
+            outcome("unsupported", "No fresh realization was made: this reader has no video delivery adapter.")
+            return
+        pending = next((job for job in self.data["jobs"].values()
+                        if job["creation_id"] == current and job["status"] in ("queued", "claimed")), None)
+        if pending is not None:
+            # This same-artifact request now serves the latest open as well.
+            # Its original ID and status remain visible; no extra job is invented.
+            pending["view"] = self.view
+            self.save()
+            outcome("coalesced", "This opening is using the existing unfinished realization request.", pending)
+            return
+        eligible = [agent for agent in self.state()["agents"]
+                    if agent["online"] and creation["kind"] in agent["capabilities"]]
+        if not eligible:
+            outcome("no_capable_agent",
+                    f"No fresh realization was made: connect an active agent that supports {creation['kind']}.")
+            return
+        try:
+            job = self.realize({})
+        except ReaderError as exc:
+            outcome("blocked", "No fresh realization was requested: " + str(exc))
+        else:
+            outcome("requested", "A fresh realization is queued for the selected agent.", job)
 
     def set_preview(self, preview: Path):
         raw = read_bounded(preview, MAX_RESULT_BYTES)
@@ -224,9 +271,13 @@ class ReaderApp:
                       "existing": True, "cached": True, "created_at": preview["created_at"]}
         agents = [{"id": a["id"], "name": a["name"], "capabilities": a["capabilities"],
                    "online": time.time() - a["last_seen"] < AGENT_TTL} for a in self.data["agents"].values()]
+        open_outcome = dict(self.open_outcome) if self.open_outcome is not None else None
+        if open_outcome is not None:
+            job = self.data["jobs"].get(open_outcome["job_id"])
+            open_outcome["job_status"] = job["status"] if job is not None else None
         return {"token": self.token, "supported_kinds": sorted(DELIVERY_KINDS), "creation": self.data["creations"].get(current), "agents": agents,
                 "preferred_agent": self.data["preferred_agent"], "latest_job": self.job_view(jobs[0]) if jobs else None,
-                "result": result, "history": [self.job_view(j) for j in jobs[:50]]}
+                "result": result, "history": [self.job_view(j) for j in jobs[:50]], "open_outcome": open_outcome}
 
     @staticmethod
     def fields(body, required, optional=()):
@@ -269,6 +320,8 @@ class ReaderApp:
         jobs[identifier] = {"id": identifier, "creation_id": current, "agent_id": selected, "kind": kind,
                             "status": "queued", "error": None, "created_at": now, "updated_at": now, "session": self.session, "view": self.view}
         self.save()
+        self.open_outcome = None
+        return jobs[identifier]
 
     def preference(self, body):
         self.fields(body, ("agent_id",))
@@ -307,10 +360,20 @@ class ReaderApp:
             now = time.time()
             job.update(status="claimed", updated_at=now, lease_until=now + LEASE_SECONDS, lease_token=secrets.token_hex(24))
             directory = self.state_dir / "jobs" / job["id"]
-            response = {"id": job["id"], "kind": job["kind"], "request_path": str(directory / "request.txt"),
+            response = {"id": job["id"], "creation_id": job["creation_id"], "kind": job["kind"], "request_path": str(directory / "request.txt"),
                         "artifact_path": str(directory / "artifact.glf"), "lease_token": job["lease_token"], "lease_until": job["lease_until"]}
         self.save()
         return {"job": response}
+
+    def offline(self, body):
+        """Stop new dispatch to an agent without inventing a job outcome."""
+        self.fields(body, ("id",))
+        identifier = body["id"]
+        if not isinstance(identifier, str) or identifier not in self.data["agents"]:
+            raise ReaderError("Unknown registered agent.", 409)
+        self.data["agents"][identifier]["last_seen"] = 0
+        self.save()
+        return {"offline": identifier}
 
     def claimed(self, body):
         self.expire()
@@ -497,7 +560,7 @@ class Handler(BaseHTTPRequestHandler):
             raw = self.body(MAX_FILE_BYTES if path == "/api/open" else MAX_JSON_BYTES if path == "/api/agent/complete" else 8192)
             with app.lock:
                 if path == "/api/open":
-                    app.open_artifact(raw, unquote(self.headers.get("X-Filename", "creation.glf"), errors="strict"))
+                    app.open_and_realize(raw, unquote(self.headers.get("X-Filename", "creation.glf"), errors="strict"))
                     response, status = app.state(), 200
                 else:
                     body = json.loads(raw.decode("utf-8"))
@@ -509,6 +572,7 @@ class Handler(BaseHTTPRequestHandler):
                         response, status = app.state(), 200
                     else:
                         actions = {"/api/agent/register": app.register, "/api/agent/next": app.agent_next,
+                                   "/api/agent/offline": app.offline,
                                    "/api/agent/complete": app.complete, "/api/agent/fail": app.fail}
                         if path not in actions:
                             raise ReaderError("Not found.", 404)

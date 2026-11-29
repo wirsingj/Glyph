@@ -1,4 +1,4 @@
-<!-- yaiml-revision: 0.3.86d4d1a6a77cdedc -->
+<!-- yaiml-revision: 0.24.c4c2bd29f8d1d48f -->
 # YAIML Skills
 
 Use this catalog to select a relevant method, then read and follow its `SKILL.md` and needed references. Ordinary work follows [Using YAIML](../YAIML_GUIDE.md) directly. Open this catalog when selecting a named/specialized workflow; host metadata may already provide that selection. Read selected bodies only; reuse current context.
@@ -30,5 +30,6 @@ The following table is the reusable YAIML distribution. Adopters may keep their 
 | Skill | Trigger and purpose | Method |
 | --- | --- | --- |
 | `yaiml-concept-review` | Review founding concepts, intentions, possibilities and validation through coordinated perspectives; preserve ambition and distinguish evidence from proposals. | [yaiml-concept-review](yaiml-concept-review/SKILL.md) |
+| `yaiml-glyph-realize` | Open or realize a Glyph thought-state file or service requested reader jobs, retaining the creation and generation evidence. | [yaiml-glyph-realize](yaiml-glyph-realize/SKILL.md) |
 
 This section is a Glyph-local addition; the reusable distribution above retains its upstream methods.

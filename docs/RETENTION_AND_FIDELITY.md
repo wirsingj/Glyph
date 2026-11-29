@@ -1,4 +1,4 @@
-<!-- yaiml-revision: 0.22.e2d4a6b4999305c7 -->
+<!-- yaiml-revision: 0.24.c4c2bd29f8d1d48f -->
 # What a Glyph must retain, and how fidelity can be assessed
 
 Status: conceptual working model, following the [ten-round review](CONCEPT_VALIDATION.md). It specifies no file fields, encoding, runtime or universal ontology. The boundary cases below are stipulated paper cases. The now-authorized [working harness](HARNESS.md) separately records actual execution and assessment.
@@ -63,3 +63,5 @@ Likewise, a captured historical value and a definition that intentionally consul
 ## First observed pressure on the model
 
 The [cat round trip](../examples/surfing-cat/RESULTS.md) preserved recognizable essence through a fresh recipient while shifting camera/gaze relationships and composition. That is concrete evidence that retained descriptive distinctions and working interpretation do not by themselves establish particular-work fidelity. It supports retaining the separation among execution, essence and particularity, with source-grounded assessment for each new realization. It does not establish the limits of richer future representations.
+
+The [story case](../examples/story/RESULTS.md) retained its narrative relationships while changing a time-of-day detail that the capture omitted. This differs from the cat's retained but insufficiently realized gaze relationship. Diagnose capture coverage and interpretation fidelity separately; fluent output cannot identify which stage lost a distinction. The reader also exposed an execution gap: repeatedly showing a cached realization establishes neither fresh execution nor faithful variation. Optional stable opening and lossless preservation need their own explicit promises; repeatability alone proves neither.

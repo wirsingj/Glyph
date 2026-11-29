@@ -4,7 +4,7 @@ Status: research with a working experimental harness, authorized November 29, 20
 
 ## The concept
 
-**Glyph is a proposed agent-native file format for an AI-created concept-state: a particular work, idea, or bounded moment of activity that another agent can use, realize, or continue.**
+**Glyph is a proposed agent-native file format for captured thought-state: a particular work, idea, or bounded moment of an agent's activity that another agent can use, realize, or continue.** “Concept-state” describes the same ambition. Glyph files are the product; calling them executables gives them the wrong identity.
 
 You receive a `.glf`. **The file created, saved and shared is the Glyph itself.** The primary artifact is the captured creation, with the meaning, relationships and relevant state needed to work with it. Images, words, sound, video and other presentations can be realizations of that artifact. Agents may use it directly without producing human-facing media at all.
 
@@ -33,7 +33,9 @@ A native concept-state could itself be the original work, with media produced af
 
 ## Opening and using it
 
-**You double-click the file. Your local agent opens it appropriately for what it is.** The recipient should not have to rebuild the original prompt or explain the creation back to the agent. The experimental reader implements Windows file registration, opening and connected-agent selection; automatic discovery of arbitrary agents and a permanent generation service remain future work.
+**You double-click the file. Your local agent opens it appropriately for what it is.** The recipient should not have to rebuild the original prompt or explain the creation back to the agent. The experimental reader implements Windows opening, connected-agent selection and automatic image realization through a local Codex worker. Other providers and media need compatible adapters; no universal discovery is claimed.
+
+Opening an ordinary `.glf` asks an agent to interpret its captured thought-state and produce a fresh, faithful realization or continuation. The user proposes an optional **Glyph Stable** form for faithful, repeatable opening of a chosen realization. Its extension should be short and easy to type; `.gls` is a working candidate with [existing uses](docs/LANDSCAPE.md), not an adopted format. Losslessness is a preservation requirement to establish, separate from whether an opening varies. A previous realization may help while a new one is pending or unavailable, but displaying it alone does not fulfill the ordinary opening experience.
 
 | Captured creation | What useful continuity would mean |
 | --- | --- |

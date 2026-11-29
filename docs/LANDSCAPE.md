@@ -1,4 +1,4 @@
-<!-- yaiml-revision: 0.13.79f3a42d17f0370b -->
+<!-- yaiml-revision: 0.24.c4c2bd29f8d1d48f -->
 # Existing work and naming
 
 Scope: primary-source reconnaissance during the conceptual review, November 28–29, 2026. Published capabilities were inspected; implementations and interoperability were not tested. This is neither an exhaustive prior-art search nor a legal clearance. Product support can change.
@@ -28,6 +28,8 @@ The strongest baseline is an equally informed existing artifact or state bundle 
 ## Working name
 
 The founder clarified that **Glyph is an internal development name**. No rename is needed to conduct this research. Public naming remains deferred.
+
+For the proposed optional Glyph Stable form, the user wants a short extension rather than `.glfsble` or `.glfstble`. `.gls` is a coordinator proposal, not an adopted name: the [LaTeX glossaries manual](https://tug.ctan.org/macros/latex/contrib/glossaries/glossaries-user.html) already documents `.gls` output files. That establishes an extension collision, not exclusive ownership or a settled naming decision. No stable-file association is installed.
 
 The two repositories above already use Glyph in adjacent agent work. [Glyph for Mac](https://glyphformac.com/) uses it for an AI-enabled notes application. [Glyph: Scaling Context Windows via Visual-Text Compression](https://arxiv.org/abs/2510.17800) uses it for research rendering text as visual model input. Glif is a nearby sounding creative-tool name. These observations establish naming congestion, not trademark ownership or infringement.
 
