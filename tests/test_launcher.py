@@ -14,6 +14,7 @@ from unittest.mock import Mock, patch
 from urllib.error import HTTPError
 from urllib.parse import unquote
 from glyph import Record, encode
+from glyph.neural_state import encode_neural
 
 
 SPEC = importlib.util.spec_from_file_location(
@@ -73,6 +74,39 @@ class LauncherTests(unittest.TestCase):
         info = {"url": url, "token": token}
         (self.state / "connection.json").write_text(json.dumps(info), encoding="utf-8")
         return info
+
+    def test_neural_profile_is_validated_and_explained_without_starting_anything(self):
+        path = self.state / "neural.glf"
+        # Bigger than the description limit, valid within the neural envelope.
+        raw = encode_neural({"profile": "glyph-kv-v1", "model_id": "test-model"}, b"x" * (1024 * 1024 + 1))
+        path.write_bytes(raw)
+        with patch.object(launcher.sys, "argv", ["open_glyph.py", str(path)]), \
+             patch.object(launcher, "show_error") as error, \
+             patch.object(launcher, "connect") as connect, \
+             patch.object(launcher, "ensure_local_agent") as worker, \
+             patch.object(launcher.subprocess, "Popen") as spawn, \
+             patch.object(launcher.webbrowser, "open") as browser:
+            self.assertEqual(launcher.main(), 1)
+        self.assertIn("valid experimental neural-state", error.call_args.args[0])
+        self.assertIn("compatible neural receiver", error.call_args.args[0])
+        for action in (connect, worker, spawn, browser):
+            action.assert_not_called()
+        self.assertEqual(path.read_bytes(), raw)
+
+    def test_corrupt_neural_file_is_not_reported_as_valid_or_dispatched(self):
+        path = self.state / "corrupt.glf"
+        raw = bytearray(encode_neural({"profile": "glyph-kv-v1"}, b"tensor-data"))
+        raw[-1] ^= 1
+        path.write_bytes(raw)
+        with patch.object(launcher.sys, "argv", ["open_glyph.py", str(path)]), \
+             patch.object(launcher, "show_error") as error, \
+             patch.object(launcher, "connect") as connect, \
+             patch.object(launcher.subprocess, "Popen") as spawn:
+            self.assertEqual(launcher.main(), 1)
+        self.assertIn("integrity check failed", error.call_args.args[0])
+        self.assertNotIn("valid experimental", error.call_args.args[0])
+        connect.assert_not_called()
+        spawn.assert_not_called()
 
     def test_redirect_never_receives_connection_request_or_artifact_token(self):
         with endpoint() as (target, leaked), endpoint(target) as (redirect, calls):

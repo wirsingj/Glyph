@@ -20,9 +20,16 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from glyph.neural_state import read_neural
 from scripts.neural_cases import CONTINUATION_RUBRIC, SCORING_VERSION, cases, score, score_pairs
+from scripts.neural_dependencies import SCOPE, local_sources, source_hashes, snapshot_sources, verify_sources
 
 
 CONDITIONS = ("full", "suffix", "unenriched", "absent", "swapped", "mismatched", "text")
+
+
+def code_paths():
+    # Conditional imports are included conservatively even for an ungated run.
+    return (*local_sources(ROOT, ("scripts/run_neural_experiment.py", "scripts/neural_probe.py")),
+            "docs/NEURAL_STATE_EXPERIMENT.md")
 
 
 def digest(path):
@@ -128,25 +135,26 @@ def main(argv=None):
     command = [str(args.python.resolve()), "-I", str(ROOT / "scripts/neural_probe.py")]
     frozen_cases = cases()
     by_id = {case["id"]: case for case in frozen_cases}
-    code_paths = ["glyph/neural_state.py", "scripts/neural_probe.py", "scripts/prepare_neural_model.py", "scripts/neural_cases.py",
-                  "scripts/run_neural_experiment.py", "docs/NEURAL_STATE_EXPERIMENT.md"]
-    if qualification is not None:
-        code_paths.append("scripts/qualify_neural_model.py")
     protocol = {"created_utc": datetime.now(timezone.utc).isoformat(),
                 "scoring_version": SCORING_VERSION, "conditions": CONDITIONS,
                 "model_directory": str(model_dir), "max_new_tokens": args.max_new_tokens,
                 "anchor_position": args.anchor_position,
-                "code_sha256": {name: digest(ROOT / name) for name in code_paths},
+                "local_dependency_scope": SCOPE,
+                "code_sha256": source_hashes(ROOT, code_paths()),
                 "continuation_rubric": CONTINUATION_RUBRIC, "cases": frozen_cases,
                 "qualification": qualification,
                 "limits": "Same-model persistence and suffix enrichment; no cross-model projector. "
                           "Prose rubric awaits independent assessment."}
     write_json(output / "protocol.json", protocol)
     protocol_sha = digest(output / "protocol.json")
-    for name in code_paths:
-        destination = output / "runtime" / name
-        destination.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(ROOT / name, destination)
+    snapshot_sources(ROOT, output / "runtime", protocol["code_sha256"])
+
+    def checked_invoke(command, directory):
+        if digest(output / "protocol.json") != protocol_sha:
+            raise ValueError("experiment protocol changed before invocation")
+        verify_sources(ROOT, output / "runtime", protocol["code_sha256"], code_paths())
+        return invoke(command, directory)
+
     common = ["--model-dir", str(model_dir), "--max-new-tokens", str(args.max_new_tokens)]
     captures = {}
     for index, case in enumerate(frozen_cases):
@@ -154,7 +162,7 @@ def main(argv=None):
         directory.mkdir(parents=True)
         fixture = {key: case[key] for key in ("private_context", "public_context", "query")}
         write_json(directory / "fixture.json", fixture)
-        receipt = invoke(command + ["capture", "--fixture", str(directory / "fixture.json"),
+        receipt = checked_invoke(command + ["capture", "--fixture", str(directory / "fixture.json"),
             "--output-dir", str(directory / "capture"), "--source-response",
             "--anchor-position", str(args.anchor_position)] + common, directory / "process")
         print(json.dumps({"stage": "capture", "case": case["id"], **receipt}), flush=True)
@@ -221,7 +229,7 @@ def main(argv=None):
                 elif condition == "mismatched":
                     invocation += ["--control", "reverse-values"]
             invocation += ["--query-file", str(trial / "query.txt"), "--output", str(result_path)] + common
-            receipt = invoke(invocation, trial / "process")
+            receipt = checked_invoke(invocation, trial / "process")
             received = json.loads(result_path.read_text(encoding="utf-8")) if result_path.exists() else {}
             text = received.get("text", "")
             row = {"condition": condition, "case_id": case["id"], "supplied_case_id": source_case["id"],
@@ -249,9 +257,9 @@ def main(argv=None):
               "summary": summary_for(results), "results": results,
               "captures": {key: {"directory": str(value["directory"].relative_to(output)),
                                   "process": value["process"]} for key, value in captures.items()}}
-    if digest(output / "protocol.json") != protocol_sha or any(
-            digest(ROOT / name) != value for name, value in protocol["code_sha256"].items()):
-        raise ValueError("experiment protocol or runtime code changed during execution")
+    if digest(output / "protocol.json") != protocol_sha:
+        raise ValueError("experiment protocol changed during execution")
+    verify_sources(ROOT, output / "runtime", protocol["code_sha256"], code_paths())
     write_json(output / "report.json", report)
     print(json.dumps({"stage": "complete", "report": str(output / "report.json"),
                       "summary": report["summary"]}), flush=True)

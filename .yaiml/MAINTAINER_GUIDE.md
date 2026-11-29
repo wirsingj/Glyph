@@ -1,5 +1,5 @@
 ---
-yaiml-revision: "0.28.8b7a70e3604f1cf7"
+yaiml-revision: "0.30.4dbd756846f45c66"
 role: maintainer-guide
 purpose: Own local maintenance procedures and setup evidence.
 not-here: Detailed history or duplicated project brief.
@@ -16,6 +16,8 @@ Follow [the operating guide](YAIML_GUIDE.md), [revision rules](VERSIONING.md) an
 The user authorized the first `.glf` round-trip harness and the [saved neural-state experiment](../docs/NEURAL_STATE_EXPERIMENT.md); their owners retain execution, dependencies and limits. Milestone commits and pushes on `glyph/concept-state-milestone` are authorized; force-push, cross-branch merges, releases and deployment require matching authority. Origin is `https://github.com/wirsingj/Glyph.git`; verify remote equality after pushes. Glyph has no selected public release version.
 
 The [reader guide](../docs/READER.md) owns current-user Windows setup, runtime storage and active-agent requirements. Use file edits and command-line checks for ongoing work; the user objected to screen control. Do not reopen or manipulate their windows to finish these checks.
+
+The [current project audit](../docs/AUDIT.md) owns the engineering/delivery/concept findings. Use the [single backlog](../docs/BACKLOG.md) for active actions and acceptance, with a short ordered summary in SoT. Do not turn every prior audit list into another queue. Record partial fixes honestly; passing unit checks cannot close an unexecuted realistic experiment. Keep private experiment inputs and failed trials local; ignored files still need explicit verified backup.
 
 ## Guidance and local ownership
 

@@ -22,7 +22,7 @@ SOURCE_DIR = Path(__file__).resolve().parents[1] / "glyph"
 MAX_SOURCE_FILES = 32
 MAX_SOURCE_BYTES = 256 * 1024
 MAX_TOTAL_SOURCE_BYTES = 1024 * 1024
-REQUIRED_MODULES = {"__init__.py", "__main__.py", "codec.py", "interpreter.py", "neural_state.py"}
+REQUIRED_MODULES = {"__init__.py", "__main__.py", "codec.py", "interpreter.py", "neural_state.py", "inspection.py"}
 ARCHIVE_TIME = (1980, 1, 1, 0, 0, 0)
 ENTRY_POINT = b'''"""Portable Glyph reader; no rendering or automatic tool use."""
 import sys

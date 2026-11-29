@@ -1,4 +1,4 @@
-<!-- yaiml-revision: 0.28.8b7a70e3604f1cf7 -->
+<!-- yaiml-revision: 0.30.4dbd756846f45c66 -->
 # Opening a Glyph
 
 **The file you create, save and share is `.glf`.** The reader interprets its captured thought-state and asks a capable agent to bring it into form. Generated images, prose and video are realizations and assessment evidence. Agents can also use captured state without producing media; this reader's adapters do not define Glyph's scope.
@@ -26,6 +26,15 @@ The [portable reader](../examples/reader/OPEN.md) separately demonstrates interp
 
 Experimental neural-state `.glf` files use the explicit receiver described in the [saved-state experiment](NEURAL_STATE_EXPERIMENT.md). Repository and portable CLI inspection recognize their metadata; this desktop media reader and Codex worker do not execute that profile.
 
+Inspect a received file before opening or troubleshooting it:
+
+```powershell
+python -m glyph inspect creation.glf --json
+python scripts/doctor.py creation.glf --json
+```
+
+Both validate bounded container structure and integrity without running a model. The doctor explains the supported route; optional `--check-executables` checks only PATH presence, not authentication or capability. Authenticity, fidelity and runtime readiness remain unverified. The Windows opener recognizes a valid neural container and explains its explicit receiver requirement without starting a reader/worker; corrupt containers are rejected. This is preflight, not automatic neural execution.
+
 ## Connected agents and fresh realizations
 
 Opening a file, importing one through the picker, selecting **Open as**, clicking its image or choosing **Realize again** requests a fresh realization. A multi-form file defaults to its first declared form. An already pending request for the same creation and form is reused. Each job retains the imported artifact and exact selected-form request; results and history stay separate by form. Changing form never rewrites the Glyph. Previous, queued and fresh results remain distinguishable; unavailable capability is reported explicitly. Polling, saving and refreshing the page do not generate anything. A preferred capable agent is selected when available.
@@ -41,7 +50,13 @@ python -m reader.agent --state-dir "$env:LOCALAPPDATA/Glyph/reader" register --i
 python -m reader.agent --state-dir "$env:LOCALAPPDATA/Glyph/reader" next --id codex-session
 ```
 
-`next` returns an assigned job, expected creation hash and artifact/request paths. Use the exact request as creative input, then call `complete --id ID --job JOB --result PATH`; retain the claim token for ownership checks. Use `fail` for failure. Agents expire after 120 seconds without a heartbeat, or immediately through `/api/agent/offline`. Unclaimed jobs and initial claims expire after five minutes. Availability heartbeats do not renew claims. Authenticated `/api/agent/renew` extends a live video claim only within its fixed 30-minute ceiling; expired claims cannot be revived. The worker has separate finite generation deadlines. The bridge grants no permission for unrelated actions.
+`next` returns an assigned job, expected creation hash, artifact/request paths and a claim token. Use the exact request as creative input, then call `complete --id ID --job JOB --result PATH --lease-token TOKEN`. Failure uses `fail --id ID --job JOB --error REASON --lease-token TOKEN`. Completion, failure and renewal require the exact token; session access alone does not establish claim ownership. Agents expire after 120 seconds without a heartbeat, or immediately through `/api/agent/offline`. Unclaimed jobs and initial claims expire after five minutes. Availability heartbeats do not renew claims. Authenticated `/api/agent/renew` extends a live video claim only within its fixed 30-minute ceiling; expired claims cannot be revived. The worker has separate finite generation deadlines. The bridge grants no permission for unrelated actions.
+
+Browser mutations `/api/realize` and `/api/form` require `expected_creation_id`, `expected_kind` and `expected_view` from the displayed state (`creation.id`, `creation.kind`, `view_id`). A stale opening/form returns HTTP 409 and must be refreshed before another deliberate action. A click on A cannot silently create work for B opened elsewhere.
+
+Served results must match their receipt identity, completion time, size and content hash. New completions also pin the receipt hash in stored state. Changed or missing evidence returns an integrity conflict; it is not served as the recorded realization. Older receipts are checked but cannot acquire retrospective anchoring. This remains a local shared-session application, not isolation against all same-user processes.
+
+Startup validates the stored schema, references, timestamps and managed paths before dispatch. Invalid or unsupported state makes `python -m reader` exit 2 with a structured JSON diagnostic on stderr; original state and connection data are preserved. Restore a validated backup or inspect a copy before explicit repair. No automatic migration, deletion or repair is attempted. Failed file-opening writes retain the previous selected creation/view; an unindexed artifact may remain for recovery. Transactional recovery across all job/result/receipt writes is still tracked in G006 of the [backlog](BACKLOG.md).
 
 Delivery accepts PNG, UTF-8 text/conversation and bounded self-contained H.264 MP4. Video responses support single byte ranges for playback seeking. Container checks do not prove decodability or fidelity. Automatic video generation currently requires the explicit two-puppet stage profile; arbitrary video and conversation continuation need other capabilities. [Fiona's future demo](../examples/fiona/BRIEF.md) remains a separate `.glf` case.
 

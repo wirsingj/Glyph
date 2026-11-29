@@ -104,12 +104,17 @@ class DesktopReaderTests(unittest.TestCase):
         self.token = state["token"]
 
     def request(self, method, path, data=None, *, raw=None, headers=None,
-                authenticated=True):
+                authenticated=True, context=True):
         request_headers = dict(headers or {})
         if authenticated:
             request_headers.setdefault("X-Glyph-Token", self.token)
         body = raw
         if data is not None:
+            if context and path in ("/api/realize", "/api/form") and isinstance(data, dict):
+                current = self.state()
+                data = {"expected_creation_id": current["creation"]["id"],
+                        "expected_kind": current["creation"]["kind"],
+                        "expected_view": current["view_id"], **data}
             body = json.dumps(data).encode("utf-8")
             request_headers.setdefault("Content-Type", "application/json")
         if raw is not None:
@@ -272,6 +277,143 @@ class DesktopReaderTests(unittest.TestCase):
                 self.assert_rejected(status, response)
                 self.assertIsNone(self.state()["result"])
 
+    def test_all_claim_mutations_require_a_token_without_changing_the_job(self):
+        self.register("owner", ["image"])
+        self.realize("owner")
+        job = self.claim("owner")
+        before = self.server.app.data["jobs"][job["id"]].copy()
+        directory = Path(job["artifact_path"]).parent
+        original_files = {path.name: path.read_bytes() for path in directory.iterdir()}
+        for action, fields in (("complete", {"result_base64": base64.b64encode(PNG).decode("ascii")}),
+                               ("fail", {"error": "must not fail this claim"}), ("renew", {})):
+            for token in (None, "", "incorrect", "\u00e9", 123, True, [], {}):
+                with self.subTest(action=action, token=token):
+                    body = {"id": "owner", "job_id": job["id"], "lease_token": token, **fields}
+                    status, response = self.request("POST", "/api/agent/" + action, body)
+                    self.assert_rejected(status, response)
+                    self.assertEqual(self.server.app.data["jobs"][job["id"]], before)
+            status, response = self.request("POST", "/api/agent/" + action,
+                                            {"id": "owner", "job_id": job["id"], **fields})
+            self.assert_rejected(status, response)
+            self.assertEqual(self.server.app.data["jobs"][job["id"]], before)
+        self.assertEqual({path.name: path.read_bytes() for path in directory.iterdir()}, original_files)
+        status, response = self.request("POST", "/api/agent/fail", {
+            "id": "owner", "job_id": job["id"], "lease_token": job["lease_token"],
+            "error": "A legitimate owner failure"})
+        self.assertEqual(status, 200, response)
+        self.assertEqual(response["job"]["status"], "failed")
+
+    def test_stale_creation_actions_cannot_target_a_different_opening(self):
+        old = self.state()
+        expected = {"expected_creation_id": old["creation"]["id"],
+                    "expected_kind": old["creation"]["kind"], "expected_view": old["view_id"]}
+        status, opened = self.request("POST", "/api/open", raw=multi_form_artifact(),
+                                      headers={"X-Filename": "second.glf"})
+        self.assertEqual(status, 200, opened)
+        self.register("worker", ["image", "text"])
+        before = self.state()
+        for route, fields in (("realize", {"agent_id": "worker"}), ("form", {"kind": "text"})):
+            status, response = self.request("POST", "/api/" + route, {**expected, **fields}, context=False)
+            self.assertEqual(status, 409, response)
+            self.assertEqual(self.state(), before)
+        self.assertEqual(list((self.base / "state" / "jobs").iterdir()), [])
+        self.assertEqual(self.realize("worker")["creation_id"], opened["creation"]["id"])
+
+    def test_same_creation_form_changes_and_reopens_invalidate_old_actions(self):
+        incoming = multi_form_artifact()
+        status, original = self.request("POST", "/api/open", raw=incoming,
+                                        headers={"X-Filename": "forms.glf"})
+        self.assertEqual(status, 200, original)
+        old = {"expected_creation_id": original["creation"]["id"],
+               "expected_kind": "image", "expected_view": original["view_id"]}
+        status, text = self.request("POST", "/api/form", {"kind": "text"})
+        self.assertEqual(status, 200, text)
+        for body in (old, {**old, "expected_view": text["view_id"]}):
+            status, response = self.request("POST", "/api/realize", body, context=False)
+            self.assertEqual(status, 409, response)
+        status, reopened = self.request("POST", "/api/open", raw=incoming,
+                                        headers={"X-Filename": "forms.glf"})
+        self.assertEqual(status, 200, reopened)
+        self.assertEqual(reopened["creation"], original["creation"])
+        self.assertNotEqual(reopened["view_id"], original["view_id"])
+        status, response = self.request("POST", "/api/form", {**old, "kind": "text"}, context=False)
+        self.assertEqual(status, 409, response)
+        self.assertEqual(self.state(), reopened)
+
+    def test_actions_require_complete_well_typed_view_preconditions(self):
+        self.register("worker", ["image"])
+        expected = self.server.app.view_context()
+        before = self.state()
+        for path, fields in (("/api/realize", {"agent_id": "worker"}), ("/api/form", {"kind": "image"})):
+            for key in expected:
+                for invalid in (None, 3, [], {}):
+                    body = {**expected, **fields, key: invalid}
+                    status, response = self.request("POST", path, body, context=False)
+                    self.assertEqual(status, 400, response)
+                    self.assertEqual(self.state(), before)
+                body = {**expected, **fields}
+                del body[key]
+                status, response = self.request("POST", path, body, context=False)
+                self.assertEqual(status, 400, response)
+                self.assertEqual(self.state(), before)
+
+    def test_completed_media_rejects_changed_or_missing_bytes_without_changing_evidence(self):
+        self.register("worker", ["image"])
+        self.realize()
+        job = self.claim("worker")
+        status, response = self.complete("worker", job)
+        self.assertEqual(status, 200, response)
+        directory = Path(job["artifact_path"]).parent
+        result = directory / "result.png"
+        receipt = (directory / "receipt.json").read_bytes()
+        before = self.state()
+        for damaged in (PNG[:-1], PNG[:-1] + bytes([PNG[-1] ^ 1])):
+            result.write_bytes(damaged)
+            status, response = self.request("GET", "/media/" + job["id"])
+            self.assertEqual(status, 409, response)
+            self.assertEqual(self.state(), before)
+            self.assertEqual((directory / "receipt.json").read_bytes(), receipt)
+        result.unlink()
+        status, response = self.request("GET", "/media/" + job["id"])
+        self.assertEqual(status, 409, response)
+        result.write_bytes(PNG)
+        self.assertEqual(self.request("GET", "/media/" + job["id"]), (200, PNG))
+
+    def test_completed_media_requires_its_committed_receipt_and_exact_identity(self):
+        self.register("worker", ["image"])
+        self.realize()
+        job = self.claim("worker")
+        status, completed = self.complete("worker", job)
+        self.assertEqual(status, 200, completed)
+        receipt_path = Path(job["artifact_path"]).parent / "receipt.json"
+        original = receipt_path.read_bytes()
+        before = self.state()
+        for invalid in (b"{", b"[]", b"x" * 8193,
+                        json.dumps(completed["receipt"], indent=2).encode("utf-8")):
+            receipt_path.write_bytes(invalid)
+            status, response = self.request("GET", "/media/" + job["id"])
+            self.assertEqual(status, 409, response)
+            self.assertEqual(self.state(), before)
+        receipt_path.unlink()
+        status, response = self.request("GET", "/media/" + job["id"])
+        self.assertEqual(status, 409, response)
+        receipt_path.write_bytes(original)
+        self.assertEqual(self.request("GET", "/media/" + job["id"]), (200, PNG))
+        # Receipts from before receipt pinning remain readable, but must still
+        # bind the bytes, identity and completion to the retained job.
+        del self.server.app.data["jobs"][job["id"]]["receipt_sha256"]
+        self.assertEqual(self.request("GET", "/media/" + job["id"]), (200, PNG))
+        for field, value in (("job_id", "0" * 32), ("creation_id", "0" * 64),
+                             ("agent_id", "other"), ("kind", "text"),
+                             ("completed_at", 0), ("bytes", len(PNG) + 1), ("bytes", True),
+                             ("sha256", "0" * 64)):
+            with self.subTest(field=field):
+                receipt_path.write_text(json.dumps({**completed["receipt"], field: value}), encoding="utf-8")
+                status, response = self.request("GET", "/media/" + job["id"])
+                self.assertEqual(status, 409, response)
+        receipt_path.write_bytes(original)
+        self.assertEqual(self.request("GET", "/media/" + job["id"]), (200, PNG))
+
     def test_http_completion_does_not_accept_a_filesystem_path(self):
         self.register("owner", ["image"])
         self.realize()
@@ -321,6 +463,48 @@ class DesktopReaderTests(unittest.TestCase):
                 self.assertEqual(after["latest_job"], before["latest_job"])
                 self.assertEqual(after["result"], before["result"])
                 self.assertEqual(after["open_outcome"], before["open_outcome"])
+
+    def test_failed_open_writes_preserve_previous_view_and_saved_state(self):
+        import reader.server as server_module
+        status, opened = self.request("POST", "/api/open", raw=self.input.read_bytes(),
+                                      headers={"X-Filename": "original.glf"})
+        self.assertEqual(status, 200, opened)
+        before = self.state()
+        original_state = self.server.app.state_path.read_bytes()
+        original_write, original_replace = server_module.atomic_write, server_module.os.replace
+        incoming = artifact(title="This open must not become current on write failure")
+        new_id = hashlib.sha256(incoming).hexdigest()
+
+        def fail_artifact(path, raw):
+            if path.name == new_id + ".glf":
+                raise OSError("simulated artifact write failure")
+            return original_write(path, raw)
+
+        def fail_state(path, raw):
+            if path == self.server.app.state_path:
+                raise OSError("simulated state write failure")
+            return original_write(path, raw)
+
+        def fail_replace(source, destination):
+            if destination == self.server.app.state_path:
+                raise OSError("simulated state replacement failure")
+            return original_replace(source, destination)
+
+        for target, failure in (("reader.server.atomic_write", fail_artifact),
+                                ("reader.server.atomic_write", fail_state),
+                                ("reader.server.os.replace", fail_replace)):
+            with self.subTest(failure=failure.__name__), patch(target, side_effect=failure):
+                status, response = self.request("POST", "/api/open", raw=incoming,
+                                                headers={"X-Filename": "failed.glf"})
+                self.assert_rejected(status, response)
+            self.assertEqual(self.state(), before)
+            self.assertEqual(self.server.app.state_path.read_bytes(), original_state)
+            self.assertNotIn(new_id, self.server.app.data["creations"])
+        # The unindexed artifact is preserved for later explicit reconciliation;
+        # this narrow fix deliberately does not claim multi-file transactions.
+        self.assertEqual((self.base / "state" / "artifacts" / (new_id + ".glf")).read_bytes(), incoming)
+        self.restart()
+        self.assertEqual(self.state()["creation"]["id"], before["creation"]["id"])
 
     def test_text_request_and_result_use_text_capability(self):
         incoming = artifact("text", "A qualified relationship")
@@ -959,7 +1143,7 @@ class DesktopReaderTests(unittest.TestCase):
             seed.app.register({"id": "saved-worker", "name": "Saved worker",
                                "capabilities": ["image"]})
             seed.app.preference({"agent_id": "saved-worker"})
-            seed.app.realize({})
+            seed.app.realize(seed.app.view_context())
             claimed = seed.app.agent_next({"id": "saved-worker"})["job"]
             self.assertIsNotNone(claimed)
         finally:
@@ -1009,6 +1193,17 @@ class DesktopReaderTests(unittest.TestCase):
         self.assertEqual(completed["receipt"]["job_id"], queued["id"])
         self.assertEqual(completed["receipt"]["sha256"], hashlib.sha256(PNG).hexdigest())
         self.assertEqual(self.state()["result"]["job_id"], queued["id"])
+
+    def test_agent_cli_requires_claim_token_before_contacting_reader(self):
+        for action, fields in (("complete", ["--result", str(self.base / "missing.png")]),
+                               ("fail", ["--error", "test failure"])):
+            result = subprocess.run([sys.executable, "-m", "reader.agent", "--state-dir", str(self.base / "absent"),
+                action, "--id", "owner", "--job", "0" * 32, *fields],
+                cwd=Path(__file__).resolve().parents[1], capture_output=True, text=True,
+                encoding="utf-8", timeout=10)
+            self.assertEqual(result.returncode, 2, result.stderr)
+            self.assertIn("--lease-token", result.stderr)
+            self.assertNotIn("Traceback", result.stderr)
 
 
 if __name__ == "__main__":

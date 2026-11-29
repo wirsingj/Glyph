@@ -182,13 +182,31 @@ def main():
         artifact = Path(sys.argv[1]).resolve(strict=True)
         if artifact.suffix.lower() != ".glf":
             raise ValueError("Choose a .glf creation.")
+        if not artifact.is_file():
+            raise ValueError("Choose a regular .glf file.")
+        sys.path.insert(0, str(ROOT))
+        from glyph import decode
+        from glyph.codec import HEADER
+        from glyph.inspection import inspect_file, probe_header
         with artifact.open("rb") as stream:
+            profile = probe_header(stream.read(HEADER.size))
+            if profile.kind == "neural":
+                # Distinguish a valid research profile from corruption or a
+                # description file exceeding its much smaller bound. Validation
+                # never loads a model, starts a worker, or changes associations.
+                checked = inspect_file(artifact)
+                if checked.header.kind != "neural":
+                    raise ValueError("The Glyph changed while opening; open it again.")
+                raise ValueError(
+                    "This is a valid experimental neural-state Glyph. The desktop reader "
+                    "does not execute this profile; it needs the explicit compatible neural "
+                    "receiver. Use scripts/doctor.py for opening requirements. "
+                    "No model or worker was started.")
+            stream.seek(0)
             data = stream.read(MAX_GLF_BYTES + 1)
         if len(data) > MAX_GLF_BYTES:
             raise ValueError("This creation exceeds the first reader's size limit.")
         # Validate before starting or changing a live reader.
-        sys.path.insert(0, str(ROOT))
-        from glyph import decode
         records = decode(data)
         kind = next(record.args[0] for record in records if record.op == "REALIZE")
         info = connect()

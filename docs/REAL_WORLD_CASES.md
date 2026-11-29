@@ -1,4 +1,4 @@
-<!-- yaiml-revision: 0.29.37a3c04cd0522a12 -->
+<!-- yaiml-revision: 0.30.4dbd756846f45c66 -->
 # Real-world Glyph test cases
 
 Status: planned, not executed. This pack follows the user's request for varied, recognizable creations. The [retention model](RETENTION_AND_FIDELITY.md) owns fidelity principles; this page owns practical cases, sources and comparisons. The deliverable is the saved `.glf`; rendered media and transcripts are evaluation evidence.
@@ -6,6 +6,8 @@ Status: planned, not executed. This pack follows the user's request for varied, 
 ## Common comparison
 
 Freeze the actual source, capture boundary, opening operation, variation allowances, rubric and trial count before generation. Assess the particular work, including consequential details absent from its prompt. Keep source hashes and complete records.
+
+The [experiment manifest tool](EXPERIMENT_MANIFESTS.md) now freezes declarations and actual input hashes with exclusive publication and later verification. This preparation machinery has synthetic coverage; no real case below has been executed or frozen by it yet. Recipient isolation and review packs remain separate work.
 
 Give a fresh recipient only the `.glf`, fixed public request and declared interpretation dependencies. Withhold the creator's chat, original prompt, separate source media and private assessment notes. Disclose source-reference dependencies; do not silently supply missing information. A fresh chat isolates conversational context, not provider internals.
 

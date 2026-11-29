@@ -1,4 +1,4 @@
-<!-- yaiml-revision: 0.28.8b7a70e3604f1cf7 -->
+<!-- yaiml-revision: 0.30.4dbd756846f45c66 -->
 # Open a Glyph with an agent
 
 This reader requires Python 3.10+ and no installed Python packages. Give the receiving agent `glyph-reader.pyz` once; subsequent creations need only their `.glf` file. The reader interprets the captured state; the agent supplies the requested capability.
@@ -7,6 +7,7 @@ From a directory containing the reader and the received artifact:
 
 ```powershell
 python -I glyph-reader.pyz inspect creation.glf
+python -I glyph-reader.pyz inspect creation.glf --json
 python -I glyph-reader.pyz run creation.glf --output request.txt
 python -I glyph-reader.pyz run creation.glf --as text --output text-request.txt
 ```
@@ -20,3 +21,5 @@ To rebuild this portable reader from the repository:
 ```powershell
 python scripts/build_reader.py --output another-reader.pyz
 ```
+
+Structured inspection reports the detected profile, container integrity and supported forms. It does not certify authenticity, semantic fidelity or model/tensor compatibility. The checkout also provides `python scripts/doctor.py creation.glf --json` for non-generating opening guidance; the doctor is separate from this portable archive.

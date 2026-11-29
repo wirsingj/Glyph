@@ -82,6 +82,8 @@ The broad primary-artifact vision remains the objective. The comparison must det
 
 ## Scope and project philosophy
 
+The [current project audit](docs/AUDIT.md) reviews engineering, delivery and conceptual validity. Its [active backlog](docs/BACKLOG.md) tracks concrete improvements and research gates against the save/open goal.
+
 The user has authorized the working harness and a [saved neural-state experiment](docs/NEURAL_STATE_EXPERIMENT.md). A stronger receiver now passes the text baseline and faithfully continues all six tested decision states after full KV tensors are saved as `.glf` files and reopened in fresh processes. Reduced states preserve some explicit decisions without completing the task. This bounded same-model result does not establish universal capture or portability. The [real-world case pack](docs/REAL_WORLD_CASES.md) adds particular images, animation, reviewed writing and conversation; Fiona's supplied panorama is preserved for the next image test. The [retention model](docs/RETENTION_AND_FIDELITY.md) owns the reasoning. Compression is not the defining objective; monetization remains peripheral.
 
 Glyph is philosophically YAIML's child while remaining a distinct project. Follow the self-expanding-seed principle: grow useful knowledge and reusable methods, prune stale or duplicated active context, and retain governed history without making every future agent reload it.

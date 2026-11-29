@@ -1,5 +1,5 @@
 ---
-yaiml-revision: "0.29.37a3c04cd0522a12"
+yaiml-revision: "0.30.4dbd756846f45c66"
 role: state
 purpose: Own approved direction and current priorities.
 not-here: Detailed history or duplicated project brief.
@@ -21,20 +21,22 @@ Glyph is philosophically YAIML's child while remaining distinct. Grow useful kno
 
 ## Current evidence
 
-The [completed review](../docs/CONCEPT_VALIDATION.md) records ten sequential rounds with the same ten specialists, two child studies and peer corrections. It sharpens a coherent conditional research objective; agreement is not empirical validation. General capture, independent fidelity assessment, interoperability, format necessity, superiority and demand remain unproved. [Existing work](../docs/LANDSCAPE.md) supplies substantial precedents and naming collisions. The initial audit remains retained history.
+The [completed review](../docs/CONCEPT_VALIDATION.md) records ten rounds with the same ten specialists, two child studies and peer corrections. Ten subsequent audit-and-to-do cycles are complete. Agreement is not empirical validation. General capture, independent fidelity assessment, interoperability, format necessity, superiority and demand remain unproved. [Existing work](../docs/LANDSCAPE.md) supplies precedents and naming collisions.
 
-The [retention model](../docs/RETENTION_AND_FIDELITY.md) separates capture coverage and interpretation evidence. Ten audit-and-to-do cycles are complete. The [harness](../docs/HARNESS.md) now supports several declared forms over one binary state. The [reader](../docs/READER.md) preserves file bytes and requests fresh realizations. Its background Codex worker has completed image, text and bounded animation jobs. Cat trials retain essence with particularity drift; criteria remain frozen. The local realization method now distinguishes shared obligations, form-specific presentation and knowledge supplied by an adapter.
+The [retention model](../docs/RETENTION_AND_FIDELITY.md) separates capture coverage and interpretation evidence. The [harness](../docs/HARNESS.md) supports several forms over one binary state. The [reader](../docs/READER.md) preserves bytes and requests fresh image, text and bounded animation jobs. Cat trials retain essence with particularity drift; criteria remain frozen.
 
-The VotT comparison realized one unchanged `.glf` as prose and animation, retaining core criteria with finer drift. A better receiver corrected specific film relations without recapture. Sources, frozen criteria and failed candidates remain local under ignored `.glyph-demos/`. Optional Glyph Stable remains proposed; `.gls` is a candidate with existing uses. Lossless preservation is unproved.
+The VotT comparison realized one unchanged `.glf` as prose and animation with finer drift; receiver changes corrected film relations without recapture. Private sources and failed candidates remain under ignored `.glyph-demos/`. Optional Glyph Stable remains proposed; `.gls` is a candidate, not adopted. Lossless preservation is unproved.
 
 Work is on `glyph/concept-state-milestone`; the [maintainer guide](MAINTAINER_GUIDE.md) owns Git authority and setup evidence.
 
 The [stronger neural trial](../docs/NEURAL_STATE_EXPERIMENT.md) qualified Qwen3-8B on text, then recovered six states across three opposed pairs from full `.glf` caches. All 18 replays matched live tokens/first logits. Suffixes expressed both courier states but completed no task. Earlier failures remain retained; no cross-model bridge ran.
 
+The [current project audit](../docs/AUDIT.md) combines engineering, delivery and concept review. It found concrete reader defects and gaps between prepared-workstation experiments and seamless recipient use. The [single backlog](../docs/BACKLOG.md) owns priorities, dependencies, acceptance and completion evidence; historical review lists are not competing queues.
+
 ## Next priorities
 
-- Test [realistic creations](../docs/REAL_WORLD_CASES.md), starting with the supplied Fiona panorama; then animation, reviewed prose and conversation.
-- Separate retained meaning, context-layout effects and useful continuation before evaluating learned projection.
-- Compare strong existing workflows and move compatibility behind seamless save/open.
+- Close consequential reader integrity/recovery gaps while preparing frozen experiments.
+- Test [realistic creations](../docs/REAL_WORLD_CASES.md), starting with the supplied Fiona panorama; then reviewed writing, conversation and temporal state.
+- Measure fidelity and recipient effort against strong workflows; separate retention from context-layout effects before learned projection.
 
 Implementation authority includes the saved-state experiment. Broader deployment, releases and claims of universal interoperability remain unestablished.

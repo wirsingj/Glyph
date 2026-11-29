@@ -136,7 +136,7 @@ class QualificationTests(unittest.TestCase):
         self.assertEqual(len(result["pairs"]), 3)
         self.assertEqual([command[3] for command in self.commands], ["source-text", "baseline"] * 6)
         self.assertFalse(list(self.output.rglob("*.glf")))
-        self.assertIn("scripts/prepare_neural_model.py", qualification.CODE_PATHS)
+        self.assertIn("scripts/prepare_neural_model.py", qualification.code_paths())
         for name, expected in self.read("protocol.json")["code_sha256"].items():
             self.assertEqual(qualification.digest(self.output / "runtime" / name), expected)
 
@@ -276,6 +276,42 @@ class QualificationTests(unittest.TestCase):
         archived.write_bytes(archived.read_bytes() + b"\n# changed\n")
         with self.assertRaisesRegex(ValueError, "runtime snapshot"):
             self.gate()
+
+    def test_package_initializer_codec_and_interpreter_are_bound_to_qualification(self):
+        protocol = self.read("protocol.json")
+        self.assertEqual(protocol["local_dependency_scope"], qualification.SCOPE)
+        for name in ("glyph/__init__.py", "glyph/codec.py", "glyph/interpreter.py"):
+            self.assertIn(name, protocol["code_sha256"])
+            archived = self.output / "runtime" / name
+            original = archived.read_bytes()
+            for replacement in (None, original + b"\n# altered dependency\n"):
+                with self.subTest(name=name, missing=replacement is None):
+                    if replacement is None:
+                        archived.unlink()
+                    else:
+                        archived.write_bytes(replacement)
+                    with self.assertRaisesRegex(ValueError, "runtime snapshot"):
+                        self.gate()
+                    archived.write_bytes(original)
+
+    def test_incomplete_dependency_manifest_cannot_pass_even_when_protocol_resealed(self):
+        protocol = self.read("protocol.json")
+        del protocol["code_sha256"]["glyph/codec.py"]
+        replace_json(self.output / "protocol.json", protocol)
+        self.reseal()
+        with self.assertRaisesRegex(ValueError, "complete import closure"):
+            self.gate()
+
+    def test_legacy_evidence_remains_readable_but_cannot_qualify_a_new_run(self):
+        protocol = self.read("protocol.json")
+        del protocol["local_dependency_scope"]
+        replace_json(self.output / "protocol.json", protocol)
+        self.reseal()
+        before = (self.output / "protocol.json").read_bytes()
+        self.assertEqual(self.read("protocol.json"), protocol)
+        with self.assertRaisesRegex(ValueError, "preserve historical evidence"):
+            self.gate()
+        self.assertEqual((self.output / "protocol.json").read_bytes(), before)
 
     def test_duplicate_json_review_fields_are_not_silently_overwritten(self):
         (self.output / "review.json").write_text('{"reviewer":"one","reviewer":"two"}', encoding="utf-8")

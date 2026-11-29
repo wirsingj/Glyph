@@ -85,6 +85,11 @@ async function action(path, body, headers = {}) {
   return parseResponse(response);
 }
 
+function viewContext() {
+  return {expected_creation_id: state?.creation?.id,
+    expected_kind: state?.creation?.kind, expected_view: state?.view_id};
+}
+
 function beginMutation() {
   if (requestPending) return false;
   requestPending = true;
@@ -383,7 +388,7 @@ async function realize() {
   setError("");
   selectedHistory = null;
   try {
-    const next = await action("/api/realize", JSON.stringify({agent_id: agentId}), {"Content-Type": "application/json"});
+    const next = await action("/api/realize", JSON.stringify({agent_id: agentId, ...viewContext()}), {"Content-Type": "application/json"});
     finishMutation(next);
   } catch (error) {
     setError(error.message);
@@ -422,7 +427,7 @@ ui["form-select"].addEventListener("change", async () => {
   if (!beginMutation()) return;
   setError("");
   try {
-    const next = await action("/api/form", JSON.stringify({kind}), {"Content-Type": "application/json"});
+    const next = await action("/api/form", JSON.stringify({kind, ...viewContext()}), {"Content-Type": "application/json"});
     finishMutation(next);
   } catch (error) {
     setError(error.message);

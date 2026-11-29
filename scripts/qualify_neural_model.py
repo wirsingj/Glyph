@@ -11,7 +11,6 @@ import hashlib
 import json
 from pathlib import Path
 import random
-import shutil
 import sys
 import uuid
 
@@ -20,10 +19,13 @@ sys.path.insert(0, str(ROOT))
 from scripts.neural_cases import CONTINUATION_RUBRIC, SCORING_VERSION, cases, score, score_pairs
 from scripts.neural_probe import model_identity
 from scripts.run_neural_experiment import digest, invoke, write_json
+from scripts.neural_dependencies import SCOPE, local_sources, source_hashes, snapshot_sources, verify_sources
 
-CODE_PATHS = ("glyph/neural_state.py", "scripts/neural_probe.py", "scripts/prepare_neural_model.py", "scripts/neural_cases.py",
-              "scripts/run_neural_experiment.py", "scripts/qualify_neural_model.py")
 MAX_JSON_BYTES = 8 * 1024 * 1024
+
+
+def code_paths():
+    return local_sources(ROOT, ("scripts/qualify_neural_model.py", "scripts/neural_probe.py"))
 
 
 def unique_object(pairs):
@@ -62,7 +64,8 @@ def collect(args):
         "max_new_tokens": args.max_new_tokens, "anchor_position": args.anchor_position,
         "python": str(args.python.resolve()), "model_directory": str(model),
         "model_manifest_sha256": digest(model / "probe-model-manifest.json"),
-        "code_sha256": {name: digest(ROOT / name) for name in CODE_PATHS},
+        "local_dependency_scope": SCOPE,
+        "code_sha256": source_hashes(ROOT, code_paths()),
         "continuation_rubric": CONTINUATION_RUBRIC,
         "gate": "All six source acknowledgments accurate; all six text responses strict JSON, "
                 "exact bindings and all four prose criteria; all three opposed pairs pass. "
@@ -71,10 +74,14 @@ def collect(args):
     }
     write_json(output / "protocol.json", protocol)
     protocol_sha = digest(output / "protocol.json")
-    for name in CODE_PATHS:
-        destination = output / "runtime" / name
-        destination.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(ROOT / name, destination)
+    snapshot_sources(ROOT, output / "runtime", protocol["code_sha256"])
+
+    def checked_invoke(command, directory):
+        if digest(output / "protocol.json") != protocol_sha:
+            raise ValueError("qualification protocol changed before invocation")
+        verify_sources(ROOT, output / "runtime", protocol["code_sha256"], code_paths())
+        return invoke(command, directory)
+
     command = [str(args.python.resolve()), "-I", str(ROOT / "scripts/neural_probe.py")]
     common = ["--model-dir", str(model), "--max-new-tokens", str(args.max_new_tokens)]
     rows, blind, mapping, evidence_hashes = [], [], {}, {}
@@ -85,7 +92,7 @@ def collect(args):
         write_json(directory / "fixture.json", fixture)
         (directory / "query.txt").write_text(case["query"], encoding="utf-8")
         source_path = directory / "source.json"
-        source_process = invoke(command + ["source-text", "--fixture", str(directory / "fixture.json"),
+        source_process = checked_invoke(command + ["source-text", "--fixture", str(directory / "fixture.json"),
             "--output", str(source_path), "--anchor-position", str(args.anchor_position)] + common,
             directory / "source-process")
         source = read_json(source_path) if source_path.exists() else {}
@@ -93,7 +100,7 @@ def collect(args):
         context = case["private_context"] + "\n" + response.get("text", "") + "\n" + case["public_context"]
         (directory / "context.txt").write_text(context, encoding="utf-8")
         baseline_path = directory / "baseline.json"
-        process = invoke(command + ["baseline", "--context-file", str(directory / "context.txt"),
+        process = checked_invoke(command + ["baseline", "--context-file", str(directory / "context.txt"),
             "--query-file", str(directory / "query.txt"), "--output", str(baseline_path)] + common,
             directory / "baseline-process")
         baseline = read_json(baseline_path) if baseline_path.exists() else {}
@@ -141,12 +148,10 @@ def check_frozen(directory, model_dir, max_new_tokens, anchor_position):
         raise ValueError("qualification generation/layout settings differ")
     if digest(Path(model_dir) / "probe-model-manifest.json") != protocol["model_manifest_sha256"]:
         raise ValueError("qualification model manifest differs")
-    if set(protocol["code_sha256"]) != set(CODE_PATHS) or any(
-            digest(ROOT / name) != value for name, value in protocol["code_sha256"].items()):
-        raise ValueError("qualification runtime/coordinator code changed")
-    if any(digest(directory / "runtime" / name) != value
-           for name, value in protocol["code_sha256"].items()):
-        raise ValueError("qualification runtime snapshot changed")
+    if protocol.get("local_dependency_scope") != SCOPE:
+        raise ValueError("qualification predates complete local dependency snapshots; "
+                         "preserve historical evidence and collect a new qualification")
+    verify_sources(ROOT, directory / "runtime", protocol["code_sha256"], code_paths())
     inventory = {path.relative_to(directory).as_posix() for path in (directory / "case").rglob("*")
                  if path.is_file()}
     if not inventory or set(collection["evidence_sha256"]) != inventory:

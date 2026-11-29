@@ -26,6 +26,8 @@ import zlib
 
 from glyph import GlyphError, decode, realization_request, available_forms
 from glyph.codec import MAX_FILE_BYTES
+from .state import (AGENT_ID as IDENTIFIER, FORMATS as RESULT_FORMATS, KINDS,
+                    StateValidationError, load_state, validate_store_paths)
 
 
 AGENT_TTL = 120
@@ -38,10 +40,9 @@ MAX_PENDING = 16
 MAX_JOBS = 200
 MAX_CREATIONS = 100
 MAX_AGENTS = 32
-KINDS = {"image", "text", "video", "conversation"}
 DELIVERY_KINDS = {"image", "text", "video", "conversation"}
-IDENTIFIER = re.compile(r"[A-Za-z][A-Za-z0-9_-]{0,63}\Z")
 WEB_ROOT = Path(__file__).resolve().parent / "web"
+VIEW_FIELDS = ("expected_creation_id", "expected_kind", "expected_view")
 
 
 class ReaderError(ValueError):
@@ -238,6 +239,7 @@ class ReaderApp:
     def __init__(self, state_dir: Path):
         self.state_dir = Path(state_dir).resolve()
         self.state_dir.mkdir(parents=True, exist_ok=True)
+        validate_store_paths(self.state_dir)
         self.lock = threading.RLock()
         self.token = secrets.token_urlsafe(32)
         self.session = secrets.token_hex(16)
@@ -267,13 +269,9 @@ class ReaderApp:
             self.data = {"version": 1, "current": None, "creations": {}, "agents": {},
                          "preferred_agent": None, "jobs": {}, "previews": {}}
             if self.state_path.exists():
-                loaded = json.loads(read_bounded(self.state_path, 16 * 1024 * 1024))
-                if not isinstance(loaded, dict) or loaded.get("version") != 1:
-                    raise ReaderError("Unsupported persisted reader state.")
-                for field in ("creations", "agents", "jobs", "previews"):
-                    if not isinstance(loaded.get(field), dict):
-                        raise ReaderError("Invalid persisted reader state.")
-                self.data = loaded
+                self.data = load_state(self.state_path, max_creations=MAX_CREATIONS,
+                                       max_jobs=MAX_JOBS, max_agents=MAX_AGENTS)
+            validate_store_paths(self.state_dir, self.data)
             current = self.data["creations"].get(self.data["current"])
             self.current_kind = current["kind"] if current is not None else None
             (self.state_dir / "artifacts").mkdir(exist_ok=True)
@@ -294,8 +292,9 @@ class ReaderApp:
         if not self._file_lock.closed:
             self._file_lock.close()
 
-    def save(self):
-        atomic_write(self.state_path, json.dumps(self.data, ensure_ascii=False, sort_keys=True).encode("utf-8"))
+    def save(self, candidate=None):
+        atomic_write(self.state_path, json.dumps(self.data if candidate is None else candidate,
+                     ensure_ascii=False, sort_keys=True).encode("utf-8"))
 
     def expire(self):
         now, changed = time.time(), False
@@ -322,13 +321,18 @@ class ReaderApp:
             raise ReaderError("Reader artifact capacity reached.", 409)
         title = next(r.args[0] for r in records if r.op == "TITLE")
         atomic_write(self.state_dir / "artifacts" / (identifier + ".glf"), raw)
-        self.data["creations"][identifier] = {"id": identifier, "title": title, "kind": default_kind,
-                                              "forms": list(forms), "filename": filename}
-        self.data["current"] = identifier
+        creation = {"id": identifier, "title": title, "kind": default_kind,
+                    "forms": list(forms), "filename": filename}
+        candidate = dict(self.data, creations={**self.data["creations"], identifier: creation}, current=identifier)
+        next_view = secrets.token_hex(16)
+        # Publish the new view only after its state replacement succeeds. A failed
+        # save may retain an unindexed artifact for later recovery; this is not a
+        # transaction protocol for job/result/receipt writes.
+        self.save(candidate)
+        self.data = candidate
         self.current_kind = default_kind if kind is None else kind
-        self.view = secrets.token_hex(16)
+        self.view = next_view
         self.open_outcome = None
-        self.save()
 
     def open_and_realize(self, raw: bytes, filename: str, kind: str | None = None):
         """Handle an explicit open action, without treating cached media as output.
@@ -369,7 +373,7 @@ class ReaderApp:
                     f"No fresh realization was made: connect an active agent that supports {kind}.")
             return
         try:
-            job = self.realize({})
+            job = self.realize(self.view_context())
         except ReaderError as exc:
             outcome("blocked", "No fresh realization was requested: " + str(exc))
         else:
@@ -377,7 +381,8 @@ class ReaderApp:
 
     def select_form(self, body):
         """Deliberately open another declared form of the unchanged current artifact."""
-        self.fields(body, ("kind",))
+        self.fields(body, ("kind", *VIEW_FIELDS))
+        self.check_view(body)
         if not isinstance(body["kind"], str):
             raise ReaderError("Requested form must be a declared kind string.")
         current = self.data["current"]
@@ -429,7 +434,7 @@ class ReaderApp:
         stored = self.data["creations"].get(current)
         creation = None if stored is None else dict(stored, kind=self.current_kind,
             default_kind=stored["kind"], forms=list(stored.get("forms", [stored["kind"]])))
-        return {"token": self.token, "supported_kinds": sorted(DELIVERY_KINDS), "creation": creation, "agents": agents,
+        return {"token": self.token, "view_id": self.view, "supported_kinds": sorted(DELIVERY_KINDS), "creation": creation, "agents": agents,
                 "preferred_agent": self.data["preferred_agent"], "latest_job": self.job_view(jobs[0]) if jobs else None,
                 "result": result, "history": [self.job_view(j) for j in jobs[:50]], "open_outcome": open_outcome}
 
@@ -438,8 +443,20 @@ class ReaderApp:
         if not isinstance(body, dict) or not set(required).issubset(body) or set(body) - set(required) - set(optional):
             raise ReaderError("Invalid request fields.")
 
+    def view_context(self):
+        """Bind an intentional action to the exact opening and selected form."""
+        return {"expected_creation_id": self.data["current"],
+                "expected_kind": self.current_kind, "expected_view": self.view}
+
+    def check_view(self, body):
+        if any(not isinstance(body.get(field), str) for field in VIEW_FIELDS):
+            raise ReaderError("An explicit creation, form and view are required.")
+        if any(body[field] != value for field, value in self.view_context().items()):
+            raise ReaderError("The open creation or form changed. Refresh the reader before trying again.", 409)
+
     def realize(self, body):
-        self.fields(body, (), ("agent_id",))
+        self.fields(body, VIEW_FIELDS, ("agent_id",))
+        self.check_view(body)
         self.expire()
         current = self.data["current"]
         if current is None:
@@ -540,7 +557,8 @@ class ReaderApp:
         job = self.data["jobs"].get(identifier)
         if job is None or job["agent_id"] != agent_id or job["status"] != "claimed":
             raise ReaderError("This agent has no active claim on that job.", 409)
-        if "lease_token" in body and body["lease_token"] != job["lease_token"]:
+        token = body.get("lease_token")
+        if not isinstance(token, str) or not token.isascii() or not secrets.compare_digest(token, job["lease_token"]):
             raise ReaderError("Invalid job claim token.", 403)
         return job
 
@@ -555,7 +573,7 @@ class ReaderApp:
         return {"job_id": job["id"], "lease_until": job["lease_until"], "hard_deadline": deadline}
 
     def complete(self, body):
-        self.fields(body, ("id", "job_id", "result_base64"), ("lease_token",))
+        self.fields(body, ("id", "job_id", "result_base64", "lease_token"))
         job = self.claimed(body)
         if not isinstance(body["result_base64"], str):
             raise ReaderError("Result must be base64 text.")
@@ -584,14 +602,16 @@ class ReaderApp:
         atomic_write(directory / ("result" + suffix), raw)
         receipt = {"job_id": job["id"], "agent_id": job["agent_id"], "creation_id": job["creation_id"],
                    "kind": job["kind"], "sha256": hashlib.sha256(raw).hexdigest(), "bytes": len(raw), "completed_at": time.time()}
-        atomic_write(directory / "receipt.json", json.dumps(receipt, sort_keys=True).encode("utf-8"))
-        job.update(status="completed", updated_at=receipt["completed_at"], result_suffix=suffix, result_mime=mime, error=None)
+        receipt_raw = json.dumps(receipt, sort_keys=True).encode("utf-8")
+        atomic_write(directory / "receipt.json", receipt_raw)
+        job.update(status="completed", updated_at=receipt["completed_at"], result_suffix=suffix, result_mime=mime,
+                   receipt_sha256=hashlib.sha256(receipt_raw).hexdigest(), error=None)
         self.data["agents"][job["agent_id"]]["last_seen"] = time.time()
         self.save()
         return {"job": self.job_view(job), "receipt": receipt}
 
     def fail(self, body):
-        self.fields(body, ("id", "job_id", "error"), ("lease_token",))
+        self.fields(body, ("id", "job_id", "error", "lease_token"))
         job = self.claimed(body)
         if not isinstance(body["error"], str) or not body["error"].strip() or len(body["error"]) > 2000:
             raise ReaderError("A bounded error explanation is required.")
@@ -602,7 +622,32 @@ class ReaderApp:
     def media(self, identifier):
         job = self.data["jobs"].get(identifier)
         if job and job["status"] == "completed":
-            return read_bounded(self.state_dir / "jobs" / identifier / ("result" + job["result_suffix"]), MAX_RESULT_BYTES), job["result_mime"]
+            try:
+                suffix, mime = RESULT_FORMATS[job["kind"]]
+                if job["id"] != identifier or (job["result_suffix"], job["result_mime"]) != (suffix, mime):
+                    raise ValueError("Unexpected result identity or format")
+                directory = self.state_dir / "jobs" / identifier
+                receipt_raw = read_bounded(directory / "receipt.json", 8192)
+                # New deliveries pin their receipt in state. Historical deliveries
+                # predate that field, but still require matching receipt identity,
+                # completion time, byte count and content hash before being served.
+                if "receipt_sha256" in job and job["receipt_sha256"] != hashlib.sha256(receipt_raw).hexdigest():
+                    raise ValueError("Changed delivery receipt")
+                receipt = json.loads(receipt_raw)
+                if not isinstance(receipt, dict) or set(receipt) != {"job_id", "agent_id", "creation_id", "kind", "sha256", "bytes", "completed_at"}:
+                    raise ValueError("Invalid delivery receipt")
+                expected = {"job_id": identifier, "agent_id": job["agent_id"], "creation_id": job["creation_id"],
+                            "kind": job["kind"], "completed_at": job["updated_at"]}
+                if any(receipt[key] != value for key, value in expected.items()):
+                    raise ValueError("Mismatched delivery receipt")
+                if type(receipt["bytes"]) is not int or not 0 < receipt["bytes"] <= MAX_RESULT_BYTES:
+                    raise ValueError("Invalid result size")
+                data = read_bounded(directory / ("result" + suffix), MAX_RESULT_BYTES)
+                if len(data) != receipt["bytes"] or hashlib.sha256(data).hexdigest() != receipt["sha256"]:
+                    raise ValueError("Changed realization bytes")
+                return data, mime
+            except (OSError, ValueError, KeyError, TypeError, RecursionError) as exc:
+                raise ReaderError("Stored realization failed integrity verification; its delivery evidence was preserved.", 409) from exc
         for preview in self.data["previews"].values():
             if preview["id"] == identifier:
                 return read_bounded(self.state_dir / "previews" / (identifier + ".png"), MAX_RESULT_BYTES), "image/png"
@@ -807,6 +852,9 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         server = create_server(args.file, args.state_dir, args.port, args.preview)
+    except StateValidationError as exc:
+        print(json.dumps({"error": exc.diagnostic()}, ensure_ascii=False), file=sys.stderr)
+        return 2
     except (OSError, ValueError) as exc:
         print(f"reader: {exc}", file=sys.stderr)
         return 2

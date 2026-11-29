@@ -1,4 +1,4 @@
-<!-- yaiml-revision: 0.29.37a3c04cd0522a12 -->
+<!-- yaiml-revision: 0.30.4dbd756846f45c66 -->
 # Saved neural state: matched-context experiment
 
 The stronger-model rerun, completed on 2026-11-29, establishes a bounded success: a receiver that passes the text baseline can recover all six retained decision states from full `.glf` neural snapshots. Reduced suffix states preserve the courier pair's explicit decisions but do not complete the requested continuation. This is same-model research, serving the product goal of saving and opening a creation without rebuilding its context.
@@ -82,6 +82,8 @@ python scripts/qualify_neural_model.py collect --python $probePython --model-dir
 ```
 
 Independently review the qualification's shuffled `blind-input.json` and save `review.json` using the runner's schema. Then assess and run, always using new output directories:
+
+New qualification and formal runs use a versioned static local Python import closure, including package initializers and transitive codec/interpreter imports. They snapshot and check all ten currently reachable local modules before each model invocation and at completion; formal runs also retain this experiment document. Missing, changed or incomplete live/snapshot sources reject the run. This does not freeze installed packages, dynamic imports or runtime configuration; those remain separate dependencies. Older experiment protocols/results are preserved as historical evidence, but their incomplete source manifests cannot qualify a new gated run. Recollect qualification rather than editing or re-sealing an old record.
 
 ```powershell
 python scripts/qualify_neural_model.py assess --model-dir $probeModel --output-dir .glyph-demos/neural-state/new-qualification

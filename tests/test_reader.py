@@ -1,6 +1,7 @@
 """Portable-reader checks: code-only packaging and execution away from the repo."""
 
 import os
+import json
 from pathlib import Path
 import subprocess
 import sys
@@ -56,7 +57,7 @@ class PortableReaderTests(unittest.TestCase):
                 names = {name for name in archive.namelist() if not name.endswith("/")}
                 self.assertEqual(names, {"__main__.py", "glyph/__init__.py",
                                          "glyph/__main__.py", "glyph/codec.py",
-                                         "glyph/interpreter.py", "glyph/neural_state.py"})
+                                         "glyph/interpreter.py", "glyph/neural_state.py", "glyph/inspection.py"})
                 self.assertIsNone(archive.testzip())
                 for name in names:
                     self.assertNotIn(b"source.png", archive.read(name))
@@ -91,6 +92,9 @@ class PortableReaderTests(unittest.TestCase):
             self.assertEqual(inspection.returncode, 0, inspection.stderr)
             self.assertIn("granite stone", inspection.stdout)
             self.assertIn("balances upon", inspection.stdout)
+            structured = self.invoke(["-I", reader, "inspect", artifact, "--json"], base)
+            self.assertEqual(structured.returncode, 0, structured.stderr)
+            self.assertEqual(json.loads(structured.stdout)["forms"], ["image"])
 
     def test_packaged_reader_preserves_existing_output(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -119,6 +123,12 @@ class PortableReaderTests(unittest.TestCase):
             self.assertIn("test-model", result.stdout)
             self.assertIn("version 128", result.stdout)
             self.assertNotIn("opaque-tensors", result.stdout)
+            structured = self.invoke(["-I", reader, "inspect", artifact, "--json"], base)
+            self.assertEqual(structured.returncode, 0, structured.stderr)
+            descriptor = json.loads(structured.stdout)
+            self.assertEqual(descriptor["profile"], "glyph-kv-v1")
+            self.assertEqual(descriptor["tensor_validation"], "not_performed")
+            self.assertEqual(descriptor["runtime_readiness"], "unverified")
             output = base / "request.txt"
             run = self.invoke(["-I", reader, "run", artifact, "--output", output], base)
             self.assertNotEqual(run.returncode, 0)

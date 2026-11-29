@@ -50,12 +50,12 @@ def main(argv=None):
     complete.add_argument("--id", required=True)
     complete.add_argument("--job", required=True)
     complete.add_argument("--result", type=Path, required=True)
-    complete.add_argument("--lease-token")
+    complete.add_argument("--lease-token", required=True)
     fail = commands.add_parser("fail")
     fail.add_argument("--id", required=True)
     fail.add_argument("--job", required=True)
     fail.add_argument("--error", required=True)
-    fail.add_argument("--lease-token")
+    fail.add_argument("--lease-token", required=True)
     args = parser.parse_args(argv)
     body = {"id": args.id}
     try:
