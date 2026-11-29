@@ -2,7 +2,7 @@
 name: yaiml-concept-review
 description: Review a project's founding concept, intentions, possibilities and validation through coordinated specialist perspectives; use for concept audits rather than implementation audits.
 metadata:
-  yaiml-revision: "0.12.02932a5d8f495e23"
+  yaiml-revision: "0.15.3e3fbed6215ad54d"
 ---
 # Concept review
 
@@ -28,7 +28,7 @@ Separate conceptual coherence, technical feasibility, novelty, usefulness, inter
 
 Freeze proposed success criteria before judging examples. Include cases that could fail despite polished outputs, cases with no obvious presentation, and cases exposing missing information or unsupported capabilities when relevant. Label thought experiments, paper exercises, empirical trials and research results distinctly. Proposed tests are not passed tests; source results are not project measurements.
 
-For requested repeated rounds, preserve the panel and count actual participation. Freeze each case, collect and challenge reviews, then synthesize before the next round. Carry forward concise current conclusions and consequential objections. A changed criterion starts a new claim, not a retroactive pass. Scope counterexamples to the promises they defeat; do not impose stronger guarantees than the user's ambition. New findings are not a quota; repeated agreement adds no independent evidence. Retain compact contribution traces. Check accumulated changes against original intent and independent source evidence, including relationships that summaries can lose; the latest summary must not become its own sole evaluator.
+For requested repeated rounds, honor explicitly requested panel membership and count actual participation. When membership is unspecified, choose perspectives relevant to the current question rather than inheriting an earlier panel. Freeze each case, collect and challenge reviews, then synthesize before the next round. Carry forward concise current conclusions and consequential objections. A changed criterion starts a new claim, not a retroactive pass. Scope counterexamples to the promises they defeat; do not impose stronger guarantees than the user's ambition. New findings are not a quota; repeated agreement adds no independent evidence. Retain compact contribution traces. Check accumulated changes against original intent and independent source evidence, including relationships that summaries can lose; the latest summary must not become its own sole evaluator.
 
 ## Integrate and stop
 

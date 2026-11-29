@@ -10,6 +10,7 @@ yaiml:
     concept_audit: ../docs/CONCEPT_AUDIT.md
     concept_validation: ../docs/CONCEPT_VALIDATION.md
     existing_work: ../docs/LANDSCAPE.md
+    retention_and_fidelity: ../docs/RETENTION_AND_FIDELITY.md
     operating_guide: YAIML_GUIDE.md
     versioning: VERSIONING.md
     change_records: CHANGE_RECORDS.md
