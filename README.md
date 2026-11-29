@@ -10,7 +10,9 @@ This brief records the agreed project direction and supersedes the earlier image
 
 Instead of taking away a `.txt`, `.png`, or `.gif`, you receive a `.glyph`: a portable capture of what the AI produced, with enough meaning, structure, and relevant state to preserve the creation beyond its final presentation.
 
-The originating AI could be from any provider. A human participant is not required. Glyph is a separate concept from YAIML.
+The originating AI could be from any provider. A human participant is not required.
+
+The founding premise is that medium-specific files need not remain the primary unit of content in agent processing. Agents should be able to use the captured creation directly, with human-facing media as optional realizations. This is the ambition to investigate, not a claim that all existing formats are already obsolete.
 
 ## What is being captured?
 
@@ -86,5 +88,9 @@ These are questions to investigate, not reasons to prematurely reduce Glyph to a
 For now, the work is conceptual. No implementation, runtime, codec, schema, programming language, or prototype architecture is selected. Compression is not the defining objective of the project.
 
 Optional file-level monetization hooks were discussed as a possible future extension. They are outside the current focus and do not define Glyph.
+
+## Project philosophy
+
+Glyph is philosophically a child of YAIML, while remaining a distinct project. Its development should follow the self-expanding-seed principle: preserve useful meaning and decisions, grow reusable methods when work repeats, and prune stale or duplicated active context. The project retains governed history without making every future agent reload it.
 
 The ambition is **lightning in a bottle: capture the meaning and state of what an AI created, then let another agent faithfully bring that moment into form—or continue from it.**
