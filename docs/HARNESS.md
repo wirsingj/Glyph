@@ -1,4 +1,4 @@
-<!-- yaiml-revision: 0.20.985f3f2c3dc0759f -->
+<!-- yaiml-revision: 0.21.5926d4c0e75d0e9f -->
 # Glyph round-trip harness
 
 The user authorized a working experiment: create a realistic surfing cat, export `.glf`, import it and run it, then inspect whether the essence survives. This is the first implementation, not a declaration that the broad Glyph design is solved. PNG, MP4, TXT and conversation continuation are valid starting situations; the current execution target is the cat image.
@@ -42,4 +42,6 @@ The experimental binary layout is `GLF\0`, version 1, payload length and SHA-256
 
 The [source image](../examples/surfing-cat/source.png), [exact original prompt](../examples/surfing-cat/source-prompt.txt) and [frozen criteria](../examples/surfing-cat/CRITERIA.md) are retained. A separate visual reviewer corrected face-blaze, posture and fur descriptions before candidate generation. The capture is agent-authored from the observed image, not an automatic vision encoder.
 
-All 22 importer/interpreter tests pass with an unrelated boat-and-lantern fixture and independently constructed malformed binaries. They cover references, corruption, truncation, unsupported operations, request sensitivity and preservation of existing files. They do not test image fidelity. The [cat result record](../examples/surfing-cat/RESULTS.md) owns actual artifact sizes, hashes, commands and independent checks: a 2,520-byte `.glf` now produces the same request with only the reader and artifact present. Image realization is next.
+The 22 importer/interpreter tests and five portable-reader tests pass. They cover malformed input, request sensitivity, file preservation and execution without a repository or installed packages. They do not test image fidelity. The [cat result record](../examples/surfing-cat/RESULTS.md) owns actual sizes, hashes and findings: a fresh recipient with only the 2,520-byte `.glf` and [portable reader](../examples/reader/OPEN.md) generated the first candidate without our source image or conversation. Visual assessment is separate from these execution checks.
+
+The user requests a clickable reader: opening a creation or clicking its realization should request another appropriate realization. The receiving environment should discover connected agents' capabilities and use a preferred capable agent or a selector. A receiver still needs reader software and a renderer; no agent or provider is assumed universally available. Image, story text and five-second animation should share that opening discipline; animation generation is not currently available in this tool environment.

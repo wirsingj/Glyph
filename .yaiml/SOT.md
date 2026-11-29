@@ -1,5 +1,5 @@
 ---
-yaiml-revision: "0.20.985f3f2c3dc0759f"
+yaiml-revision: "0.21.5926d4c0e75d0e9f"
 role: state
 purpose: Own approved direction and current priorities.
 not-here: Detailed history or duplicated project brief.
@@ -23,13 +23,13 @@ Glyph is philosophically YAIML's child while remaining distinct. Grow useful kno
 
 The [completed review](../docs/CONCEPT_VALIDATION.md) records ten sequential rounds with the same ten specialists, two child studies and peer corrections. It sharpens a coherent conditional research objective; agreement is not empirical validation. General capture, independent fidelity assessment, interoperability, format necessity, superiority and demand remain unproved. [Existing work](../docs/LANDSCAPE.md) supplies substantial precedents and naming collisions. The initial audit remains retained history.
 
-The [retention model](../docs/RETENTION_AND_FIDELITY.md) establishes scoped claims, necessary distinctions and evidenced dependency boundaries. Six of ten requested audit-and-to-do cycles are complete. The [harness](../docs/HARNESS.md) has 22 passing tests and an exported 2,520-byte cat `.glf`; an isolated reader reproduces the request without source assets. Next is actual generation by a recipient without our conversation. The user wants one-file sharing after a receiving agent acquires reader capability. File-derived concept recovery is valid; historical claims need evidence.
+The [retention model](../docs/RETENTION_AND_FIDELITY.md) establishes scoped claims, necessary distinctions and evidenced dependency boundaries. Seven of ten audit-and-to-do cycles are complete. The [harness](../docs/HARNESS.md) has 27 passing tests; a fresh recipient generated an image from only the 2,520-byte cat `.glf` and portable reader. Scene essence appears retained, with visible framing/pose drift; independent assessment follows. The user now requests a clickable reader, fresh realizations and selection of a default capable agent. File-derived recovery is valid; historical claims need evidence.
 
 Work is on `glyph/concept-state-milestone`; the [maintainer guide](MAINTAINER_GUIDE.md) owns Git authority and setup evidence.
 
 ## Next priorities
 
-- Build and run the cat `.glf` round trip, keeping independent source evidence and testing what the imported artifact actually controls.
+- Build the clickable reader and agent capability/selection layer; preserve the observed clean-recipient round trip as a regression case.
 - Challenge fidelity with concrete source distinctions, negative controls and continuation cases; retain failed or undetermined findings.
 - Compare reusable semantics with strong existing workflows and refine interpretation-route evidence before generalizing.
 

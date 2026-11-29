@@ -1,4 +1,4 @@
-<!-- yaiml-revision: 0.20.985f3f2c3dc0759f -->
+<!-- yaiml-revision: 0.21.5926d4c0e75d0e9f -->
 # Surfing-cat round trip
 
 ## Capture and import
@@ -25,4 +25,8 @@ The exporter and request writer refuse existing destinations; use a new filename
 
 ## Realization and assessment
 
-Pending: generate an image from the decoded request and compare it with the frozen source criteria. Export/import is observed; image fidelity is not yet established.
+A fresh recipient agent was started without the parent conversation. It received only the portable reader and `.glf` in a separate directory, generated its own request with `python -I`, and passed that exact request to the built-in image tool with no reference images or prompt additions. The source and request hashes matched the values above.
+
+The [first realization](realized-01.png) was generated successfully. Its SHA-256 is `f4811e4765bf1288f9ed55493243bdfad620766fe87a3c166facab7dcf26e03f`. Root visual inspection finds the tabby, surfing relationship, board colors and wave arrangement recognizable; the closer framing, more frontal face and larger foreground board are visible differences. A separate fidelity challenge follows; no numerical score or general reliability claim is assigned.
+
+The reader used for this run is [glyph-reader.pyz](../reader/glyph-reader.pyz), SHA-256 `0010c93f67f5075ed64d2333b91e28b34828cd3ef4e32880bf51cc63e1e7a880`. It is 12,945 bytes and requires Python 3.10+; image generation remains an agent capability. The fresh-agent procedure separates conversational context by assignment, not an OS security sandbox or proof about the image provider's internal state.
