@@ -1,5 +1,5 @@
 ---
-yaiml-revision: "0.27.1c106bf14417fe35"
+yaiml-revision: "0.28.8b7a70e3604f1cf7"
 role: architecture
 purpose: Own conceptual boundaries and distinguish them from implementation.
 not-here: Detailed history or duplicated project brief.
@@ -23,8 +23,8 @@ Binary representation is authorized for the first experiment; the final represen
 
 The [completed validation](../docs/CONCEPT_VALIDATION.md) extends the retained [initial audit](../docs/CONCEPT_AUDIT.md). Recorded state, authored native definitions and reconstruction warrant different origin claims. Retained interpreters, learned bridges and native shared semantics remain research routes, with different dependencies. No universal ontology or unrestricted receiver capability is assumed. Missing interpretation today does not establish erased information. Useful operation claims need independent evidence against their obligations and relevant dependencies, including unknown ones. These are conceptual boundaries, not a runtime design.
 
-## Candidate model-local projection
+## Neural state and candidate projection
 
-The [projection review](../docs/STATE_PROJECTION.md) distinguishes structural capture, meaning-bearing neural payloads and disposable caches. Cache-to-Cache supplies experimental precedent for trained cross-model fusion and a small shared latent space; saved-file fidelity remains untested. An authored graph need not be the ceiling of capture. Automatic capture, universal semantics and permanent spec compatibility remain unproved. Today's fields and requests use natural language; they are not measured activation topology. Unsupported neural material is dispensable only when the remaining route supports the promised operation.
+The [neural experiment](../docs/NEURAL_STATE_EXPERIMENT.md) implements actual Qwen3 KV capture/replay through experimental version 128, separate from description records. Its receiver validates pinned models, positions and tensor shapes. Same-model replay, faithful continuation and cross-model projection require separate evidence. The [projection review](../docs/STATE_PROJECTION.md) retains C2C's trained-fusion precedent; no learned bridge is implemented here. An authored graph need not be the ceiling of capture. Universal semantics and permanent spec compatibility remain unproved. Unsupported neural content is dispensable only when the remaining route supports the promised operation.
 
 [Discovery](yaiml.yml) owns the document map. YAIML remains project memory and methods; it is not Glyph's payload or neural projector.

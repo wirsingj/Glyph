@@ -80,7 +80,7 @@ The broad primary-artifact vision remains the objective. The comparison must det
 
 ## Scope and project philosophy
 
-The user has authorized implementation of the first working harness. Its experimental encoding and interpretation path will test a bounded round trip; they do not settle a universal format or prove the broader ambition. The [retention model](docs/RETENTION_AND_FIDELITY.md) owns the current fidelity reasoning. Compression is not the defining objective. Optional monetization hooks remain peripheral and outside the current focus.
+The user has authorized the working harness and a [saved neural-state experiment](docs/NEURAL_STATE_EXPERIMENT.md). Actual KV tensors now round-trip through experimental `.glf` files and fresh instances of a pinned local model; faithful decision continuation remains unproved. These bounded routes do not settle a universal format or the broader ambition. The [retention model](docs/RETENTION_AND_FIDELITY.md) owns the fidelity reasoning. Compression is not the defining objective. Optional monetization hooks remain peripheral and outside the current focus.
 
 Glyph is philosophically YAIML's child while remaining a distinct project. Follow the self-expanding-seed principle: grow useful knowledge and reusable methods, prune stale or duplicated active context, and retain governed history without making every future agent reload it.
 

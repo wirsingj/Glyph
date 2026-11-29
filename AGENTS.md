@@ -1,9 +1,11 @@
-<!-- yaiml-revision: 0.18.e3daf73012a1eff4 -->
+<!-- yaiml-revision: 0.28.8b7a70e3604f1cf7 -->
 # Glyph project instructions
 
 Read [README.md](README.md) for the approved current brief. Glyph captures an AI response's concept-state so a local agent can faithfully realize or continue it. Any provider or medium is in scope. The old image-format/compression direction is superseded. Glyph is a distinct project and philosophically YAIML's child; YAIML supplies its project memory and methods.
 
 The user explicitly authorized production work and the first working harness: generate a realistic surfing cat, export `.glf`, import and run it, and assess whether its essence survives. PNG, MP4, TXT and conversation continuation are proposed harness situations; start with the requested cat round trip. Implement this bounded experiment and meaningful tests. Experimental encoding and adapters do not settle the universal format design or prove arbitrary concept-state capture. The earlier conceptual-only restriction is superseded. Milestone commits and pushes on the current safe branch remain authorized. Do not force-push, merge to another branch, publish releases or deploy without matching authorization. Preserve existing and uncommitted work.
+
+The user also authorized building and running the [saved neural-state experiment](docs/NEURAL_STATE_EXPERIMENT.md): identical visible context, opposed retained decisions, actual `.glf` capture and fresh receivers. Preserve failed trials and distinguish same-model cache replay, faithful continuation and cross-model transfer.
 
 ## YAIML context and skills
 

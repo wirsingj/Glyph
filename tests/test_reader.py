@@ -56,7 +56,7 @@ class PortableReaderTests(unittest.TestCase):
                 names = {name for name in archive.namelist() if not name.endswith("/")}
                 self.assertEqual(names, {"__main__.py", "glyph/__init__.py",
                                          "glyph/__main__.py", "glyph/codec.py",
-                                         "glyph/interpreter.py"})
+                                         "glyph/interpreter.py", "glyph/neural_state.py"})
                 self.assertIsNone(archive.testzip())
                 for name in names:
                     self.assertNotIn(b"source.png", archive.read(name))
@@ -104,6 +104,26 @@ class PortableReaderTests(unittest.TestCase):
             result = self.invoke(["-I", reader, "run", artifact, "--output", output], base)
             self.assertNotEqual(result.returncode, 0)
             self.assertEqual(output.read_bytes(), b"retain this request")
+
+    def test_isolated_reader_inspects_neural_data_without_a_model_runtime(self):
+        from glyph.neural_state import encode_neural
+        with tempfile.TemporaryDirectory() as directory:
+            base = Path(directory)
+            reader = base / "reader.pyz"
+            self.build(reader, base)
+            artifact = base / "state.glf"
+            artifact.write_bytes(encode_neural(
+                {"profile": "glyph-kv-v1", "model_id": "test-model"}, b"opaque-tensors"))
+            result = self.invoke(["-I", reader, "inspect", artifact], base)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn("test-model", result.stdout)
+            self.assertIn("version 128", result.stdout)
+            self.assertNotIn("opaque-tensors", result.stdout)
+            output = base / "request.txt"
+            run = self.invoke(["-I", reader, "run", artifact, "--output", output], base)
+            self.assertNotEqual(run.returncode, 0)
+            self.assertIn("neural receiver", run.stderr)
+            self.assertFalse(output.exists())
 
 
 if __name__ == "__main__":

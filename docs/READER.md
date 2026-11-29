@@ -1,4 +1,4 @@
-<!-- yaiml-revision: 0.25.96897ccff9eec1e1 -->
+<!-- yaiml-revision: 0.28.8b7a70e3604f1cf7 -->
 # Opening a Glyph
 
 **The file you create, save and share is `.glf`.** The reader interprets its captured thought-state and asks a capable agent to bring it into form. Generated images, prose and video are realizations and assessment evidence. Agents can also use captured state without producing media; this reader's adapters do not define Glyph's scope.
@@ -23,6 +23,8 @@ python -m reader examples/surfing-cat/surfing-cat.glf --state-dir .glyph-reader 
 ```
 
 The [portable reader](../examples/reader/OPEN.md) separately demonstrates interpretation without this checkout. It derives selected-form requests; it is not the desktop viewer installer or a bundled model.
+
+Experimental neural-state `.glf` files use the explicit receiver described in the [saved-state experiment](NEURAL_STATE_EXPERIMENT.md). Repository and portable CLI inspection recognize their metadata; this desktop media reader and Codex worker do not execute that profile.
 
 ## Connected agents and fresh realizations
 

@@ -1,5 +1,5 @@
 ---
-yaiml-revision: "0.26.166093999c03d24c"
+yaiml-revision: "0.28.8b7a70e3604f1cf7"
 role: maintainer-guide
 purpose: Own local maintenance procedures and setup evidence.
 not-here: Detailed history or duplicated project brief.
@@ -13,7 +13,7 @@ agent-guidance: Read changes.md receipt and pending records before relying on th
 
 Follow [the operating guide](YAIML_GUIDE.md), [revision rules](VERSIONING.md) and [change records](CHANGE_RECORDS.md). The brief owns the concept; [validation](../docs/CONCEPT_VALIDATION.md) owns review evidence and [landscape](../docs/LANDSCAPE.md) owns external comparisons. The initial audit remains history, not a second active brief. Record direction separately from proposals. Improve existing methods when useful; replace stale active accounts and preserve uncertainty, notices and governed records.
 
-The user authorized implementation of the first `.glf` round-trip harness; its [own document](../docs/HARNESS.md) owns execution and limits. Milestone commits and pushes on `glyph/concept-state-milestone` are authorized; force-push, cross-branch merges, releases and deployment require matching authority. Origin is `https://github.com/wirsingj/Glyph.git`; verify remote equality after pushes. Glyph has no selected public release version.
+The user authorized the first `.glf` round-trip harness and the [saved neural-state experiment](../docs/NEURAL_STATE_EXPERIMENT.md); their owners retain execution, dependencies and limits. Milestone commits and pushes on `glyph/concept-state-milestone` are authorized; force-push, cross-branch merges, releases and deployment require matching authority. Origin is `https://github.com/wirsingj/Glyph.git`; verify remote equality after pushes. Glyph has no selected public release version.
 
 The [reader guide](../docs/READER.md) owns current-user Windows setup, runtime storage and active-agent requirements. Use file edits and command-line checks for ongoing work; the user objected to screen control. Do not reopen or manipulate their windows to finish these checks.
 

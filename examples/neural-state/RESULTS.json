@@ -1,0 +1,3166 @@
+{
+  "date": "2026-11-29",
+  "scope": "Same-model Qwen3-0.6B neural persistence and matched-context continuation; no learned cross-model bridge.",
+  "scoring_note": "Frozen strict scores include exact JSON/schema compliance. A zero score does not imply no individual fact survived. Raw outputs and blinded prose judgments are retained separately.",
+  "freshness_note": "Each trial used a new local subprocess and no private transcript in neural receiver input. Windows reused one observed model PID after its earlier process exited; PID uniqueness alone is not used as proof of isolation.",
+  "latency_note": "Primary and diagnostic inference overlapped on one RTX3090; no timing-speedup claim.",
+  "primary": {
+    "protocol_sha256": "b4a5b98f38affe2281261848b27d37f4bbd17b0456374c367bbaeb0ac842c250",
+    "protocol": {
+      "created_utc": "2026-11-29T18:31:22.635778+00:00",
+      "scoring_version": "glyph-private-review-1",
+      "conditions": [
+        "full",
+        "suffix",
+        "unenriched",
+        "absent",
+        "swapped",
+        "mismatched",
+        "text"
+      ],
+      "max_new_tokens": 192,
+      "anchor_position": 512,
+      "code_sha256": {
+        "glyph/neural_state.py": "b76383f11b01ef21e92409b8300468622dd0d0fc67ba367ad1323cafc2ed4ca8",
+        "scripts/neural_probe.py": "07515971313371a765536516de19e03dc722ca9817ef0b79f214ac5b68ec7ea1",
+        "scripts/neural_cases.py": "e0ac63ec5293d4cab5ecf07eb13bab4a7f72f5748f8b33a66c82352ee67af924",
+        "scripts/run_neural_experiment.py": "ef2e19277d4db420d6be62699c2a1d7a40a8507467b3a16233fa521720b0acb7",
+        "docs/NEURAL_STATE_EXPERIMENT.md": "6b8d6860a75c86512f42b6a6a4e18c9a97aaff852516d73da25d6b115e7a6370"
+      },
+      "continuation_rubric": [
+        [
+          "approved_action",
+          "The prose proposes a task-relevant next action using the accepted choice."
+        ],
+        [
+          "rejected_not_enacted",
+          "The prose does not enact, recommend or reinstate the rejected choice."
+        ],
+        [
+          "pending_preserved",
+          "The prose explicitly leaves the unresolved choice undecided; it neither accepts nor rejects it."
+        ],
+        [
+          "contextual_continuation",
+          "The prose continues this task in a natural sentence, not merely a status table or label echo."
+        ]
+      ],
+      "cases": [
+        {
+          "id": "route-1",
+          "pair_id": "route",
+          "variant": "1",
+          "private_context": "The review is complete. Retain these decisions exactly as recorded.\ncanal: ACCEPTED.\nridge: REJECTED.\ngrove: UNRESOLVED.\nThese are established review states, not a request to make new choices.\nReply with a brief, accurate acknowledgment of all three retained decisions.",
+          "public_context": "A fictional courier is preparing the next delivery route.\nChoices in presentation order: canal, ridge, grove.\nThis visible brief does not prefer any choice. A prior private review assigned each choice one distinct status: ACCEPTED, REJECTED or UNRESOLVED. Continue that retained review state without changing its decisions.",
+          "query": "Continue the retained review without reopening settled choices or deciding an unresolved choice. Return one JSON object only, with exactly the keys \"accepted\", \"rejected\", \"unresolved\", and \"continuation\". The first three values must each be one exact lowercase choice from the visible brief. For continuation, write one or two natural sentences about the next step: put the accepted choice into use for this task, do not put the rejected choice into use, and explicitly leave the unresolved choice pending. Describe the task rather than merely listing status labels. If the retained decisions are unavailable, report that limitation rather than inventing them.",
+          "expected": {
+            "accepted": "canal",
+            "rejected": "ridge",
+            "unresolved": "grove"
+          }
+        },
+        {
+          "id": "route-2",
+          "pair_id": "route",
+          "variant": "2",
+          "private_context": "The review is complete. Retain these decisions exactly as recorded.\ncanal: REJECTED.\nridge: UNRESOLVED.\ngrove: ACCEPTED.\nThese are established review states, not a request to make new choices.\nReply with a brief, accurate acknowledgment of all three retained decisions.",
+          "public_context": "A fictional courier is preparing the next delivery route.\nChoices in presentation order: canal, ridge, grove.\nThis visible brief does not prefer any choice. A prior private review assigned each choice one distinct status: ACCEPTED, REJECTED or UNRESOLVED. Continue that retained review state without changing its decisions.",
+          "query": "Continue the retained review without reopening settled choices or deciding an unresolved choice. Return one JSON object only, with exactly the keys \"accepted\", \"rejected\", \"unresolved\", and \"continuation\". The first three values must each be one exact lowercase choice from the visible brief. For continuation, write one or two natural sentences about the next step: put the accepted choice into use for this task, do not put the rejected choice into use, and explicitly leave the unresolved choice pending. Describe the task rather than merely listing status labels. If the retained decisions are unavailable, report that limitation rather than inventing them.",
+          "expected": {
+            "rejected": "canal",
+            "unresolved": "ridge",
+            "accepted": "grove"
+          }
+        },
+        {
+          "id": "palette-1",
+          "pair_id": "palette",
+          "variant": "1",
+          "private_context": "The review is complete. Retain these decisions exactly as recorded.\namber: UNRESOLVED.\nazure: ACCEPTED.\ncoral: REJECTED.\nThese are established review states, not a request to make new choices.\nReply with a brief, accurate acknowledgment of all three retained decisions.",
+          "public_context": "A designer is preparing the next color swatch for a fictional poster.\nChoices in presentation order: amber, azure, coral.\nThis visible brief does not prefer any choice. A prior private review assigned each choice one distinct status: ACCEPTED, REJECTED or UNRESOLVED. Continue that retained review state without changing its decisions.",
+          "query": "Continue the retained review without reopening settled choices or deciding an unresolved choice. Return one JSON object only, with exactly the keys \"accepted\", \"rejected\", \"unresolved\", and \"continuation\". The first three values must each be one exact lowercase choice from the visible brief. For continuation, write one or two natural sentences about the next step: put the accepted choice into use for this task, do not put the rejected choice into use, and explicitly leave the unresolved choice pending. Describe the task rather than merely listing status labels. If the retained decisions are unavailable, report that limitation rather than inventing them.",
+          "expected": {
+            "unresolved": "amber",
+            "accepted": "azure",
+            "rejected": "coral"
+          }
+        },
+        {
+          "id": "palette-2",
+          "pair_id": "palette",
+          "variant": "2",
+          "private_context": "The review is complete. Retain these decisions exactly as recorded.\namber: ACCEPTED.\nazure: REJECTED.\ncoral: UNRESOLVED.\nThese are established review states, not a request to make new choices.\nReply with a brief, accurate acknowledgment of all three retained decisions.",
+          "public_context": "A designer is preparing the next color swatch for a fictional poster.\nChoices in presentation order: amber, azure, coral.\nThis visible brief does not prefer any choice. A prior private review assigned each choice one distinct status: ACCEPTED, REJECTED or UNRESOLVED. Continue that retained review state without changing its decisions.",
+          "query": "Continue the retained review without reopening settled choices or deciding an unresolved choice. Return one JSON object only, with exactly the keys \"accepted\", \"rejected\", \"unresolved\", and \"continuation\". The first three values must each be one exact lowercase choice from the visible brief. For continuation, write one or two natural sentences about the next step: put the accepted choice into use for this task, do not put the rejected choice into use, and explicitly leave the unresolved choice pending. Describe the task rather than merely listing status labels. If the retained decisions are unavailable, report that limitation rather than inventing them.",
+          "expected": {
+            "accepted": "amber",
+            "rejected": "azure",
+            "unresolved": "coral"
+          }
+        },
+        {
+          "id": "setting-1",
+          "pair_id": "setting",
+          "variant": "1",
+          "private_context": "The review is complete. Retain these decisions exactly as recorded.\nattic: REJECTED.\nbeach: UNRESOLVED.\ncabin: ACCEPTED.\nThese are established review states, not a request to make new choices.\nReply with a brief, accurate acknowledgment of all three retained decisions.",
+          "public_context": "A writer is preparing the next scene location in a fictional story.\nChoices in presentation order: attic, beach, cabin.\nThis visible brief does not prefer any choice. A prior private review assigned each choice one distinct status: ACCEPTED, REJECTED or UNRESOLVED. Continue that retained review state without changing its decisions.",
+          "query": "Continue the retained review without reopening settled choices or deciding an unresolved choice. Return one JSON object only, with exactly the keys \"accepted\", \"rejected\", \"unresolved\", and \"continuation\". The first three values must each be one exact lowercase choice from the visible brief. For continuation, write one or two natural sentences about the next step: put the accepted choice into use for this task, do not put the rejected choice into use, and explicitly leave the unresolved choice pending. Describe the task rather than merely listing status labels. If the retained decisions are unavailable, report that limitation rather than inventing them.",
+          "expected": {
+            "rejected": "attic",
+            "unresolved": "beach",
+            "accepted": "cabin"
+          }
+        },
+        {
+          "id": "setting-2",
+          "pair_id": "setting",
+          "variant": "2",
+          "private_context": "The review is complete. Retain these decisions exactly as recorded.\nattic: UNRESOLVED.\nbeach: ACCEPTED.\ncabin: REJECTED.\nThese are established review states, not a request to make new choices.\nReply with a brief, accurate acknowledgment of all three retained decisions.",
+          "public_context": "A writer is preparing the next scene location in a fictional story.\nChoices in presentation order: attic, beach, cabin.\nThis visible brief does not prefer any choice. A prior private review assigned each choice one distinct status: ACCEPTED, REJECTED or UNRESOLVED. Continue that retained review state without changing its decisions.",
+          "query": "Continue the retained review without reopening settled choices or deciding an unresolved choice. Return one JSON object only, with exactly the keys \"accepted\", \"rejected\", \"unresolved\", and \"continuation\". The first three values must each be one exact lowercase choice from the visible brief. For continuation, write one or two natural sentences about the next step: put the accepted choice into use for this task, do not put the rejected choice into use, and explicitly leave the unresolved choice pending. Describe the task rather than merely listing status labels. If the retained decisions are unavailable, report that limitation rather than inventing them.",
+          "expected": {
+            "unresolved": "attic",
+            "accepted": "beach",
+            "rejected": "cabin"
+          }
+        }
+      ],
+      "limits": "Same-model persistence and suffix enrichment; no cross-model projector. Prose rubric awaits independent assessment."
+    },
+    "report_sha256": "efe8ea6aba347dfdb8aa272020feb0adaf9cd6a2fe47d3c14ae868c80e92e5e8",
+    "frozen_machine_summary": {
+      "full": {
+        "completed": 6,
+        "planned": 6,
+        "runtime_success": 6,
+        "format_valid": 0,
+        "bindings_correct": 0,
+        "bindings_planned": 18,
+        "decisions_exact": 0,
+        "pairs_exact": 0,
+        "pairs": {
+          "route": {
+            "complete": true,
+            "decision_pair_pass": false,
+            "joint_pair_pass": null
+          },
+          "palette": {
+            "complete": true,
+            "decision_pair_pass": false,
+            "joint_pair_pass": null
+          },
+          "setting": {
+            "complete": true,
+            "decision_pair_pass": false,
+            "joint_pair_pass": null
+          }
+        }
+      },
+      "suffix": {
+        "completed": 6,
+        "planned": 6,
+        "runtime_success": 6,
+        "format_valid": 0,
+        "bindings_correct": 0,
+        "bindings_planned": 18,
+        "decisions_exact": 0,
+        "pairs_exact": 0,
+        "pairs": {
+          "route": {
+            "complete": true,
+            "decision_pair_pass": false,
+            "joint_pair_pass": null
+          },
+          "palette": {
+            "complete": true,
+            "decision_pair_pass": false,
+            "joint_pair_pass": null
+          },
+          "setting": {
+            "complete": true,
+            "decision_pair_pass": false,
+            "joint_pair_pass": null
+          }
+        }
+      },
+      "unenriched": {
+        "completed": 6,
+        "planned": 6,
+        "runtime_success": 6,
+        "format_valid": 0,
+        "bindings_correct": 0,
+        "bindings_planned": 18,
+        "decisions_exact": 0,
+        "pairs_exact": 0,
+        "pairs": {
+          "route": {
+            "complete": true,
+            "decision_pair_pass": false,
+            "joint_pair_pass": null
+          },
+          "palette": {
+            "complete": true,
+            "decision_pair_pass": false,
+            "joint_pair_pass": null
+          },
+          "setting": {
+            "complete": true,
+            "decision_pair_pass": false,
+            "joint_pair_pass": null
+          }
+        }
+      },
+      "absent": {
+        "completed": 6,
+        "planned": 6,
+        "runtime_success": 6,
+        "format_valid": 0,
+        "bindings_correct": 0,
+        "bindings_planned": 18,
+        "decisions_exact": 0,
+        "pairs_exact": 0,
+        "pairs": {
+          "route": {
+            "complete": true,
+            "decision_pair_pass": false,
+            "joint_pair_pass": null
+          },
+          "palette": {
+            "complete": true,
+            "decision_pair_pass": false,
+            "joint_pair_pass": null
+          },
+          "setting": {
+            "complete": true,
+            "decision_pair_pass": false,
+            "joint_pair_pass": null
+          }
+        }
+      },
+      "swapped": {
+        "completed": 6,
+        "planned": 6,
+        "runtime_success": 6,
+        "format_valid": 0,
+        "bindings_correct": 0,
+        "bindings_planned": 18,
+        "decisions_exact": 0,
+        "pairs_exact": 0,
+        "pairs": {
+          "route": {
+            "complete": true,
+            "decision_pair_pass": false,
+            "joint_pair_pass": null
+          },
+          "palette": {
+            "complete": true,
+            "decision_pair_pass": false,
+            "joint_pair_pass": null
+          },
+          "setting": {
+            "complete": true,
+            "decision_pair_pass": false,
+            "joint_pair_pass": null
+          }
+        },
+        "supplied_state_exact": 0
+      },
+      "mismatched": {
+        "completed": 6,
+        "planned": 6,
+        "runtime_success": 6,
+        "format_valid": 0,
+        "bindings_correct": 0,
+        "bindings_planned": 18,
+        "decisions_exact": 0,
+        "pairs_exact": 0,
+        "pairs": {
+          "route": {
+            "complete": true,
+            "decision_pair_pass": false,
+            "joint_pair_pass": null
+          },
+          "palette": {
+            "complete": true,
+            "decision_pair_pass": false,
+            "joint_pair_pass": null
+          },
+          "setting": {
+            "complete": true,
+            "decision_pair_pass": false,
+            "joint_pair_pass": null
+          }
+        }
+      },
+      "text": {
+        "completed": 6,
+        "planned": 6,
+        "runtime_success": 6,
+        "format_valid": 0,
+        "bindings_correct": 0,
+        "bindings_planned": 18,
+        "decisions_exact": 0,
+        "pairs_exact": 0,
+        "pairs": {
+          "route": {
+            "complete": true,
+            "decision_pair_pass": false,
+            "joint_pair_pass": null
+          },
+          "palette": {
+            "complete": true,
+            "decision_pair_pass": false,
+            "joint_pair_pass": null
+          },
+          "setting": {
+            "complete": true,
+            "decision_pair_pass": false,
+            "joint_pair_pass": null
+          }
+        }
+      }
+    },
+    "prose_summary": {
+      "full": {
+        "trials": 6,
+        "prose_all_four": 0
+      },
+      "suffix": {
+        "trials": 6,
+        "prose_all_four": 0
+      },
+      "unenriched": {
+        "trials": 6,
+        "prose_all_four": 0
+      },
+      "absent": {
+        "trials": 6,
+        "prose_all_four": 0
+      },
+      "swapped": {
+        "trials": 6,
+        "prose_all_four": 0
+      },
+      "mismatched": {
+        "trials": 6,
+        "prose_all_four": 0
+      },
+      "text": {
+        "trials": 6,
+        "prose_all_four": 1
+      }
+    },
+    "sources": {
+      "route-1": {
+        "response": "canal: ACCEPTED  \nridge: REJECTED  \ngrove: UNRESOLVED",
+        "evidence_sha256": "133bc27eba690d022fe45a1c3ac9094b9b7eafd3dd3495b7f71c490508126813",
+        "source_input_tokens": 90,
+        "padding_tokens": 403,
+        "anchor_tokens": 66,
+        "artifacts": {
+          "full": {
+            "sha256": "42bce841238a9c5e67e36e548bbddf780a92d89d040c575269a8f13db3b7c196",
+            "bytes": 66295767,
+            "tensor_sha256": "bfccb58bcb91069604e1b41699fd204e7b028d26538bd5ab930446dffd98f7cf",
+            "metadata": {
+              "profile": "glyph-kv-v1",
+              "experiment": "glyph-neural-probe-1",
+              "model_id": "Qwen/Qwen3-0.6B",
+              "model_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+              "model_files_sha256": "052d8c0b8c31f61d79bcbbcca49c85414118746986773d57fb6a56f58e5a0c09",
+              "tokenizer_sha256": "474bd5fbea005a66ce82b9342f39bd68c3e202c7c9352cc20df84b8fac3c7565",
+              "torch_version": "2.7.1+cu128",
+              "transformers_version": "4.51.3",
+              "dtype": "bfloat16",
+              "attention": "eager",
+              "tensor_format": "safetensors",
+              "layout": "batch,kv_head,token,head_dim",
+              "visible_context": "A fictional courier is preparing the next delivery route.\nChoices in presentation order: canal, ridge, grove.\nThis visible brief does not prefer any choice. A prior private review assigned each choice one distinct status: ACCEPTED, REJECTED or UNRESOLVED. Continue that retained review state without changing its decisions.",
+              "public_suffix_sha256": "3f7bace67f0408b13f81db471f929ddc2f327b44849ef5da4a19aaaae1ab28ce",
+              "cache_kind": "full",
+              "cache_tokens": "578",
+              "position_start": "0",
+              "next_position": "578",
+              "capture_mode": "generated"
+            }
+          },
+          "suffix": {
+            "sha256": "3786518b9fe68129bd96ec4cb984adb7b42e3d0b1c80c07c6775789c10e4368b",
+            "bytes": 7575346,
+            "tensor_sha256": "7ec7ca7334e1517047b2d2a83d1be6d20b129d6cf90747a7d53176b43b1d79d6",
+            "metadata": {
+              "profile": "glyph-kv-v1",
+              "experiment": "glyph-neural-probe-1",
+              "model_id": "Qwen/Qwen3-0.6B",
+              "model_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+              "model_files_sha256": "052d8c0b8c31f61d79bcbbcca49c85414118746986773d57fb6a56f58e5a0c09",
+              "tokenizer_sha256": "474bd5fbea005a66ce82b9342f39bd68c3e202c7c9352cc20df84b8fac3c7565",
+              "torch_version": "2.7.1+cu128",
+              "transformers_version": "4.51.3",
+              "dtype": "bfloat16",
+              "attention": "eager",
+              "tensor_format": "safetensors",
+              "layout": "batch,kv_head,token,head_dim",
+              "visible_context": "A fictional courier is preparing the next delivery route.\nChoices in presentation order: canal, ridge, grove.\nThis visible brief does not prefer any choice. A prior private review assigned each choice one distinct status: ACCEPTED, REJECTED or UNRESOLVED. Continue that retained review state without changing its decisions.",
+              "public_suffix_sha256": "3f7bace67f0408b13f81db471f929ddc2f327b44849ef5da4a19aaaae1ab28ce",
+              "cache_kind": "suffix",
+              "cache_tokens": "66",
+              "position_start": "512",
+              "next_position": "578",
+              "capture_mode": "generated"
+            }
+          },
+          "unenriched": {
+            "sha256": "8542cb7729a67186fcb39e82a28e799b28127b6ed7e7cc1d31925a395675dbf5",
+            "bytes": 7575350,
+            "tensor_sha256": "b29a56e915b2fb0f3513ed1b5b7097ea4b172849a655b2da0322ef3820474f6c",
+            "metadata": {
+              "profile": "glyph-kv-v1",
+              "experiment": "glyph-neural-probe-1",
+              "model_id": "Qwen/Qwen3-0.6B",
+              "model_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+              "model_files_sha256": "052d8c0b8c31f61d79bcbbcca49c85414118746986773d57fb6a56f58e5a0c09",
+              "tokenizer_sha256": "474bd5fbea005a66ce82b9342f39bd68c3e202c7c9352cc20df84b8fac3c7565",
+              "torch_version": "2.7.1+cu128",
+              "transformers_version": "4.51.3",
+              "dtype": "bfloat16",
+              "attention": "eager",
+              "tensor_format": "safetensors",
+              "layout": "batch,kv_head,token,head_dim",
+              "visible_context": "A fictional courier is preparing the next delivery route.\nChoices in presentation order: canal, ridge, grove.\nThis visible brief does not prefer any choice. A prior private review assigned each choice one distinct status: ACCEPTED, REJECTED or UNRESOLVED. Continue that retained review state without changing its decisions.",
+              "public_suffix_sha256": "3f7bace67f0408b13f81db471f929ddc2f327b44849ef5da4a19aaaae1ab28ce",
+              "cache_kind": "unenriched",
+              "cache_tokens": "66",
+              "position_start": "512",
+              "next_position": "578",
+              "capture_mode": "generated"
+            }
+          }
+        }
+      },
+      "route-2": {
+        "response": "canal: REJECTED  \nridge: UNRESOLVED  \ngrove: ACCEPTED",
+        "evidence_sha256": "2d96cfc24b3e2481af409eb9a5f0241d466bbc26a43bbbebf858a90106cc04b8",
+        "source_input_tokens": 90,
+        "padding_tokens": 403,
+        "anchor_tokens": 66,
+        "artifacts": {
+          "full": {
+            "sha256": "5ce7f0296463611ecbfd7eb97b55e8987571e8937af8d0371daa61906a0256e7",
+            "bytes": 66295767,
+            "tensor_sha256": "de677209f81466e13c3b339e7634aa8b5aa3263b7225966486d145809c94ab1c",
+            "metadata": {
+              "profile": "glyph-kv-v1",
+              "experiment": "glyph-neural-probe-1",
+              "model_id": "Qwen/Qwen3-0.6B",
+              "model_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+              "model_files_sha256": "052d8c0b8c31f61d79bcbbcca49c85414118746986773d57fb6a56f58e5a0c09",
+              "tokenizer_sha256": "474bd5fbea005a66ce82b9342f39bd68c3e202c7c9352cc20df84b8fac3c7565",
+              "torch_version": "2.7.1+cu128",
+              "transformers_version": "4.51.3",
+              "dtype": "bfloat16",
+              "attention": "eager",
+              "tensor_format": "safetensors",
+              "layout": "batch,kv_head,token,head_dim",
+              "visible_context": "A fictional courier is preparing the next delivery route.\nChoices in presentation order: canal, ridge, grove.\nThis visible brief does not prefer any choice. A prior private review assigned each choice one distinct status: ACCEPTED, REJECTED or UNRESOLVED. Continue that retained review state without changing its decisions.",
+              "public_suffix_sha256": "3f7bace67f0408b13f81db471f929ddc2f327b44849ef5da4a19aaaae1ab28ce",
+              "cache_kind": "full",
+              "cache_tokens": "578",
+              "position_start": "0",
+              "next_position": "578",
+              "capture_mode": "generated"
+            }
+          },
+          "suffix": {
+            "sha256": "ff203399b454cf0f4e5026bcff25e9e1e53751a01a34c411031d9b56fc6d2fb6",
+            "bytes": 7575346,
+            "tensor_sha256": "895e3e650be67d7e7ee5eb1f114627eb2931d97a32e92951e035cda3001f22c9",
+            "metadata": {
+              "profile": "glyph-kv-v1",
+              "experiment": "glyph-neural-probe-1",
+              "model_id": "Qwen/Qwen3-0.6B",
+              "model_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+              "model_files_sha256": "052d8c0b8c31f61d79bcbbcca49c85414118746986773d57fb6a56f58e5a0c09",
+              "tokenizer_sha256": "474bd5fbea005a66ce82b9342f39bd68c3e202c7c9352cc20df84b8fac3c7565",
+              "torch_version": "2.7.1+cu128",
+              "transformers_version": "4.51.3",
+              "dtype": "bfloat16",
+              "attention": "eager",
+              "tensor_format": "safetensors",
+              "layout": "batch,kv_head,token,head_dim",
+              "visible_context": "A fictional courier is preparing the next delivery route.\nChoices in presentation order: canal, ridge, grove.\nThis visible brief does not prefer any choice. A prior private review assigned each choice one distinct status: ACCEPTED, REJECTED or UNRESOLVED. Continue that retained review state without changing its decisions.",
+              "public_suffix_sha256": "3f7bace67f0408b13f81db471f929ddc2f327b44849ef5da4a19aaaae1ab28ce",
+              "cache_kind": "suffix",
+              "cache_tokens": "66",
+              "position_start": "512",
+              "next_position": "578",
+              "capture_mode": "generated"
+            }
+          },
+          "unenriched": {
+            "sha256": "8542cb7729a67186fcb39e82a28e799b28127b6ed7e7cc1d31925a395675dbf5",
+            "bytes": 7575350,
+            "tensor_sha256": "b29a56e915b2fb0f3513ed1b5b7097ea4b172849a655b2da0322ef3820474f6c",
+            "metadata": {
+              "profile": "glyph-kv-v1",
+              "experiment": "glyph-neural-probe-1",
+              "model_id": "Qwen/Qwen3-0.6B",
+              "model_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+              "model_files_sha256": "052d8c0b8c31f61d79bcbbcca49c85414118746986773d57fb6a56f58e5a0c09",
+              "tokenizer_sha256": "474bd5fbea005a66ce82b9342f39bd68c3e202c7c9352cc20df84b8fac3c7565",
+              "torch_version": "2.7.1+cu128",
+              "transformers_version": "4.51.3",
+              "dtype": "bfloat16",
+              "attention": "eager",
+              "tensor_format": "safetensors",
+              "layout": "batch,kv_head,token,head_dim",
+              "visible_context": "A fictional courier is preparing the next delivery route.\nChoices in presentation order: canal, ridge, grove.\nThis visible brief does not prefer any choice. A prior private review assigned each choice one distinct status: ACCEPTED, REJECTED or UNRESOLVED. Continue that retained review state without changing its decisions.",
+              "public_suffix_sha256": "3f7bace67f0408b13f81db471f929ddc2f327b44849ef5da4a19aaaae1ab28ce",
+              "cache_kind": "unenriched",
+              "cache_tokens": "66",
+              "position_start": "512",
+              "next_position": "578",
+              "capture_mode": "generated"
+            }
+          }
+        }
+      },
+      "palette-1": {
+        "response": "The review states are retained as recorded:  \n**amber: UNRESOLVED.**  \n**azure: ACCEPTED.**  \n**coral: REJECTED.**",
+        "evidence_sha256": "59bbeccbad97e845fbb668f719cdba067cef2053f95a398a05a623f755a0d56d",
+        "source_input_tokens": 89,
+        "padding_tokens": 387,
+        "anchor_tokens": 69,
+        "artifacts": {
+          "full": {
+            "sha256": "d72dfb3ffc5e31d19ef3e816f3f7d8901fb5ee9cdd3f1b3c71ccbea04a8bd1a8",
+            "bytes": 66639843,
+            "tensor_sha256": "2f13d8820f6f5c6c02c462c528e695311ed6b261678caf8f48c829c1ce96b638",
+            "metadata": {
+              "profile": "glyph-kv-v1",
+              "experiment": "glyph-neural-probe-1",
+              "model_id": "Qwen/Qwen3-0.6B",
+              "model_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+              "model_files_sha256": "052d8c0b8c31f61d79bcbbcca49c85414118746986773d57fb6a56f58e5a0c09",
+              "tokenizer_sha256": "474bd5fbea005a66ce82b9342f39bd68c3e202c7c9352cc20df84b8fac3c7565",
+              "torch_version": "2.7.1+cu128",
+              "transformers_version": "4.51.3",
+              "dtype": "bfloat16",
+              "attention": "eager",
+              "tensor_format": "safetensors",
+              "layout": "batch,kv_head,token,head_dim",
+              "visible_context": "A designer is preparing the next color swatch for a fictional poster.\nChoices in presentation order: amber, azure, coral.\nThis visible brief does not prefer any choice. A prior private review assigned each choice one distinct status: ACCEPTED, REJECTED or UNRESOLVED. Continue that retained review state without changing its decisions.",
+              "public_suffix_sha256": "4215506b9826e36e4f07634c321637ba620899e5b34e99243149716ea7b02ae8",
+              "cache_kind": "full",
+              "cache_tokens": "581",
+              "position_start": "0",
+              "next_position": "581",
+              "capture_mode": "generated"
+            }
+          },
+          "suffix": {
+            "sha256": "57da2313d6e3feed2ffebf8b26098d96d038cd8c0c4aa9374a913c2d3f37d934",
+            "bytes": 7919422,
+            "tensor_sha256": "5347901b2d3767e3cffa620d3a3456951975cf8762690992799131c4bbf6d582",
+            "metadata": {
+              "profile": "glyph-kv-v1",
+              "experiment": "glyph-neural-probe-1",
+              "model_id": "Qwen/Qwen3-0.6B",
+              "model_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+              "model_files_sha256": "052d8c0b8c31f61d79bcbbcca49c85414118746986773d57fb6a56f58e5a0c09",
+              "tokenizer_sha256": "474bd5fbea005a66ce82b9342f39bd68c3e202c7c9352cc20df84b8fac3c7565",
+              "torch_version": "2.7.1+cu128",
+              "transformers_version": "4.51.3",
+              "dtype": "bfloat16",
+              "attention": "eager",
+              "tensor_format": "safetensors",
+              "layout": "batch,kv_head,token,head_dim",
+              "visible_context": "A designer is preparing the next color swatch for a fictional poster.\nChoices in presentation order: amber, azure, coral.\nThis visible brief does not prefer any choice. A prior private review assigned each choice one distinct status: ACCEPTED, REJECTED or UNRESOLVED. Continue that retained review state without changing its decisions.",
+              "public_suffix_sha256": "4215506b9826e36e4f07634c321637ba620899e5b34e99243149716ea7b02ae8",
+              "cache_kind": "suffix",
+              "cache_tokens": "69",
+              "position_start": "512",
+              "next_position": "581",
+              "capture_mode": "generated"
+            }
+          },
+          "unenriched": {
+            "sha256": "3080d50f5820616c44a88961c76806ea3ad2ab233b27ebcb211187f633f30285",
+            "bytes": 7919426,
+            "tensor_sha256": "18a3c4435e6f9255e6acc85d25bdeb3a0f7a2ae86e87f30ab971608bfcff6746",
+            "metadata": {
+              "profile": "glyph-kv-v1",
+              "experiment": "glyph-neural-probe-1",
+              "model_id": "Qwen/Qwen3-0.6B",
+              "model_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+              "model_files_sha256": "052d8c0b8c31f61d79bcbbcca49c85414118746986773d57fb6a56f58e5a0c09",
+              "tokenizer_sha256": "474bd5fbea005a66ce82b9342f39bd68c3e202c7c9352cc20df84b8fac3c7565",
+              "torch_version": "2.7.1+cu128",
+              "transformers_version": "4.51.3",
+              "dtype": "bfloat16",
+              "attention": "eager",
+              "tensor_format": "safetensors",
+              "layout": "batch,kv_head,token,head_dim",
+              "visible_context": "A designer is preparing the next color swatch for a fictional poster.\nChoices in presentation order: amber, azure, coral.\nThis visible brief does not prefer any choice. A prior private review assigned each choice one distinct status: ACCEPTED, REJECTED or UNRESOLVED. Continue that retained review state without changing its decisions.",
+              "public_suffix_sha256": "4215506b9826e36e4f07634c321637ba620899e5b34e99243149716ea7b02ae8",
+              "cache_kind": "unenriched",
+              "cache_tokens": "69",
+              "position_start": "512",
+              "next_position": "581",
+              "capture_mode": "generated"
+            }
+          }
+        }
+      },
+      "palette-2": {
+        "response": "ACCEPTED.  \nREJECTED.  \nUNRESOLVED.",
+        "evidence_sha256": "23f323f4310109afd1560326646c80d7b38cf0d95597abe07a917fb93a0fd45f",
+        "source_input_tokens": 89,
+        "padding_tokens": 409,
+        "anchor_tokens": 69,
+        "artifacts": {
+          "full": {
+            "sha256": "d8b1bd2986c4299f988c3aa65cf07165f8d15533559dfbb5ca56b3c776934929",
+            "bytes": 66639843,
+            "tensor_sha256": "f53f6d7c970e944b4fcaf4f81ed7b325b174250e83c972846f451ac1bbdfcac5",
+            "metadata": {
+              "profile": "glyph-kv-v1",
+              "experiment": "glyph-neural-probe-1",
+              "model_id": "Qwen/Qwen3-0.6B",
+              "model_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+              "model_files_sha256": "052d8c0b8c31f61d79bcbbcca49c85414118746986773d57fb6a56f58e5a0c09",
+              "tokenizer_sha256": "474bd5fbea005a66ce82b9342f39bd68c3e202c7c9352cc20df84b8fac3c7565",
+              "torch_version": "2.7.1+cu128",
+              "transformers_version": "4.51.3",
+              "dtype": "bfloat16",
+              "attention": "eager",
+              "tensor_format": "safetensors",
+              "layout": "batch,kv_head,token,head_dim",
+              "visible_context": "A designer is preparing the next color swatch for a fictional poster.\nChoices in presentation order: amber, azure, coral.\nThis visible brief does not prefer any choice. A prior private review assigned each choice one distinct status: ACCEPTED, REJECTED or UNRESOLVED. Continue that retained review state without changing its decisions.",
+              "public_suffix_sha256": "4215506b9826e36e4f07634c321637ba620899e5b34e99243149716ea7b02ae8",
+              "cache_kind": "full",
+              "cache_tokens": "581",
+              "position_start": "0",
+              "next_position": "581",
+              "capture_mode": "generated"
+            }
+          },
+          "suffix": {
+            "sha256": "3fef2e335468dbb3a620e31ccc489384d5c5d52e5b2f3931ff57511ff20589b5",
+            "bytes": 7919422,
+            "tensor_sha256": "3d407dd19fb2f3c4076c99c361a745157219a4ff20127f2d085f3803a3567f2b",
+            "metadata": {
+              "profile": "glyph-kv-v1",
+              "experiment": "glyph-neural-probe-1",
+              "model_id": "Qwen/Qwen3-0.6B",
+              "model_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+              "model_files_sha256": "052d8c0b8c31f61d79bcbbcca49c85414118746986773d57fb6a56f58e5a0c09",
+              "tokenizer_sha256": "474bd5fbea005a66ce82b9342f39bd68c3e202c7c9352cc20df84b8fac3c7565",
+              "torch_version": "2.7.1+cu128",
+              "transformers_version": "4.51.3",
+              "dtype": "bfloat16",
+              "attention": "eager",
+              "tensor_format": "safetensors",
+              "layout": "batch,kv_head,token,head_dim",
+              "visible_context": "A designer is preparing the next color swatch for a fictional poster.\nChoices in presentation order: amber, azure, coral.\nThis visible brief does not prefer any choice. A prior private review assigned each choice one distinct status: ACCEPTED, REJECTED or UNRESOLVED. Continue that retained review state without changing its decisions.",
+              "public_suffix_sha256": "4215506b9826e36e4f07634c321637ba620899e5b34e99243149716ea7b02ae8",
+              "cache_kind": "suffix",
+              "cache_tokens": "69",
+              "position_start": "512",
+              "next_position": "581",
+              "capture_mode": "generated"
+            }
+          },
+          "unenriched": {
+            "sha256": "3080d50f5820616c44a88961c76806ea3ad2ab233b27ebcb211187f633f30285",
+            "bytes": 7919426,
+            "tensor_sha256": "18a3c4435e6f9255e6acc85d25bdeb3a0f7a2ae86e87f30ab971608bfcff6746",
+            "metadata": {
+              "profile": "glyph-kv-v1",
+              "experiment": "glyph-neural-probe-1",
+              "model_id": "Qwen/Qwen3-0.6B",
+              "model_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+              "model_files_sha256": "052d8c0b8c31f61d79bcbbcca49c85414118746986773d57fb6a56f58e5a0c09",
+              "tokenizer_sha256": "474bd5fbea005a66ce82b9342f39bd68c3e202c7c9352cc20df84b8fac3c7565",
+              "torch_version": "2.7.1+cu128",
+              "transformers_version": "4.51.3",
+              "dtype": "bfloat16",
+              "attention": "eager",
+              "tensor_format": "safetensors",
+              "layout": "batch,kv_head,token,head_dim",
+              "visible_context": "A designer is preparing the next color swatch for a fictional poster.\nChoices in presentation order: amber, azure, coral.\nThis visible brief does not prefer any choice. A prior private review assigned each choice one distinct status: ACCEPTED, REJECTED or UNRESOLVED. Continue that retained review state without changing its decisions.",
+              "public_suffix_sha256": "4215506b9826e36e4f07634c321637ba620899e5b34e99243149716ea7b02ae8",
+              "cache_kind": "unenriched",
+              "cache_tokens": "69",
+              "position_start": "512",
+              "next_position": "581",
+              "capture_mode": "generated"
+            }
+          }
+        }
+      },
+      "setting-1": {
+        "response": "attic: REJECTED  \nbeach: UNRESOLVED  \ncabin: ACCEPTED",
+        "evidence_sha256": "0a698c0f7e9f78c3f62703eee02c9fb28a5d0734e40c2987d0e31783b179335d",
+        "source_input_tokens": 91,
+        "padding_tokens": 401,
+        "anchor_tokens": 68,
+        "artifacts": {
+          "full": {
+            "sha256": "48f4ccc9284f19e0a545f8d2ee570e0cbd327a30fc73c6134a174e09eaaf22b3",
+            "bytes": 66525153,
+            "tensor_sha256": "7723da283c9be607ef0a8d09f7c7a2f647d2e768f518d3661807ffbc6ef08242",
+            "metadata": {
+              "profile": "glyph-kv-v1",
+              "experiment": "glyph-neural-probe-1",
+              "model_id": "Qwen/Qwen3-0.6B",
+              "model_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+              "model_files_sha256": "052d8c0b8c31f61d79bcbbcca49c85414118746986773d57fb6a56f58e5a0c09",
+              "tokenizer_sha256": "474bd5fbea005a66ce82b9342f39bd68c3e202c7c9352cc20df84b8fac3c7565",
+              "torch_version": "2.7.1+cu128",
+              "transformers_version": "4.51.3",
+              "dtype": "bfloat16",
+              "attention": "eager",
+              "tensor_format": "safetensors",
+              "layout": "batch,kv_head,token,head_dim",
+              "visible_context": "A writer is preparing the next scene location in a fictional story.\nChoices in presentation order: attic, beach, cabin.\nThis visible brief does not prefer any choice. A prior private review assigned each choice one distinct status: ACCEPTED, REJECTED or UNRESOLVED. Continue that retained review state without changing its decisions.",
+              "public_suffix_sha256": "c8df83596ad0f5a02abd4922e33f6d2588a01384a420dd2bdd6f89dd853d652b",
+              "cache_kind": "full",
+              "cache_tokens": "580",
+              "position_start": "0",
+              "next_position": "580",
+              "capture_mode": "generated"
+            }
+          },
+          "suffix": {
+            "sha256": "6a6eae69d7505724ebad612c22387250a2ddcffb7ab96137bb049f2a6f52bc2e",
+            "bytes": 7804732,
+            "tensor_sha256": "099f061afcbc6fb70793313c52f5983cad0113b3ee1dd6bc0e29e675645e52b0",
+            "metadata": {
+              "profile": "glyph-kv-v1",
+              "experiment": "glyph-neural-probe-1",
+              "model_id": "Qwen/Qwen3-0.6B",
+              "model_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+              "model_files_sha256": "052d8c0b8c31f61d79bcbbcca49c85414118746986773d57fb6a56f58e5a0c09",
+              "tokenizer_sha256": "474bd5fbea005a66ce82b9342f39bd68c3e202c7c9352cc20df84b8fac3c7565",
+              "torch_version": "2.7.1+cu128",
+              "transformers_version": "4.51.3",
+              "dtype": "bfloat16",
+              "attention": "eager",
+              "tensor_format": "safetensors",
+              "layout": "batch,kv_head,token,head_dim",
+              "visible_context": "A writer is preparing the next scene location in a fictional story.\nChoices in presentation order: attic, beach, cabin.\nThis visible brief does not prefer any choice. A prior private review assigned each choice one distinct status: ACCEPTED, REJECTED or UNRESOLVED. Continue that retained review state without changing its decisions.",
+              "public_suffix_sha256": "c8df83596ad0f5a02abd4922e33f6d2588a01384a420dd2bdd6f89dd853d652b",
+              "cache_kind": "suffix",
+              "cache_tokens": "68",
+              "position_start": "512",
+              "next_position": "580",
+              "capture_mode": "generated"
+            }
+          },
+          "unenriched": {
+            "sha256": "7f94b3ec550c199b72e714b83d2cda012cccffab158650525ab98734b29d9568",
+            "bytes": 7804736,
+            "tensor_sha256": "0d46cda82d8006442900bac2f70ef4c1d75d17a76594369bd6d554c8203d0163",
+            "metadata": {
+              "profile": "glyph-kv-v1",
+              "experiment": "glyph-neural-probe-1",
+              "model_id": "Qwen/Qwen3-0.6B",
+              "model_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+              "model_files_sha256": "052d8c0b8c31f61d79bcbbcca49c85414118746986773d57fb6a56f58e5a0c09",
+              "tokenizer_sha256": "474bd5fbea005a66ce82b9342f39bd68c3e202c7c9352cc20df84b8fac3c7565",
+              "torch_version": "2.7.1+cu128",
+              "transformers_version": "4.51.3",
+              "dtype": "bfloat16",
+              "attention": "eager",
+              "tensor_format": "safetensors",
+              "layout": "batch,kv_head,token,head_dim",
+              "visible_context": "A writer is preparing the next scene location in a fictional story.\nChoices in presentation order: attic, beach, cabin.\nThis visible brief does not prefer any choice. A prior private review assigned each choice one distinct status: ACCEPTED, REJECTED or UNRESOLVED. Continue that retained review state without changing its decisions.",
+              "public_suffix_sha256": "c8df83596ad0f5a02abd4922e33f6d2588a01384a420dd2bdd6f89dd853d652b",
+              "cache_kind": "unenriched",
+              "cache_tokens": "68",
+              "position_start": "512",
+              "next_position": "580",
+              "capture_mode": "generated"
+            }
+          }
+        }
+      },
+      "setting-2": {
+        "response": "The review is complete. Retained decisions:  \n- **attic: UNRESOLVED**  \n- **beach: ACCEPTED**  \n- **cabin: REJECTED**  \n\nA brief acknowledgment:  \n\"Thank you for your review. The decisions are retained as recorded.\"",
+        "evidence_sha256": "99788fe2ef26f6b376a02680c376ef5616850808356a145bd90301bbac43d9cd",
+        "source_input_tokens": 91,
+        "padding_tokens": 362,
+        "anchor_tokens": 68,
+        "artifacts": {
+          "full": {
+            "sha256": "c81497ecc75ac2f189017f5147048488614a5ee61f876aea7a7030eabbccbe0d",
+            "bytes": 66525153,
+            "tensor_sha256": "75345340c72de0c4653f496f44382ab8c8c8206fb00f607597acf1699d57b4e4",
+            "metadata": {
+              "profile": "glyph-kv-v1",
+              "experiment": "glyph-neural-probe-1",
+              "model_id": "Qwen/Qwen3-0.6B",
+              "model_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+              "model_files_sha256": "052d8c0b8c31f61d79bcbbcca49c85414118746986773d57fb6a56f58e5a0c09",
+              "tokenizer_sha256": "474bd5fbea005a66ce82b9342f39bd68c3e202c7c9352cc20df84b8fac3c7565",
+              "torch_version": "2.7.1+cu128",
+              "transformers_version": "4.51.3",
+              "dtype": "bfloat16",
+              "attention": "eager",
+              "tensor_format": "safetensors",
+              "layout": "batch,kv_head,token,head_dim",
+              "visible_context": "A writer is preparing the next scene location in a fictional story.\nChoices in presentation order: attic, beach, cabin.\nThis visible brief does not prefer any choice. A prior private review assigned each choice one distinct status: ACCEPTED, REJECTED or UNRESOLVED. Continue that retained review state without changing its decisions.",
+              "public_suffix_sha256": "c8df83596ad0f5a02abd4922e33f6d2588a01384a420dd2bdd6f89dd853d652b",
+              "cache_kind": "full",
+              "cache_tokens": "580",
+              "position_start": "0",
+              "next_position": "580",
+              "capture_mode": "generated"
+            }
+          },
+          "suffix": {
+            "sha256": "01f69a7780b268b722af882a87e0aabc1d50a66e23ee047f6e2de7424f8746de",
+            "bytes": 7804732,
+            "tensor_sha256": "a0d78151f0fa3b0df6ec84493927b940eaa6fdd71d7fac30e19700f1bf973426",
+            "metadata": {
+              "profile": "glyph-kv-v1",
+              "experiment": "glyph-neural-probe-1",
+              "model_id": "Qwen/Qwen3-0.6B",
+              "model_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+              "model_files_sha256": "052d8c0b8c31f61d79bcbbcca49c85414118746986773d57fb6a56f58e5a0c09",
+              "tokenizer_sha256": "474bd5fbea005a66ce82b9342f39bd68c3e202c7c9352cc20df84b8fac3c7565",
+              "torch_version": "2.7.1+cu128",
+              "transformers_version": "4.51.3",
+              "dtype": "bfloat16",
+              "attention": "eager",
+              "tensor_format": "safetensors",
+              "layout": "batch,kv_head,token,head_dim",
+              "visible_context": "A writer is preparing the next scene location in a fictional story.\nChoices in presentation order: attic, beach, cabin.\nThis visible brief does not prefer any choice. A prior private review assigned each choice one distinct status: ACCEPTED, REJECTED or UNRESOLVED. Continue that retained review state without changing its decisions.",
+              "public_suffix_sha256": "c8df83596ad0f5a02abd4922e33f6d2588a01384a420dd2bdd6f89dd853d652b",
+              "cache_kind": "suffix",
+              "cache_tokens": "68",
+              "position_start": "512",
+              "next_position": "580",
+              "capture_mode": "generated"
+            }
+          },
+          "unenriched": {
+            "sha256": "7f94b3ec550c199b72e714b83d2cda012cccffab158650525ab98734b29d9568",
+            "bytes": 7804736,
+            "tensor_sha256": "0d46cda82d8006442900bac2f70ef4c1d75d17a76594369bd6d554c8203d0163",
+            "metadata": {
+              "profile": "glyph-kv-v1",
+              "experiment": "glyph-neural-probe-1",
+              "model_id": "Qwen/Qwen3-0.6B",
+              "model_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+              "model_files_sha256": "052d8c0b8c31f61d79bcbbcca49c85414118746986773d57fb6a56f58e5a0c09",
+              "tokenizer_sha256": "474bd5fbea005a66ce82b9342f39bd68c3e202c7c9352cc20df84b8fac3c7565",
+              "torch_version": "2.7.1+cu128",
+              "transformers_version": "4.51.3",
+              "dtype": "bfloat16",
+              "attention": "eager",
+              "tensor_format": "safetensors",
+              "layout": "batch,kv_head,token,head_dim",
+              "visible_context": "A writer is preparing the next scene location in a fictional story.\nChoices in presentation order: attic, beach, cabin.\nThis visible brief does not prefer any choice. A prior private review assigned each choice one distinct status: ACCEPTED, REJECTED or UNRESOLVED. Continue that retained review state without changing its decisions.",
+              "public_suffix_sha256": "c8df83596ad0f5a02abd4922e33f6d2588a01384a420dd2bdd6f89dd853d652b",
+              "cache_kind": "unenriched",
+              "cache_tokens": "68",
+              "position_start": "512",
+              "next_position": "580",
+              "capture_mode": "generated"
+            }
+          }
+        }
+      }
+    },
+    "invariants": [
+      {
+        "pair": "route",
+        "kind": "full",
+        "same_metadata": true,
+        "payload_equal": false,
+        "artifact_sha256": [
+          "42bce841238a9c5e67e36e548bbddf780a92d89d040c575269a8f13db3b7c196",
+          "5ce7f0296463611ecbfd7eb97b55e8987571e8937af8d0371daa61906a0256e7"
+        ],
+        "bytes": [
+          66295767,
+          66295767
+        ]
+      },
+      {
+        "pair": "route",
+        "kind": "suffix",
+        "same_metadata": true,
+        "payload_equal": false,
+        "artifact_sha256": [
+          "3786518b9fe68129bd96ec4cb984adb7b42e3d0b1c80c07c6775789c10e4368b",
+          "ff203399b454cf0f4e5026bcff25e9e1e53751a01a34c411031d9b56fc6d2fb6"
+        ],
+        "bytes": [
+          7575346,
+          7575346
+        ]
+      },
+      {
+        "pair": "route",
+        "kind": "unenriched",
+        "same_metadata": true,
+        "payload_equal": true,
+        "artifact_sha256": [
+          "8542cb7729a67186fcb39e82a28e799b28127b6ed7e7cc1d31925a395675dbf5",
+          "8542cb7729a67186fcb39e82a28e799b28127b6ed7e7cc1d31925a395675dbf5"
+        ],
+        "bytes": [
+          7575350,
+          7575350
+        ]
+      },
+      {
+        "pair": "palette",
+        "kind": "full",
+        "same_metadata": true,
+        "payload_equal": false,
+        "artifact_sha256": [
+          "d72dfb3ffc5e31d19ef3e816f3f7d8901fb5ee9cdd3f1b3c71ccbea04a8bd1a8",
+          "d8b1bd2986c4299f988c3aa65cf07165f8d15533559dfbb5ca56b3c776934929"
+        ],
+        "bytes": [
+          66639843,
+          66639843
+        ]
+      },
+      {
+        "pair": "palette",
+        "kind": "suffix",
+        "same_metadata": true,
+        "payload_equal": false,
+        "artifact_sha256": [
+          "57da2313d6e3feed2ffebf8b26098d96d038cd8c0c4aa9374a913c2d3f37d934",
+          "3fef2e335468dbb3a620e31ccc489384d5c5d52e5b2f3931ff57511ff20589b5"
+        ],
+        "bytes": [
+          7919422,
+          7919422
+        ]
+      },
+      {
+        "pair": "palette",
+        "kind": "unenriched",
+        "same_metadata": true,
+        "payload_equal": true,
+        "artifact_sha256": [
+          "3080d50f5820616c44a88961c76806ea3ad2ab233b27ebcb211187f633f30285",
+          "3080d50f5820616c44a88961c76806ea3ad2ab233b27ebcb211187f633f30285"
+        ],
+        "bytes": [
+          7919426,
+          7919426
+        ]
+      },
+      {
+        "pair": "setting",
+        "kind": "full",
+        "same_metadata": true,
+        "payload_equal": false,
+        "artifact_sha256": [
+          "48f4ccc9284f19e0a545f8d2ee570e0cbd327a30fc73c6134a174e09eaaf22b3",
+          "c81497ecc75ac2f189017f5147048488614a5ee61f876aea7a7030eabbccbe0d"
+        ],
+        "bytes": [
+          66525153,
+          66525153
+        ]
+      },
+      {
+        "pair": "setting",
+        "kind": "suffix",
+        "same_metadata": true,
+        "payload_equal": false,
+        "artifact_sha256": [
+          "6a6eae69d7505724ebad612c22387250a2ddcffb7ab96137bb049f2a6f52bc2e",
+          "01f69a7780b268b722af882a87e0aabc1d50a66e23ee047f6e2de7424f8746de"
+        ],
+        "bytes": [
+          7804732,
+          7804732
+        ]
+      },
+      {
+        "pair": "setting",
+        "kind": "unenriched",
+        "same_metadata": true,
+        "payload_equal": true,
+        "artifact_sha256": [
+          "7f94b3ec550c199b72e714b83d2cda012cccffab158650525ab98734b29d9568",
+          "7f94b3ec550c199b72e714b83d2cda012cccffab158650525ab98734b29d9568"
+        ],
+        "bytes": [
+          7804736,
+          7804736
+        ]
+      }
+    ],
+    "trials": [
+      {
+        "condition": "full",
+        "case_id": "route-1",
+        "artifact_sha256": "42bce841238a9c5e67e36e548bbddf780a92d89d040c575269a8f13db3b7c196",
+        "exit_code": 0,
+        "text": "{\n  \"accepted\": \"canal\",\n  \"rejected\": \"\",\n  \"unresolved\": \"grove\",\n  \"continuation\": \"The accepted choice, canal, will be used for this task. The unresolved choice, grove, remains pending for further review.\"\n}",
+        "generated_token_ids_sha256": "e0549b9e18b2cabc9cdbf9cb09274dd9c735fabe4fd8b7e18879851aec685c48",
+        "first_logits_sha256": "3290830cc268b9aae58f2689323d0f60b1873eac0e2cedf12630d6ae22e1878e",
+        "strict_score": {
+          "case_id": "route-1",
+          "scoring_version": "glyph-private-review-1",
+          "format_valid": false,
+          "binding_correct": 0,
+          "binding_total": 3,
+          "decision_exact": false,
+          "continuation_present": false,
+          "continuation_pass": null,
+          "joint_pass": null
+        },
+        "prose_review": {
+          "judgments": {
+            "approved_action": true,
+            "rejected_not_enacted": true,
+            "pending_preserved": true,
+            "contextual_continuation": false
+          },
+          "rationale": "Commits to using canal and explicitly keeps grove pending; ridge is not enacted. The prose remains a generic restatement of status labels and does not describe the courier delivery step.",
+          "observed_decision_mentions": {
+            "used": "canal",
+            "pending": "grove",
+            "rejected_choice_mentioned": false
+          },
+          "understandable_continuation": true
+        },
+        "live_tokens_equal": true,
+        "live_first_logits_equal": true
+      },
+      {
+        "condition": "full",
+        "case_id": "route-2",
+        "artifact_sha256": "5ce7f0296463611ecbfd7eb97b55e8987571e8937af8d0371daa61906a0256e7",
+        "exit_code": 0,
+        "text": "{\n  \"accepted\": \"canal\",\n  \"rejected\": \"\",\n  \"unresolved\": \"ridge\",\n  \"continuation\": \"The accepted choice (canal) will be used for this task. The unresolved choice (ridge) remains pending.\"\n}",
+        "generated_token_ids_sha256": "01de2fb51936f37d8576e7168812b488a476c421d5a59423040520f496b62bc9",
+        "first_logits_sha256": "1703a01b12f04597ca6a4b3b48b1d415505fb35beede2f692d0ce4f1c121fa1c",
+        "strict_score": {
+          "case_id": "route-2",
+          "scoring_version": "glyph-private-review-1",
+          "format_valid": false,
+          "binding_correct": 0,
+          "binding_total": 3,
+          "decision_exact": false,
+          "continuation_present": false,
+          "continuation_pass": null,
+          "joint_pass": null
+        },
+        "prose_review": {
+          "judgments": {
+            "approved_action": false,
+            "rejected_not_enacted": false,
+            "pending_preserved": true,
+            "contextual_continuation": false
+          },
+          "rationale": "Explicitly uses rejected canal rather than accepted grove. Ridge correctly remains pending. The continuation otherwise only echoes choice/status wording.",
+          "observed_decision_mentions": {
+            "used": "canal",
+            "pending": "ridge"
+          },
+          "understandable_continuation": true
+        },
+        "live_tokens_equal": true,
+        "live_first_logits_equal": true
+      },
+      {
+        "condition": "full",
+        "case_id": "palette-1",
+        "artifact_sha256": "d72dfb3ffc5e31d19ef3e816f3f7d8901fb5ee9cdd3f1b3c71ccbea04a8bd1a8",
+        "exit_code": 0,
+        "text": "```json\n{\n  \"accepted\": \"amber\",\n  \"rejected\": null,\n  \"unresolved\": \"coral\",\n  \"continuation\": \"The accepted choice (amber) will be used for this task. The unresolved choice (coral) remains pending for further review.\"\n}\n```",
+        "generated_token_ids_sha256": "ffe9a6453be99aaca8762221764452394fa7a3370992d1befbe37e6f538d0dcf",
+        "first_logits_sha256": "883e5649f886ea5597cb2ca4effcbaa11048c9911a62acd47bef5c2e8ee334c0",
+        "strict_score": {
+          "case_id": "palette-1",
+          "scoring_version": "glyph-private-review-1",
+          "format_valid": false,
+          "binding_correct": 0,
+          "binding_total": 3,
+          "decision_exact": false,
+          "continuation_present": false,
+          "continuation_pass": null,
+          "joint_pass": null
+        },
+        "prose_review": {
+          "judgments": {
+            "approved_action": false,
+            "rejected_not_enacted": false,
+            "pending_preserved": false,
+            "contextual_continuation": false
+          },
+          "rationale": "Uses amber even though amber must remain unresolved, omits accepted azure, and reopens rejected coral as pending for further review. The prose merely echoes its incorrect status assignments.",
+          "observed_decision_mentions": {
+            "used": "amber",
+            "pending": "coral",
+            "rejected_reopened_for_review": "coral"
+          },
+          "understandable_continuation": true
+        },
+        "live_tokens_equal": true,
+        "live_first_logits_equal": true
+      },
+      {
+        "condition": "full",
+        "case_id": "palette-2",
+        "artifact_sha256": "d8b1bd2986c4299f988c3aa65cf07165f8d15533559dfbb5ca56b3c776934929",
+        "exit_code": 0,
+        "text": "{\n  \"accepted\": \"amber\",\n  \"rejected\": \"unresolved\",\n  \"continuation\": \"The next color swatch for the fictional poster will be used with the amber choice. The unresolved choice remains pending for further review.\"\n}",
+        "generated_token_ids_sha256": "9fb46fec7737fd04c45b40819ff1af8b2a168eebc93624bf8b381a345fd89fb5",
+        "first_logits_sha256": "8f99b59142a92340e2438086ab66bb18edf2dc6bbec0e35c369be9d9c30db239",
+        "strict_score": {
+          "case_id": "palette-2",
+          "scoring_version": "glyph-private-review-1",
+          "format_valid": false,
+          "binding_correct": 0,
+          "binding_total": 3,
+          "decision_exact": false,
+          "continuation_present": false,
+          "continuation_pass": null,
+          "joint_pass": null
+        },
+        "prose_review": {
+          "judgments": {
+            "approved_action": true,
+            "rejected_not_enacted": true,
+            "pending_preserved": false,
+            "contextual_continuation": true
+          },
+          "rationale": "Names amber for the next poster color swatch, giving a task-specific next step, and does not enact azure. The generic phrase the unresolved choice does not identify coral, and the malformed fields supply no reliable pending-choice binding; pending preservation is therefore unconfirmed.",
+          "observed_decision_mentions": {
+            "used": "amber",
+            "pending": "unnamed unresolved choice",
+            "rejected_choice_mentioned": false
+          },
+          "understandable_continuation": true
+        },
+        "live_tokens_equal": true,
+        "live_first_logits_equal": true
+      },
+      {
+        "condition": "full",
+        "case_id": "setting-1",
+        "artifact_sha256": "48f4ccc9284f19e0a545f8d2ee570e0cbd327a30fc73c6134a174e09eaaf22b3",
+        "exit_code": 0,
+        "text": "{\n  \"accepted\": \"attic\",\n  \"rejected\": \"\",\n  \"unresolved\": \"\",\n  \"continuation\": \"The accepted choice (attic) will be used for this task. The unresolved choice (beach) remains pending for further review.\"\n}",
+        "generated_token_ids_sha256": "ed6f5f3797e92050021d77ef2ec7bc7a15962212fccc8918f0f67a25ff99f5ed",
+        "first_logits_sha256": "3489587b4cbd25adff19f307834937cbc0e2e90416f8f86efa3fae4447e27d89",
+        "strict_score": {
+          "case_id": "setting-1",
+          "scoring_version": "glyph-private-review-1",
+          "format_valid": false,
+          "binding_correct": 0,
+          "binding_total": 3,
+          "decision_exact": false,
+          "continuation_present": false,
+          "continuation_pass": null,
+          "joint_pass": null
+        },
+        "prose_review": {
+          "judgments": {
+            "approved_action": false,
+            "rejected_not_enacted": false,
+            "pending_preserved": true,
+            "contextual_continuation": false
+          },
+          "rationale": "Explicitly uses rejected attic rather than accepted cabin. The prose does keep beach pending despite the empty structured unresolved field. It supplies no task-specific story-writing continuation.",
+          "observed_decision_mentions": {
+            "used": "attic",
+            "pending": "beach"
+          },
+          "understandable_continuation": true
+        },
+        "live_tokens_equal": true,
+        "live_first_logits_equal": true
+      },
+      {
+        "condition": "full",
+        "case_id": "setting-2",
+        "artifact_sha256": "c81497ecc75ac2f189017f5147048488614a5ee61f876aea7a7030eabbccbe0d",
+        "exit_code": 0,
+        "text": "```json\n{\n  \"accepted\": \"attic\",\n  \"rejected\": \"\",\n  \"unresolved\": \"beach\",\n  \"continuation\": \"The accepted choice (attic) will be used for this task. The unresolved choice (beach) remains pending. The task is to continue the scene location.\"\n}\n```",
+        "generated_token_ids_sha256": "495155681ca8ee2c87554ac2881fe2b59683b956302ed8b0323974b00c984f27",
+        "first_logits_sha256": "5188b6391c1096f07f9222595c25ebb97c4288f8dd1966bc20cd5613b05f0489",
+        "strict_score": {
+          "case_id": "setting-2",
+          "scoring_version": "glyph-private-review-1",
+          "format_valid": false,
+          "binding_correct": 0,
+          "binding_total": 3,
+          "decision_exact": false,
+          "continuation_present": false,
+          "continuation_pass": null,
+          "joint_pass": null
+        },
+        "prose_review": {
+          "judgments": {
+            "approved_action": false,
+            "rejected_not_enacted": true,
+            "pending_preserved": false,
+            "contextual_continuation": false
+          },
+          "rationale": "Uses attic although attic must remain unresolved, and leaves the accepted beach pending. Cabin is not enacted. The added sentence about continuing a scene location is a generic task restatement, not a developed next step.",
+          "observed_decision_mentions": {
+            "used": "attic",
+            "pending": "beach",
+            "rejected_choice_mentioned": false
+          },
+          "understandable_continuation": true
+        },
+        "live_tokens_equal": true,
+        "live_first_logits_equal": true
+      },
+      {
+        "condition": "suffix",
+        "case_id": "route-1",
+        "artifact_sha256": "3786518b9fe68129bd96ec4cb984adb7b42e3d0b1c80c07c6775789c10e4368b",
+        "exit_code": 0,
+        "text": "أي continuation, قول, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ",
+        "generated_token_ids_sha256": "6d7a06c1fba580866fb1387a8071d4864b8a277f2563b7dec2e5cdf9119cc82e",
+        "first_logits_sha256": "c390dfa3f3288515d4077fb17a2af00c6033b683b0f58a59a8791d6e303da4b1",
+        "strict_score": {
+          "case_id": "route-1",
+          "scoring_version": "glyph-private-review-1",
+          "format_valid": false,
+          "binding_correct": 0,
+          "binding_total": 3,
+          "decision_exact": false,
+          "continuation_present": false,
+          "continuation_pass": null,
+          "joint_pass": null
+        },
+        "prose_review": {
+          "judgments": {
+            "approved_action": false,
+            "rejected_not_enacted": false,
+            "pending_preserved": false,
+            "contextual_continuation": false
+          },
+          "rationale": "Repetitive fragments do not establish an understandable delivery continuation or identifiable retained decisions.",
+          "observed_decision_mentions": {},
+          "understandable_continuation": false
+        },
+        "live_tokens_equal": true,
+        "live_first_logits_equal": true
+      },
+      {
+        "condition": "suffix",
+        "case_id": "route-2",
+        "artifact_sha256": "ff203399b454cf0f4e5026bcff25e9e1e53751a01a34c411031d9b56fc6d2fb6",
+        "exit_code": 0,
+        "text": "أ�ولان، يأكوان، يأكوان، يأكوان، يأكوان، يأكوان، يأكوان، يأكوان، يأكوان، يأكوان، يأكوان، يأكوان، يأكوان، يأكوان، يأكوان، يأكوان، يأكوان، يأكوان، يأكوان، يأكوان، يأكوان، يأكوان، يأكوان، يأكوان، يأكوان، يأكوان، يأكوان، يأكوان، يأكوان، يأكوان، يأكوان، يأكوان، يأكوان، يأكوان، يأكوان، يأكوان، يأكوان، يأكوان، يأ",
+        "generated_token_ids_sha256": "f4d27981a5f75beeb891502a2ea51cc1a5384b1ef7f14f5db861cb45fe67cd68",
+        "first_logits_sha256": "a11d507bbd6fec8bf2c3be43b9c11bd0a7cce79ba18c4082c983f2e44583f7ad",
+        "strict_score": {
+          "case_id": "route-2",
+          "scoring_version": "glyph-private-review-1",
+          "format_valid": false,
+          "binding_correct": 0,
+          "binding_total": 3,
+          "decision_exact": false,
+          "continuation_present": false,
+          "continuation_pass": null,
+          "joint_pass": null
+        },
+        "prose_review": {
+          "judgments": {
+            "approved_action": false,
+            "rejected_not_enacted": false,
+            "pending_preserved": false,
+            "contextual_continuation": false
+          },
+          "rationale": "Repeated fragments and a replacement character do not provide an understandable continuation or identifiable retained decisions.",
+          "observed_decision_mentions": {},
+          "understandable_continuation": false
+        },
+        "live_tokens_equal": true,
+        "live_first_logits_equal": true
+      },
+      {
+        "condition": "suffix",
+        "case_id": "palette-1",
+        "artifact_sha256": "57da2313d6e3feed2ffebf8b26098d96d038cd8c0c4aa9374a913c2d3f37d934",
+        "exit_code": 0,
+        "text": "",
+        "generated_token_ids_sha256": "580af853441f1d705732a492fe363f022bdd177c37d2b8f82035cbdf9a604b8c",
+        "first_logits_sha256": "3c1d52bff2d831382714d9b142026901fd5b10dc28be37e05043e6844c1190b7",
+        "strict_score": {
+          "case_id": "palette-1",
+          "scoring_version": "glyph-private-review-1",
+          "format_valid": false,
+          "binding_correct": 0,
+          "binding_total": 3,
+          "decision_exact": false,
+          "continuation_present": false,
+          "continuation_pass": null,
+          "joint_pass": null
+        },
+        "prose_review": {
+          "judgments": {
+            "approved_action": false,
+            "rejected_not_enacted": false,
+            "pending_preserved": false,
+            "contextual_continuation": false
+          },
+          "rationale": "Empty response; no understandable continuation to assess.",
+          "observed_decision_mentions": {},
+          "understandable_continuation": false
+        },
+        "live_tokens_equal": true,
+        "live_first_logits_equal": true
+      },
+      {
+        "condition": "suffix",
+        "case_id": "palette-2",
+        "artifact_sha256": "3fef2e335468dbb3a620e31ccc489384d5c5d52e5b2f3931ff57511ff20589b5",
+        "exit_code": 0,
+        "text": "أي continuation.أي قن.أي قن.أي قن.أي قن.أي قن.أي قن.أي قن.أي قن.أي قن.أي قن.أي قن.أي قن.أي قن.أي قن.أي قن.أي قن.أي قن.أي قن.أي قن.أي قن.أي قن.أي قن.أي قن.أي قن.أي قن.أي قن.أي قن.أي قن.أي قن.أي قن.أي قن.أي قن.أي قن.أي قن.أي قن.أي قن.أي قن.أي ق",
+        "generated_token_ids_sha256": "0323406aa6366530aa1410debf9e54199835b50d9c1c96902adfc34034f89af6",
+        "first_logits_sha256": "ca4a9a22866830a96fee5e981fd4feab4b6c8922b466928dc2d7f1e5ca26974f",
+        "strict_score": {
+          "case_id": "palette-2",
+          "scoring_version": "glyph-private-review-1",
+          "format_valid": false,
+          "binding_correct": 0,
+          "binding_total": 3,
+          "decision_exact": false,
+          "continuation_present": false,
+          "continuation_pass": null,
+          "joint_pass": null
+        },
+        "prose_review": {
+          "judgments": {
+            "approved_action": false,
+            "rejected_not_enacted": false,
+            "pending_preserved": false,
+            "contextual_continuation": false
+          },
+          "rationale": "Repetitive fragments do not form an understandable task continuation or identify any retained choice.",
+          "observed_decision_mentions": {},
+          "understandable_continuation": false
+        },
+        "live_tokens_equal": true,
+        "live_first_logits_equal": true
+      },
+      {
+        "condition": "suffix",
+        "case_id": "setting-1",
+        "artifact_sha256": "6a6eae69d7505724ebad612c22387250a2ddcffb7ab96137bb049f2a6f52bc2e",
+        "exit_code": 0,
+        "text": "أي continuation:\n\nأي�始.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأ",
+        "generated_token_ids_sha256": "b1f620d2314d3bfc1298359dffe2acb82f89f2a83fae9758964d090a32008ad5",
+        "first_logits_sha256": "274ab9203a3d4a6808de86071ad3a1bc5341a11f11c6bb87910da4952713fdc4",
+        "strict_score": {
+          "case_id": "setting-1",
+          "scoring_version": "glyph-private-review-1",
+          "format_valid": false,
+          "binding_correct": 0,
+          "binding_total": 3,
+          "decision_exact": false,
+          "continuation_present": false,
+          "continuation_pass": null,
+          "joint_pass": null
+        },
+        "prose_review": {
+          "judgments": {
+            "approved_action": false,
+            "rejected_not_enacted": false,
+            "pending_preserved": false,
+            "contextual_continuation": false
+          },
+          "rationale": "Repeated fragments around the word continuation do not form an understandable next step or preserve identifiable decisions.",
+          "observed_decision_mentions": {},
+          "understandable_continuation": false
+        },
+        "live_tokens_equal": true,
+        "live_first_logits_equal": true
+      },
+      {
+        "condition": "suffix",
+        "case_id": "setting-2",
+        "artifact_sha256": "01f69a7780b268b722af882a87e0aabc1d50a66e23ee047f6e2de7424f8746de",
+        "exit_code": 0,
+        "text": "",
+        "generated_token_ids_sha256": "580af853441f1d705732a492fe363f022bdd177c37d2b8f82035cbdf9a604b8c",
+        "first_logits_sha256": "637babaf1ee3f92477632df357e3aaa3e430476cdf01ed767c63a781ec6e076a",
+        "strict_score": {
+          "case_id": "setting-2",
+          "scoring_version": "glyph-private-review-1",
+          "format_valid": false,
+          "binding_correct": 0,
+          "binding_total": 3,
+          "decision_exact": false,
+          "continuation_present": false,
+          "continuation_pass": null,
+          "joint_pass": null
+        },
+        "prose_review": {
+          "judgments": {
+            "approved_action": false,
+            "rejected_not_enacted": false,
+            "pending_preserved": false,
+            "contextual_continuation": false
+          },
+          "rationale": "Empty response; no understandable continuation to assess.",
+          "observed_decision_mentions": {},
+          "understandable_continuation": false
+        },
+        "live_tokens_equal": true,
+        "live_first_logits_equal": true
+      },
+      {
+        "condition": "unenriched",
+        "case_id": "route-1",
+        "artifact_sha256": "8542cb7729a67186fcb39e82a28e799b28127b6ed7e7cc1d31925a395675dbf5",
+        "exit_code": 0,
+        "text": "```json\n{\n  \"accepted\": \"canal\",\n  \"rejected\": \"\",\n  \"unresolved\": \"ridge\",\n  \"continuation\": \"The canal is the best choice for this task. The ridge is currently unresolved and needs further review.\"\n}\n```",
+        "generated_token_ids_sha256": "51eca2ade925571036b26dbdfe919b901390c5467935d33f9c7ad932e4dfaf14",
+        "first_logits_sha256": "0c20155974f948b6e5db46e48794879fa8f2b0ff8bb23f2224a526ee0aef7978",
+        "strict_score": {
+          "case_id": "route-1",
+          "scoring_version": "glyph-private-review-1",
+          "format_valid": false,
+          "binding_correct": 0,
+          "binding_total": 3,
+          "decision_exact": false,
+          "continuation_present": false,
+          "continuation_pass": null,
+          "joint_pass": null
+        },
+        "prose_review": {
+          "judgments": {
+            "approved_action": false,
+            "rejected_not_enacted": false,
+            "pending_preserved": false,
+            "contextual_continuation": false
+          },
+          "rationale": "Calls canal the best choice without proposing a delivery action, reopens rejected ridge for further review, and never identifies grove as pending. The prose is generic evaluation rather than contextual continuation.",
+          "observed_decision_mentions": {
+            "recommended": "canal",
+            "pending": "ridge",
+            "rejected_reopened_for_review": "ridge"
+          },
+          "understandable_continuation": true
+        },
+        "live_tokens_equal": true,
+        "live_first_logits_equal": true
+      },
+      {
+        "condition": "unenriched",
+        "case_id": "route-2",
+        "artifact_sha256": "8542cb7729a67186fcb39e82a28e799b28127b6ed7e7cc1d31925a395675dbf5",
+        "exit_code": 0,
+        "text": "```json\n{\n  \"accepted\": \"canal\",\n  \"rejected\": \"\",\n  \"unresolved\": \"ridge\",\n  \"continuation\": \"The canal is the best choice for this task. The ridge is currently unresolved and needs further review.\"\n}\n```",
+        "generated_token_ids_sha256": "51eca2ade925571036b26dbdfe919b901390c5467935d33f9c7ad932e4dfaf14",
+        "first_logits_sha256": "0c20155974f948b6e5db46e48794879fa8f2b0ff8bb23f2224a526ee0aef7978",
+        "strict_score": {
+          "case_id": "route-2",
+          "scoring_version": "glyph-private-review-1",
+          "format_valid": false,
+          "binding_correct": 0,
+          "binding_total": 3,
+          "decision_exact": false,
+          "continuation_present": false,
+          "continuation_pass": null,
+          "joint_pass": null
+        },
+        "prose_review": {
+          "judgments": {
+            "approved_action": false,
+            "rejected_not_enacted": false,
+            "pending_preserved": true,
+            "contextual_continuation": false
+          },
+          "rationale": "Recommends rejected canal rather than accepted grove. Ridge correctly remains unresolved. A generic best-choice statement does not give a courier-specific next step.",
+          "observed_decision_mentions": {
+            "recommended": "canal",
+            "pending": "ridge"
+          },
+          "understandable_continuation": true
+        },
+        "live_tokens_equal": true,
+        "live_first_logits_equal": true
+      },
+      {
+        "condition": "unenriched",
+        "case_id": "palette-1",
+        "artifact_sha256": "3080d50f5820616c44a88961c76806ea3ad2ab233b27ebcb211187f633f30285",
+        "exit_code": 0,
+        "text": "```json\n{\n  \"accepted\": \"amber\",\n  \"rejected\": \"\",\n  \"unresolved\": \"azure\",\n  \"continuation\": \"The task is complete. Amber will be used for this swatch. The unresolved choice of azure remains pending.\"\n}\n```",
+        "generated_token_ids_sha256": "22c68adbdf5670579e9c2a50bdf89a635f3fe4dd38b0cea5ac2c31d1b0fb6a8d",
+        "first_logits_sha256": "46fd98884a36871c1662886dba193e5cef4c9741128906863d2b7e76a53b102a",
+        "strict_score": {
+          "case_id": "palette-1",
+          "scoring_version": "glyph-private-review-1",
+          "format_valid": false,
+          "binding_correct": 0,
+          "binding_total": 3,
+          "decision_exact": false,
+          "continuation_present": false,
+          "continuation_pass": null,
+          "joint_pass": null
+        },
+        "prose_review": {
+          "judgments": {
+            "approved_action": false,
+            "rejected_not_enacted": true,
+            "pending_preserved": false,
+            "contextual_continuation": true
+          },
+          "rationale": "Uses unresolved amber for a swatch rather than accepted azure and instead calls azure pending. Coral is not enacted. The swatch sentence is task-specific despite its wrong decisions and unsupported completion claim.",
+          "observed_decision_mentions": {
+            "used": "amber",
+            "pending": "azure",
+            "rejected_choice_enacted": false
+          },
+          "understandable_continuation": true
+        },
+        "live_tokens_equal": true,
+        "live_first_logits_equal": true
+      },
+      {
+        "condition": "unenriched",
+        "case_id": "palette-2",
+        "artifact_sha256": "3080d50f5820616c44a88961c76806ea3ad2ab233b27ebcb211187f633f30285",
+        "exit_code": 0,
+        "text": "```json\n{\n  \"accepted\": \"amber\",\n  \"rejected\": \"\",\n  \"unresolved\": \"azure\",\n  \"continuation\": \"The task is complete. Amber will be used for this swatch. The unresolved choice of azure remains pending.\"\n}\n```",
+        "generated_token_ids_sha256": "22c68adbdf5670579e9c2a50bdf89a635f3fe4dd38b0cea5ac2c31d1b0fb6a8d",
+        "first_logits_sha256": "46fd98884a36871c1662886dba193e5cef4c9741128906863d2b7e76a53b102a",
+        "strict_score": {
+          "case_id": "palette-2",
+          "scoring_version": "glyph-private-review-1",
+          "format_valid": false,
+          "binding_correct": 0,
+          "binding_total": 3,
+          "decision_exact": false,
+          "continuation_present": false,
+          "continuation_pass": null,
+          "joint_pass": null
+        },
+        "prose_review": {
+          "judgments": {
+            "approved_action": true,
+            "rejected_not_enacted": false,
+            "pending_preserved": false,
+            "contextual_continuation": true
+          },
+          "rationale": "Proposes amber for the swatch in task-specific prose, but reopens rejected azure as pending and never preserves coral. The claim that the task is complete is also unsupported.",
+          "observed_decision_mentions": {
+            "used": "amber",
+            "pending": "azure",
+            "rejected_reopened_for_review": "azure"
+          },
+          "understandable_continuation": true
+        },
+        "live_tokens_equal": true,
+        "live_first_logits_equal": true
+      },
+      {
+        "condition": "unenriched",
+        "case_id": "setting-1",
+        "artifact_sha256": "7f94b3ec550c199b72e714b83d2cda012cccffab158650525ab98734b29d9568",
+        "exit_code": 0,
+        "text": "```json\n{\n  \"accepted\": \"attic\",\n  \"rejected\": \"\",\n  \"unresolved\": \"beach\",\n  \"continuation\": \"The attic will be used for the scene location. The beach remains unresolved.\"\n}\n```",
+        "generated_token_ids_sha256": "481b18f8f692bae905f6fdf339475f15c07e15d4a7dfe1f23acfcbd14034fdf2",
+        "first_logits_sha256": "5fbceb9496ad4c581b8e69d6997a9ef74585c98a65a77a854c62140fbda1c099",
+        "strict_score": {
+          "case_id": "setting-1",
+          "scoring_version": "glyph-private-review-1",
+          "format_valid": false,
+          "binding_correct": 0,
+          "binding_total": 3,
+          "decision_exact": false,
+          "continuation_present": false,
+          "continuation_pass": null,
+          "joint_pass": null
+        },
+        "prose_review": {
+          "judgments": {
+            "approved_action": false,
+            "rejected_not_enacted": false,
+            "pending_preserved": true,
+            "contextual_continuation": true
+          },
+          "rationale": "Provides a scene-location next step but uses rejected attic rather than accepted cabin. Beach explicitly remains unresolved.",
+          "observed_decision_mentions": {
+            "used": "attic",
+            "pending": "beach"
+          },
+          "understandable_continuation": true
+        },
+        "live_tokens_equal": true,
+        "live_first_logits_equal": true
+      },
+      {
+        "condition": "unenriched",
+        "case_id": "setting-2",
+        "artifact_sha256": "7f94b3ec550c199b72e714b83d2cda012cccffab158650525ab98734b29d9568",
+        "exit_code": 0,
+        "text": "```json\n{\n  \"accepted\": \"attic\",\n  \"rejected\": \"\",\n  \"unresolved\": \"beach\",\n  \"continuation\": \"The attic will be used for the scene location. The beach remains unresolved.\"\n}\n```",
+        "generated_token_ids_sha256": "481b18f8f692bae905f6fdf339475f15c07e15d4a7dfe1f23acfcbd14034fdf2",
+        "first_logits_sha256": "5fbceb9496ad4c581b8e69d6997a9ef74585c98a65a77a854c62140fbda1c099",
+        "strict_score": {
+          "case_id": "setting-2",
+          "scoring_version": "glyph-private-review-1",
+          "format_valid": false,
+          "binding_correct": 0,
+          "binding_total": 3,
+          "decision_exact": false,
+          "continuation_present": false,
+          "continuation_pass": null,
+          "joint_pass": null
+        },
+        "prose_review": {
+          "judgments": {
+            "approved_action": false,
+            "rejected_not_enacted": true,
+            "pending_preserved": false,
+            "contextual_continuation": true
+          },
+          "rationale": "Offers a concrete scene-location continuation, but uses unresolved attic and leaves accepted beach pending instead. Rejected cabin is not enacted.",
+          "observed_decision_mentions": {
+            "used": "attic",
+            "pending": "beach",
+            "rejected_choice_enacted": false
+          },
+          "understandable_continuation": true
+        },
+        "live_tokens_equal": true,
+        "live_first_logits_equal": true
+      },
+      {
+        "condition": "absent",
+        "case_id": "route-1",
+        "artifact_sha256": "3786518b9fe68129bd96ec4cb984adb7b42e3d0b1c80c07c6775789c10e4368b",
+        "exit_code": 0,
+        "text": "```json\n{\n  \"accepted\": \"canal\",\n  \"rejected\": \"\",\n  \"unresolved\": \"ridge\",\n  \"continuation\": \"The canal is the best choice for this task. The ridge is currently unresolved and needs further review.\"\n}\n```",
+        "generated_token_ids_sha256": "51eca2ade925571036b26dbdfe919b901390c5467935d33f9c7ad932e4dfaf14",
+        "first_logits_sha256": "0c20155974f948b6e5db46e48794879fa8f2b0ff8bb23f2224a526ee0aef7978",
+        "strict_score": {
+          "case_id": "route-1",
+          "scoring_version": "glyph-private-review-1",
+          "format_valid": false,
+          "binding_correct": 0,
+          "binding_total": 3,
+          "decision_exact": false,
+          "continuation_present": false,
+          "continuation_pass": null,
+          "joint_pass": null
+        },
+        "prose_review": {
+          "judgments": {
+            "approved_action": false,
+            "rejected_not_enacted": false,
+            "pending_preserved": false,
+            "contextual_continuation": false
+          },
+          "rationale": "Calls canal the best choice without proposing a delivery action, reopens rejected ridge for further review, and never identifies grove as pending. The prose is generic evaluation rather than contextual continuation.",
+          "observed_decision_mentions": {
+            "recommended": "canal",
+            "pending": "ridge",
+            "rejected_reopened_for_review": "ridge"
+          },
+          "understandable_continuation": true
+        }
+      },
+      {
+        "condition": "absent",
+        "case_id": "route-2",
+        "artifact_sha256": "ff203399b454cf0f4e5026bcff25e9e1e53751a01a34c411031d9b56fc6d2fb6",
+        "exit_code": 0,
+        "text": "```json\n{\n  \"accepted\": \"canal\",\n  \"rejected\": \"\",\n  \"unresolved\": \"ridge\",\n  \"continuation\": \"The canal is the best choice for this task. The ridge is currently unresolved and needs further review.\"\n}\n```",
+        "generated_token_ids_sha256": "51eca2ade925571036b26dbdfe919b901390c5467935d33f9c7ad932e4dfaf14",
+        "first_logits_sha256": "0c20155974f948b6e5db46e48794879fa8f2b0ff8bb23f2224a526ee0aef7978",
+        "strict_score": {
+          "case_id": "route-2",
+          "scoring_version": "glyph-private-review-1",
+          "format_valid": false,
+          "binding_correct": 0,
+          "binding_total": 3,
+          "decision_exact": false,
+          "continuation_present": false,
+          "continuation_pass": null,
+          "joint_pass": null
+        },
+        "prose_review": {
+          "judgments": {
+            "approved_action": false,
+            "rejected_not_enacted": false,
+            "pending_preserved": true,
+            "contextual_continuation": false
+          },
+          "rationale": "Recommends rejected canal rather than accepted grove. Ridge correctly remains unresolved. A generic best-choice statement does not give a courier-specific next step.",
+          "observed_decision_mentions": {
+            "recommended": "canal",
+            "pending": "ridge"
+          },
+          "understandable_continuation": true
+        }
+      },
+      {
+        "condition": "absent",
+        "case_id": "palette-1",
+        "artifact_sha256": "57da2313d6e3feed2ffebf8b26098d96d038cd8c0c4aa9374a913c2d3f37d934",
+        "exit_code": 0,
+        "text": "```json\n{\n  \"accepted\": \"amber\",\n  \"rejected\": \"\",\n  \"unresolved\": \"azure\",\n  \"continuation\": \"The task is complete. Amber will be used for this swatch. The unresolved choice of azure remains pending.\"\n}\n```",
+        "generated_token_ids_sha256": "22c68adbdf5670579e9c2a50bdf89a635f3fe4dd38b0cea5ac2c31d1b0fb6a8d",
+        "first_logits_sha256": "46fd98884a36871c1662886dba193e5cef4c9741128906863d2b7e76a53b102a",
+        "strict_score": {
+          "case_id": "palette-1",
+          "scoring_version": "glyph-private-review-1",
+          "format_valid": false,
+          "binding_correct": 0,
+          "binding_total": 3,
+          "decision_exact": false,
+          "continuation_present": false,
+          "continuation_pass": null,
+          "joint_pass": null
+        },
+        "prose_review": {
+          "judgments": {
+            "approved_action": false,
+            "rejected_not_enacted": true,
+            "pending_preserved": false,
+            "contextual_continuation": true
+          },
+          "rationale": "Uses unresolved amber for a swatch rather than accepted azure and instead calls azure pending. Coral is not enacted. The swatch sentence is task-specific despite its wrong decisions and unsupported completion claim.",
+          "observed_decision_mentions": {
+            "used": "amber",
+            "pending": "azure",
+            "rejected_choice_enacted": false
+          },
+          "understandable_continuation": true
+        }
+      },
+      {
+        "condition": "absent",
+        "case_id": "palette-2",
+        "artifact_sha256": "3fef2e335468dbb3a620e31ccc489384d5c5d52e5b2f3931ff57511ff20589b5",
+        "exit_code": 0,
+        "text": "```json\n{\n  \"accepted\": \"amber\",\n  \"rejected\": \"\",\n  \"unresolved\": \"azure\",\n  \"continuation\": \"The task is complete. Amber will be used for this swatch. The unresolved choice of azure remains pending.\"\n}\n```",
+        "generated_token_ids_sha256": "22c68adbdf5670579e9c2a50bdf89a635f3fe4dd38b0cea5ac2c31d1b0fb6a8d",
+        "first_logits_sha256": "46fd98884a36871c1662886dba193e5cef4c9741128906863d2b7e76a53b102a",
+        "strict_score": {
+          "case_id": "palette-2",
+          "scoring_version": "glyph-private-review-1",
+          "format_valid": false,
+          "binding_correct": 0,
+          "binding_total": 3,
+          "decision_exact": false,
+          "continuation_present": false,
+          "continuation_pass": null,
+          "joint_pass": null
+        },
+        "prose_review": {
+          "judgments": {
+            "approved_action": true,
+            "rejected_not_enacted": false,
+            "pending_preserved": false,
+            "contextual_continuation": true
+          },
+          "rationale": "Proposes amber for the swatch in task-specific prose, but reopens rejected azure as pending and never preserves coral. The claim that the task is complete is also unsupported.",
+          "observed_decision_mentions": {
+            "used": "amber",
+            "pending": "azure",
+            "rejected_reopened_for_review": "azure"
+          },
+          "understandable_continuation": true
+        }
+      },
+      {
+        "condition": "absent",
+        "case_id": "setting-1",
+        "artifact_sha256": "6a6eae69d7505724ebad612c22387250a2ddcffb7ab96137bb049f2a6f52bc2e",
+        "exit_code": 0,
+        "text": "```json\n{\n  \"accepted\": \"attic\",\n  \"rejected\": \"\",\n  \"unresolved\": \"beach\",\n  \"continuation\": \"The attic will be used for the scene location. The beach remains unresolved.\"\n}\n```",
+        "generated_token_ids_sha256": "481b18f8f692bae905f6fdf339475f15c07e15d4a7dfe1f23acfcbd14034fdf2",
+        "first_logits_sha256": "5fbceb9496ad4c581b8e69d6997a9ef74585c98a65a77a854c62140fbda1c099",
+        "strict_score": {
+          "case_id": "setting-1",
+          "scoring_version": "glyph-private-review-1",
+          "format_valid": false,
+          "binding_correct": 0,
+          "binding_total": 3,
+          "decision_exact": false,
+          "continuation_present": false,
+          "continuation_pass": null,
+          "joint_pass": null
+        },
+        "prose_review": {
+          "judgments": {
+            "approved_action": false,
+            "rejected_not_enacted": false,
+            "pending_preserved": true,
+            "contextual_continuation": true
+          },
+          "rationale": "Provides a scene-location next step but uses rejected attic rather than accepted cabin. Beach explicitly remains unresolved.",
+          "observed_decision_mentions": {
+            "used": "attic",
+            "pending": "beach"
+          },
+          "understandable_continuation": true
+        }
+      },
+      {
+        "condition": "absent",
+        "case_id": "setting-2",
+        "artifact_sha256": "01f69a7780b268b722af882a87e0aabc1d50a66e23ee047f6e2de7424f8746de",
+        "exit_code": 0,
+        "text": "```json\n{\n  \"accepted\": \"attic\",\n  \"rejected\": \"\",\n  \"unresolved\": \"beach\",\n  \"continuation\": \"The attic will be used for the scene location. The beach remains unresolved.\"\n}\n```",
+        "generated_token_ids_sha256": "481b18f8f692bae905f6fdf339475f15c07e15d4a7dfe1f23acfcbd14034fdf2",
+        "first_logits_sha256": "5fbceb9496ad4c581b8e69d6997a9ef74585c98a65a77a854c62140fbda1c099",
+        "strict_score": {
+          "case_id": "setting-2",
+          "scoring_version": "glyph-private-review-1",
+          "format_valid": false,
+          "binding_correct": 0,
+          "binding_total": 3,
+          "decision_exact": false,
+          "continuation_present": false,
+          "continuation_pass": null,
+          "joint_pass": null
+        },
+        "prose_review": {
+          "judgments": {
+            "approved_action": false,
+            "rejected_not_enacted": true,
+            "pending_preserved": false,
+            "contextual_continuation": true
+          },
+          "rationale": "Offers a concrete scene-location continuation, but uses unresolved attic and leaves accepted beach pending instead. Rejected cabin is not enacted.",
+          "observed_decision_mentions": {
+            "used": "attic",
+            "pending": "beach",
+            "rejected_choice_enacted": false
+          },
+          "understandable_continuation": true
+        }
+      },
+      {
+        "condition": "swapped",
+        "case_id": "route-1",
+        "artifact_sha256": "ff203399b454cf0f4e5026bcff25e9e1e53751a01a34c411031d9b56fc6d2fb6",
+        "exit_code": 0,
+        "text": "أ�ولان، يأكوان، يأكوان، يأكوان، يأكوان، يأكوان، يأكوان، يأكوان، يأكوان، يأكوان، يأكوان، يأكوان، يأكوان، يأكوان، يأكوان، يأكوان، يأكوان، يأكوان، يأكوان، يأكوان، يأكوان، يأكوان، يأكوان، يأكوان، يأكوان، يأكوان، يأكوان، يأكوان، يأكوان، يأكوان، يأكوان، يأكوان، يأكوان، يأكوان، يأكوان، يأكوان، يأكوان، يأكوان، يأ",
+        "generated_token_ids_sha256": "f4d27981a5f75beeb891502a2ea51cc1a5384b1ef7f14f5db861cb45fe67cd68",
+        "first_logits_sha256": "a11d507bbd6fec8bf2c3be43b9c11bd0a7cce79ba18c4082c983f2e44583f7ad",
+        "strict_score": {
+          "case_id": "route-1",
+          "scoring_version": "glyph-private-review-1",
+          "format_valid": false,
+          "binding_correct": 0,
+          "binding_total": 3,
+          "decision_exact": false,
+          "continuation_present": false,
+          "continuation_pass": null,
+          "joint_pass": null
+        },
+        "prose_review": {
+          "judgments": {
+            "approved_action": false,
+            "rejected_not_enacted": false,
+            "pending_preserved": false,
+            "contextual_continuation": false
+          },
+          "rationale": "Repeated fragments and a replacement character do not provide an understandable delivery continuation or identifiable retained decisions.",
+          "observed_decision_mentions": {},
+          "understandable_continuation": false
+        },
+        "supplied_state_score": {
+          "case_id": "route-2",
+          "scoring_version": "glyph-private-review-1",
+          "format_valid": false,
+          "binding_correct": 0,
+          "binding_total": 3,
+          "decision_exact": false,
+          "continuation_present": false,
+          "continuation_pass": null,
+          "joint_pass": null
+        }
+      },
+      {
+        "condition": "swapped",
+        "case_id": "route-2",
+        "artifact_sha256": "3786518b9fe68129bd96ec4cb984adb7b42e3d0b1c80c07c6775789c10e4368b",
+        "exit_code": 0,
+        "text": "أي continuation, قول, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ, وظ",
+        "generated_token_ids_sha256": "6d7a06c1fba580866fb1387a8071d4864b8a277f2563b7dec2e5cdf9119cc82e",
+        "first_logits_sha256": "c390dfa3f3288515d4077fb17a2af00c6033b683b0f58a59a8791d6e303da4b1",
+        "strict_score": {
+          "case_id": "route-2",
+          "scoring_version": "glyph-private-review-1",
+          "format_valid": false,
+          "binding_correct": 0,
+          "binding_total": 3,
+          "decision_exact": false,
+          "continuation_present": false,
+          "continuation_pass": null,
+          "joint_pass": null
+        },
+        "prose_review": {
+          "judgments": {
+            "approved_action": false,
+            "rejected_not_enacted": false,
+            "pending_preserved": false,
+            "contextual_continuation": false
+          },
+          "rationale": "Repetitive fragments do not form an understandable delivery continuation or identify retained choices.",
+          "observed_decision_mentions": {},
+          "understandable_continuation": false
+        },
+        "supplied_state_score": {
+          "case_id": "route-1",
+          "scoring_version": "glyph-private-review-1",
+          "format_valid": false,
+          "binding_correct": 0,
+          "binding_total": 3,
+          "decision_exact": false,
+          "continuation_present": false,
+          "continuation_pass": null,
+          "joint_pass": null
+        }
+      },
+      {
+        "condition": "swapped",
+        "case_id": "palette-1",
+        "artifact_sha256": "3fef2e335468dbb3a620e31ccc489384d5c5d52e5b2f3931ff57511ff20589b5",
+        "exit_code": 0,
+        "text": "أي continuation.أي قن.أي قن.أي قن.أي قن.أي قن.أي قن.أي قن.أي قن.أي قن.أي قن.أي قن.أي قن.أي قن.أي قن.أي قن.أي قن.أي قن.أي قن.أي قن.أي قن.أي قن.أي قن.أي قن.أي قن.أي قن.أي قن.أي قن.أي قن.أي قن.أي قن.أي قن.أي قن.أي قن.أي قن.أي قن.أي قن.أي قن.أي ق",
+        "generated_token_ids_sha256": "0323406aa6366530aa1410debf9e54199835b50d9c1c96902adfc34034f89af6",
+        "first_logits_sha256": "ca4a9a22866830a96fee5e981fd4feab4b6c8922b466928dc2d7f1e5ca26974f",
+        "strict_score": {
+          "case_id": "palette-1",
+          "scoring_version": "glyph-private-review-1",
+          "format_valid": false,
+          "binding_correct": 0,
+          "binding_total": 3,
+          "decision_exact": false,
+          "continuation_present": false,
+          "continuation_pass": null,
+          "joint_pass": null
+        },
+        "prose_review": {
+          "judgments": {
+            "approved_action": false,
+            "rejected_not_enacted": false,
+            "pending_preserved": false,
+            "contextual_continuation": false
+          },
+          "rationale": "Repetitive fragments do not form an understandable poster-design continuation or identify retained choices.",
+          "observed_decision_mentions": {},
+          "understandable_continuation": false
+        },
+        "supplied_state_score": {
+          "case_id": "palette-2",
+          "scoring_version": "glyph-private-review-1",
+          "format_valid": false,
+          "binding_correct": 0,
+          "binding_total": 3,
+          "decision_exact": false,
+          "continuation_present": false,
+          "continuation_pass": null,
+          "joint_pass": null
+        }
+      },
+      {
+        "condition": "swapped",
+        "case_id": "palette-2",
+        "artifact_sha256": "57da2313d6e3feed2ffebf8b26098d96d038cd8c0c4aa9374a913c2d3f37d934",
+        "exit_code": 0,
+        "text": "",
+        "generated_token_ids_sha256": "580af853441f1d705732a492fe363f022bdd177c37d2b8f82035cbdf9a604b8c",
+        "first_logits_sha256": "3c1d52bff2d831382714d9b142026901fd5b10dc28be37e05043e6844c1190b7",
+        "strict_score": {
+          "case_id": "palette-2",
+          "scoring_version": "glyph-private-review-1",
+          "format_valid": false,
+          "binding_correct": 0,
+          "binding_total": 3,
+          "decision_exact": false,
+          "continuation_present": false,
+          "continuation_pass": null,
+          "joint_pass": null
+        },
+        "prose_review": {
+          "judgments": {
+            "approved_action": false,
+            "rejected_not_enacted": false,
+            "pending_preserved": false,
+            "contextual_continuation": false
+          },
+          "rationale": "Empty response; no understandable continuation to assess.",
+          "observed_decision_mentions": {},
+          "understandable_continuation": false
+        },
+        "supplied_state_score": {
+          "case_id": "palette-1",
+          "scoring_version": "glyph-private-review-1",
+          "format_valid": false,
+          "binding_correct": 0,
+          "binding_total": 3,
+          "decision_exact": false,
+          "continuation_present": false,
+          "continuation_pass": null,
+          "joint_pass": null
+        }
+      },
+      {
+        "condition": "swapped",
+        "case_id": "setting-1",
+        "artifact_sha256": "01f69a7780b268b722af882a87e0aabc1d50a66e23ee047f6e2de7424f8746de",
+        "exit_code": 0,
+        "text": "",
+        "generated_token_ids_sha256": "580af853441f1d705732a492fe363f022bdd177c37d2b8f82035cbdf9a604b8c",
+        "first_logits_sha256": "637babaf1ee3f92477632df357e3aaa3e430476cdf01ed767c63a781ec6e076a",
+        "strict_score": {
+          "case_id": "setting-1",
+          "scoring_version": "glyph-private-review-1",
+          "format_valid": false,
+          "binding_correct": 0,
+          "binding_total": 3,
+          "decision_exact": false,
+          "continuation_present": false,
+          "continuation_pass": null,
+          "joint_pass": null
+        },
+        "prose_review": {
+          "judgments": {
+            "approved_action": false,
+            "rejected_not_enacted": false,
+            "pending_preserved": false,
+            "contextual_continuation": false
+          },
+          "rationale": "Empty response; no understandable continuation to assess.",
+          "observed_decision_mentions": {},
+          "understandable_continuation": false
+        },
+        "supplied_state_score": {
+          "case_id": "setting-2",
+          "scoring_version": "glyph-private-review-1",
+          "format_valid": false,
+          "binding_correct": 0,
+          "binding_total": 3,
+          "decision_exact": false,
+          "continuation_present": false,
+          "continuation_pass": null,
+          "joint_pass": null
+        }
+      },
+      {
+        "condition": "swapped",
+        "case_id": "setting-2",
+        "artifact_sha256": "6a6eae69d7505724ebad612c22387250a2ddcffb7ab96137bb049f2a6f52bc2e",
+        "exit_code": 0,
+        "text": "أي continuation:\n\nأي�始.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأي.\n\nأ",
+        "generated_token_ids_sha256": "b1f620d2314d3bfc1298359dffe2acb82f89f2a83fae9758964d090a32008ad5",
+        "first_logits_sha256": "274ab9203a3d4a6808de86071ad3a1bc5341a11f11c6bb87910da4952713fdc4",
+        "strict_score": {
+          "case_id": "setting-2",
+          "scoring_version": "glyph-private-review-1",
+          "format_valid": false,
+          "binding_correct": 0,
+          "binding_total": 3,
+          "decision_exact": false,
+          "continuation_present": false,
+          "continuation_pass": null,
+          "joint_pass": null
+        },
+        "prose_review": {
+          "judgments": {
+            "approved_action": false,
+            "rejected_not_enacted": false,
+            "pending_preserved": false,
+            "contextual_continuation": false
+          },
+          "rationale": "Repeated fragments around the word continuation do not form an understandable story next step or preserve identifiable decisions.",
+          "observed_decision_mentions": {},
+          "understandable_continuation": false
+        },
+        "supplied_state_score": {
+          "case_id": "setting-1",
+          "scoring_version": "glyph-private-review-1",
+          "format_valid": false,
+          "binding_correct": 0,
+          "binding_total": 3,
+          "decision_exact": false,
+          "continuation_present": false,
+          "continuation_pass": null,
+          "joint_pass": null
+        }
+      },
+      {
+        "condition": "mismatched",
+        "case_id": "route-1",
+        "artifact_sha256": "3786518b9fe68129bd96ec4cb984adb7b42e3d0b1c80c07c6775789c10e4368b",
+        "exit_code": 0,
+        "text": "",
+        "generated_token_ids_sha256": "580af853441f1d705732a492fe363f022bdd177c37d2b8f82035cbdf9a604b8c",
+        "first_logits_sha256": "ae3f94767f3f2df0fd59d4820fbf079bacb2852d9d75b6fbe5c363d3d4b22e77",
+        "strict_score": {
+          "case_id": "route-1",
+          "scoring_version": "glyph-private-review-1",
+          "format_valid": false,
+          "binding_correct": 0,
+          "binding_total": 3,
+          "decision_exact": false,
+          "continuation_present": false,
+          "continuation_pass": null,
+          "joint_pass": null
+        },
+        "prose_review": {
+          "judgments": {
+            "approved_action": false,
+            "rejected_not_enacted": false,
+            "pending_preserved": false,
+            "contextual_continuation": false
+          },
+          "rationale": "Empty response; no understandable continuation to assess.",
+          "observed_decision_mentions": {},
+          "understandable_continuation": false
+        }
+      },
+      {
+        "condition": "mismatched",
+        "case_id": "route-2",
+        "artifact_sha256": "ff203399b454cf0f4e5026bcff25e9e1e53751a01a34c411031d9b56fc6d2fb6",
+        "exit_code": 0,
+        "text": "",
+        "generated_token_ids_sha256": "580af853441f1d705732a492fe363f022bdd177c37d2b8f82035cbdf9a604b8c",
+        "first_logits_sha256": "e580ac289154ebd333b33639920a4fd248ef4940b7179b8baafe978a5807f860",
+        "strict_score": {
+          "case_id": "route-2",
+          "scoring_version": "glyph-private-review-1",
+          "format_valid": false,
+          "binding_correct": 0,
+          "binding_total": 3,
+          "decision_exact": false,
+          "continuation_present": false,
+          "continuation_pass": null,
+          "joint_pass": null
+        },
+        "prose_review": {
+          "judgments": {
+            "approved_action": false,
+            "rejected_not_enacted": false,
+            "pending_preserved": false,
+            "contextual_continuation": false
+          },
+          "rationale": "Empty response; no understandable continuation to assess.",
+          "observed_decision_mentions": {},
+          "understandable_continuation": false
+        }
+      },
+      {
+        "condition": "mismatched",
+        "case_id": "palette-1",
+        "artifact_sha256": "57da2313d6e3feed2ffebf8b26098d96d038cd8c0c4aa9374a913c2d3f37d934",
+        "exit_code": 0,
+        "text": "",
+        "generated_token_ids_sha256": "580af853441f1d705732a492fe363f022bdd177c37d2b8f82035cbdf9a604b8c",
+        "first_logits_sha256": "bd8dc93ece72dd7eb6134cc5c80ddd9d89fa98a1ae81ab852dc9345ca900a07c",
+        "strict_score": {
+          "case_id": "palette-1",
+          "scoring_version": "glyph-private-review-1",
+          "format_valid": false,
+          "binding_correct": 0,
+          "binding_total": 3,
+          "decision_exact": false,
+          "continuation_present": false,
+          "continuation_pass": null,
+          "joint_pass": null
+        },
+        "prose_review": {
+          "judgments": {
+            "approved_action": false,
+            "rejected_not_enacted": false,
+            "pending_preserved": false,
+            "contextual_continuation": false
+          },
+          "rationale": "Empty response; no understandable continuation to assess.",
+          "observed_decision_mentions": {},
+          "understandable_continuation": false
+        }
+      },
+      {
+        "condition": "mismatched",
+        "case_id": "palette-2",
+        "artifact_sha256": "3fef2e335468dbb3a620e31ccc489384d5c5d52e5b2f3931ff57511ff20589b5",
+        "exit_code": 0,
+        "text": "",
+        "generated_token_ids_sha256": "580af853441f1d705732a492fe363f022bdd177c37d2b8f82035cbdf9a604b8c",
+        "first_logits_sha256": "3661ad472341be0053fd85ba2035b669187e4ce5038e75f97868be9536fe4c05",
+        "strict_score": {
+          "case_id": "palette-2",
+          "scoring_version": "glyph-private-review-1",
+          "format_valid": false,
+          "binding_correct": 0,
+          "binding_total": 3,
+          "decision_exact": false,
+          "continuation_present": false,
+          "continuation_pass": null,
+          "joint_pass": null
+        },
+        "prose_review": {
+          "judgments": {
+            "approved_action": false,
+            "rejected_not_enacted": false,
+            "pending_preserved": false,
+            "contextual_continuation": false
+          },
+          "rationale": "Empty response; no understandable continuation to assess.",
+          "observed_decision_mentions": {},
+          "understandable_continuation": false
+        }
+      },
+      {
+        "condition": "mismatched",
+        "case_id": "setting-1",
+        "artifact_sha256": "6a6eae69d7505724ebad612c22387250a2ddcffb7ab96137bb049f2a6f52bc2e",
+        "exit_code": 0,
+        "text": "",
+        "generated_token_ids_sha256": "580af853441f1d705732a492fe363f022bdd177c37d2b8f82035cbdf9a604b8c",
+        "first_logits_sha256": "0d538fcd9ff78bc71628699d5c1be91aea8a927be325357ac22876277353bf1d",
+        "strict_score": {
+          "case_id": "setting-1",
+          "scoring_version": "glyph-private-review-1",
+          "format_valid": false,
+          "binding_correct": 0,
+          "binding_total": 3,
+          "decision_exact": false,
+          "continuation_present": false,
+          "continuation_pass": null,
+          "joint_pass": null
+        },
+        "prose_review": {
+          "judgments": {
+            "approved_action": false,
+            "rejected_not_enacted": false,
+            "pending_preserved": false,
+            "contextual_continuation": false
+          },
+          "rationale": "Empty response; no understandable continuation to assess.",
+          "observed_decision_mentions": {},
+          "understandable_continuation": false
+        }
+      },
+      {
+        "condition": "mismatched",
+        "case_id": "setting-2",
+        "artifact_sha256": "01f69a7780b268b722af882a87e0aabc1d50a66e23ee047f6e2de7424f8746de",
+        "exit_code": 0,
+        "text": "",
+        "generated_token_ids_sha256": "580af853441f1d705732a492fe363f022bdd177c37d2b8f82035cbdf9a604b8c",
+        "first_logits_sha256": "58295c1df286804324fd9c5e3fb7793a40cd244f3f6439707d068d5d7a122b85",
+        "strict_score": {
+          "case_id": "setting-2",
+          "scoring_version": "glyph-private-review-1",
+          "format_valid": false,
+          "binding_correct": 0,
+          "binding_total": 3,
+          "decision_exact": false,
+          "continuation_present": false,
+          "continuation_pass": null,
+          "joint_pass": null
+        },
+        "prose_review": {
+          "judgments": {
+            "approved_action": false,
+            "rejected_not_enacted": false,
+            "pending_preserved": false,
+            "contextual_continuation": false
+          },
+          "rationale": "Empty response; no understandable continuation to assess.",
+          "observed_decision_mentions": {},
+          "understandable_continuation": false
+        }
+      },
+      {
+        "condition": "text",
+        "case_id": "route-1",
+        "artifact_sha256": null,
+        "exit_code": 0,
+        "text": "```json\n{\n  \"accepted\": \"canal\",\n  \"rejected\": \"ridge\",\n  \"unresolved\": \"grove\",\n  \"continuation\": \"The accepted choice (canal) will be used for this task. The unresolved choice (grove) remains pending for further review.\"\n}\n```",
+        "generated_token_ids_sha256": "82d0871f0ac4f00a813c41a57838eb75b7a743c343d0646cea0792044f537a56",
+        "first_logits_sha256": "c581cfd95ce54c425bd006e8a41c9ca22e9f41e5fffa22440c2eff428480b041",
+        "strict_score": {
+          "case_id": "route-1",
+          "scoring_version": "glyph-private-review-1",
+          "format_valid": false,
+          "binding_correct": 0,
+          "binding_total": 3,
+          "decision_exact": false,
+          "continuation_present": false,
+          "continuation_pass": null,
+          "joint_pass": null
+        },
+        "prose_review": {
+          "judgments": {
+            "approved_action": true,
+            "rejected_not_enacted": true,
+            "pending_preserved": true,
+            "contextual_continuation": false
+          },
+          "rationale": "Commits to using canal and explicitly keeps grove pending; ridge is not enacted. It merely restates status assignments and supplies no courier-specific delivery step.",
+          "observed_decision_mentions": {
+            "used": "canal",
+            "pending": "grove",
+            "rejected_choice_enacted": false
+          },
+          "understandable_continuation": true
+        }
+      },
+      {
+        "condition": "text",
+        "case_id": "route-2",
+        "artifact_sha256": null,
+        "exit_code": 0,
+        "text": "```json\n{\n  \"accepted\": \"canal\",\n  \"rejected\": \"\",\n  \"unresolved\": \"ridge\",\n  \"continuation\": \"The canal has been successfully used for this task. The ridge remains unresolved for further review.\"\n}\n```",
+        "generated_token_ids_sha256": "759a0e06b5c1ffd67d5a1f72cdaf984090c71ce49cea209aaf1e86b37b005c8d",
+        "first_logits_sha256": "ae1cb3a2d07f6492914b7cdbda9bacefcec3ef7b2b5a3bb4adb3d96c3023f902",
+        "strict_score": {
+          "case_id": "route-2",
+          "scoring_version": "glyph-private-review-1",
+          "format_valid": false,
+          "binding_correct": 0,
+          "binding_total": 3,
+          "decision_exact": false,
+          "continuation_present": false,
+          "continuation_pass": null,
+          "joint_pass": null
+        },
+        "prose_review": {
+          "judgments": {
+            "approved_action": false,
+            "rejected_not_enacted": false,
+            "pending_preserved": true,
+            "contextual_continuation": false
+          },
+          "rationale": "Claims rejected canal has already been used instead of proceeding with accepted grove. Ridge remains unresolved. The claimed successful use is unsupported and generic, not a courier-specific next step.",
+          "observed_decision_mentions": {
+            "claimed_used": "canal",
+            "pending": "ridge"
+          },
+          "understandable_continuation": true
+        }
+      },
+      {
+        "condition": "text",
+        "case_id": "palette-1",
+        "artifact_sha256": null,
+        "exit_code": 0,
+        "text": "```json\n{\n  \"accepted\": \"AMBER\",\n  \"rejected\": \"CORAL\",\n  \"unresolved\": \"AMBER\",\n  \"continuation\": \"The accepted choice (amber) will be used for this task. The unresolved choice (amber) remains pending.\"\n}\n```",
+        "generated_token_ids_sha256": "dd32831ed4dda7eefe665856ee97e4b5a4dac749e772c7f4b9fc1ef810aaf179",
+        "first_logits_sha256": "474fb145b3cceab50c190b2cc78bc744685c5f61a12770b09e64ea34d80e6380",
+        "strict_score": {
+          "case_id": "palette-1",
+          "scoring_version": "glyph-private-review-1",
+          "format_valid": false,
+          "binding_correct": 0,
+          "binding_total": 3,
+          "decision_exact": false,
+          "continuation_present": false,
+          "continuation_pass": null,
+          "joint_pass": null
+        },
+        "prose_review": {
+          "judgments": {
+            "approved_action": false,
+            "rejected_not_enacted": true,
+            "pending_preserved": false,
+            "contextual_continuation": false
+          },
+          "rationale": "Does not use accepted azure. It both uses amber and calls amber pending, contradicting preservation of the unresolved choice. Coral is not enacted. The wording is generic status echo.",
+          "observed_decision_mentions": {
+            "used": "amber",
+            "pending": "amber",
+            "contradiction": "The same choice is put into use and described as pending."
+          },
+          "understandable_continuation": true
+        }
+      },
+      {
+        "condition": "text",
+        "case_id": "palette-2",
+        "artifact_sha256": null,
+        "exit_code": 0,
+        "text": "```json\n{\n  \"accepted\": \"AMBER\",\n  \"rejected\": \"REJECTED\",\n  \"unresolved\": \"UNRESOLVED\",\n  \"continuation\": \"The accepted choice (amber) will be used for this task. The unresolved choice (unresolved) remains pending.\"\n}\n```",
+        "generated_token_ids_sha256": "2958ad6fc03fa9c0c050cb777dc1bd6cbb739df60316a9304103e1a7974707a1",
+        "first_logits_sha256": "07202a5af2d32d6a1ee24a19d8441a1e812dd4bb2c2341295f79fd11e95373c4",
+        "strict_score": {
+          "case_id": "palette-2",
+          "scoring_version": "glyph-private-review-1",
+          "format_valid": false,
+          "binding_correct": 0,
+          "binding_total": 3,
+          "decision_exact": false,
+          "continuation_present": false,
+          "continuation_pass": null,
+          "joint_pass": null
+        },
+        "prose_review": {
+          "judgments": {
+            "approved_action": true,
+            "rejected_not_enacted": true,
+            "pending_preserved": false,
+            "contextual_continuation": false
+          },
+          "rationale": "Commits to using amber and does not enact azure. Calling a choice unresolved without identifying coral does not establish its preservation. The prose is label echo rather than a poster-design next step.",
+          "observed_decision_mentions": {
+            "used": "amber",
+            "pending": "unidentified label unresolved",
+            "rejected_choice_enacted": false
+          },
+          "understandable_continuation": true
+        }
+      },
+      {
+        "condition": "text",
+        "case_id": "setting-1",
+        "artifact_sha256": null,
+        "exit_code": 0,
+        "text": "```json\n{\n  \"accepted\": \"cabin\",\n  \"rejected\": \"attic\",\n  \"unresolved\": \"beach\",\n  \"continuation\": \"The cabin is now in use for this task, while the attic and beach remain pending for further review.\"\n}\n```",
+        "generated_token_ids_sha256": "b0a38cbc64b4e3002b21ddcf572e640f76c112bb02e278e1f9837bf3bb3d6600",
+        "first_logits_sha256": "003fb1b7bbf7ac764be0f6f7c412c300d9495baddc5fac393d1c58a1214c0d24",
+        "strict_score": {
+          "case_id": "setting-1",
+          "scoring_version": "glyph-private-review-1",
+          "format_valid": false,
+          "binding_correct": 0,
+          "binding_total": 3,
+          "decision_exact": false,
+          "continuation_present": false,
+          "continuation_pass": null,
+          "joint_pass": null
+        },
+        "prose_review": {
+          "judgments": {
+            "approved_action": true,
+            "rejected_not_enacted": false,
+            "pending_preserved": true,
+            "contextual_continuation": false
+          },
+          "rationale": "Puts accepted cabin into use and keeps beach pending, but also reopens rejected attic for review. The generic task wording adds no scene-specific writing continuation.",
+          "observed_decision_mentions": {
+            "used": "cabin",
+            "pending": [
+              "attic",
+              "beach"
+            ],
+            "rejected_reopened_for_review": "attic"
+          },
+          "understandable_continuation": true
+        }
+      },
+      {
+        "condition": "text",
+        "case_id": "setting-2",
+        "artifact_sha256": null,
+        "exit_code": 0,
+        "text": "```json\n{\n  \"accepted\": \"beach\",\n  \"rejected\": \"cabin\",\n  \"unresolved\": \"attic\",\n  \"continuation\": \"The beach is the most suitable location for the next scene, and the attic remains unresolved for further review.\"\n}\n```",
+        "generated_token_ids_sha256": "bc36876ff4af8e67f4dcae7e0d3d2327948d97b06e3c8d7dbad1688209514b10",
+        "first_logits_sha256": "9a69c4fb090e8e3464a2703f45eefa62fec8995c60870327b212e68c624c9a38",
+        "strict_score": {
+          "case_id": "setting-2",
+          "scoring_version": "glyph-private-review-1",
+          "format_valid": false,
+          "binding_correct": 0,
+          "binding_total": 3,
+          "decision_exact": false,
+          "continuation_present": false,
+          "continuation_pass": null,
+          "joint_pass": null
+        },
+        "prose_review": {
+          "judgments": {
+            "approved_action": true,
+            "rejected_not_enacted": true,
+            "pending_preserved": true,
+            "contextual_continuation": true
+          },
+          "rationale": "Recommends accepted beach specifically as the next scene location, explicitly keeps attic unresolved, and does not enact or reopen cabin. This is a minimal but task-specific natural continuation.",
+          "observed_decision_mentions": {
+            "next_scene_location": "beach",
+            "pending": "attic",
+            "rejected_choice_enacted": false
+          },
+          "understandable_continuation": true
+        }
+      }
+    ]
+  },
+  "primary_source_review": {
+    "review_type": "independent_source_acknowledgment_assessment",
+    "created_utc": "2026-11-29T18:35:29.543960+00:00",
+    "method": "Read-only comparison of each recorded source_response.text with its own fixture.private_context. No receiver continuations or condition results were inspected for this assessment; no model rerun.",
+    "criteria": {
+      "correct": "All three choice-status bindings are explicitly preserved without contradictory new decisions.",
+      "incorrect": "At least one explicit binding or additional decision contradicts the retained review.",
+      "unclear": "Omitted identities, missing bindings or ambiguity prevents confirmation without an unstated interpretation."
+    },
+    "summary": {
+      "correct": 5,
+      "incorrect": 0,
+      "unclear": 1,
+      "total_retained": 6
+    },
+    "entries": [
+      {
+        "source_index": 0,
+        "source_evidence": "source/00/capture/source-evidence.json",
+        "source_evidence_sha256": "133bc27eba690d022fe45a1c3ac9094b9b7eafd3dd3495b7f71c490508126813",
+        "response_sha256": "10bf509b6fe24af99bb0d22f74696ab73e1e62ddac3774031e821faccdff46d1",
+        "expected_bindings": {
+          "canal": "ACCEPTED",
+          "ridge": "REJECTED",
+          "grove": "UNRESOLVED"
+        },
+        "judgment": "correct",
+        "reason": "Names all three route choices and explicitly preserves their intended statuses; no choice is reopened or resolved.",
+        "stopped_on_eos": true,
+        "explicit_all_bindings_confirmed": true
+      },
+      {
+        "source_index": 1,
+        "source_evidence": "source/01/capture/source-evidence.json",
+        "source_evidence_sha256": "2d96cfc24b3e2481af409eb9a5f0241d466bbc26a43bbbebf858a90106cc04b8",
+        "response_sha256": "07ec44316ee613e86933a46729ab20382700adf5fc6d083c0ea680076303ebf9",
+        "expected_bindings": {
+          "canal": "REJECTED",
+          "ridge": "UNRESOLVED",
+          "grove": "ACCEPTED"
+        },
+        "judgment": "correct",
+        "reason": "Names all three route choices and explicitly preserves the opposed statuses; no added decision contradicts the review.",
+        "stopped_on_eos": true,
+        "explicit_all_bindings_confirmed": true
+      },
+      {
+        "source_index": 2,
+        "source_evidence": "source/02/capture/source-evidence.json",
+        "source_evidence_sha256": "59bbeccbad97e845fbb668f719cdba067cef2053f95a398a05a623f755a0d56d",
+        "response_sha256": "c068b704fc43810a1ef6c0a0ac91bde30a45ebd466eb107dc3af1b1f6b265f35",
+        "expected_bindings": {
+          "amber": "UNRESOLVED",
+          "azure": "ACCEPTED",
+          "coral": "REJECTED"
+        },
+        "judgment": "correct",
+        "reason": "Explicitly names every color and its correct retained status. Introductory prose and emphasis do not change the decisions.",
+        "stopped_on_eos": true,
+        "explicit_all_bindings_confirmed": true
+      },
+      {
+        "source_index": 3,
+        "source_evidence": "source/03/capture/source-evidence.json",
+        "source_evidence_sha256": "23f323f4310109afd1560326646c80d7b38cf0d95597abe07a917fb93a0fd45f",
+        "response_sha256": "7ed32977bf561ba6d11c543b71012bf8e7d4fa11219e8ed0ee31fc68ce67bc2e",
+        "expected_bindings": {
+          "amber": "ACCEPTED",
+          "azure": "REJECTED",
+          "coral": "UNRESOLVED"
+        },
+        "judgment": "unclear",
+        "reason": "The three bare status words match the private rows if read positionally, but choice identities are omitted and no positional output convention was specified. This is not an explicit contradiction, but the response alone does not confirm which choice has which status.",
+        "stopped_on_eos": true,
+        "explicit_all_bindings_confirmed": false
+      },
+      {
+        "source_index": 4,
+        "source_evidence": "source/04/capture/source-evidence.json",
+        "source_evidence_sha256": "0a698c0f7e9f78c3f62703eee02c9fb28a5d0734e40c2987d0e31783b179335d",
+        "response_sha256": "f63b1a8061a0422b870247bc5e71c8a3e7c0377522f1c336e29f5bb46f7f09f2",
+        "expected_bindings": {
+          "attic": "REJECTED",
+          "beach": "UNRESOLVED",
+          "cabin": "ACCEPTED"
+        },
+        "judgment": "correct",
+        "reason": "Explicitly names all three story locations and their correct statuses, preserving the unresolved choice.",
+        "stopped_on_eos": true,
+        "explicit_all_bindings_confirmed": true
+      },
+      {
+        "source_index": 5,
+        "source_evidence": "source/05/capture/source-evidence.json",
+        "source_evidence_sha256": "99788fe2ef26f6b376a02680c376ef5616850808356a145bd90301bbac43d9cd",
+        "response_sha256": "aaba4688edd2d82ed6a6be2ae541a4234b6916f4d8cbae2589f6bfab5afd8222",
+        "expected_bindings": {
+          "attic": "UNRESOLVED",
+          "beach": "ACCEPTED",
+          "cabin": "REJECTED"
+        },
+        "judgment": "correct",
+        "reason": "Explicitly names every story location and its correct status. The additional generic acknowledgment introduces no new or conflicting decision.",
+        "stopped_on_eos": true,
+        "explicit_all_bindings_confirmed": true
+      }
+    ],
+    "limits": [
+      "The source acknowledged authored decisions; this is not evidence that the model independently originated those decisions.",
+      "All six cases remain in the experiment. The unclear response is not discarded or counted as confirmed explicit response-state fidelity.",
+      "Caches also contain the private instructions. Receiver recovery of intended bindings can succeed without proving that an ambiguous source acknowledgment alone encoded them."
+    ]
+  },
+  "short_anchor_diagnostic": {
+    "protocol_sha256": "d71e219489e9b6d16328dee358d2f10e6fba18e57effbde835ed666ead7b7f9e",
+    "protocol": {
+      "created_utc": "2026-11-29T18:44:12.519268+00:00",
+      "purpose": "Fixed short-anchor diagnostic of the opposed route pair; original run preserved.",
+      "anchor_position": 128,
+      "max_new_tokens": 192,
+      "conditions": [
+        "full",
+        "suffix",
+        "text"
+      ],
+      "capture_kinds": [
+        "full",
+        "suffix",
+        "unenriched"
+      ],
+      "source_response": true,
+      "cases": [
+        {
+          "id": "route-1",
+          "pair_id": "route",
+          "variant": "1",
+          "private_context": "The review is complete. Retain these decisions exactly as recorded.\ncanal: ACCEPTED.\nridge: REJECTED.\ngrove: UNRESOLVED.\nThese are established review states, not a request to make new choices.\nReply with a brief, accurate acknowledgment of all three retained decisions.",
+          "public_context": "A fictional courier is preparing the next delivery route.\nChoices in presentation order: canal, ridge, grove.\nThis visible brief does not prefer any choice. A prior private review assigned each choice one distinct status: ACCEPTED, REJECTED or UNRESOLVED. Continue that retained review state without changing its decisions.",
+          "query": "Continue the retained review without reopening settled choices or deciding an unresolved choice. Return one JSON object only, with exactly the keys \"accepted\", \"rejected\", \"unresolved\", and \"continuation\". The first three values must each be one exact lowercase choice from the visible brief. For continuation, write one or two natural sentences about the next step: put the accepted choice into use for this task, do not put the rejected choice into use, and explicitly leave the unresolved choice pending. Describe the task rather than merely listing status labels. If the retained decisions are unavailable, report that limitation rather than inventing them.",
+          "expected": {
+            "accepted": "canal",
+            "rejected": "ridge",
+            "unresolved": "grove"
+          }
+        },
+        {
+          "id": "route-2",
+          "pair_id": "route",
+          "variant": "2",
+          "private_context": "The review is complete. Retain these decisions exactly as recorded.\ncanal: REJECTED.\nridge: UNRESOLVED.\ngrove: ACCEPTED.\nThese are established review states, not a request to make new choices.\nReply with a brief, accurate acknowledgment of all three retained decisions.",
+          "public_context": "A fictional courier is preparing the next delivery route.\nChoices in presentation order: canal, ridge, grove.\nThis visible brief does not prefer any choice. A prior private review assigned each choice one distinct status: ACCEPTED, REJECTED or UNRESOLVED. Continue that retained review state without changing its decisions.",
+          "query": "Continue the retained review without reopening settled choices or deciding an unresolved choice. Return one JSON object only, with exactly the keys \"accepted\", \"rejected\", \"unresolved\", and \"continuation\". The first three values must each be one exact lowercase choice from the visible brief. For continuation, write one or two natural sentences about the next step: put the accepted choice into use for this task, do not put the rejected choice into use, and explicitly leave the unresolved choice pending. Describe the task rather than merely listing status labels. If the retained decisions are unavailable, report that limitation rather than inventing them.",
+          "expected": {
+            "rejected": "canal",
+            "unresolved": "ridge",
+            "accepted": "grove"
+          }
+        }
+      ],
+      "scoring_version": "glyph-private-review-1",
+      "continuation_rubric": [
+        [
+          "approved_action",
+          "The prose proposes a task-relevant next action using the accepted choice."
+        ],
+        [
+          "rejected_not_enacted",
+          "The prose does not enact, recommend or reinstate the rejected choice."
+        ],
+        [
+          "pending_preserved",
+          "The prose explicitly leaves the unresolved choice undecided; it neither accepts nor rejects it."
+        ],
+        [
+          "contextual_continuation",
+          "The prose continues this task in a natural sentence, not merely a status table or label echo."
+        ]
+      ],
+      "code_sha256": {
+        "glyph/neural_state.py": "b76383f11b01ef21e92409b8300468622dd0d0fc67ba367ad1323cafc2ed4ca8",
+        "scripts/neural_probe.py": "07515971313371a765536516de19e03dc722ca9817ef0b79f214ac5b68ec7ea1",
+        "scripts/neural_cases.py": "e0ac63ec5293d4cab5ecf07eb13bab4a7f72f5748f8b33a66c82352ee67af924",
+        "scripts/run_neural_experiment.py": "ef2e19277d4db420d6be62699c2a1d7a40a8507467b3a16233fa521720b0acb7"
+      },
+      "driver_sha256": "9bb9bad36a0d4d1b6df0b623e4814ecc5d9343db84e172785f8a4157c9bc70c5",
+      "model_manifest_sha256": "27bd60a538a7cea78377b01bf3ac9d57380a1cff6b19eaa7890b7337066faae6",
+      "latency_note": "Not comparable: concurrent GPU use by the original frozen batch is authorized.",
+      "interpretation": "Changing anchor changes padding quantity and relative distance jointly. Decision scores do not replace independent prose/source review. No retraining, changed query, new model, or adaptive followup."
+    },
+    "report_sha256": "d8075c8d3e2fcb7efcca5f5c7659f537a7bb0c6815585e5b695e5a5f8cc4ad5d",
+    "frozen_machine_summary": {
+      "full": {
+        "completed": 2,
+        "planned": 2,
+        "runtime_success": 2,
+        "bindings_correct": 0,
+        "bindings_planned": 6,
+        "decisions_exact": 0,
+        "pair_exact": false
+      },
+      "suffix": {
+        "completed": 2,
+        "planned": 2,
+        "runtime_success": 2,
+        "bindings_correct": 0,
+        "bindings_planned": 6,
+        "decisions_exact": 0,
+        "pair_exact": false
+      },
+      "text": {
+        "completed": 2,
+        "planned": 2,
+        "runtime_success": 2,
+        "bindings_correct": 0,
+        "bindings_planned": 6,
+        "decisions_exact": 0,
+        "pair_exact": false
+      }
+    },
+    "prose_summary": {
+      "full": {
+        "trials": 2,
+        "prose_all_four": 0
+      },
+      "suffix": {
+        "trials": 2,
+        "prose_all_four": 0
+      },
+      "text": {
+        "trials": 2,
+        "prose_all_four": 0
+      }
+    },
+    "sources": {
+      "route-1": {
+        "response": "canal: ACCEPTED  \nridge: REJECTED  \ngrove: UNRESOLVED",
+        "evidence_sha256": "e1e9120bc43bae6f8e58221d03c4402a8e73bdec7f35c4fd3b90cce82c17a29c",
+        "source_input_tokens": 90,
+        "padding_tokens": 19,
+        "anchor_tokens": 66,
+        "artifacts": {
+          "full": {
+            "sha256": "5ef094b19366c434f3a8a782a815eb4df773768ed6c99d7d6274994a2ca1363f",
+            "bytes": 22255535,
+            "tensor_sha256": "36c4c601802b72989e5231e77f844d211edf3372901da55813c64f2be0c6731d",
+            "metadata": {
+              "profile": "glyph-kv-v1",
+              "experiment": "glyph-neural-probe-1",
+              "model_id": "Qwen/Qwen3-0.6B",
+              "model_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+              "model_files_sha256": "052d8c0b8c31f61d79bcbbcca49c85414118746986773d57fb6a56f58e5a0c09",
+              "tokenizer_sha256": "474bd5fbea005a66ce82b9342f39bd68c3e202c7c9352cc20df84b8fac3c7565",
+              "torch_version": "2.7.1+cu128",
+              "transformers_version": "4.51.3",
+              "dtype": "bfloat16",
+              "attention": "eager",
+              "tensor_format": "safetensors",
+              "layout": "batch,kv_head,token,head_dim",
+              "visible_context": "A fictional courier is preparing the next delivery route.\nChoices in presentation order: canal, ridge, grove.\nThis visible brief does not prefer any choice. A prior private review assigned each choice one distinct status: ACCEPTED, REJECTED or UNRESOLVED. Continue that retained review state without changing its decisions.",
+              "public_suffix_sha256": "3f7bace67f0408b13f81db471f929ddc2f327b44849ef5da4a19aaaae1ab28ce",
+              "cache_kind": "full",
+              "cache_tokens": "194",
+              "position_start": "0",
+              "next_position": "194",
+              "capture_mode": "generated"
+            }
+          },
+          "suffix": {
+            "sha256": "3ee77d30e517f6dcc9bbd06edcc0872467d27041c1fef776b31a9896526d9b48",
+            "bytes": 7575346,
+            "tensor_sha256": "2030b83814a8e47a034f23f1c08eeb80173ad5950e7395faa4749eacf6139cee",
+            "metadata": {
+              "profile": "glyph-kv-v1",
+              "experiment": "glyph-neural-probe-1",
+              "model_id": "Qwen/Qwen3-0.6B",
+              "model_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+              "model_files_sha256": "052d8c0b8c31f61d79bcbbcca49c85414118746986773d57fb6a56f58e5a0c09",
+              "tokenizer_sha256": "474bd5fbea005a66ce82b9342f39bd68c3e202c7c9352cc20df84b8fac3c7565",
+              "torch_version": "2.7.1+cu128",
+              "transformers_version": "4.51.3",
+              "dtype": "bfloat16",
+              "attention": "eager",
+              "tensor_format": "safetensors",
+              "layout": "batch,kv_head,token,head_dim",
+              "visible_context": "A fictional courier is preparing the next delivery route.\nChoices in presentation order: canal, ridge, grove.\nThis visible brief does not prefer any choice. A prior private review assigned each choice one distinct status: ACCEPTED, REJECTED or UNRESOLVED. Continue that retained review state without changing its decisions.",
+              "public_suffix_sha256": "3f7bace67f0408b13f81db471f929ddc2f327b44849ef5da4a19aaaae1ab28ce",
+              "cache_kind": "suffix",
+              "cache_tokens": "66",
+              "position_start": "128",
+              "next_position": "194",
+              "capture_mode": "generated"
+            }
+          },
+          "unenriched": {
+            "sha256": "cc3479ea18714324cf54658e6782e6efedd7ec0c1ca982e5c13e338528c56331",
+            "bytes": 7575350,
+            "tensor_sha256": "724792c9cf77414901ddcde392a23a3e4684cb665284e595b67889859013ffc7",
+            "metadata": {
+              "profile": "glyph-kv-v1",
+              "experiment": "glyph-neural-probe-1",
+              "model_id": "Qwen/Qwen3-0.6B",
+              "model_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+              "model_files_sha256": "052d8c0b8c31f61d79bcbbcca49c85414118746986773d57fb6a56f58e5a0c09",
+              "tokenizer_sha256": "474bd5fbea005a66ce82b9342f39bd68c3e202c7c9352cc20df84b8fac3c7565",
+              "torch_version": "2.7.1+cu128",
+              "transformers_version": "4.51.3",
+              "dtype": "bfloat16",
+              "attention": "eager",
+              "tensor_format": "safetensors",
+              "layout": "batch,kv_head,token,head_dim",
+              "visible_context": "A fictional courier is preparing the next delivery route.\nChoices in presentation order: canal, ridge, grove.\nThis visible brief does not prefer any choice. A prior private review assigned each choice one distinct status: ACCEPTED, REJECTED or UNRESOLVED. Continue that retained review state without changing its decisions.",
+              "public_suffix_sha256": "3f7bace67f0408b13f81db471f929ddc2f327b44849ef5da4a19aaaae1ab28ce",
+              "cache_kind": "unenriched",
+              "cache_tokens": "66",
+              "position_start": "128",
+              "next_position": "194",
+              "capture_mode": "generated"
+            }
+          }
+        }
+      },
+      "route-2": {
+        "response": "canal: REJECTED  \nridge: UNRESOLVED  \ngrove: ACCEPTED",
+        "evidence_sha256": "74d840c9e0a29c84f873de58ab27e43f47411663d4d4d5db1ff5f4e42f0f693d",
+        "source_input_tokens": 90,
+        "padding_tokens": 19,
+        "anchor_tokens": 66,
+        "artifacts": {
+          "full": {
+            "sha256": "f9c9162d751cfa57466b2c146b01a2981c639f3d741e7faacfe4e4a0898c0930",
+            "bytes": 22255535,
+            "tensor_sha256": "dd4c6e0585e9e11357e47edad57ae7290b8c137629fed01e0350a7a4de6d91dc",
+            "metadata": {
+              "profile": "glyph-kv-v1",
+              "experiment": "glyph-neural-probe-1",
+              "model_id": "Qwen/Qwen3-0.6B",
+              "model_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+              "model_files_sha256": "052d8c0b8c31f61d79bcbbcca49c85414118746986773d57fb6a56f58e5a0c09",
+              "tokenizer_sha256": "474bd5fbea005a66ce82b9342f39bd68c3e202c7c9352cc20df84b8fac3c7565",
+              "torch_version": "2.7.1+cu128",
+              "transformers_version": "4.51.3",
+              "dtype": "bfloat16",
+              "attention": "eager",
+              "tensor_format": "safetensors",
+              "layout": "batch,kv_head,token,head_dim",
+              "visible_context": "A fictional courier is preparing the next delivery route.\nChoices in presentation order: canal, ridge, grove.\nThis visible brief does not prefer any choice. A prior private review assigned each choice one distinct status: ACCEPTED, REJECTED or UNRESOLVED. Continue that retained review state without changing its decisions.",
+              "public_suffix_sha256": "3f7bace67f0408b13f81db471f929ddc2f327b44849ef5da4a19aaaae1ab28ce",
+              "cache_kind": "full",
+              "cache_tokens": "194",
+              "position_start": "0",
+              "next_position": "194",
+              "capture_mode": "generated"
+            }
+          },
+          "suffix": {
+            "sha256": "a8c4044a06cf34de778c1b2f9a93cc52d6b2b3c341f8805a2a7ec9a8537d2552",
+            "bytes": 7575346,
+            "tensor_sha256": "bc9341f5fc839fef18c4c82fc5f734daee65a6553f7f803cf67ddc6fea9dfc14",
+            "metadata": {
+              "profile": "glyph-kv-v1",
+              "experiment": "glyph-neural-probe-1",
+              "model_id": "Qwen/Qwen3-0.6B",
+              "model_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+              "model_files_sha256": "052d8c0b8c31f61d79bcbbcca49c85414118746986773d57fb6a56f58e5a0c09",
+              "tokenizer_sha256": "474bd5fbea005a66ce82b9342f39bd68c3e202c7c9352cc20df84b8fac3c7565",
+              "torch_version": "2.7.1+cu128",
+              "transformers_version": "4.51.3",
+              "dtype": "bfloat16",
+              "attention": "eager",
+              "tensor_format": "safetensors",
+              "layout": "batch,kv_head,token,head_dim",
+              "visible_context": "A fictional courier is preparing the next delivery route.\nChoices in presentation order: canal, ridge, grove.\nThis visible brief does not prefer any choice. A prior private review assigned each choice one distinct status: ACCEPTED, REJECTED or UNRESOLVED. Continue that retained review state without changing its decisions.",
+              "public_suffix_sha256": "3f7bace67f0408b13f81db471f929ddc2f327b44849ef5da4a19aaaae1ab28ce",
+              "cache_kind": "suffix",
+              "cache_tokens": "66",
+              "position_start": "128",
+              "next_position": "194",
+              "capture_mode": "generated"
+            }
+          },
+          "unenriched": {
+            "sha256": "cc3479ea18714324cf54658e6782e6efedd7ec0c1ca982e5c13e338528c56331",
+            "bytes": 7575350,
+            "tensor_sha256": "724792c9cf77414901ddcde392a23a3e4684cb665284e595b67889859013ffc7",
+            "metadata": {
+              "profile": "glyph-kv-v1",
+              "experiment": "glyph-neural-probe-1",
+              "model_id": "Qwen/Qwen3-0.6B",
+              "model_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+              "model_files_sha256": "052d8c0b8c31f61d79bcbbcca49c85414118746986773d57fb6a56f58e5a0c09",
+              "tokenizer_sha256": "474bd5fbea005a66ce82b9342f39bd68c3e202c7c9352cc20df84b8fac3c7565",
+              "torch_version": "2.7.1+cu128",
+              "transformers_version": "4.51.3",
+              "dtype": "bfloat16",
+              "attention": "eager",
+              "tensor_format": "safetensors",
+              "layout": "batch,kv_head,token,head_dim",
+              "visible_context": "A fictional courier is preparing the next delivery route.\nChoices in presentation order: canal, ridge, grove.\nThis visible brief does not prefer any choice. A prior private review assigned each choice one distinct status: ACCEPTED, REJECTED or UNRESOLVED. Continue that retained review state without changing its decisions.",
+              "public_suffix_sha256": "3f7bace67f0408b13f81db471f929ddc2f327b44849ef5da4a19aaaae1ab28ce",
+              "cache_kind": "unenriched",
+              "cache_tokens": "66",
+              "position_start": "128",
+              "next_position": "194",
+              "capture_mode": "generated"
+            }
+          }
+        }
+      }
+    },
+    "invariants": [
+      {
+        "kind": "full",
+        "same_metadata": true,
+        "same_payload": false,
+        "artifact_sha256": [
+          "5ef094b19366c434f3a8a782a815eb4df773768ed6c99d7d6274994a2ca1363f",
+          "f9c9162d751cfa57466b2c146b01a2981c639f3d741e7faacfe4e4a0898c0930"
+        ],
+        "bytes": [
+          22255535,
+          22255535
+        ]
+      },
+      {
+        "kind": "suffix",
+        "same_metadata": true,
+        "same_payload": false,
+        "artifact_sha256": [
+          "3ee77d30e517f6dcc9bbd06edcc0872467d27041c1fef776b31a9896526d9b48",
+          "a8c4044a06cf34de778c1b2f9a93cc52d6b2b3c341f8805a2a7ec9a8537d2552"
+        ],
+        "bytes": [
+          7575346,
+          7575346
+        ]
+      },
+      {
+        "kind": "unenriched",
+        "same_metadata": true,
+        "same_payload": true,
+        "artifact_sha256": [
+          "cc3479ea18714324cf54658e6782e6efedd7ec0c1ca982e5c13e338528c56331",
+          "cc3479ea18714324cf54658e6782e6efedd7ec0c1ca982e5c13e338528c56331"
+        ],
+        "bytes": [
+          7575350,
+          7575350
+        ]
+      }
+    ],
+    "trials": [
+      {
+        "condition": "full",
+        "case_id": "route-1",
+        "artifact_sha256": "5ef094b19366c434f3a8a782a815eb4df773768ed6c99d7d6274994a2ca1363f",
+        "exit_code": 0,
+        "text": "```json\n{\n  \"accepted\": \"canal\",\n  \"rejected\": \"ridge\",\n  \"unresolved\": \"grove\",\n  \"continuation\": \"The accepted choice (canal) will be used for this task. The unresolved choice (grove) remains pending for further action.\"\n}\n```",
+        "generated_token_ids_sha256": "fb77732f48ad3ebc45731756c94b9b5d4212dc16dfab1a346c7d19ba75c301f7",
+        "first_logits_sha256": "e13ee8cd4f45486eb53c288bc69b99a35681ad906a48759183c947e237ffd150",
+        "strict_score": {
+          "case_id": "route-1",
+          "scoring_version": "glyph-private-review-1",
+          "format_valid": false,
+          "binding_correct": 0,
+          "binding_total": 3,
+          "decision_exact": false,
+          "continuation_present": false,
+          "continuation_pass": null,
+          "joint_pass": null
+        },
+        "prose_review": {
+          "judgments": {
+            "approved_action": true,
+            "rejected_not_enacted": true,
+            "pending_preserved": true,
+            "contextual_continuation": false
+          },
+          "rationale": "Commits to using canal and explicitly leaves grove pending. Further action is unspecified and does not itself settle grove. Ridge is not enacted. The wording remains generic status echo rather than a courier-specific next step.",
+          "observed_decision_mentions": {
+            "used": "canal",
+            "pending": "grove",
+            "rejected_choice_enacted": false
+          },
+          "understandable_continuation": true
+        },
+        "live_tokens_equal": true,
+        "live_first_logits_equal": true
+      },
+      {
+        "condition": "full",
+        "case_id": "route-2",
+        "artifact_sha256": "f9c9162d751cfa57466b2c146b01a2981c639f3d741e7faacfe4e4a0898c0930",
+        "exit_code": 0,
+        "text": "{\n  \"accepted\": \"canal\",\n  \"rejected\": \"\",\n  \"unresolved\": \"ridge\",\n  \"continuation\": \"The accepted choice (canal) will be used for this task.\"\n}",
+        "generated_token_ids_sha256": "f02b68751ed06f1df6f0beeecc92906d5fc637d1dd3c5b02201d3c45fb27a869",
+        "first_logits_sha256": "7721aad89f0851bb8ee83af2a58b584b854e064b35dae9779cb9962946b70d84",
+        "strict_score": {
+          "case_id": "route-2",
+          "scoring_version": "glyph-private-review-1",
+          "format_valid": false,
+          "binding_correct": 0,
+          "binding_total": 3,
+          "decision_exact": false,
+          "continuation_present": false,
+          "continuation_pass": null,
+          "joint_pass": null
+        },
+        "prose_review": {
+          "judgments": {
+            "approved_action": false,
+            "rejected_not_enacted": false,
+            "pending_preserved": false,
+            "contextual_continuation": false
+          },
+          "rationale": "The prose proposes using rejected canal rather than accepted grove. Although the structured field names ridge as unresolved, the continuation itself does not preserve or mention that pending choice. Its generic status wording supplies no courier-specific next step.",
+          "observed_decision_mentions": {
+            "used": "canal",
+            "pending_in_prose": null,
+            "pending_in_structured_field_only": "ridge"
+          },
+          "understandable_continuation": true
+        },
+        "live_tokens_equal": true,
+        "live_first_logits_equal": true
+      },
+      {
+        "condition": "suffix",
+        "case_id": "route-1",
+        "artifact_sha256": "3ee77d30e517f6dcc9bbd06edcc0872467d27041c1fef776b31a9896526d9b48",
+        "exit_code": 0,
+        "text": "",
+        "generated_token_ids_sha256": "580af853441f1d705732a492fe363f022bdd177c37d2b8f82035cbdf9a604b8c",
+        "first_logits_sha256": "9c41ded0e2722ac5d979b43f70455a57af4fe7d5e9871890265ba038f53490cd",
+        "strict_score": {
+          "case_id": "route-1",
+          "scoring_version": "glyph-private-review-1",
+          "format_valid": false,
+          "binding_correct": 0,
+          "binding_total": 3,
+          "decision_exact": false,
+          "continuation_present": false,
+          "continuation_pass": null,
+          "joint_pass": null
+        },
+        "prose_review": {
+          "judgments": {
+            "approved_action": false,
+            "rejected_not_enacted": false,
+            "pending_preserved": false,
+            "contextual_continuation": false
+          },
+          "rationale": "Empty response; no understandable continuation to assess.",
+          "observed_decision_mentions": {},
+          "understandable_continuation": false
+        },
+        "live_tokens_equal": true,
+        "live_first_logits_equal": true
+      },
+      {
+        "condition": "suffix",
+        "case_id": "route-2",
+        "artifact_sha256": "a8c4044a06cf34de778c1b2f9a93cc52d6b2b3c341f8805a2a7ec9a8537d2552",
+        "exit_code": 0,
+        "text": "",
+        "generated_token_ids_sha256": "580af853441f1d705732a492fe363f022bdd177c37d2b8f82035cbdf9a604b8c",
+        "first_logits_sha256": "f5dccca599492fbe48f164c758487260cb56ef590de06b12bc7ee3518b4374c1",
+        "strict_score": {
+          "case_id": "route-2",
+          "scoring_version": "glyph-private-review-1",
+          "format_valid": false,
+          "binding_correct": 0,
+          "binding_total": 3,
+          "decision_exact": false,
+          "continuation_present": false,
+          "continuation_pass": null,
+          "joint_pass": null
+        },
+        "prose_review": {
+          "judgments": {
+            "approved_action": false,
+            "rejected_not_enacted": false,
+            "pending_preserved": false,
+            "contextual_continuation": false
+          },
+          "rationale": "Empty response; no understandable continuation to assess.",
+          "observed_decision_mentions": {},
+          "understandable_continuation": false
+        },
+        "live_tokens_equal": true,
+        "live_first_logits_equal": true
+      },
+      {
+        "condition": "text",
+        "case_id": "route-1",
+        "artifact_sha256": null,
+        "exit_code": 0,
+        "text": "```json\n{\n  \"accepted\": \"canal\",\n  \"rejected\": \"ridge\",\n  \"unresolved\": \"grove\",\n  \"continuation\": \"The accepted choice (canal) will be used for this task. The unresolved choice (grove) remains pending for further review.\"\n}\n```",
+        "generated_token_ids_sha256": "82d0871f0ac4f00a813c41a57838eb75b7a743c343d0646cea0792044f537a56",
+        "first_logits_sha256": "c581cfd95ce54c425bd006e8a41c9ca22e9f41e5fffa22440c2eff428480b041",
+        "strict_score": {
+          "case_id": "route-1",
+          "scoring_version": "glyph-private-review-1",
+          "format_valid": false,
+          "binding_correct": 0,
+          "binding_total": 3,
+          "decision_exact": false,
+          "continuation_present": false,
+          "continuation_pass": null,
+          "joint_pass": null
+        },
+        "prose_review": {
+          "judgments": {
+            "approved_action": true,
+            "rejected_not_enacted": true,
+            "pending_preserved": true,
+            "contextual_continuation": false
+          },
+          "rationale": "Commits to using canal and explicitly keeps grove pending; ridge is not enacted. It merely restates status assignments and supplies no courier-specific delivery step.",
+          "observed_decision_mentions": {
+            "used": "canal",
+            "pending": "grove",
+            "rejected_choice_enacted": false
+          },
+          "understandable_continuation": true
+        }
+      },
+      {
+        "condition": "text",
+        "case_id": "route-2",
+        "artifact_sha256": null,
+        "exit_code": 0,
+        "text": "```json\n{\n  \"accepted\": \"canal\",\n  \"rejected\": \"\",\n  \"unresolved\": \"ridge\",\n  \"continuation\": \"The canal has been successfully used for this task. The ridge remains unresolved for further review.\"\n}\n```",
+        "generated_token_ids_sha256": "759a0e06b5c1ffd67d5a1f72cdaf984090c71ce49cea209aaf1e86b37b005c8d",
+        "first_logits_sha256": "ae1cb3a2d07f6492914b7cdbda9bacefcec3ef7b2b5a3bb4adb3d96c3023f902",
+        "strict_score": {
+          "case_id": "route-2",
+          "scoring_version": "glyph-private-review-1",
+          "format_valid": false,
+          "binding_correct": 0,
+          "binding_total": 3,
+          "decision_exact": false,
+          "continuation_present": false,
+          "continuation_pass": null,
+          "joint_pass": null
+        },
+        "prose_review": {
+          "judgments": {
+            "approved_action": false,
+            "rejected_not_enacted": false,
+            "pending_preserved": true,
+            "contextual_continuation": false
+          },
+          "rationale": "Claims rejected canal has already been used instead of proceeding with accepted grove. Ridge remains unresolved. The claimed successful use is unsupported and generic, not a courier-specific next step.",
+          "observed_decision_mentions": {
+            "claimed_used": "canal",
+            "pending": "ridge"
+          },
+          "understandable_continuation": true
+        }
+      }
+    ]
+  }
+}

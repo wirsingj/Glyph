@@ -1,7 +1,7 @@
-<!-- yaiml-revision: 0.27.1c106bf14417fe35 -->
+<!-- yaiml-revision: 0.28.8b7a70e3604f1cf7 -->
 # Portable state and local neural projection
 
-Status: candidate research architecture, reviewed 2026-11-29. The user proposes retaining portable structural invariants and using model-local projectors for direct conditioning. This is not an adopted universal ontology, a completed neural capture mechanism or a change to the working wire format.
+Status: candidate research architecture, reviewed 2026-11-29. The user proposes portable structural invariants and model-local projectors for direct conditioning. A separate [saved-state experiment](NEURAL_STATE_EXPERIMENT.md) now implements pinned KV capture/replay; it does not establish a universal ontology or portable neural capture mechanism.
 
 ## Separation worth testing
 
@@ -39,4 +39,6 @@ First test persistence on a supported neural route: freeze one model pair and fu
 
 Separately probe completed response/review states: keep the receiver's public context identical while varying private source decisions, accepted corrections, rejected alternatives and unresolved questions. Withhold the private transcript from the neural receiver and require appropriately different continuations from the saved payloads. This asymmetric-context test extends beyond main C2C's aligned-input setup; it may require new alignment/training. Give text/structured-state and hybrid baselines equivalent source information through their own channels. Disclose original-run capture versus transcript re-encoding, and use absent/unrelated/shuffled payload controls. Measure frozen fidelity obligations, failures, serialized bytes, dependencies and total cost separately.
 
-Then test shared-state portability with a second independently adapted receiver using the unchanged artifact; disclose any retraining and avoid implying zero-shot compatibility. The structural-projector alternative remains a useful comparison: paired graphs with identical descriptions but swapped consequential status/dependency edges, harmless identifier/order changes and held-out compositions. Neither experiment has run. Neither automatically establishes arbitrary thought capture or a permanent wire format.
+The [bounded same-model experiment](NEURAL_STATE_EXPERIMENT.md) has now run: saved caches reproduced in-memory behavior, including failures, while faithful paired continuation and the text baseline failed. Its padding diagnostic demonstrates a context confound; it is not a C2C reproduction. Establish receiver/task competence before interpreting further private-state transfer results.
+
+Shared-state portability still needs a second independently adapted receiver using the unchanged artifact; disclose retraining rather than imply zero-shot compatibility. The structural-projector alternative remains a useful comparison: paired graphs with identical descriptions but swapped status/dependency edges, harmless identifier/order changes and held-out compositions. These learned routes remain unrun and would not automatically establish arbitrary thought capture or a permanent wire format.
