@@ -1,7 +1,7 @@
-<!-- yaiml-revision: 0.10.c7fb7480bc33868e -->
+<!-- yaiml-revision: 0.11.cf017739c9e13932 -->
 # Ten-round concept validation
 
-Status: rounds 01–06 of 10 completed. Conceptual exercises, not implementation or empirical validation. This extends the [initial audit](CONCEPT_AUDIT.md); [existing work and naming](LANDSCAPE.md) owns the external comparison.
+Status: rounds 01–07 of 10 completed. Conceptual exercises, not implementation or empirical validation. This extends the [initial audit](CONCEPT_AUDIT.md); [existing work and naming](LANDSCAPE.md) owns the external comparison.
 
 The user requested ten sequential rounds, with all ten original specialist agents in each. The coordinator freezes a case, collects individual reviews, challenges the synthesis, and carries the changed question into the next round. Specialists may recruit up to two children each; four concurrent host slots require scheduling. Reviewers are AI perspectives, not credentialed human experts or independent empirical corroboration. No votes or aggregate scores establish truth.
 
@@ -136,3 +136,26 @@ Each section retains the actual contribution of every perspective, the strongest
 **Coordinator challenge:** Do not reuse round 02's erased-information argument here: R may retain information that nobody currently knows how to interpret. Conversely, a trained channel's task accuracy does not by itself establish fidelity to a particular creation. The advocate's escape-clause objection remains live: declaring every difficult receiver “incompatible” could protect the claim while delivering no useful portability.
 
 **Disposition:** Treat portability as evidenced support for stated operations with remaining dependencies. Supplier independence need not mean interpreter independence; bounded transfer need not prove universal semantics. Copying can preserve a recovery option without demonstrating interpretation. All three research routes remain open; no runtime is selected. Next: whether an available interpretation may be used when permissions, private material or resources do not allow its full execution.
+
+## 07 — Authority, resources and partial access
+
+**Frozen case:** A capture contains an identity-relevant private quotation, a remote dependency and historical approval from its originating environment. The receiver permits offline inspection within a budget. A uploads because the artifact says to; B removes the quotation and calls an invented replacement fully faithful; C retains the reference and performs whatever authorized offline work is actually supported. No useful offline operation is assumed universally available.
+
+| Reviewer | Consequential contribution |
+| --- | --- |
+| Philosopher | Preserving a reference does not authorize its enactment. |
+| Honest advocate | Partial useful operations deserve recognition without pretending they complete the whole realization. |
+| Computer scientist | Interpretive support, authority, resources and fidelity must be assessed for the requested operation. |
+| AI engineer | Opacity to one reader does not establish confidentiality against another interpreter. |
+| Experience/creator | A beautiful substitute can mislead more than an explicit limit; supported work needs no redundant approval ritual. |
+| Standards/preservation | Retaining every original indefinitely is not automatically appropriate; custody and interpretation differ. |
+| Security | Historical approval cannot elevate current authority; retention itself remains within applicable scope. |
+| Marketing | Safe handling and faithful opening are separate promises; refusal alone demonstrates no delivered utility. |
+| Business | Custody, inspection and realization have different costs and value; ordinary archives/offline tools are baselines. |
+| Legal | A new representation supplies no automatic rights answer; U.S. reproduction/adaptation rights include statutory exceptions. |
+
+**Evidence boundary:** [Embedding inversion research](https://aclanthology.org/2023.emnlp-main.765/) supplies a counterexample to treating opacity as a general privacy guarantee, not proof that this hypothetical payload is recoverable. The legal reviewer used [17 U.S.C. §§106–107](https://www.copyright.gov/title17/92chap1.html); this does not determine rights in an unspecified work or another jurisdiction.
+
+**Coordinator challenge:** C is not a universal success path. It might accomplish only a correct capability assessment, and even retention can have constraints. Redaction can be a legitimate derivative; it cannot retroactively redefine the requested original. Do not convert these distinctions into a compulsory approval ceremony or presume that a new format solves runtime enforcement.
+
+**Disposition:** Report achieved operations and their limits. Content, current authority, rights, resources and interpretation remain distinct. Safe refusal can be correct without demonstrating the value of Glyph. Next: preserving meaning during composition and pruning, where every local step can appear reasonable while the resulting creation drifts.
