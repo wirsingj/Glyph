@@ -1,5 +1,5 @@
 ---
-yaiml-revision: "0.15.3e3fbed6215ad54d"
+yaiml-revision: "0.16.485c804190cbfb32"
 role: state
 purpose: Own approved direction and current priorities.
 not-here: Detailed history or duplicated project brief.
@@ -23,13 +23,13 @@ Glyph is philosophically YAIML's child while remaining distinct. Grow useful kno
 
 The [completed review](../docs/CONCEPT_VALIDATION.md) records ten sequential rounds with the same ten specialists, two child studies and peer corrections. It sharpens a coherent conditional research objective; agreement is not empirical validation. General capture, independent fidelity assessment, interoperability, format necessity, superiority and demand remain unproved. [Existing work](../docs/LANDSCAPE.md) supplies substantial precedents and naming collisions. The initial audit remains retained history.
 
-The [retention and fidelity model](../docs/RETENTION_AND_FIDELITY.md) is the current working analysis. Cycle 1 of ten requested audit-and-to-do cycles establishes scoped claims without allowing retrospective narrowing to rescue failed preservation. These cycles advance the priorities below; they are not ten completed empirical validations. The local review method now selects relevant perspectives when panel membership is unspecified.
+The [retention and fidelity model](../docs/RETENTION_AND_FIDELITY.md) is the current working analysis. Cycles 1–2 of ten requested audit-and-to-do cycles establish scoped claims and necessary distinctions without allowing retrospective narrowing to rescue failed preservation. These cycles advance the priorities below; they are not ten completed empirical validations. The local review method now selects relevant perspectives when panel membership is unspecified.
 
 Work is on `glyph/concept-state-milestone`; the [maintainer guide](MAINTAINER_GUIDE.md) owns Git authority and setup evidence.
 
 ## Next conceptual priorities
 
-- Establish independent evidence for bounded operations on unfamiliar or partially understood creations. Next: distinguish necessary retained differences from sufficient interpretation evidence.
+- Establish independent evidence for bounded operations on unfamiliar or partially understood creations. Next: establish how interpretation dependencies bound a useful operation without excluding unfamiliar concepts.
 - Define a fair comparison of reusable semantics against actual existing workflows, including capture, adaptation, verification, governance and dependency costs.
 - Refine the evidence needed for retained-interpreter, learned-bridge and native-definition routes before selecting a mechanism.
 

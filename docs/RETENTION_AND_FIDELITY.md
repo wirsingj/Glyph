@@ -1,4 +1,4 @@
-<!-- yaiml-revision: 0.15.3e3fbed6215ad54d -->
+<!-- yaiml-revision: 0.16.485c804190cbfb32 -->
 # What a Glyph must retain, and how fidelity can be assessed
 
 Status: conceptual working model. This advances the first priority in [current state](../.yaiml/SOT.md), following the [ten-round review](CONCEPT_VALIDATION.md). It specifies no file fields, encoding, runtime or universal ontology. Examples are stipulated paper cases, not measured transfer results.
@@ -34,4 +34,18 @@ These are assessment distinctions, not mandatory file states or interface labels
 | A new inquiry demands microscopic detail outside an established approximate-opening promise. | Unsupported for that inquiry; the earlier bounded claim is not thereby refuted. |
 | Only one relation in an unfamiliar concept is interpretable. | A positive judgment requires evidence that the operation's adequacy does not depend on unresolved material; otherwise remain undetermined. |
 
-Selected successful challenges cannot prove every untested relation survived. The unresolved task is to identify which distinctions and dependencies must remain available for the intended operation, and what evidence could establish that without relying on the candidate's own account.
+Selected successful challenges cannot prove every untested relation survived. Unfamiliar concepts remain eligible subjects even when their useful operations are only partly understood; this is not an admission test requiring exhaustive characterization.
+
+## Necessary distinctions, not an inventory of everything
+
+For a stated preservation claim, consider source situations with incompatible obligations: no handling would satisfy them all. If the retained material and actually available, permitted interpretation dependencies give the recipient no way to distinguish them, a uniform success claim cannot be warranted from that evidence. A plausible guess does not restore the missing basis for the claim. Claims allowing errors need their own stated allowances and evidence.
+
+This is a claim-specific failure test, not a universal decision procedure or sufficient proof of fidelity. Distinct valid results are not necessarily incompatible obligations. Two scene definitions might permit the same realization; their differences need not be recovered for that particular use. Preserving composition alone still cannot satisfy a broader particular-work promise.
+
+The criterion concerns the whole promised use. Suppose two musical definitions each permit high or low notes. One requires two successive notes to agree; the other requires them to differ. Every note can pass an isolated check while the sequence violates one definition. Available interaction might resolve which definition applies; imagined access cannot. Where a promise concerns behavior across trials, one permissible sample cannot establish the promised behavior.
+
+Even pairwise compatibility is insufficient: allowed results `{a,b}`, `{b,c}` and `{a,c}` overlap in pairs but have no result common to all three. These are stipulated reasoning examples, not claims that a computable universal fidelity test exists. A common acceptable result also does not prove a receiver can find or justify it.
+
+Source distinctions may survive in opaque material even when today's receiver cannot interpret them. That is different from discarding every basis for the distinction. Conversely, retaining different bytes does not establish that an interpreter uses them correctly. Necessary retention and adequate interpretation evidence are separate obligations.
+
+Glyph therefore need not preserve every microscopic difference or anticipate every future question. It must preserve enough of the particular creation to warrant its actual claims, while leaving unsupported future uses uncertain. The next question is which interpretation dependencies must travel with that basis or remain reliably available.
