@@ -1,4 +1,4 @@
-<!-- yaiml-revision: 0.16.485c804190cbfb32 -->
+<!-- yaiml-revision: 0.17.f37ba48aec41f0c8 -->
 # What a Glyph must retain, and how fidelity can be assessed
 
 Status: conceptual working model. This advances the first priority in [current state](../.yaiml/SOT.md), following the [ten-round review](CONCEPT_VALIDATION.md). It specifies no file fields, encoding, runtime or universal ontology. Examples are stipulated paper cases, not measured transfer results.
@@ -32,7 +32,7 @@ These are assessment distinctions, not mandatory file states or interface labels
 | A scene permits variable foam; the resulting foam differs. | Difference alone is not a mismatch. Assess the definition's constraints, not the bytes of one possible performance. |
 | An essay's accepted critique becomes unresolved while its words remain identical. | This contradicts the revision-moment promise, even if the next essay would be excellent. |
 | A new inquiry demands microscopic detail outside an established approximate-opening promise. | Unsupported for that inquiry; the earlier bounded claim is not thereby refuted. |
-| Only one relation in an unfamiliar concept is interpretable. | A positive judgment requires evidence that the operation's adequacy does not depend on unresolved material; otherwise remain undetermined. |
+| Only one relation in an unfamiliar concept is interpretable. | Evidence may support a bounded or conditional use despite unresolved material. If that material could alter the conclusion and its effect cannot be assessed, an unconditional claim remains undetermined. |
 
 Selected successful challenges cannot prove every untested relation survived. Unfamiliar concepts remain eligible subjects even when their useful operations are only partly understood; this is not an admission test requiring exhaustive characterization.
 
@@ -48,4 +48,14 @@ Even pairwise compatibility is insufficient: allowed results `{a,b}`, `{b,c}` an
 
 Source distinctions may survive in opaque material even when today's receiver cannot interpret them. That is different from discarding every basis for the distinction. Conversely, retaining different bytes does not establish that an interpreter uses them correctly. Necessary retention and adequate interpretation evidence are separate obligations.
 
-Glyph therefore need not preserve every microscopic difference or anticipate every future question. It must preserve enough of the particular creation to warrant its actual claims, while leaving unsupported future uses uncertain. The next question is which interpretation dependencies must travel with that basis or remain reliably available.
+Glyph therefore need not preserve every microscopic difference or anticipate every future question. It must preserve enough of the particular creation to warrant its actual claims, while leaving unsupported future uses uncertain.
+
+## Context can be retained without bottling the whole world
+
+Four responsibilities matter: the creation's own context; support needed to interpret it; references used to assess fidelity; and new circumstances introduced during continuation. These are not proposed file fields. A resource can serve several roles without making them interchangeable.
+
+Dependencies can travel with the creation or remain available elsewhere. Their relevant identity, interpretation and temporal context matter as well as access. An unchanged file interpreted through a changed reference may yield a different meaning. A missing decoder makes a use unsupported now; it does not prove the source distinctions were erased.
+
+Bound the claim with source-grounded evidence, material assumptions and challenges to plausible consequential variations. This is an evidenced boundary, not proof against every unknown influence. For example, an understood relation "A precedes B" may have an opaque qualification "unless C." Conditional reasoning can remain useful while unconditional scheduling is unsupported. Repeated success when C happens to be false would not settle that dependency.
+
+Likewise, a captured historical value and a definition that intentionally consults a live value make different promises. Today's input may fulfill the latter while falsifying reconstruction of the former. New facts can inform continuation if attributed to the new work. Partial understanding need not exclude unfamiliar creations; it must not silently convert assumptions into inherited certainty.
