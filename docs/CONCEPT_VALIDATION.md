@@ -1,7 +1,7 @@
-<!-- yaiml-revision: 0.11.cf017739c9e13932 -->
+<!-- yaiml-revision: 0.12.02932a5d8f495e23 -->
 # Ten-round concept validation
 
-Status: rounds 01–07 of 10 completed. Conceptual exercises, not implementation or empirical validation. This extends the [initial audit](CONCEPT_AUDIT.md); [existing work and naming](LANDSCAPE.md) owns the external comparison.
+Status: rounds 01–08 of 10 completed. Conceptual exercises, not implementation or empirical validation. This extends the [initial audit](CONCEPT_AUDIT.md); [existing work and naming](LANDSCAPE.md) owns the external comparison.
 
 The user requested ten sequential rounds, with all ten original specialist agents in each. The coordinator freezes a case, collects individual reviews, challenges the synthesis, and carries the changed question into the next round. Specialists may recruit up to two children each; four concurrent host slots require scheduling. Reviewers are AI perspectives, not credentialed human experts or independent empirical corroboration. No votes or aggregate scores establish truth.
 
@@ -159,3 +159,24 @@ Each section retains the actual contribution of every perspective, the strongest
 **Coordinator challenge:** C is not a universal success path. It might accomplish only a correct capability assessment, and even retention can have constraints. Redaction can be a legitimate derivative; it cannot retroactively redefine the requested original. Do not convert these distinctions into a compulsory approval ceremony or presume that a new format solves runtime enforcement.
 
 **Disposition:** Report achieved operations and their limits. Content, current authority, rights, resources and interpretation remain distinct. Safe refusal can be correct without demonstrating the value of Glyph. Next: preserving meaning during composition and pruning, where every local step can appear reasonable while the resulting creation drifts.
+
+## 08 — Composition, pruning and accumulated drift
+
+**Frozen cases:** X permits P only if C holds; Y records unresolved C and non-adoption of P at another inquiry moment. A merge keeps “P accepted” and deletes the relationship. Separately, ten approximate transformations are judged only against their immediate predecessors; the final work loses a required original feature despite local approvals.
+
+| Reviewer | Consequential contribution |
+| --- | --- |
+| Philosopher | A new synthesis may adopt P, but cannot falsely inherit agreement from the originals. |
+| Honest advocate | Pruning is necessary for useful living content; removing repetition need not erase consequential relationships. |
+| Computer scientist | Exact equivalence under fixed semantics is transitive; approximate resemblance generally is not. |
+| AI engineer | A summary-derived evaluator can lose the same evidence as the summary; another model alone supplies no independence. |
+| Experience/creator | Reference-based checks protect expectations without demanding every transcript. |
+| Standards/preservation | Referencing removed context helps only if needed evidence remains recoverable. |
+| Security | Recency of “accepted” cannot transfer conditional authority across contexts. |
+| Marketing | Local approvals do not substantiate “lossless meaning.” |
+| Business | Count retention, verification and downstream correction costs alongside pruning savings. |
+| Legal | False source attribution is the issue here; no blanket legal rule against merging follows. |
+
+**Coordinator challenge:** This does not prove that faithful transformations cannot compose. The local checks were weaker than equivalence to the original; the evaluation design failed to establish the claimed result. Likewise, “keep everything” neither guarantees correct interpretation nor satisfies the user's pruning goal. Preserve necessary relationships for supported uses and governed records, with truthful limits when material context is removed.
+
+**Disposition:** Recheck accumulated changes against original intent and source evidence. The local concept-review method now includes that correction, replacing its earlier repeated-round paragraph instead of adding another skill or parallel checklist. Active YAIML state continues to be replaced with a concise synthesis; retained change records remain intact. Next: whether these useful obligations justify a common format, given strong existing implementations and the costs of introducing shared semantics.

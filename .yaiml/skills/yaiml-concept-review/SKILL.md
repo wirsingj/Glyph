@@ -2,7 +2,7 @@
 name: yaiml-concept-review
 description: Review a project's founding concept, intentions, possibilities and validation through coordinated specialist perspectives; use for concept audits rather than implementation audits.
 metadata:
-  yaiml-revision: "0.6.5363d8d615f702e3"
+  yaiml-revision: "0.12.02932a5d8f495e23"
 ---
 # Concept review
 
@@ -28,7 +28,7 @@ Separate conceptual coherence, technical feasibility, novelty, usefulness, inter
 
 Freeze proposed success criteria before judging examples. Include cases that could fail despite polished outputs, cases with no obvious presentation, and cases exposing missing information or unsupported capabilities when relevant. Label thought experiments, paper exercises, empirical trials and research results distinctly. Proposed tests are not passed tests; source results are not project measurements.
 
-For requested repeated rounds, preserve the requested panel and count actual participation. Freeze each case, collect the reviews, challenge their convergence, and synthesize before dispatching the next round. Carry forward a short current account and consequential objections; do not reload every earlier review. A changed criterion starts a new claim, not a retroactive pass. Scope a counterexample to the promise it defeats without silently expanding the user's ambition into a stronger guarantee. Lack of a new finding is legitimate; repeated agreement adds no independent evidence. Preserve compact decision-relevant contribution traces, not transcripts or favorable vote totals.
+For requested repeated rounds, preserve the panel and count actual participation. Freeze each case, collect and challenge reviews, then synthesize before the next round. Carry forward concise current conclusions and consequential objections. A changed criterion starts a new claim, not a retroactive pass. Scope counterexamples to the promises they defeat; do not impose stronger guarantees than the user's ambition. New findings are not a quota; repeated agreement adds no independent evidence. Retain compact contribution traces. Check accumulated changes against original intent and independent source evidence, including relationships that summaries can lose; the latest summary must not become its own sole evaluator.
 
 ## Integrate and stop
 
