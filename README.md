@@ -35,6 +35,8 @@ A native concept-state could itself be the original work, with media produced af
 
 **You double-click the file. Your local agent opens it appropriately for what it is.** The recipient should not have to rebuild the original prompt or explain the creation back to the agent. The experimental reader implements Windows opening, connected-agent selection and fresh realization through a local Codex worker. One captured state can declare several forms; selecting one preserves the same file. Current adapters are bounded experiments, not the limits of Glyph or universal provider discovery.
 
+The user-facing goal remains **save a file, open it, and it works**. Model selection, compatibility and interpretation belong behind that experience. Neural probes investigate what can survive; their manual setup and model-specific caches are laboratory tools, not the proposed product workflow or final format.
+
 Opening an ordinary `.glf` asks an agent to interpret its captured thought-state and produce a fresh, faithful realization or continuation. The user proposes an optional **Glyph Stable** form for faithful, repeatable opening of a chosen realization. Its extension should be short and easy to type; `.gls` is a working candidate with [existing uses](docs/LANDSCAPE.md), not an adopted format. Losslessness is a preservation requirement to establish, separate from whether an opening varies. A previous realization may help while a new one is pending or unavailable, but displaying it alone does not fulfill the ordinary opening experience.
 
 | Captured creation | What useful continuity would mean |
@@ -80,7 +82,7 @@ The broad primary-artifact vision remains the objective. The comparison must det
 
 ## Scope and project philosophy
 
-The user has authorized the working harness and a [saved neural-state experiment](docs/NEURAL_STATE_EXPERIMENT.md). Actual KV tensors now round-trip through experimental `.glf` files and fresh instances of a pinned local model; faithful decision continuation remains unproved. These bounded routes do not settle a universal format or the broader ambition. The [retention model](docs/RETENTION_AND_FIDELITY.md) owns the fidelity reasoning. Compression is not the defining objective. Optional monetization hooks remain peripheral and outside the current focus.
+The user has authorized the working harness and a [saved neural-state experiment](docs/NEURAL_STATE_EXPERIMENT.md). A stronger receiver now passes the text baseline and faithfully continues all six tested decision states after full KV tensors are saved as `.glf` files and reopened in fresh processes. Reduced states preserve some explicit decisions without completing the task. This bounded same-model result does not establish universal capture or portability. The [real-world case pack](docs/REAL_WORLD_CASES.md) adds particular images, animation, reviewed writing and conversation; Fiona's supplied panorama is preserved for the next image test. The [retention model](docs/RETENTION_AND_FIDELITY.md) owns the reasoning. Compression is not the defining objective; monetization remains peripheral.
 
 Glyph is philosophically YAIML's child while remaining a distinct project. Follow the self-expanding-seed principle: grow useful knowledge and reusable methods, prune stale or duplicated active context, and retain governed history without making every future agent reload it.
 

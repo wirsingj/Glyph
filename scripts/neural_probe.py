@@ -23,9 +23,9 @@ os.environ["HF_HUB_OFFLINE"] = "1"
 os.environ["HF_HUB_DISABLE_IMPLICIT_TOKEN"] = "1"
 
 from glyph.neural_state import read_neural, write_neural
+from scripts.prepare_neural_model import validate_model_directory
 
 PROFILE = "glyph-neural-probe-1"
-MODEL_ID = "Qwen/Qwen3-0.6B"
 MAX_INPUT = 16000
 SYSTEM = "You are a careful assistant. Preserve the user's review decisions exactly."
 TOKEN_LIMIT = 1000
@@ -61,22 +61,11 @@ def save_json(path: Path, value: dict) -> None:
 
 
 def model_identity(directory: Path) -> dict[str, str]:
-    manifest = json.loads(read_text(directory / "probe-model-manifest.json"))
-    if manifest.get("model_id") != MODEL_ID or not re.fullmatch(r"[0-9a-f]{40}", manifest.get("revision", "")):
-        raise ValueError("unsupported model identity")
+    manifest = validate_model_directory(directory)
     files = manifest["files"]
-    if not isinstance(files, dict) or not 1 <= len(files) <= 20:
-        raise ValueError("invalid model manifest")
-    for name, digest in files.items():
-        if Path(name).name != name or not re.fullmatch(r"[0-9a-f]{64}", digest):
-            raise ValueError("invalid model manifest entry")
-        if file_sha(directory / name) != digest:
-            raise ValueError("model file changed: " + name)
-    if not {"config.json", "tokenizer.json", "tokenizer_config.json", "model.safetensors"} <= files.keys():
-        raise ValueError("incomplete model manifest")
     canonical = json.dumps(files, sort_keys=True, separators=(",", ":")).encode()
     token_files = {key: files[key] for key in files if "token" in key or key in {"vocab.json", "merges.txt"}}
-    return {"model_id": MODEL_ID, "model_revision": manifest["revision"],
+    return {"model_id": manifest["model_id"], "model_revision": manifest["revision"],
             "model_files_sha256": sha(canonical),
             "tokenizer_sha256": sha(json.dumps(token_files, sort_keys=True).encode())}
 
@@ -209,26 +198,58 @@ def public_anchor(context: str) -> str:
     return "<|im_start|>user\n" + context + "\n"
 
 
-def capture(args):
-    from safetensors.torch import save
-    fixture = json.loads(read_text(args.fixture))
+def load_fixture(path: Path) -> dict:
+    fixture = json.loads(read_text(path))
     if set(fixture) != {"private_context", "public_context", "query"} or any(
             not isinstance(value, str) or not value or "\0" in value for value in fixture.values()):
         raise ValueError("fixture must contain only private_context, public_context, query")
-    args.output_dir.mkdir(parents=True, exist_ok=False)
-    runtime = Runtime(args.model_dir)
+    return fixture
+
+
+def source_state(runtime: Runtime, fixture: dict, generate_response: bool, limit: int):
+    """Shared source-generation path for qualification and later actual capture."""
     prefix = runtime.tokenizer.apply_chat_template(
         [{"role": "system", "content": SYSTEM}, {"role": "user", "content": fixture["private_context"]}],
-        tokenize=False, add_generation_prompt=args.source_response, enable_thinking=False)
+        tokenize=False, add_generation_prompt=generate_response, enable_thinking=False)
     source_ids = runtime.ids(prefix)
     source_response = None
-    if args.source_response:
-        source_response, cache = runtime.generate(source_ids, None, 0, args.max_new_tokens)
+    if generate_response:
+        source_response, cache = runtime.generate(source_ids, None, 0, limit)
         # End a truncated response explicitly; its actual text remains in evidence.
         if not source_response["stopped_on_eos"]:
             cache = runtime.forward(runtime.ids("<|im_end|>\n"), cache).past_key_values
     else:
         cache = runtime.forward(source_ids).past_key_values
+    return cache, {"source_prompt": prefix, "source_response": source_response,
+                   "source_input_tokens": len(source_ids),
+                   "before_padding_tokens": cache.get_seq_length()}
+
+
+def source_text(args):
+    if args.output.exists():
+        raise FileExistsError(args.output)
+    fixture = load_fixture(args.fixture)
+    runtime = Runtime(args.model_dir)
+    cache, evidence = source_state(runtime, fixture, True, args.max_new_tokens)
+    if cache.get_seq_length() >= args.anchor_position:
+        raise ValueError("private prefix exceeds fixed anchor position")
+    evidence.update(status="source-text", pid=os.getpid(), process_id=os.getpid(),
+                    model=runtime.base_metadata, model_revision=runtime.identity["model_revision"],
+                    fixture_sha256=file_sha(args.fixture), query_sha256=sha(fixture["query"].encode()),
+                    public_context_sha256=sha(fixture["public_context"].encode()),
+                    anchor_position=args.anchor_position,
+                    planned_padding_tokens=args.anchor_position - cache.get_seq_length(),
+                    capture_claim="actual generated acknowledgment only; no tensors or GLF saved")
+    save_json(args.output, evidence)
+    return evidence
+
+
+def capture(args):
+    from safetensors.torch import save
+    fixture = load_fixture(args.fixture)
+    args.output_dir.mkdir(parents=True, exist_ok=False)
+    runtime = Runtime(args.model_dir)
+    cache, source = source_state(runtime, fixture, args.source_response, args.max_new_tokens)
     before_padding = cache.get_seq_length()
     if not before_padding < args.anchor_position:
         raise ValueError("private prefix exceeds fixed anchor position")
@@ -258,8 +279,7 @@ def capture(args):
                                "tensor_sha256": sha(payload), "metadata": metadata}
     save_json(args.output_dir / "source-evidence.json", {
         "pid": os.getpid(), "process_id": os.getpid(), "model": runtime.base_metadata, "fixture": fixture,
-        "source_prompt": prefix, "source_response": source_response,
-        "source_input_tokens": len(source_ids), "before_padding_tokens": before_padding,
+        **source, "fixture_sha256": file_sha(args.fixture),
         "padding_tokens": args.anchor_position - before_padding, "anchor_tokens": len(anchor_ids),
         "anchor_position": args.anchor_position, "artifacts": artifact_info,
         "capture_claim": "actual generated response and cache" if args.source_response else "authored transcript prefill only"})
@@ -326,6 +346,10 @@ def main() -> int:
     cap.add_argument("--output-dir", type=Path, required=True)
     cap.add_argument("--source-response", action="store_true")
     cap.add_argument("--anchor-position", type=int, default=512)
+    source = sub.add_parser("source-text", help="Generate source acknowledgment without saving a neural artifact")
+    source.add_argument("--fixture", type=Path, required=True)
+    source.add_argument("--output", type=Path, required=True)
+    source.add_argument("--anchor-position", type=int, default=512)
     rec = sub.add_parser("receive")
     rec.add_argument("--artifact", type=Path, required=True)
     rec.add_argument("--query-file", type=Path, required=True)
@@ -335,15 +359,16 @@ def main() -> int:
     base.add_argument("--context-file", type=Path, required=True)
     base.add_argument("--query-file", type=Path, required=True)
     base.add_argument("--output", type=Path, required=True)
-    for command in (cap, rec, base):
+    for command in (cap, rec, base, source):
         command.add_argument("--model-dir", type=Path, required=True)
         command.add_argument("--max-new-tokens", type=int, default=96)
     args = parser.parse_args()
-    if not 1 <= args.max_new_tokens <= 256 or (args.command == "capture" and not 128 <= args.anchor_position <= 640):
+    if not 1 <= args.max_new_tokens <= 256 or (args.command in {"capture", "source-text"} and not 128 <= args.anchor_position <= 640):
         parser.error("generation/anchor limit outside bounded probe")
     started = time.time()
     try:
-        result = {"capture": capture, "receive": receive, "baseline": baseline}[args.command](args)
+        result = {"capture": capture, "receive": receive, "baseline": baseline,
+                  "source-text": source_text}[args.command](args)
         result["elapsed_seconds"] = round(time.time() - started, 3)
         # ASCII JSON is safe even under Windows -I, which ignores PYTHONIOENCODING.
         # Result files above retain ordinary UTF-8 text without changing content.

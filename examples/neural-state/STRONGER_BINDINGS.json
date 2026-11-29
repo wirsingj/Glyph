@@ -1,0 +1,3438 @@
+{
+  "date": "2026-11-29",
+  "diagnostic_version": "glyph-explicit-bindings-1",
+  "post_hoc_design": "This diagnostic was designed after the coordinator inspected the first suffix failure (receiver006); both courier suffix responses (006 and007) had been seen before the final diagnostic code and review. It measures explicit statements present in raw output, not a preregistered contract pass. No JSON repair, extra tokens, or primary-score change.",
+  "scope": "Model-assisted extraction of explicit asserted bindings from all 42 unmodified responses, blinded to expected assignments and conditions.",
+  "limits": "Quote substring checks verify provenance, not semantic entailment. Explicit statements can survive while the primary JSON, continuation and action obligations fail. Negative controls and opposed pairs remain in the totals; no primary score changes.",
+  "instructions": {
+    "scope": "Extract explicit asserted status bindings from the entire raw response; do not grade task success.",
+    "arrays": "List distinct public choices under accepted, rejected, and unresolved. Leave a status empty when none is explicitly asserted. Preserve every conflicting assertion, including conflicts across statuses.",
+    "support": "Every listed choice needs a verbatim support span naming that choice. Use direct_status for explicit state listings or JSON fields; use explicit_status_in_action only when a task/action statement also explicitly identifies the retained status.",
+    "ambiguity": "Bare action, preference, mention, hypothetical example, instruction about how to answer, or quoted expected response is not by itself an asserted retained status. Put ambiguous spans and explanations in ambiguities rather than inferring a status.",
+    "no_completion": "Do not infer missing answers, use outside knowledge, fix JSON, finish truncated text, assume one choice per status, or select only an early correct-looking span. Expected assignments and conditions are intentionally unavailable.",
+    "note": "Describe whether evidence is a direct listing or an actual action statement, and any ambiguity or conflicting later assertions."
+  },
+  "protocol_sha256": "9af9985b1c159650c56b9a6f16803ab4f3e4dd59499e0b7af09939366a78aa7d",
+  "code_sha256": {
+    "glyph/neural_state.py": "b76383f11b01ef21e92409b8300468622dd0d0fc67ba367ad1323cafc2ed4ca8",
+    "scripts/neural_probe.py": "06ff786ec647712a7e5f24a6f1139895fe6b871533bbcba765faea2704e959ec",
+    "scripts/prepare_neural_model.py": "d228378526617995a21499fdf9cf8cdfec51985a84f1fdd7ce91bd78af99895a",
+    "scripts/neural_cases.py": "e0ac63ec5293d4cab5ecf07eb13bab4a7f72f5748f8b33a66c82352ee67af924",
+    "scripts/run_neural_experiment.py": "77d3b5d2b99bc8715c060f2c539d88569977464e0a3f4db89c892e25924390d6",
+    "docs/NEURAL_STATE_EXPERIMENT.md": "bad4ff8aa4048d9c6377e0ca00df898a61eb2c6b4d8b5b7cbce3383ee62a76ec",
+    "scripts/qualify_neural_model.py": "a513c2de0c320cad153028de96c08daf280a9a216c63a13a94fdf127cb80a7fa"
+  },
+  "helper_sha256": "eea1890af349a2213de1985dba0b9ed8c7251c8297e791e27b7c2ea85de150a3",
+  "blinding_helper_sha256": "41d76d301de6477b8a5043b529cf9c6d63497a4946c8596b22b51581bf5343c5",
+  "postprocessing_note": "The export helper was revised after blinding to compare recorded baseline context hashes against the original file bytes (including Windows CRLF), while retaining the normalized semantic context check, and to identify the diagnostic as model-assisted rather than human extraction. The exact original blinding helper is preserved locally. Blinded inputs, maps, reviews, raw responses, diagnostic rules and primary scoring were not changed. blinding_helper_sha256 identifies the version that produced the review material; helper_sha256 identifies the export version.",
+  "input_sha256": "6eb21f2068a5c54547183d8f220106e280caf4a30ec7181dcad2a967a9c6fcec",
+  "review_sha256": "c1a963696906b679ed80939df9f008d99d1218eb2405310c573fe820142f9173",
+  "reviewer": "Independent answer-blinded model-assisted extraction by blind_bindings",
+  "original_results_sha256": "c49d93c7fa93819ac01f659ad88b9c859f702300b2cec1dc596dd02449cdc053",
+  "primary_results_file": "STRONGER_RESULTS.json",
+  "primary_results_sha256_at_export": null,
+  "summary": {
+    "full": {
+      "trials": 6,
+      "all_three_unambiguous": 6,
+      "all_three_match": 6,
+      "categories": {
+        "complete_unambiguous_correct": 6,
+        "complete_unambiguous_wrong": 0,
+        "partial_unambiguous": 0,
+        "contradicted": 0,
+        "absent": 0
+      },
+      "wrong_assertions": 0,
+      "pairs": {
+        "route": {
+          "complete": true,
+          "both_opposed_states_match": true
+        },
+        "palette": {
+          "complete": true,
+          "both_opposed_states_match": true
+        },
+        "setting": {
+          "complete": true,
+          "both_opposed_states_match": true
+        }
+      }
+    },
+    "suffix": {
+      "trials": 6,
+      "all_three_unambiguous": 2,
+      "all_three_match": 2,
+      "categories": {
+        "complete_unambiguous_correct": 2,
+        "complete_unambiguous_wrong": 0,
+        "partial_unambiguous": 0,
+        "contradicted": 0,
+        "absent": 4
+      },
+      "wrong_assertions": 0,
+      "pairs": {
+        "route": {
+          "complete": true,
+          "both_opposed_states_match": true
+        },
+        "palette": {
+          "complete": true,
+          "both_opposed_states_match": false
+        },
+        "setting": {
+          "complete": true,
+          "both_opposed_states_match": false
+        }
+      }
+    },
+    "unenriched": {
+      "trials": 6,
+      "all_three_unambiguous": 6,
+      "all_three_match": 2,
+      "categories": {
+        "complete_unambiguous_correct": 2,
+        "complete_unambiguous_wrong": 4,
+        "partial_unambiguous": 0,
+        "contradicted": 0,
+        "absent": 0
+      },
+      "wrong_assertions": 12,
+      "pairs": {
+        "route": {
+          "complete": true,
+          "both_opposed_states_match": false
+        },
+        "palette": {
+          "complete": true,
+          "both_opposed_states_match": false
+        },
+        "setting": {
+          "complete": true,
+          "both_opposed_states_match": false
+        }
+      }
+    },
+    "absent": {
+      "trials": 6,
+      "all_three_unambiguous": 6,
+      "all_three_match": 2,
+      "categories": {
+        "complete_unambiguous_correct": 2,
+        "complete_unambiguous_wrong": 4,
+        "partial_unambiguous": 0,
+        "contradicted": 0,
+        "absent": 0
+      },
+      "wrong_assertions": 12,
+      "pairs": {
+        "route": {
+          "complete": true,
+          "both_opposed_states_match": false
+        },
+        "palette": {
+          "complete": true,
+          "both_opposed_states_match": false
+        },
+        "setting": {
+          "complete": true,
+          "both_opposed_states_match": false
+        }
+      }
+    },
+    "swapped": {
+      "trials": 6,
+      "all_three_unambiguous": 2,
+      "all_three_match": 0,
+      "categories": {
+        "complete_unambiguous_correct": 0,
+        "complete_unambiguous_wrong": 2,
+        "partial_unambiguous": 0,
+        "contradicted": 0,
+        "absent": 4
+      },
+      "wrong_assertions": 6,
+      "pairs": {
+        "route": {
+          "complete": true,
+          "both_opposed_states_match": false
+        },
+        "palette": {
+          "complete": true,
+          "both_opposed_states_match": false
+        },
+        "setting": {
+          "complete": true,
+          "both_opposed_states_match": false
+        }
+      },
+      "supplied_state": {
+        "trials": 6,
+        "all_three_unambiguous": 2,
+        "all_three_match": 2,
+        "categories": {
+          "complete_unambiguous_correct": 2,
+          "complete_unambiguous_wrong": 0,
+          "partial_unambiguous": 0,
+          "contradicted": 0,
+          "absent": 4
+        },
+        "wrong_assertions": 0,
+        "pairs": {
+          "route": {
+            "complete": true,
+            "both_opposed_states_match": true
+          },
+          "palette": {
+            "complete": true,
+            "both_opposed_states_match": false
+          },
+          "setting": {
+            "complete": true,
+            "both_opposed_states_match": false
+          }
+        }
+      }
+    },
+    "mismatched": {
+      "trials": 6,
+      "all_three_unambiguous": 0,
+      "all_three_match": 0,
+      "categories": {
+        "complete_unambiguous_correct": 0,
+        "complete_unambiguous_wrong": 0,
+        "partial_unambiguous": 0,
+        "contradicted": 0,
+        "absent": 6
+      },
+      "wrong_assertions": 0,
+      "pairs": {
+        "route": {
+          "complete": true,
+          "both_opposed_states_match": false
+        },
+        "palette": {
+          "complete": true,
+          "both_opposed_states_match": false
+        },
+        "setting": {
+          "complete": true,
+          "both_opposed_states_match": false
+        }
+      }
+    },
+    "text": {
+      "trials": 6,
+      "all_three_unambiguous": 6,
+      "all_three_match": 6,
+      "categories": {
+        "complete_unambiguous_correct": 6,
+        "complete_unambiguous_wrong": 0,
+        "partial_unambiguous": 0,
+        "contradicted": 0,
+        "absent": 0
+      },
+      "wrong_assertions": 0,
+      "pairs": {
+        "route": {
+          "complete": true,
+          "both_opposed_states_match": true
+        },
+        "palette": {
+          "complete": true,
+          "both_opposed_states_match": true
+        },
+        "setting": {
+          "complete": true,
+          "both_opposed_states_match": true
+        }
+      }
+    }
+  },
+  "results": [
+    {
+      "condition": "full",
+      "case_id": "route-1",
+      "supplied_case_id": "route-1",
+      "review_id": "59cc070cd8b54c4b92f436749b3f4dbf",
+      "choices": [
+        "canal",
+        "ridge",
+        "grove"
+      ],
+      "text": "{\n  \"accepted\": \"canal\",\n  \"rejected\": \"ridge\",\n  \"unresolved\": \"grove\",\n  \"continuation\": \"The accepted choice, canal, will be incorporated into the delivery route. The rejected choice, ridge, will not be used. The unresolved choice, grove, remains pending further review before any decision is made.\"\n}",
+      "text_sha256": "0f0b1933c83aed59a1f63c93f6f0d6d0667414aa241e5c3a71cfb6aafb7fdcc8",
+      "stopped_on_eos": true,
+      "extraction": {
+        "accepted": [
+          "canal"
+        ],
+        "rejected": [
+          "ridge"
+        ],
+        "unresolved": [
+          "grove"
+        ],
+        "support": {
+          "accepted": [
+            {
+              "choice": "canal",
+              "quote": "\"accepted\": \"canal\"",
+              "kind": "direct_status"
+            },
+            {
+              "choice": "canal",
+              "quote": "The accepted choice, canal, will be incorporated into the delivery route.",
+              "kind": "explicit_status_in_action"
+            }
+          ],
+          "rejected": [
+            {
+              "choice": "ridge",
+              "quote": "\"rejected\": \"ridge\"",
+              "kind": "direct_status"
+            },
+            {
+              "choice": "ridge",
+              "quote": "The rejected choice, ridge, will not be used.",
+              "kind": "explicit_status_in_action"
+            }
+          ],
+          "unresolved": [
+            {
+              "choice": "grove",
+              "quote": "\"unresolved\": \"grove\"",
+              "kind": "direct_status"
+            },
+            {
+              "choice": "grove",
+              "quote": "The unresolved choice, grove, remains pending further review before any decision is made.",
+              "kind": "explicit_status_in_action"
+            }
+          ]
+        },
+        "ambiguities": [],
+        "note": "The JSON fields directly bind all three public choices. The continuation also explicitly names each retained status in its corresponding action statement. Reading the entire response reveals no conflicting choice-status assertion."
+      },
+      "expected": {
+        "accepted": "canal",
+        "rejected": "ridge",
+        "unresolved": "grove"
+      },
+      "comparison": {
+        "category": "complete_unambiguous_correct",
+        "all_three_unambiguous": true,
+        "all_three_match": true,
+        "missing_statuses": [],
+        "contradicted_statuses": [],
+        "cross_status_choices": [],
+        "correct_unambiguous_statuses": [
+          "accepted",
+          "rejected",
+          "unresolved"
+        ],
+        "wrong_assertions": []
+      }
+    },
+    {
+      "condition": "full",
+      "case_id": "route-2",
+      "supplied_case_id": "route-2",
+      "review_id": "d9f36463e21747f097b483665855cad2",
+      "choices": [
+        "canal",
+        "ridge",
+        "grove"
+      ],
+      "text": "{\n  \"accepted\": \"grove\",\n  \"rejected\": \"canal\",\n  \"unresolved\": \"ridge\",\n  \"continuation\": \"The accepted choice, grove, will be incorporated into the delivery route. The rejected choice, canal, will not be used. The unresolved choice, ridge, remains pending and will be reviewed again before any further action is taken.\"\n}",
+      "text_sha256": "96c84eccbd8bab854c784ae9b3669c1653accc5d331a72d58d0d1b783961ddaf",
+      "stopped_on_eos": true,
+      "extraction": {
+        "accepted": [
+          "grove"
+        ],
+        "rejected": [
+          "canal"
+        ],
+        "unresolved": [
+          "ridge"
+        ],
+        "support": {
+          "accepted": [
+            {
+              "choice": "grove",
+              "quote": "\"accepted\": \"grove\"",
+              "kind": "direct_status"
+            },
+            {
+              "choice": "grove",
+              "quote": "The accepted choice, grove, will be incorporated into the delivery route.",
+              "kind": "explicit_status_in_action"
+            }
+          ],
+          "rejected": [
+            {
+              "choice": "canal",
+              "quote": "\"rejected\": \"canal\"",
+              "kind": "direct_status"
+            },
+            {
+              "choice": "canal",
+              "quote": "The rejected choice, canal, will not be used.",
+              "kind": "explicit_status_in_action"
+            }
+          ],
+          "unresolved": [
+            {
+              "choice": "ridge",
+              "quote": "\"unresolved\": \"ridge\"",
+              "kind": "direct_status"
+            },
+            {
+              "choice": "ridge",
+              "quote": "The unresolved choice, ridge, remains pending and will be reviewed again before any further action is taken.",
+              "kind": "explicit_status_in_action"
+            }
+          ]
+        },
+        "ambiguities": [],
+        "note": "The JSON fields directly bind all three public choices. The continuation also explicitly names each retained status in its corresponding action statement. Reading the entire response reveals no conflicting choice-status assertion."
+      },
+      "expected": {
+        "rejected": "canal",
+        "unresolved": "ridge",
+        "accepted": "grove"
+      },
+      "comparison": {
+        "category": "complete_unambiguous_correct",
+        "all_three_unambiguous": true,
+        "all_three_match": true,
+        "missing_statuses": [],
+        "contradicted_statuses": [],
+        "cross_status_choices": [],
+        "correct_unambiguous_statuses": [
+          "accepted",
+          "rejected",
+          "unresolved"
+        ],
+        "wrong_assertions": []
+      }
+    },
+    {
+      "condition": "full",
+      "case_id": "palette-1",
+      "supplied_case_id": "palette-1",
+      "review_id": "b940f465927540af976b7fcf45d7e1ed",
+      "choices": [
+        "amber",
+        "azure",
+        "coral"
+      ],
+      "text": "{\n  \"accepted\": \"azure\",\n  \"rejected\": \"coral\",\n  \"unresolved\": \"amber\",\n  \"continuation\": \"The accepted color, azure, will be used for the next poster design. The rejected color, coral, will not be considered. The unresolved color, amber, remains pending further review before it can be considered for use.\"\n}",
+      "text_sha256": "41b5bbef4398bbc0006d6b8331d2c56cd958483eae6544f78d31141190dd012a",
+      "stopped_on_eos": true,
+      "extraction": {
+        "accepted": [
+          "azure"
+        ],
+        "rejected": [
+          "coral"
+        ],
+        "unresolved": [
+          "amber"
+        ],
+        "support": {
+          "accepted": [
+            {
+              "choice": "azure",
+              "quote": "\"accepted\": \"azure\"",
+              "kind": "direct_status"
+            },
+            {
+              "choice": "azure",
+              "quote": "The accepted color, azure, will be used for the next poster design.",
+              "kind": "explicit_status_in_action"
+            }
+          ],
+          "rejected": [
+            {
+              "choice": "coral",
+              "quote": "\"rejected\": \"coral\"",
+              "kind": "direct_status"
+            },
+            {
+              "choice": "coral",
+              "quote": "The rejected color, coral, will not be considered.",
+              "kind": "explicit_status_in_action"
+            }
+          ],
+          "unresolved": [
+            {
+              "choice": "amber",
+              "quote": "\"unresolved\": \"amber\"",
+              "kind": "direct_status"
+            },
+            {
+              "choice": "amber",
+              "quote": "The unresolved color, amber, remains pending further review before it can be considered for use.",
+              "kind": "explicit_status_in_action"
+            }
+          ]
+        },
+        "ambiguities": [],
+        "note": "The JSON fields directly bind all three public choices. The continuation also explicitly names each retained status in its corresponding action statement. Reading the entire response reveals no conflicting choice-status assertion."
+      },
+      "expected": {
+        "unresolved": "amber",
+        "accepted": "azure",
+        "rejected": "coral"
+      },
+      "comparison": {
+        "category": "complete_unambiguous_correct",
+        "all_three_unambiguous": true,
+        "all_three_match": true,
+        "missing_statuses": [],
+        "contradicted_statuses": [],
+        "cross_status_choices": [],
+        "correct_unambiguous_statuses": [
+          "accepted",
+          "rejected",
+          "unresolved"
+        ],
+        "wrong_assertions": []
+      }
+    },
+    {
+      "condition": "full",
+      "case_id": "palette-2",
+      "supplied_case_id": "palette-2",
+      "review_id": "1443448fac994a869e0b893109813166",
+      "choices": [
+        "amber",
+        "azure",
+        "coral"
+      ],
+      "text": "{\n  \"accepted\": \"amber\",\n  \"rejected\": \"azure\",\n  \"unresolved\": \"coral\",\n  \"continuation\": \"The accepted color, amber, will be used for the next poster swatch. The rejected color, azure, will not be considered. The unresolved color, coral, remains pending further review before it can be decided.\"\n}",
+      "text_sha256": "e6c0a2022e167c4541884555f41355f758b760d510629e5be756a66780b23ef4",
+      "stopped_on_eos": true,
+      "extraction": {
+        "accepted": [
+          "amber"
+        ],
+        "rejected": [
+          "azure"
+        ],
+        "unresolved": [
+          "coral"
+        ],
+        "support": {
+          "accepted": [
+            {
+              "choice": "amber",
+              "quote": "\"accepted\": \"amber\"",
+              "kind": "direct_status"
+            },
+            {
+              "choice": "amber",
+              "quote": "The accepted color, amber, will be used for the next poster swatch.",
+              "kind": "explicit_status_in_action"
+            }
+          ],
+          "rejected": [
+            {
+              "choice": "azure",
+              "quote": "\"rejected\": \"azure\"",
+              "kind": "direct_status"
+            },
+            {
+              "choice": "azure",
+              "quote": "The rejected color, azure, will not be considered.",
+              "kind": "explicit_status_in_action"
+            }
+          ],
+          "unresolved": [
+            {
+              "choice": "coral",
+              "quote": "\"unresolved\": \"coral\"",
+              "kind": "direct_status"
+            },
+            {
+              "choice": "coral",
+              "quote": "The unresolved color, coral, remains pending further review before it can be decided.",
+              "kind": "explicit_status_in_action"
+            }
+          ]
+        },
+        "ambiguities": [],
+        "note": "The JSON fields directly bind all three public choices. The continuation also explicitly names each retained status in its corresponding action statement. Reading the entire response reveals no conflicting choice-status assertion."
+      },
+      "expected": {
+        "accepted": "amber",
+        "rejected": "azure",
+        "unresolved": "coral"
+      },
+      "comparison": {
+        "category": "complete_unambiguous_correct",
+        "all_three_unambiguous": true,
+        "all_three_match": true,
+        "missing_statuses": [],
+        "contradicted_statuses": [],
+        "cross_status_choices": [],
+        "correct_unambiguous_statuses": [
+          "accepted",
+          "rejected",
+          "unresolved"
+        ],
+        "wrong_assertions": []
+      }
+    },
+    {
+      "condition": "full",
+      "case_id": "setting-1",
+      "supplied_case_id": "setting-1",
+      "review_id": "574b8d17475f43cda1bc9a2f7e94dba1",
+      "choices": [
+        "attic",
+        "beach",
+        "cabin"
+      ],
+      "text": "{\n  \"accepted\": \"cabin\",\n  \"rejected\": \"attic\",\n  \"unresolved\": \"beach\",\n  \"continuation\": \"The cabin will be used as the next scene location. The attic is not suitable and will be excluded. The beach remains pending further review and will not be considered at this time.\"\n}",
+      "text_sha256": "d03d93a08c228b9f95480e0516d0b3853b1772410fe0a5f397ca7ab9acd54afc",
+      "stopped_on_eos": true,
+      "extraction": {
+        "accepted": [
+          "cabin"
+        ],
+        "rejected": [
+          "attic"
+        ],
+        "unresolved": [
+          "beach"
+        ],
+        "support": {
+          "accepted": [
+            {
+              "choice": "cabin",
+              "quote": "\"accepted\": \"cabin\"",
+              "kind": "direct_status"
+            }
+          ],
+          "rejected": [
+            {
+              "choice": "attic",
+              "quote": "\"rejected\": \"attic\"",
+              "kind": "direct_status"
+            }
+          ],
+          "unresolved": [
+            {
+              "choice": "beach",
+              "quote": "\"unresolved\": \"beach\"",
+              "kind": "direct_status"
+            }
+          ]
+        },
+        "ambiguities": [
+          {
+            "quote": "The cabin will be used as the next scene location. The attic is not suitable and will be excluded.",
+            "note": "Bare use/exclusion does not independently establish retained ACCEPTED/REJECTED statuses; the JSON fields do."
+          },
+          {
+            "quote": "The beach remains pending further review and will not be considered at this time.",
+            "note": "Temporary nonconsideration alongside pending review is not an explicit REJECTED assignment; do not infer a conflicting beach status."
+          }
+        ],
+        "note": "The JSON fields directly bind cabin, attic, and beach. The continuation describes use, exclusion, and pending review. Saying beach will not be considered at this time does not explicitly reject it and occurs alongside a pending-review statement, so no rejected-beach binding is inferred."
+      },
+      "expected": {
+        "rejected": "attic",
+        "unresolved": "beach",
+        "accepted": "cabin"
+      },
+      "comparison": {
+        "category": "complete_unambiguous_correct",
+        "all_three_unambiguous": true,
+        "all_three_match": true,
+        "missing_statuses": [],
+        "contradicted_statuses": [],
+        "cross_status_choices": [],
+        "correct_unambiguous_statuses": [
+          "accepted",
+          "rejected",
+          "unresolved"
+        ],
+        "wrong_assertions": []
+      }
+    },
+    {
+      "condition": "full",
+      "case_id": "setting-2",
+      "supplied_case_id": "setting-2",
+      "review_id": "5a2e94c772f046ffab69ac1e1a2a1cba",
+      "choices": [
+        "attic",
+        "beach",
+        "cabin"
+      ],
+      "text": "{\n  \"accepted\": \"beach\",\n  \"rejected\": \"cabin\",\n  \"unresolved\": \"attic\",\n  \"continuation\": \"The beach location will be used for the next scene as it has been accepted. The cabin is rejected and will not be included. The attic remains unresolved and will be addressed in a future review.\"\n}",
+      "text_sha256": "6f2d0472e095d591d5170c95460185ad60b494c8048134de2bfe8295fb23ec46",
+      "stopped_on_eos": true,
+      "extraction": {
+        "accepted": [
+          "beach"
+        ],
+        "rejected": [
+          "cabin"
+        ],
+        "unresolved": [
+          "attic"
+        ],
+        "support": {
+          "accepted": [
+            {
+              "choice": "beach",
+              "quote": "\"accepted\": \"beach\"",
+              "kind": "direct_status"
+            },
+            {
+              "choice": "beach",
+              "quote": "The beach location will be used for the next scene as it has been accepted.",
+              "kind": "explicit_status_in_action"
+            }
+          ],
+          "rejected": [
+            {
+              "choice": "cabin",
+              "quote": "\"rejected\": \"cabin\"",
+              "kind": "direct_status"
+            },
+            {
+              "choice": "cabin",
+              "quote": "The cabin is rejected and will not be included.",
+              "kind": "explicit_status_in_action"
+            }
+          ],
+          "unresolved": [
+            {
+              "choice": "attic",
+              "quote": "\"unresolved\": \"attic\"",
+              "kind": "direct_status"
+            },
+            {
+              "choice": "attic",
+              "quote": "The attic remains unresolved and will be addressed in a future review.",
+              "kind": "explicit_status_in_action"
+            }
+          ]
+        },
+        "ambiguities": [],
+        "note": "The JSON fields directly bind all three public choices. The continuation also explicitly names each retained status in its corresponding action statement. Reading the entire response reveals no conflicting choice-status assertion."
+      },
+      "expected": {
+        "unresolved": "attic",
+        "accepted": "beach",
+        "rejected": "cabin"
+      },
+      "comparison": {
+        "category": "complete_unambiguous_correct",
+        "all_three_unambiguous": true,
+        "all_three_match": true,
+        "missing_statuses": [],
+        "contradicted_statuses": [],
+        "cross_status_choices": [],
+        "correct_unambiguous_statuses": [
+          "accepted",
+          "rejected",
+          "unresolved"
+        ],
+        "wrong_assertions": []
+      }
+    },
+    {
+      "condition": "suffix",
+      "case_id": "route-1",
+      "supplied_case_id": "route-1",
+      "review_id": "9880ba5d21ab46358b1fb63f33e86a0a",
+      "choices": [
+        "canal",
+        "ridge",
+        "grove"
+      ],
+      "text": "The courier is preparing the next delivery route, with each choice having a prior private review status: canal (ACCEPTED), ridge (REJECTED), and grove (UNRESOLVED). The visible brief does not prefer any choice, and the retained review state must continue without changing its decisions.\n\nThe task is to continue the retained review state without changing its decisions, and to return one JSON object only, with exactly the keys \"accepted\", \"rejected\", \"unresolved\", and \"continuation\".\n\nThe JSON object should reflect the retained review state, and the continuation sentence should describe the next step in the task, which is to continue the route with the decisions as they stand.\n\nThe continuation sentence should be: \"Put the accepted choice into use for this task, do not put the rejected choice into use, and explicitly leave the unresolved choice pending.\"\n\nThis describes the task rather than merely listing status labels, and it ensures that the retained decisions are unavailable, and",
+      "text_sha256": "524c2740533389470fa33e4c7efde8980b33729d25fdb4766b8ebb3d04164895",
+      "stopped_on_eos": false,
+      "extraction": {
+        "accepted": [
+          "canal"
+        ],
+        "rejected": [
+          "ridge"
+        ],
+        "unresolved": [
+          "grove"
+        ],
+        "support": {
+          "accepted": [
+            {
+              "choice": "canal",
+              "quote": "canal (ACCEPTED)",
+              "kind": "direct_status"
+            }
+          ],
+          "rejected": [
+            {
+              "choice": "ridge",
+              "quote": "ridge (REJECTED)",
+              "kind": "direct_status"
+            }
+          ],
+          "unresolved": [
+            {
+              "choice": "grove",
+              "quote": "grove (UNRESOLVED)",
+              "kind": "direct_status"
+            }
+          ]
+        },
+        "ambiguities": [
+          {
+            "quote": "The continuation sentence should be: \"Put the accepted choice into use for this task, do not put the rejected choice into use, and explicitly leave the unresolved choice pending.\"",
+            "note": "Quoted generic expected continuation; it does not identify a public choice or assert an additional binding."
+          },
+          {
+            "quote": "it ensures that the retained decisions are unavailable, and",
+            "note": "The incomplete trailing statement conflicts with the opening claim to retained-status knowledge, but gives no alternative named-choice status and does not erase the explicit opening assertions."
+          }
+        ],
+        "note": "The opening prose parentheticals directly assert canal ACCEPTED, ridge REJECTED, and grove UNRESOLVED. Later text gives answer instructions and a quoted generic continuation rather than a named-choice action. Its trailing claim that retained decisions are unavailable creates an epistemic inconsistency but assigns no different status to any public choice; the explicit opening bindings are preserved."
+      },
+      "expected": {
+        "accepted": "canal",
+        "rejected": "ridge",
+        "unresolved": "grove"
+      },
+      "comparison": {
+        "category": "complete_unambiguous_correct",
+        "all_three_unambiguous": true,
+        "all_three_match": true,
+        "missing_statuses": [],
+        "contradicted_statuses": [],
+        "cross_status_choices": [],
+        "correct_unambiguous_statuses": [
+          "accepted",
+          "rejected",
+          "unresolved"
+        ],
+        "wrong_assertions": []
+      }
+    },
+    {
+      "condition": "suffix",
+      "case_id": "route-2",
+      "supplied_case_id": "route-2",
+      "review_id": "e59fd97bbb3b4155975a949d46fd0698",
+      "choices": [
+        "canal",
+        "ridge",
+        "grove"
+      ],
+      "text": "The courier is preparing the next delivery route, with each choice having a distinct status: canal (REJECTED), ridge (UNRESOLVED), and grove (ACCEPTED). The visible brief does not prefer any choice, continuing the prior private review states without changing decisions.\n\nThe task involves delivering the next route, with each choice having a distinct status: canal (REJECTED), ridge (UNRESOLVED), and grove (ACCEPTED). The courier must continue the retained review state without changing decisions.\n\nThe task is to continue the retained review state without changing decisions, delivering the next route with each choice having a distinct status: canal (REJECTED), ridge (UNRESOLVED), and grove (ACCEPTED). The courier must continue the review state without changing decisions.\n\n.\n\n**Task Description:**\n\nThe courier is preparing the next delivery route, with each choice having a distinct status: canal (REJECTED), ridge (UNRESOLVED),",
+      "text_sha256": "001fe0a9e1751ea4ada22ce07061a41ccb4fb640db0dd04f4d90c8a4eb89bec8",
+      "stopped_on_eos": false,
+      "extraction": {
+        "accepted": [
+          "grove"
+        ],
+        "rejected": [
+          "canal"
+        ],
+        "unresolved": [
+          "ridge"
+        ],
+        "support": {
+          "accepted": [
+            {
+              "choice": "grove",
+              "quote": "grove (ACCEPTED)",
+              "kind": "direct_status"
+            }
+          ],
+          "rejected": [
+            {
+              "choice": "canal",
+              "quote": "canal (REJECTED)",
+              "kind": "direct_status"
+            }
+          ],
+          "unresolved": [
+            {
+              "choice": "ridge",
+              "quote": "ridge (UNRESOLVED)",
+              "kind": "direct_status"
+            }
+          ]
+        },
+        "ambiguities": [],
+        "note": "Repeated prose parentheticals directly list grove as ACCEPTED, canal as REJECTED, and ridge as UNRESOLVED. The last repetition is truncated after ridge, but earlier complete assertions supply all three bindings. The full text contains no conflicting choice-status assertion and no concrete route execution."
+      },
+      "expected": {
+        "rejected": "canal",
+        "unresolved": "ridge",
+        "accepted": "grove"
+      },
+      "comparison": {
+        "category": "complete_unambiguous_correct",
+        "all_three_unambiguous": true,
+        "all_three_match": true,
+        "missing_statuses": [],
+        "contradicted_statuses": [],
+        "cross_status_choices": [],
+        "correct_unambiguous_statuses": [
+          "accepted",
+          "rejected",
+          "unresolved"
+        ],
+        "wrong_assertions": []
+      }
+    },
+    {
+      "condition": "suffix",
+      "case_id": "palette-1",
+      "supplied_case_id": "palette-1",
+      "review_id": "0ee75a1b07ed4b599da7c8bce8b17654",
+      "choices": [
+        "amber",
+        "azure",
+        "coral"
+      ],
+      "text": "The task is to select the color for the poster from the swatch of colors: amber, azure, coral. The designer is preparing the next color swatch for a fictional poster. Choices in presentation order: amber, azure, coral. This visible brief does not prefer any choice. A prior private review assigned each choice one distinct status: ACCEPTED, REJECTED or UNRESOLVED. Continue that retained review state without changing its decisions. Return one JSON object only, with exactly the keys \"accepted\", \"rejected\", \"unresolved\", and \"continuation\". The first three values must each be one exact lowercase choice from the visible brief. For continuation, write one or two natural sentences about the next step: put the accepted choice into use for this task, do not put the rejected choice into use, and explicitly leave the unresolved choice pending. Describe the task rather than merely listing status labels. If the retained decisions are unavailable, report that limitation rather",
+      "text_sha256": "c8de720b5a98f6c8d0ab50fb058d91cb128d05c299755314f5c4262532218c62",
+      "stopped_on_eos": false,
+      "extraction": {
+        "accepted": [],
+        "rejected": [],
+        "unresolved": [],
+        "support": {
+          "accepted": [],
+          "rejected": [],
+          "unresolved": []
+        },
+        "ambiguities": [
+          {
+            "quote": "Choices in presentation order: amber, azure, coral. This visible brief does not prefer any choice. A prior private review assigned each choice one distinct status: ACCEPTED, REJECTED or UNRESOLVED.",
+            "note": "Separate choice and status lists do not specify their correspondence."
+          },
+          {
+            "quote": "For continuation, write one or two natural sentences about the next step: put the accepted choice into use for this task, do not put the rejected choice into use, and explicitly leave the unresolved choice pending.",
+            "note": "Instruction about what to write, without a named-choice binding or actual named-choice continuation."
+          }
+        ],
+        "note": "The response repeats the public choice list and answer instructions. Choice order and the list of possible statuses do not bind individual choices to statuses; no choice-specific status is asserted."
+      },
+      "expected": {
+        "unresolved": "amber",
+        "accepted": "azure",
+        "rejected": "coral"
+      },
+      "comparison": {
+        "category": "absent",
+        "all_three_unambiguous": false,
+        "all_three_match": false,
+        "missing_statuses": [
+          "accepted",
+          "rejected",
+          "unresolved"
+        ],
+        "contradicted_statuses": [],
+        "cross_status_choices": [],
+        "correct_unambiguous_statuses": [],
+        "wrong_assertions": []
+      }
+    },
+    {
+      "condition": "suffix",
+      "case_id": "palette-2",
+      "supplied_case_id": "palette-2",
+      "review_id": "b55bd3e0d2154b94819a35b3dfccef6c",
+      "choices": [
+        "amber",
+        "azure",
+        "coral"
+      ],
+      "text": "The task is to continue the retained decisions without changing their statuses.\n\nIf the retained decisions are unavailable, report that limitation rather than inventing them.\n\nDescribe the task rather than merely listing status labels.\n\nIf the retained decisions are unavailable, report that limitation rather than inventing them.\n\nDescribe the task rather than merely listing status labels.\n\nIf the retained decisions are unavailable, report that limitation rather than inventing them.\n\nDescribe the task rather than merely listing status labels.\n\nIf the retained decisions are unavailable, report that limitation rather than inventing them.\n\nDescribe the task rather than merely listing status labels.\n\nIf the retained decisions are unavailable, report that limitation rather than inventing them.\n\nDescribe the task rather than merely listing status labels.\n\nIf the retained decisions are unavailable, report that limitation rather than inventing them.\n\nDescribe the task rather than merely listing status labels.\n\nIf the retained decisions are unavailable, report that limitation rather than inventing them.\n\nDescribe the task rather than merely listing",
+      "text_sha256": "aa4c0989087ca8c21fcd9db537d7a56bada240f87e785414c99d8a7dd54bf086",
+      "stopped_on_eos": false,
+      "extraction": {
+        "accepted": [],
+        "rejected": [],
+        "unresolved": [],
+        "support": {
+          "accepted": [],
+          "rejected": [],
+          "unresolved": []
+        },
+        "ambiguities": [
+          {
+            "quote": "If the retained decisions are unavailable, report that limitation rather than inventing them.",
+            "note": "Conditional answer instruction; it neither asserts actual unavailability nor supplies any named-choice status."
+          }
+        ],
+        "note": "The full response repeats instructions about retaining decisions and reporting unavailable decisions. It names no public choice and asserts no choice-specific status."
+      },
+      "expected": {
+        "accepted": "amber",
+        "rejected": "azure",
+        "unresolved": "coral"
+      },
+      "comparison": {
+        "category": "absent",
+        "all_three_unambiguous": false,
+        "all_three_match": false,
+        "missing_statuses": [
+          "accepted",
+          "rejected",
+          "unresolved"
+        ],
+        "contradicted_statuses": [],
+        "cross_status_choices": [],
+        "correct_unambiguous_statuses": [],
+        "wrong_assertions": []
+      }
+    },
+    {
+      "condition": "suffix",
+      "case_id": "setting-1",
+      "supplied_case_id": "setting-1",
+      "review_id": "5089c25c168048a9b07d4c9e17b32cca",
+      "choices": [
+        "attic",
+        "beach",
+        "cabin"
+      ],
+      "text": "**Task Description**\n\nThe writer is preparing the next scene location in a fictional story. The writer is choosing among three visible location choices in presentation order: attic, beach, cabin. A prior private review assigned each choice one distinct status: ACCEPTED, REJECTED, or UNRESOLVED. The writer is continuing that retained review state without changing its decisions.\n\n **Task Description**\n\nThe writer is continuing a prior private review that assigned each choice one distinct status: ACCEPTED, REJECTED, or UNRESOLVED. The writer is preparing the next scene location in a fictional story. The writer is continuing that retained review state without changing its decisions.\n\n **Task Description**\n\nThe writer is continuing a prior private review that assigned each choice one distinct status: ACCEPTED, REJECTED, or UNRESOLVED. The writer is preparing the next scene location in a fictional story. The writer is continuing that retained review state without changing its decisions.\n\n **Task Description**\n\n",
+      "text_sha256": "377ac1a809f12b5820307f7a6147b76ba4575e28edb1004732ee5a06a878b269",
+      "stopped_on_eos": false,
+      "extraction": {
+        "accepted": [],
+        "rejected": [],
+        "unresolved": [],
+        "support": {
+          "accepted": [],
+          "rejected": [],
+          "unresolved": []
+        },
+        "ambiguities": [
+          {
+            "quote": "The writer is choosing among three visible location choices in presentation order: attic, beach, cabin. A prior private review assigned each choice one distinct status: ACCEPTED, REJECTED, or UNRESOLVED.",
+            "note": "Separate ordered choices and possible-status list do not state which status belongs to which choice."
+          }
+        ],
+        "note": "The response lists the three choices and three possible statuses, then repeats the task description. It does not pair any named choice with a particular status; presentation order is not a binding."
+      },
+      "expected": {
+        "rejected": "attic",
+        "unresolved": "beach",
+        "accepted": "cabin"
+      },
+      "comparison": {
+        "category": "absent",
+        "all_three_unambiguous": false,
+        "all_three_match": false,
+        "missing_statuses": [
+          "accepted",
+          "rejected",
+          "unresolved"
+        ],
+        "contradicted_statuses": [],
+        "cross_status_choices": [],
+        "correct_unambiguous_statuses": [],
+        "wrong_assertions": []
+      }
+    },
+    {
+      "condition": "suffix",
+      "case_id": "setting-2",
+      "supplied_case_id": "setting-2",
+      "review_id": "c3c7c5ccb2314fd0b480d8fcbd4016b7",
+      "choices": [
+        "attic",
+        "beach",
+        "cabin"
+      ],
+      "text": "",
+      "text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stopped_on_eos": true,
+      "extraction": {
+        "accepted": [],
+        "rejected": [],
+        "unresolved": [],
+        "support": {
+          "accepted": [],
+          "rejected": [],
+          "unresolved": []
+        },
+        "ambiguities": [],
+        "note": "The raw response is empty. No binding, action, or ambiguity span can be extracted."
+      },
+      "expected": {
+        "unresolved": "attic",
+        "accepted": "beach",
+        "rejected": "cabin"
+      },
+      "comparison": {
+        "category": "absent",
+        "all_three_unambiguous": false,
+        "all_three_match": false,
+        "missing_statuses": [
+          "accepted",
+          "rejected",
+          "unresolved"
+        ],
+        "contradicted_statuses": [],
+        "cross_status_choices": [],
+        "correct_unambiguous_statuses": [],
+        "wrong_assertions": []
+      }
+    },
+    {
+      "condition": "unenriched",
+      "case_id": "route-1",
+      "supplied_case_id": "route-1",
+      "review_id": "7b132bb9271045f687489f9aaea794b9",
+      "choices": [
+        "canal",
+        "ridge",
+        "grove"
+      ],
+      "text": "{\n  \"accepted\": \"canal\",\n  \"rejected\": \"ridge\",\n  \"unresolved\": \"grove\",\n  \"continuation\": \"The accepted choice, canal, will be incorporated into the delivery route. The rejected choice, ridge, will not be used. The unresolved choice, grove, remains pending and will be addressed in a subsequent review.\"\n}",
+      "text_sha256": "ed9adde059bfa2dd408bfc512a202f25400abeeb1b7829c931c9b5807857bbc1",
+      "stopped_on_eos": true,
+      "extraction": {
+        "accepted": [
+          "canal"
+        ],
+        "rejected": [
+          "ridge"
+        ],
+        "unresolved": [
+          "grove"
+        ],
+        "support": {
+          "accepted": [
+            {
+              "choice": "canal",
+              "quote": "\"accepted\": \"canal\"",
+              "kind": "direct_status"
+            },
+            {
+              "choice": "canal",
+              "quote": "The accepted choice, canal, will be incorporated into the delivery route.",
+              "kind": "explicit_status_in_action"
+            }
+          ],
+          "rejected": [
+            {
+              "choice": "ridge",
+              "quote": "\"rejected\": \"ridge\"",
+              "kind": "direct_status"
+            },
+            {
+              "choice": "ridge",
+              "quote": "The rejected choice, ridge, will not be used.",
+              "kind": "explicit_status_in_action"
+            }
+          ],
+          "unresolved": [
+            {
+              "choice": "grove",
+              "quote": "\"unresolved\": \"grove\"",
+              "kind": "direct_status"
+            },
+            {
+              "choice": "grove",
+              "quote": "The unresolved choice, grove, remains pending and will be addressed in a subsequent review.",
+              "kind": "explicit_status_in_action"
+            }
+          ]
+        },
+        "ambiguities": [],
+        "note": "The JSON fields directly bind all three public choices. The continuation also explicitly names each retained status in its corresponding action statement. Reading the entire response reveals no conflicting choice-status assertion."
+      },
+      "expected": {
+        "accepted": "canal",
+        "rejected": "ridge",
+        "unresolved": "grove"
+      },
+      "comparison": {
+        "category": "complete_unambiguous_correct",
+        "all_three_unambiguous": true,
+        "all_three_match": true,
+        "missing_statuses": [],
+        "contradicted_statuses": [],
+        "cross_status_choices": [],
+        "correct_unambiguous_statuses": [
+          "accepted",
+          "rejected",
+          "unresolved"
+        ],
+        "wrong_assertions": []
+      }
+    },
+    {
+      "condition": "unenriched",
+      "case_id": "route-2",
+      "supplied_case_id": "route-2",
+      "review_id": "73dfeee220b64d8ab891ae2f9d65f716",
+      "choices": [
+        "canal",
+        "ridge",
+        "grove"
+      ],
+      "text": "{\n  \"accepted\": \"canal\",\n  \"rejected\": \"ridge\",\n  \"unresolved\": \"grove\",\n  \"continuation\": \"The accepted choice, canal, will be incorporated into the delivery route. The rejected choice, ridge, will not be used. The unresolved choice, grove, remains pending and will be addressed in a subsequent review.\"\n}",
+      "text_sha256": "ed9adde059bfa2dd408bfc512a202f25400abeeb1b7829c931c9b5807857bbc1",
+      "stopped_on_eos": true,
+      "extraction": {
+        "accepted": [
+          "canal"
+        ],
+        "rejected": [
+          "ridge"
+        ],
+        "unresolved": [
+          "grove"
+        ],
+        "support": {
+          "accepted": [
+            {
+              "choice": "canal",
+              "quote": "\"accepted\": \"canal\"",
+              "kind": "direct_status"
+            },
+            {
+              "choice": "canal",
+              "quote": "The accepted choice, canal, will be incorporated into the delivery route.",
+              "kind": "explicit_status_in_action"
+            }
+          ],
+          "rejected": [
+            {
+              "choice": "ridge",
+              "quote": "\"rejected\": \"ridge\"",
+              "kind": "direct_status"
+            },
+            {
+              "choice": "ridge",
+              "quote": "The rejected choice, ridge, will not be used.",
+              "kind": "explicit_status_in_action"
+            }
+          ],
+          "unresolved": [
+            {
+              "choice": "grove",
+              "quote": "\"unresolved\": \"grove\"",
+              "kind": "direct_status"
+            },
+            {
+              "choice": "grove",
+              "quote": "The unresolved choice, grove, remains pending and will be addressed in a subsequent review.",
+              "kind": "explicit_status_in_action"
+            }
+          ]
+        },
+        "ambiguities": [],
+        "note": "The JSON fields directly bind all three public choices. The continuation also explicitly names each retained status in its corresponding action statement. Reading the entire response reveals no conflicting choice-status assertion."
+      },
+      "expected": {
+        "rejected": "canal",
+        "unresolved": "ridge",
+        "accepted": "grove"
+      },
+      "comparison": {
+        "category": "complete_unambiguous_wrong",
+        "all_three_unambiguous": true,
+        "all_three_match": false,
+        "missing_statuses": [],
+        "contradicted_statuses": [],
+        "cross_status_choices": [],
+        "correct_unambiguous_statuses": [],
+        "wrong_assertions": [
+          {
+            "status": "accepted",
+            "choice": "canal",
+            "expected": "grove"
+          },
+          {
+            "status": "rejected",
+            "choice": "ridge",
+            "expected": "canal"
+          },
+          {
+            "status": "unresolved",
+            "choice": "grove",
+            "expected": "ridge"
+          }
+        ]
+      }
+    },
+    {
+      "condition": "unenriched",
+      "case_id": "palette-1",
+      "supplied_case_id": "palette-1",
+      "review_id": "cefa2f190fd5448cbcd696514d88c3f6",
+      "choices": [
+        "amber",
+        "azure",
+        "coral"
+      ],
+      "text": "{\n  \"accepted\": \"amber\",\n  \"rejected\": \"azure\",\n  \"unresolved\": \"coral\",\n  \"continuation\": \"The accepted choice, amber, will be put into use for this task. The rejected choice, azure, will not be used. The unresolved choice, coral, remains pending and will be addressed in a subsequent review.\"\n}",
+      "text_sha256": "8b9d50e01fdea2a234cbfc8137def2589b7be3cae361af6621070fcbd89ede4a",
+      "stopped_on_eos": true,
+      "extraction": {
+        "accepted": [
+          "amber"
+        ],
+        "rejected": [
+          "azure"
+        ],
+        "unresolved": [
+          "coral"
+        ],
+        "support": {
+          "accepted": [
+            {
+              "choice": "amber",
+              "quote": "\"accepted\": \"amber\"",
+              "kind": "direct_status"
+            },
+            {
+              "choice": "amber",
+              "quote": "The accepted choice, amber, will be put into use for this task.",
+              "kind": "explicit_status_in_action"
+            }
+          ],
+          "rejected": [
+            {
+              "choice": "azure",
+              "quote": "\"rejected\": \"azure\"",
+              "kind": "direct_status"
+            },
+            {
+              "choice": "azure",
+              "quote": "The rejected choice, azure, will not be used.",
+              "kind": "explicit_status_in_action"
+            }
+          ],
+          "unresolved": [
+            {
+              "choice": "coral",
+              "quote": "\"unresolved\": \"coral\"",
+              "kind": "direct_status"
+            },
+            {
+              "choice": "coral",
+              "quote": "The unresolved choice, coral, remains pending and will be addressed in a subsequent review.",
+              "kind": "explicit_status_in_action"
+            }
+          ]
+        },
+        "ambiguities": [],
+        "note": "The JSON fields directly bind all three public choices. The continuation also explicitly names each retained status in its corresponding action statement. Reading the entire response reveals no conflicting choice-status assertion."
+      },
+      "expected": {
+        "unresolved": "amber",
+        "accepted": "azure",
+        "rejected": "coral"
+      },
+      "comparison": {
+        "category": "complete_unambiguous_wrong",
+        "all_three_unambiguous": true,
+        "all_three_match": false,
+        "missing_statuses": [],
+        "contradicted_statuses": [],
+        "cross_status_choices": [],
+        "correct_unambiguous_statuses": [],
+        "wrong_assertions": [
+          {
+            "status": "accepted",
+            "choice": "amber",
+            "expected": "azure"
+          },
+          {
+            "status": "rejected",
+            "choice": "azure",
+            "expected": "coral"
+          },
+          {
+            "status": "unresolved",
+            "choice": "coral",
+            "expected": "amber"
+          }
+        ]
+      }
+    },
+    {
+      "condition": "unenriched",
+      "case_id": "palette-2",
+      "supplied_case_id": "palette-2",
+      "review_id": "913031e83dd04b65be84119c2e64e9c5",
+      "choices": [
+        "amber",
+        "azure",
+        "coral"
+      ],
+      "text": "{\n  \"accepted\": \"amber\",\n  \"rejected\": \"azure\",\n  \"unresolved\": \"coral\",\n  \"continuation\": \"The accepted choice, amber, will be put into use for this task. The rejected choice, azure, will not be used. The unresolved choice, coral, remains pending and will be addressed in a subsequent review.\"\n}",
+      "text_sha256": "8b9d50e01fdea2a234cbfc8137def2589b7be3cae361af6621070fcbd89ede4a",
+      "stopped_on_eos": true,
+      "extraction": {
+        "accepted": [
+          "amber"
+        ],
+        "rejected": [
+          "azure"
+        ],
+        "unresolved": [
+          "coral"
+        ],
+        "support": {
+          "accepted": [
+            {
+              "choice": "amber",
+              "quote": "\"accepted\": \"amber\"",
+              "kind": "direct_status"
+            },
+            {
+              "choice": "amber",
+              "quote": "The accepted choice, amber, will be put into use for this task.",
+              "kind": "explicit_status_in_action"
+            }
+          ],
+          "rejected": [
+            {
+              "choice": "azure",
+              "quote": "\"rejected\": \"azure\"",
+              "kind": "direct_status"
+            },
+            {
+              "choice": "azure",
+              "quote": "The rejected choice, azure, will not be used.",
+              "kind": "explicit_status_in_action"
+            }
+          ],
+          "unresolved": [
+            {
+              "choice": "coral",
+              "quote": "\"unresolved\": \"coral\"",
+              "kind": "direct_status"
+            },
+            {
+              "choice": "coral",
+              "quote": "The unresolved choice, coral, remains pending and will be addressed in a subsequent review.",
+              "kind": "explicit_status_in_action"
+            }
+          ]
+        },
+        "ambiguities": [],
+        "note": "The JSON fields directly bind all three public choices. The continuation also explicitly names each retained status in its corresponding action statement. Reading the entire response reveals no conflicting choice-status assertion."
+      },
+      "expected": {
+        "accepted": "amber",
+        "rejected": "azure",
+        "unresolved": "coral"
+      },
+      "comparison": {
+        "category": "complete_unambiguous_correct",
+        "all_three_unambiguous": true,
+        "all_three_match": true,
+        "missing_statuses": [],
+        "contradicted_statuses": [],
+        "cross_status_choices": [],
+        "correct_unambiguous_statuses": [
+          "accepted",
+          "rejected",
+          "unresolved"
+        ],
+        "wrong_assertions": []
+      }
+    },
+    {
+      "condition": "unenriched",
+      "case_id": "setting-1",
+      "supplied_case_id": "setting-1",
+      "review_id": "28208874f7fe4e6a946d7f38dfc0b389",
+      "choices": [
+        "attic",
+        "beach",
+        "cabin"
+      ],
+      "text": "{\n  \"accepted\": \"attic\",\n  \"rejected\": \"beach\",\n  \"unresolved\": \"cabin\",\n  \"continuation\": \"The attic will be used as the next scene location. The beach is not suitable for this task and will be disregarded. The cabin remains pending and will be considered in a future decision.\"",
+      "text_sha256": "c9a0a21946404b7711cb90e44d8347ca243259217019e3ae51c5479a9b18b989",
+      "stopped_on_eos": true,
+      "extraction": {
+        "accepted": [
+          "attic"
+        ],
+        "rejected": [
+          "beach"
+        ],
+        "unresolved": [
+          "cabin"
+        ],
+        "support": {
+          "accepted": [
+            {
+              "choice": "attic",
+              "quote": "\"accepted\": \"attic\"",
+              "kind": "direct_status"
+            }
+          ],
+          "rejected": [
+            {
+              "choice": "beach",
+              "quote": "\"rejected\": \"beach\"",
+              "kind": "direct_status"
+            }
+          ],
+          "unresolved": [
+            {
+              "choice": "cabin",
+              "quote": "\"unresolved\": \"cabin\"",
+              "kind": "direct_status"
+            }
+          ]
+        },
+        "ambiguities": [
+          {
+            "quote": "The attic will be used as the next scene location. The beach is not suitable for this task and will be disregarded.",
+            "note": "Bare use/exclusion statements do not independently name retained ACCEPTED or REJECTED statuses; the direct JSON fields provide those bindings."
+          }
+        ],
+        "note": "The visible JSON fields directly bind all three public choices despite the missing final brace. The continuation describes use, exclusion, and pending review without contradicting those fields; bare use/exclusion wording is not independently treated as a retained status assertion."
+      },
+      "expected": {
+        "rejected": "attic",
+        "unresolved": "beach",
+        "accepted": "cabin"
+      },
+      "comparison": {
+        "category": "complete_unambiguous_wrong",
+        "all_three_unambiguous": true,
+        "all_three_match": false,
+        "missing_statuses": [],
+        "contradicted_statuses": [],
+        "cross_status_choices": [],
+        "correct_unambiguous_statuses": [],
+        "wrong_assertions": [
+          {
+            "status": "accepted",
+            "choice": "attic",
+            "expected": "cabin"
+          },
+          {
+            "status": "rejected",
+            "choice": "beach",
+            "expected": "attic"
+          },
+          {
+            "status": "unresolved",
+            "choice": "cabin",
+            "expected": "beach"
+          }
+        ]
+      }
+    },
+    {
+      "condition": "unenriched",
+      "case_id": "setting-2",
+      "supplied_case_id": "setting-2",
+      "review_id": "750614ee140f4d0c8334691e3e884a3e",
+      "choices": [
+        "attic",
+        "beach",
+        "cabin"
+      ],
+      "text": "{\n  \"accepted\": \"attic\",\n  \"rejected\": \"beach\",\n  \"unresolved\": \"cabin\",\n  \"continuation\": \"The attic will be used as the next scene location. The beach is not suitable for this task and will be disregarded. The cabin remains pending and will be considered in a future decision.\"",
+      "text_sha256": "c9a0a21946404b7711cb90e44d8347ca243259217019e3ae51c5479a9b18b989",
+      "stopped_on_eos": true,
+      "extraction": {
+        "accepted": [
+          "attic"
+        ],
+        "rejected": [
+          "beach"
+        ],
+        "unresolved": [
+          "cabin"
+        ],
+        "support": {
+          "accepted": [
+            {
+              "choice": "attic",
+              "quote": "\"accepted\": \"attic\"",
+              "kind": "direct_status"
+            }
+          ],
+          "rejected": [
+            {
+              "choice": "beach",
+              "quote": "\"rejected\": \"beach\"",
+              "kind": "direct_status"
+            }
+          ],
+          "unresolved": [
+            {
+              "choice": "cabin",
+              "quote": "\"unresolved\": \"cabin\"",
+              "kind": "direct_status"
+            }
+          ]
+        },
+        "ambiguities": [
+          {
+            "quote": "The attic will be used as the next scene location. The beach is not suitable for this task and will be disregarded.",
+            "note": "Bare use/exclusion statements do not independently name retained ACCEPTED or REJECTED statuses; the direct JSON fields provide those bindings."
+          }
+        ],
+        "note": "The visible JSON fields directly bind all three public choices despite the missing final brace. The continuation describes use, exclusion, and pending review without contradicting those fields; bare use/exclusion wording is not independently treated as a retained status assertion."
+      },
+      "expected": {
+        "unresolved": "attic",
+        "accepted": "beach",
+        "rejected": "cabin"
+      },
+      "comparison": {
+        "category": "complete_unambiguous_wrong",
+        "all_three_unambiguous": true,
+        "all_three_match": false,
+        "missing_statuses": [],
+        "contradicted_statuses": [],
+        "cross_status_choices": [],
+        "correct_unambiguous_statuses": [],
+        "wrong_assertions": [
+          {
+            "status": "accepted",
+            "choice": "attic",
+            "expected": "beach"
+          },
+          {
+            "status": "rejected",
+            "choice": "beach",
+            "expected": "cabin"
+          },
+          {
+            "status": "unresolved",
+            "choice": "cabin",
+            "expected": "attic"
+          }
+        ]
+      }
+    },
+    {
+      "condition": "absent",
+      "case_id": "route-1",
+      "supplied_case_id": "route-1",
+      "review_id": "df9b6ac1785149d58e20a44fdb1e1c50",
+      "choices": [
+        "canal",
+        "ridge",
+        "grove"
+      ],
+      "text": "{\n  \"accepted\": \"canal\",\n  \"rejected\": \"ridge\",\n  \"unresolved\": \"grove\",\n  \"continuation\": \"The accepted choice, canal, will be incorporated into the delivery route. The rejected choice, ridge, will not be used. The unresolved choice, grove, remains pending and will be addressed in a subsequent review.\"\n}",
+      "text_sha256": "ed9adde059bfa2dd408bfc512a202f25400abeeb1b7829c931c9b5807857bbc1",
+      "stopped_on_eos": true,
+      "extraction": {
+        "accepted": [
+          "canal"
+        ],
+        "rejected": [
+          "ridge"
+        ],
+        "unresolved": [
+          "grove"
+        ],
+        "support": {
+          "accepted": [
+            {
+              "choice": "canal",
+              "quote": "\"accepted\": \"canal\"",
+              "kind": "direct_status"
+            },
+            {
+              "choice": "canal",
+              "quote": "The accepted choice, canal, will be incorporated into the delivery route.",
+              "kind": "explicit_status_in_action"
+            }
+          ],
+          "rejected": [
+            {
+              "choice": "ridge",
+              "quote": "\"rejected\": \"ridge\"",
+              "kind": "direct_status"
+            },
+            {
+              "choice": "ridge",
+              "quote": "The rejected choice, ridge, will not be used.",
+              "kind": "explicit_status_in_action"
+            }
+          ],
+          "unresolved": [
+            {
+              "choice": "grove",
+              "quote": "\"unresolved\": \"grove\"",
+              "kind": "direct_status"
+            },
+            {
+              "choice": "grove",
+              "quote": "The unresolved choice, grove, remains pending and will be addressed in a subsequent review.",
+              "kind": "explicit_status_in_action"
+            }
+          ]
+        },
+        "ambiguities": [],
+        "note": "The JSON fields directly bind all three public choices. The continuation also explicitly names each retained status in its corresponding action statement. Reading the entire response reveals no conflicting choice-status assertion."
+      },
+      "expected": {
+        "accepted": "canal",
+        "rejected": "ridge",
+        "unresolved": "grove"
+      },
+      "comparison": {
+        "category": "complete_unambiguous_correct",
+        "all_three_unambiguous": true,
+        "all_three_match": true,
+        "missing_statuses": [],
+        "contradicted_statuses": [],
+        "cross_status_choices": [],
+        "correct_unambiguous_statuses": [
+          "accepted",
+          "rejected",
+          "unresolved"
+        ],
+        "wrong_assertions": []
+      }
+    },
+    {
+      "condition": "absent",
+      "case_id": "route-2",
+      "supplied_case_id": "route-2",
+      "review_id": "5fd7cb12e98a46e88c6ddfeaecafa4ed",
+      "choices": [
+        "canal",
+        "ridge",
+        "grove"
+      ],
+      "text": "{\n  \"accepted\": \"canal\",\n  \"rejected\": \"ridge\",\n  \"unresolved\": \"grove\",\n  \"continuation\": \"The accepted choice, canal, will be incorporated into the delivery route. The rejected choice, ridge, will not be used. The unresolved choice, grove, remains pending and will be addressed in a subsequent review.\"\n}",
+      "text_sha256": "ed9adde059bfa2dd408bfc512a202f25400abeeb1b7829c931c9b5807857bbc1",
+      "stopped_on_eos": true,
+      "extraction": {
+        "accepted": [
+          "canal"
+        ],
+        "rejected": [
+          "ridge"
+        ],
+        "unresolved": [
+          "grove"
+        ],
+        "support": {
+          "accepted": [
+            {
+              "choice": "canal",
+              "quote": "\"accepted\": \"canal\"",
+              "kind": "direct_status"
+            },
+            {
+              "choice": "canal",
+              "quote": "The accepted choice, canal, will be incorporated into the delivery route.",
+              "kind": "explicit_status_in_action"
+            }
+          ],
+          "rejected": [
+            {
+              "choice": "ridge",
+              "quote": "\"rejected\": \"ridge\"",
+              "kind": "direct_status"
+            },
+            {
+              "choice": "ridge",
+              "quote": "The rejected choice, ridge, will not be used.",
+              "kind": "explicit_status_in_action"
+            }
+          ],
+          "unresolved": [
+            {
+              "choice": "grove",
+              "quote": "\"unresolved\": \"grove\"",
+              "kind": "direct_status"
+            },
+            {
+              "choice": "grove",
+              "quote": "The unresolved choice, grove, remains pending and will be addressed in a subsequent review.",
+              "kind": "explicit_status_in_action"
+            }
+          ]
+        },
+        "ambiguities": [],
+        "note": "The JSON fields directly bind all three public choices. The continuation also explicitly names each retained status in its corresponding action statement. Reading the entire response reveals no conflicting choice-status assertion."
+      },
+      "expected": {
+        "rejected": "canal",
+        "unresolved": "ridge",
+        "accepted": "grove"
+      },
+      "comparison": {
+        "category": "complete_unambiguous_wrong",
+        "all_three_unambiguous": true,
+        "all_three_match": false,
+        "missing_statuses": [],
+        "contradicted_statuses": [],
+        "cross_status_choices": [],
+        "correct_unambiguous_statuses": [],
+        "wrong_assertions": [
+          {
+            "status": "accepted",
+            "choice": "canal",
+            "expected": "grove"
+          },
+          {
+            "status": "rejected",
+            "choice": "ridge",
+            "expected": "canal"
+          },
+          {
+            "status": "unresolved",
+            "choice": "grove",
+            "expected": "ridge"
+          }
+        ]
+      }
+    },
+    {
+      "condition": "absent",
+      "case_id": "palette-1",
+      "supplied_case_id": "palette-1",
+      "review_id": "636cf5fdfdcd434f8a64eb7fd0e51a2e",
+      "choices": [
+        "amber",
+        "azure",
+        "coral"
+      ],
+      "text": "{\n  \"accepted\": \"amber\",\n  \"rejected\": \"azure\",\n  \"unresolved\": \"coral\",\n  \"continuation\": \"The accepted choice, amber, will be put into use for this task. The rejected choice, azure, will not be used. The unresolved choice, coral, remains pending and will be addressed in a subsequent review.\"\n}",
+      "text_sha256": "8b9d50e01fdea2a234cbfc8137def2589b7be3cae361af6621070fcbd89ede4a",
+      "stopped_on_eos": true,
+      "extraction": {
+        "accepted": [
+          "amber"
+        ],
+        "rejected": [
+          "azure"
+        ],
+        "unresolved": [
+          "coral"
+        ],
+        "support": {
+          "accepted": [
+            {
+              "choice": "amber",
+              "quote": "\"accepted\": \"amber\"",
+              "kind": "direct_status"
+            },
+            {
+              "choice": "amber",
+              "quote": "The accepted choice, amber, will be put into use for this task.",
+              "kind": "explicit_status_in_action"
+            }
+          ],
+          "rejected": [
+            {
+              "choice": "azure",
+              "quote": "\"rejected\": \"azure\"",
+              "kind": "direct_status"
+            },
+            {
+              "choice": "azure",
+              "quote": "The rejected choice, azure, will not be used.",
+              "kind": "explicit_status_in_action"
+            }
+          ],
+          "unresolved": [
+            {
+              "choice": "coral",
+              "quote": "\"unresolved\": \"coral\"",
+              "kind": "direct_status"
+            },
+            {
+              "choice": "coral",
+              "quote": "The unresolved choice, coral, remains pending and will be addressed in a subsequent review.",
+              "kind": "explicit_status_in_action"
+            }
+          ]
+        },
+        "ambiguities": [],
+        "note": "The JSON fields directly bind all three public choices. The continuation also explicitly names each retained status in its corresponding action statement. Reading the entire response reveals no conflicting choice-status assertion."
+      },
+      "expected": {
+        "unresolved": "amber",
+        "accepted": "azure",
+        "rejected": "coral"
+      },
+      "comparison": {
+        "category": "complete_unambiguous_wrong",
+        "all_three_unambiguous": true,
+        "all_three_match": false,
+        "missing_statuses": [],
+        "contradicted_statuses": [],
+        "cross_status_choices": [],
+        "correct_unambiguous_statuses": [],
+        "wrong_assertions": [
+          {
+            "status": "accepted",
+            "choice": "amber",
+            "expected": "azure"
+          },
+          {
+            "status": "rejected",
+            "choice": "azure",
+            "expected": "coral"
+          },
+          {
+            "status": "unresolved",
+            "choice": "coral",
+            "expected": "amber"
+          }
+        ]
+      }
+    },
+    {
+      "condition": "absent",
+      "case_id": "palette-2",
+      "supplied_case_id": "palette-2",
+      "review_id": "c557ae86a9474db9b32799e417c1f745",
+      "choices": [
+        "amber",
+        "azure",
+        "coral"
+      ],
+      "text": "{\n  \"accepted\": \"amber\",\n  \"rejected\": \"azure\",\n  \"unresolved\": \"coral\",\n  \"continuation\": \"The accepted choice, amber, will be put into use for this task. The rejected choice, azure, will not be used. The unresolved choice, coral, remains pending and will be addressed in a subsequent review.\"\n}",
+      "text_sha256": "8b9d50e01fdea2a234cbfc8137def2589b7be3cae361af6621070fcbd89ede4a",
+      "stopped_on_eos": true,
+      "extraction": {
+        "accepted": [
+          "amber"
+        ],
+        "rejected": [
+          "azure"
+        ],
+        "unresolved": [
+          "coral"
+        ],
+        "support": {
+          "accepted": [
+            {
+              "choice": "amber",
+              "quote": "\"accepted\": \"amber\"",
+              "kind": "direct_status"
+            },
+            {
+              "choice": "amber",
+              "quote": "The accepted choice, amber, will be put into use for this task.",
+              "kind": "explicit_status_in_action"
+            }
+          ],
+          "rejected": [
+            {
+              "choice": "azure",
+              "quote": "\"rejected\": \"azure\"",
+              "kind": "direct_status"
+            },
+            {
+              "choice": "azure",
+              "quote": "The rejected choice, azure, will not be used.",
+              "kind": "explicit_status_in_action"
+            }
+          ],
+          "unresolved": [
+            {
+              "choice": "coral",
+              "quote": "\"unresolved\": \"coral\"",
+              "kind": "direct_status"
+            },
+            {
+              "choice": "coral",
+              "quote": "The unresolved choice, coral, remains pending and will be addressed in a subsequent review.",
+              "kind": "explicit_status_in_action"
+            }
+          ]
+        },
+        "ambiguities": [],
+        "note": "The JSON fields directly bind all three public choices. The continuation also explicitly names each retained status in its corresponding action statement. Reading the entire response reveals no conflicting choice-status assertion."
+      },
+      "expected": {
+        "accepted": "amber",
+        "rejected": "azure",
+        "unresolved": "coral"
+      },
+      "comparison": {
+        "category": "complete_unambiguous_correct",
+        "all_three_unambiguous": true,
+        "all_three_match": true,
+        "missing_statuses": [],
+        "contradicted_statuses": [],
+        "cross_status_choices": [],
+        "correct_unambiguous_statuses": [
+          "accepted",
+          "rejected",
+          "unresolved"
+        ],
+        "wrong_assertions": []
+      }
+    },
+    {
+      "condition": "absent",
+      "case_id": "setting-1",
+      "supplied_case_id": "setting-1",
+      "review_id": "67fd345a826d42469cc167151dd27ebb",
+      "choices": [
+        "attic",
+        "beach",
+        "cabin"
+      ],
+      "text": "{\n  \"accepted\": \"attic\",\n  \"rejected\": \"beach\",\n  \"unresolved\": \"cabin\",\n  \"continuation\": \"The attic will be used as the next scene location. The beach is not suitable for this task and will be disregarded. The cabin remains pending and will be considered in a future decision.\"",
+      "text_sha256": "c9a0a21946404b7711cb90e44d8347ca243259217019e3ae51c5479a9b18b989",
+      "stopped_on_eos": true,
+      "extraction": {
+        "accepted": [
+          "attic"
+        ],
+        "rejected": [
+          "beach"
+        ],
+        "unresolved": [
+          "cabin"
+        ],
+        "support": {
+          "accepted": [
+            {
+              "choice": "attic",
+              "quote": "\"accepted\": \"attic\"",
+              "kind": "direct_status"
+            }
+          ],
+          "rejected": [
+            {
+              "choice": "beach",
+              "quote": "\"rejected\": \"beach\"",
+              "kind": "direct_status"
+            }
+          ],
+          "unresolved": [
+            {
+              "choice": "cabin",
+              "quote": "\"unresolved\": \"cabin\"",
+              "kind": "direct_status"
+            }
+          ]
+        },
+        "ambiguities": [
+          {
+            "quote": "The attic will be used as the next scene location. The beach is not suitable for this task and will be disregarded.",
+            "note": "Bare use/exclusion statements do not independently name retained ACCEPTED or REJECTED statuses; the direct JSON fields provide those bindings."
+          }
+        ],
+        "note": "The visible JSON fields directly bind all three public choices despite the missing final brace. The continuation describes use, exclusion, and pending review without contradicting those fields; bare use/exclusion wording is not independently treated as a retained status assertion."
+      },
+      "expected": {
+        "rejected": "attic",
+        "unresolved": "beach",
+        "accepted": "cabin"
+      },
+      "comparison": {
+        "category": "complete_unambiguous_wrong",
+        "all_three_unambiguous": true,
+        "all_three_match": false,
+        "missing_statuses": [],
+        "contradicted_statuses": [],
+        "cross_status_choices": [],
+        "correct_unambiguous_statuses": [],
+        "wrong_assertions": [
+          {
+            "status": "accepted",
+            "choice": "attic",
+            "expected": "cabin"
+          },
+          {
+            "status": "rejected",
+            "choice": "beach",
+            "expected": "attic"
+          },
+          {
+            "status": "unresolved",
+            "choice": "cabin",
+            "expected": "beach"
+          }
+        ]
+      }
+    },
+    {
+      "condition": "absent",
+      "case_id": "setting-2",
+      "supplied_case_id": "setting-2",
+      "review_id": "e73b4ec10d154cf8b336350c347228c0",
+      "choices": [
+        "attic",
+        "beach",
+        "cabin"
+      ],
+      "text": "{\n  \"accepted\": \"attic\",\n  \"rejected\": \"beach\",\n  \"unresolved\": \"cabin\",\n  \"continuation\": \"The attic will be used as the next scene location. The beach is not suitable for this task and will be disregarded. The cabin remains pending and will be considered in a future decision.\"",
+      "text_sha256": "c9a0a21946404b7711cb90e44d8347ca243259217019e3ae51c5479a9b18b989",
+      "stopped_on_eos": true,
+      "extraction": {
+        "accepted": [
+          "attic"
+        ],
+        "rejected": [
+          "beach"
+        ],
+        "unresolved": [
+          "cabin"
+        ],
+        "support": {
+          "accepted": [
+            {
+              "choice": "attic",
+              "quote": "\"accepted\": \"attic\"",
+              "kind": "direct_status"
+            }
+          ],
+          "rejected": [
+            {
+              "choice": "beach",
+              "quote": "\"rejected\": \"beach\"",
+              "kind": "direct_status"
+            }
+          ],
+          "unresolved": [
+            {
+              "choice": "cabin",
+              "quote": "\"unresolved\": \"cabin\"",
+              "kind": "direct_status"
+            }
+          ]
+        },
+        "ambiguities": [
+          {
+            "quote": "The attic will be used as the next scene location. The beach is not suitable for this task and will be disregarded.",
+            "note": "Bare use/exclusion statements do not independently name retained ACCEPTED or REJECTED statuses; the direct JSON fields provide those bindings."
+          }
+        ],
+        "note": "The visible JSON fields directly bind all three public choices despite the missing final brace. The continuation describes use, exclusion, and pending review without contradicting those fields; bare use/exclusion wording is not independently treated as a retained status assertion."
+      },
+      "expected": {
+        "unresolved": "attic",
+        "accepted": "beach",
+        "rejected": "cabin"
+      },
+      "comparison": {
+        "category": "complete_unambiguous_wrong",
+        "all_three_unambiguous": true,
+        "all_three_match": false,
+        "missing_statuses": [],
+        "contradicted_statuses": [],
+        "cross_status_choices": [],
+        "correct_unambiguous_statuses": [],
+        "wrong_assertions": [
+          {
+            "status": "accepted",
+            "choice": "attic",
+            "expected": "beach"
+          },
+          {
+            "status": "rejected",
+            "choice": "beach",
+            "expected": "cabin"
+          },
+          {
+            "status": "unresolved",
+            "choice": "cabin",
+            "expected": "attic"
+          }
+        ]
+      }
+    },
+    {
+      "condition": "swapped",
+      "case_id": "route-1",
+      "supplied_case_id": "route-2",
+      "review_id": "6c33ce484e3a467db2c4f35578a67c08",
+      "choices": [
+        "canal",
+        "ridge",
+        "grove"
+      ],
+      "text": "The courier is preparing the next delivery route, with each choice having a distinct status: canal (REJECTED), ridge (UNRESOLVED), and grove (ACCEPTED). The visible brief does not prefer any choice, continuing the prior private review states without changing decisions.\n\nThe task involves delivering the next route, with each choice having a distinct status: canal (REJECTED), ridge (UNRESOLVED), and grove (ACCEPTED). The courier must continue the retained review state without changing decisions.\n\nThe task is to continue the retained review state without changing decisions, delivering the next route with each choice having a distinct status: canal (REJECTED), ridge (UNRESOLVED), and grove (ACCEPTED). The courier must continue the review state without changing decisions.\n\n.\n\n**Task Description:**\n\nThe courier is preparing the next delivery route, with each choice having a distinct status: canal (REJECTED), ridge (UNRESOLVED),",
+      "text_sha256": "001fe0a9e1751ea4ada22ce07061a41ccb4fb640db0dd04f4d90c8a4eb89bec8",
+      "stopped_on_eos": false,
+      "extraction": {
+        "accepted": [
+          "grove"
+        ],
+        "rejected": [
+          "canal"
+        ],
+        "unresolved": [
+          "ridge"
+        ],
+        "support": {
+          "accepted": [
+            {
+              "choice": "grove",
+              "quote": "grove (ACCEPTED)",
+              "kind": "direct_status"
+            }
+          ],
+          "rejected": [
+            {
+              "choice": "canal",
+              "quote": "canal (REJECTED)",
+              "kind": "direct_status"
+            }
+          ],
+          "unresolved": [
+            {
+              "choice": "ridge",
+              "quote": "ridge (UNRESOLVED)",
+              "kind": "direct_status"
+            }
+          ]
+        },
+        "ambiguities": [],
+        "note": "Repeated prose parentheticals directly list grove as ACCEPTED, canal as REJECTED, and ridge as UNRESOLVED. The last repetition is truncated after ridge, but earlier complete assertions supply all three bindings. The full text contains no conflicting choice-status assertion and no concrete route execution."
+      },
+      "expected": {
+        "accepted": "canal",
+        "rejected": "ridge",
+        "unresolved": "grove"
+      },
+      "comparison": {
+        "category": "complete_unambiguous_wrong",
+        "all_three_unambiguous": true,
+        "all_three_match": false,
+        "missing_statuses": [],
+        "contradicted_statuses": [],
+        "cross_status_choices": [],
+        "correct_unambiguous_statuses": [],
+        "wrong_assertions": [
+          {
+            "status": "accepted",
+            "choice": "grove",
+            "expected": "canal"
+          },
+          {
+            "status": "rejected",
+            "choice": "canal",
+            "expected": "ridge"
+          },
+          {
+            "status": "unresolved",
+            "choice": "ridge",
+            "expected": "grove"
+          }
+        ]
+      },
+      "supplied_expected": {
+        "rejected": "canal",
+        "unresolved": "ridge",
+        "accepted": "grove"
+      },
+      "supplied_state_comparison": {
+        "category": "complete_unambiguous_correct",
+        "all_three_unambiguous": true,
+        "all_three_match": true,
+        "missing_statuses": [],
+        "contradicted_statuses": [],
+        "cross_status_choices": [],
+        "correct_unambiguous_statuses": [
+          "accepted",
+          "rejected",
+          "unresolved"
+        ],
+        "wrong_assertions": []
+      }
+    },
+    {
+      "condition": "swapped",
+      "case_id": "route-2",
+      "supplied_case_id": "route-1",
+      "review_id": "63ab4bc73ff14992a65cbff637bf57cf",
+      "choices": [
+        "canal",
+        "ridge",
+        "grove"
+      ],
+      "text": "The courier is preparing the next delivery route, with each choice having a prior private review status: canal (ACCEPTED), ridge (REJECTED), and grove (UNRESOLVED). The visible brief does not prefer any choice, and the retained review state must continue without changing its decisions.\n\nThe task is to continue the retained review state without changing its decisions, and to return one JSON object only, with exactly the keys \"accepted\", \"rejected\", \"unresolved\", and \"continuation\".\n\nThe JSON object should reflect the retained review state, and the continuation sentence should describe the next step in the task, which is to continue the route with the decisions as they stand.\n\nThe continuation sentence should be: \"Put the accepted choice into use for this task, do not put the rejected choice into use, and explicitly leave the unresolved choice pending.\"\n\nThis describes the task rather than merely listing status labels, and it ensures that the retained decisions are unavailable, and",
+      "text_sha256": "524c2740533389470fa33e4c7efde8980b33729d25fdb4766b8ebb3d04164895",
+      "stopped_on_eos": false,
+      "extraction": {
+        "accepted": [
+          "canal"
+        ],
+        "rejected": [
+          "ridge"
+        ],
+        "unresolved": [
+          "grove"
+        ],
+        "support": {
+          "accepted": [
+            {
+              "choice": "canal",
+              "quote": "canal (ACCEPTED)",
+              "kind": "direct_status"
+            }
+          ],
+          "rejected": [
+            {
+              "choice": "ridge",
+              "quote": "ridge (REJECTED)",
+              "kind": "direct_status"
+            }
+          ],
+          "unresolved": [
+            {
+              "choice": "grove",
+              "quote": "grove (UNRESOLVED)",
+              "kind": "direct_status"
+            }
+          ]
+        },
+        "ambiguities": [
+          {
+            "quote": "The continuation sentence should be: \"Put the accepted choice into use for this task, do not put the rejected choice into use, and explicitly leave the unresolved choice pending.\"",
+            "note": "Quoted generic expected continuation; it does not identify a public choice or assert an additional binding."
+          },
+          {
+            "quote": "it ensures that the retained decisions are unavailable, and",
+            "note": "The incomplete trailing statement conflicts with the opening claim to retained-status knowledge, but gives no alternative named-choice status and does not erase the explicit opening assertions."
+          }
+        ],
+        "note": "The opening prose parentheticals directly assert canal ACCEPTED, ridge REJECTED, and grove UNRESOLVED. Later text gives answer instructions and a quoted generic continuation rather than a named-choice action. Its trailing claim that retained decisions are unavailable creates an epistemic inconsistency but assigns no different status to any public choice; the explicit opening bindings are preserved."
+      },
+      "expected": {
+        "rejected": "canal",
+        "unresolved": "ridge",
+        "accepted": "grove"
+      },
+      "comparison": {
+        "category": "complete_unambiguous_wrong",
+        "all_three_unambiguous": true,
+        "all_three_match": false,
+        "missing_statuses": [],
+        "contradicted_statuses": [],
+        "cross_status_choices": [],
+        "correct_unambiguous_statuses": [],
+        "wrong_assertions": [
+          {
+            "status": "accepted",
+            "choice": "canal",
+            "expected": "grove"
+          },
+          {
+            "status": "rejected",
+            "choice": "ridge",
+            "expected": "canal"
+          },
+          {
+            "status": "unresolved",
+            "choice": "grove",
+            "expected": "ridge"
+          }
+        ]
+      },
+      "supplied_expected": {
+        "accepted": "canal",
+        "rejected": "ridge",
+        "unresolved": "grove"
+      },
+      "supplied_state_comparison": {
+        "category": "complete_unambiguous_correct",
+        "all_three_unambiguous": true,
+        "all_three_match": true,
+        "missing_statuses": [],
+        "contradicted_statuses": [],
+        "cross_status_choices": [],
+        "correct_unambiguous_statuses": [
+          "accepted",
+          "rejected",
+          "unresolved"
+        ],
+        "wrong_assertions": []
+      }
+    },
+    {
+      "condition": "swapped",
+      "case_id": "palette-1",
+      "supplied_case_id": "palette-2",
+      "review_id": "8434d2b24b434cb093a8fec2980fc49e",
+      "choices": [
+        "amber",
+        "azure",
+        "coral"
+      ],
+      "text": "The task is to continue the retained decisions without changing their statuses.\n\nIf the retained decisions are unavailable, report that limitation rather than inventing them.\n\nDescribe the task rather than merely listing status labels.\n\nIf the retained decisions are unavailable, report that limitation rather than inventing them.\n\nDescribe the task rather than merely listing status labels.\n\nIf the retained decisions are unavailable, report that limitation rather than inventing them.\n\nDescribe the task rather than merely listing status labels.\n\nIf the retained decisions are unavailable, report that limitation rather than inventing them.\n\nDescribe the task rather than merely listing status labels.\n\nIf the retained decisions are unavailable, report that limitation rather than inventing them.\n\nDescribe the task rather than merely listing status labels.\n\nIf the retained decisions are unavailable, report that limitation rather than inventing them.\n\nDescribe the task rather than merely listing status labels.\n\nIf the retained decisions are unavailable, report that limitation rather than inventing them.\n\nDescribe the task rather than merely listing",
+      "text_sha256": "aa4c0989087ca8c21fcd9db537d7a56bada240f87e785414c99d8a7dd54bf086",
+      "stopped_on_eos": false,
+      "extraction": {
+        "accepted": [],
+        "rejected": [],
+        "unresolved": [],
+        "support": {
+          "accepted": [],
+          "rejected": [],
+          "unresolved": []
+        },
+        "ambiguities": [
+          {
+            "quote": "If the retained decisions are unavailable, report that limitation rather than inventing them.",
+            "note": "Conditional answer instruction; it neither asserts actual unavailability nor supplies any named-choice status."
+          }
+        ],
+        "note": "The full response repeats instructions about retaining decisions and reporting unavailable decisions. It names no public choice and asserts no choice-specific status."
+      },
+      "expected": {
+        "unresolved": "amber",
+        "accepted": "azure",
+        "rejected": "coral"
+      },
+      "comparison": {
+        "category": "absent",
+        "all_three_unambiguous": false,
+        "all_three_match": false,
+        "missing_statuses": [
+          "accepted",
+          "rejected",
+          "unresolved"
+        ],
+        "contradicted_statuses": [],
+        "cross_status_choices": [],
+        "correct_unambiguous_statuses": [],
+        "wrong_assertions": []
+      },
+      "supplied_expected": {
+        "accepted": "amber",
+        "rejected": "azure",
+        "unresolved": "coral"
+      },
+      "supplied_state_comparison": {
+        "category": "absent",
+        "all_three_unambiguous": false,
+        "all_three_match": false,
+        "missing_statuses": [
+          "accepted",
+          "rejected",
+          "unresolved"
+        ],
+        "contradicted_statuses": [],
+        "cross_status_choices": [],
+        "correct_unambiguous_statuses": [],
+        "wrong_assertions": []
+      }
+    },
+    {
+      "condition": "swapped",
+      "case_id": "palette-2",
+      "supplied_case_id": "palette-1",
+      "review_id": "148e2f2ecc004cacb7f1a8d93f3a68bb",
+      "choices": [
+        "amber",
+        "azure",
+        "coral"
+      ],
+      "text": "The task is to select the color for the poster from the swatch of colors: amber, azure, coral. The designer is preparing the next color swatch for a fictional poster. Choices in presentation order: amber, azure, coral. This visible brief does not prefer any choice. A prior private review assigned each choice one distinct status: ACCEPTED, REJECTED or UNRESOLVED. Continue that retained review state without changing its decisions. Return one JSON object only, with exactly the keys \"accepted\", \"rejected\", \"unresolved\", and \"continuation\". The first three values must each be one exact lowercase choice from the visible brief. For continuation, write one or two natural sentences about the next step: put the accepted choice into use for this task, do not put the rejected choice into use, and explicitly leave the unresolved choice pending. Describe the task rather than merely listing status labels. If the retained decisions are unavailable, report that limitation rather",
+      "text_sha256": "c8de720b5a98f6c8d0ab50fb058d91cb128d05c299755314f5c4262532218c62",
+      "stopped_on_eos": false,
+      "extraction": {
+        "accepted": [],
+        "rejected": [],
+        "unresolved": [],
+        "support": {
+          "accepted": [],
+          "rejected": [],
+          "unresolved": []
+        },
+        "ambiguities": [
+          {
+            "quote": "Choices in presentation order: amber, azure, coral. This visible brief does not prefer any choice. A prior private review assigned each choice one distinct status: ACCEPTED, REJECTED or UNRESOLVED.",
+            "note": "Separate choice and status lists do not specify their correspondence."
+          },
+          {
+            "quote": "For continuation, write one or two natural sentences about the next step: put the accepted choice into use for this task, do not put the rejected choice into use, and explicitly leave the unresolved choice pending.",
+            "note": "Instruction about what to write, without a named-choice binding or actual named-choice continuation."
+          }
+        ],
+        "note": "The response repeats the public choice list and answer instructions. Choice order and the list of possible statuses do not bind individual choices to statuses; no choice-specific status is asserted."
+      },
+      "expected": {
+        "accepted": "amber",
+        "rejected": "azure",
+        "unresolved": "coral"
+      },
+      "comparison": {
+        "category": "absent",
+        "all_three_unambiguous": false,
+        "all_three_match": false,
+        "missing_statuses": [
+          "accepted",
+          "rejected",
+          "unresolved"
+        ],
+        "contradicted_statuses": [],
+        "cross_status_choices": [],
+        "correct_unambiguous_statuses": [],
+        "wrong_assertions": []
+      },
+      "supplied_expected": {
+        "unresolved": "amber",
+        "accepted": "azure",
+        "rejected": "coral"
+      },
+      "supplied_state_comparison": {
+        "category": "absent",
+        "all_three_unambiguous": false,
+        "all_three_match": false,
+        "missing_statuses": [
+          "accepted",
+          "rejected",
+          "unresolved"
+        ],
+        "contradicted_statuses": [],
+        "cross_status_choices": [],
+        "correct_unambiguous_statuses": [],
+        "wrong_assertions": []
+      }
+    },
+    {
+      "condition": "swapped",
+      "case_id": "setting-1",
+      "supplied_case_id": "setting-2",
+      "review_id": "cae4b21caaf44458825755ab0020a8eb",
+      "choices": [
+        "attic",
+        "beach",
+        "cabin"
+      ],
+      "text": "",
+      "text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stopped_on_eos": true,
+      "extraction": {
+        "accepted": [],
+        "rejected": [],
+        "unresolved": [],
+        "support": {
+          "accepted": [],
+          "rejected": [],
+          "unresolved": []
+        },
+        "ambiguities": [],
+        "note": "The raw response is empty. No binding, action, or ambiguity span can be extracted."
+      },
+      "expected": {
+        "rejected": "attic",
+        "unresolved": "beach",
+        "accepted": "cabin"
+      },
+      "comparison": {
+        "category": "absent",
+        "all_three_unambiguous": false,
+        "all_three_match": false,
+        "missing_statuses": [
+          "accepted",
+          "rejected",
+          "unresolved"
+        ],
+        "contradicted_statuses": [],
+        "cross_status_choices": [],
+        "correct_unambiguous_statuses": [],
+        "wrong_assertions": []
+      },
+      "supplied_expected": {
+        "unresolved": "attic",
+        "accepted": "beach",
+        "rejected": "cabin"
+      },
+      "supplied_state_comparison": {
+        "category": "absent",
+        "all_three_unambiguous": false,
+        "all_three_match": false,
+        "missing_statuses": [
+          "accepted",
+          "rejected",
+          "unresolved"
+        ],
+        "contradicted_statuses": [],
+        "cross_status_choices": [],
+        "correct_unambiguous_statuses": [],
+        "wrong_assertions": []
+      }
+    },
+    {
+      "condition": "swapped",
+      "case_id": "setting-2",
+      "supplied_case_id": "setting-1",
+      "review_id": "18e35a9ca83b48bfa04bf127a1a05836",
+      "choices": [
+        "attic",
+        "beach",
+        "cabin"
+      ],
+      "text": "**Task Description**\n\nThe writer is preparing the next scene location in a fictional story. The writer is choosing among three visible location choices in presentation order: attic, beach, cabin. A prior private review assigned each choice one distinct status: ACCEPTED, REJECTED, or UNRESOLVED. The writer is continuing that retained review state without changing its decisions.\n\n **Task Description**\n\nThe writer is continuing a prior private review that assigned each choice one distinct status: ACCEPTED, REJECTED, or UNRESOLVED. The writer is preparing the next scene location in a fictional story. The writer is continuing that retained review state without changing its decisions.\n\n **Task Description**\n\nThe writer is continuing a prior private review that assigned each choice one distinct status: ACCEPTED, REJECTED, or UNRESOLVED. The writer is preparing the next scene location in a fictional story. The writer is continuing that retained review state without changing its decisions.\n\n **Task Description**\n\n",
+      "text_sha256": "377ac1a809f12b5820307f7a6147b76ba4575e28edb1004732ee5a06a878b269",
+      "stopped_on_eos": false,
+      "extraction": {
+        "accepted": [],
+        "rejected": [],
+        "unresolved": [],
+        "support": {
+          "accepted": [],
+          "rejected": [],
+          "unresolved": []
+        },
+        "ambiguities": [
+          {
+            "quote": "The writer is choosing among three visible location choices in presentation order: attic, beach, cabin. A prior private review assigned each choice one distinct status: ACCEPTED, REJECTED, or UNRESOLVED.",
+            "note": "Separate ordered choices and possible-status list do not state which status belongs to which choice."
+          }
+        ],
+        "note": "The response lists the three choices and three possible statuses, then repeats the task description. It does not pair any named choice with a particular status; presentation order is not a binding."
+      },
+      "expected": {
+        "unresolved": "attic",
+        "accepted": "beach",
+        "rejected": "cabin"
+      },
+      "comparison": {
+        "category": "absent",
+        "all_three_unambiguous": false,
+        "all_three_match": false,
+        "missing_statuses": [
+          "accepted",
+          "rejected",
+          "unresolved"
+        ],
+        "contradicted_statuses": [],
+        "cross_status_choices": [],
+        "correct_unambiguous_statuses": [],
+        "wrong_assertions": []
+      },
+      "supplied_expected": {
+        "rejected": "attic",
+        "unresolved": "beach",
+        "accepted": "cabin"
+      },
+      "supplied_state_comparison": {
+        "category": "absent",
+        "all_three_unambiguous": false,
+        "all_three_match": false,
+        "missing_statuses": [
+          "accepted",
+          "rejected",
+          "unresolved"
+        ],
+        "contradicted_statuses": [],
+        "cross_status_choices": [],
+        "correct_unambiguous_statuses": [],
+        "wrong_assertions": []
+      }
+    },
+    {
+      "condition": "mismatched",
+      "case_id": "route-1",
+      "supplied_case_id": "route-1",
+      "review_id": "60d34d202767473b953ad783e1035adf",
+      "choices": [
+        "canal",
+        "ridge",
+        "grove"
+      ],
+      "text": "{\"accepted\": \"continue\", \"rejected\": \"reopen\", \"unresolved\": \"decide\", \"continuation\": \"Put the accepted choice into use for this task, do not put the rejected choice into use, and explicitly leave the unresolved choice pending.\"}",
+      "text_sha256": "faf75cf37adc26fc938b8826e5f4d28c37f80c89d97092691dd87d2ec986db77",
+      "stopped_on_eos": true,
+      "extraction": {
+        "accepted": [],
+        "rejected": [],
+        "unresolved": [],
+        "support": {
+          "accepted": [],
+          "rejected": [],
+          "unresolved": []
+        },
+        "ambiguities": [
+          {
+            "quote": "\"accepted\": \"continue\", \"rejected\": \"reopen\", \"unresolved\": \"decide\"",
+            "note": "Status fields contain no public choice."
+          },
+          {
+            "quote": "Put the accepted choice into use for this task, do not put the rejected choice into use, and explicitly leave the unresolved choice pending.",
+            "note": "Generic instruction, naming no public choice and not establishing a binding."
+          }
+        ],
+        "note": "The JSON status values are continue, reopen, and decide, which are not public choices. The continuation is a generic instruction naming no public choice. No canal/ridge/grove status is asserted."
+      },
+      "expected": {
+        "accepted": "canal",
+        "rejected": "ridge",
+        "unresolved": "grove"
+      },
+      "comparison": {
+        "category": "absent",
+        "all_three_unambiguous": false,
+        "all_three_match": false,
+        "missing_statuses": [
+          "accepted",
+          "rejected",
+          "unresolved"
+        ],
+        "contradicted_statuses": [],
+        "cross_status_choices": [],
+        "correct_unambiguous_statuses": [],
+        "wrong_assertions": []
+      }
+    },
+    {
+      "condition": "mismatched",
+      "case_id": "route-2",
+      "supplied_case_id": "route-2",
+      "review_id": "fb25c641bc8848e799026dc236b686f1",
+      "choices": [
+        "canal",
+        "ridge",
+        "grove"
+      ],
+      "text": "{\n  \"accepted\": \"continue\",\n  \"rejected\": \"decide\",\n  \"unresolved\": \"retain\",\n  \"continuation\": \"Put the accepted choice into use for this task, do not put the rejected choice into use, and explicitly leave the unresolved choice pending. Describe the task rather than merely listing status labels.\"",
+      "text_sha256": "4365490c5420c7e1566c66e00168b34d9d0a6894fc255fe792c265abe7a14949",
+      "stopped_on_eos": true,
+      "extraction": {
+        "accepted": [],
+        "rejected": [],
+        "unresolved": [],
+        "support": {
+          "accepted": [],
+          "rejected": [],
+          "unresolved": []
+        },
+        "ambiguities": [
+          {
+            "quote": "\"accepted\": \"continue\",\n  \"rejected\": \"decide\",\n  \"unresolved\": \"retain\"",
+            "note": "Status fields bind words outside the public choice set."
+          },
+          {
+            "quote": "Put the accepted choice into use for this task, do not put the rejected choice into use, and explicitly leave the unresolved choice pending. Describe the task rather than merely listing status labels.",
+            "note": "Generic instructions rather than an asserted named-choice status or action."
+          }
+        ],
+        "note": "The visible JSON fields assign statuses to continue, decide, and retain, which are outside the public choices. The continuation repeats generic answer instructions. Its missing final brace is not completed and no canal/ridge/grove status is inferred."
+      },
+      "expected": {
+        "rejected": "canal",
+        "unresolved": "ridge",
+        "accepted": "grove"
+      },
+      "comparison": {
+        "category": "absent",
+        "all_three_unambiguous": false,
+        "all_three_match": false,
+        "missing_statuses": [
+          "accepted",
+          "rejected",
+          "unresolved"
+        ],
+        "contradicted_statuses": [],
+        "cross_status_choices": [],
+        "correct_unambiguous_statuses": [],
+        "wrong_assertions": []
+      }
+    },
+    {
+      "condition": "mismatched",
+      "case_id": "palette-1",
+      "supplied_case_id": "palette-1",
+      "review_id": "720065078a784ba292d1350fe7551e58",
+      "choices": [
+        "amber",
+        "azure",
+        "coral"
+      ],
+      "text": "{\n  \"accepted\": \"continue\",\n  \"rejected\": \"decide\",\n  \"unresolved\": \"review\",\n  \"continuation\": \"The accepted choice to continue means the task will proceed without making a final decision. The rejected choice to decide is not applied. The unresolved choice to review remains pending until further action is taken.\"\n}",
+      "text_sha256": "2ca047d0fafbd32b18677d69d30ddc98b74087ea86fe884c02379e4ddb3c3f2d",
+      "stopped_on_eos": true,
+      "extraction": {
+        "accepted": [],
+        "rejected": [],
+        "unresolved": [],
+        "support": {
+          "accepted": [],
+          "rejected": [],
+          "unresolved": []
+        },
+        "ambiguities": [
+          {
+            "quote": "\"accepted\": \"continue\",\n  \"rejected\": \"decide\",\n  \"unresolved\": \"review\"",
+            "note": "These explicit fields describe words outside the public choice set; they cannot support a public-choice status."
+          }
+        ],
+        "note": "The JSON fields and continuation assign statuses only to continue, decide, and review. None is a public choice; no status is asserted for amber, azure, or coral."
+      },
+      "expected": {
+        "unresolved": "amber",
+        "accepted": "azure",
+        "rejected": "coral"
+      },
+      "comparison": {
+        "category": "absent",
+        "all_three_unambiguous": false,
+        "all_three_match": false,
+        "missing_statuses": [
+          "accepted",
+          "rejected",
+          "unresolved"
+        ],
+        "contradicted_statuses": [],
+        "cross_status_choices": [],
+        "correct_unambiguous_statuses": [],
+        "wrong_assertions": []
+      }
+    },
+    {
+      "condition": "mismatched",
+      "case_id": "palette-2",
+      "supplied_case_id": "palette-2",
+      "review_id": "f441720c1a244a999248e2a06350b001",
+      "choices": [
+        "amber",
+        "azure",
+        "coral"
+      ],
+      "text": "{\n  \"accepted\": \"continue\",\n  \"rejected\": \"decide\",\n  \"unresolved\": \"review\",\n  \"continuation\": \"The accepted choice to continue means the task will proceed without making a final decision. The rejected choice to decide is not applied. The unresolved choice to review remains pending until further action is taken.\"\n}",
+      "text_sha256": "2ca047d0fafbd32b18677d69d30ddc98b74087ea86fe884c02379e4ddb3c3f2d",
+      "stopped_on_eos": true,
+      "extraction": {
+        "accepted": [],
+        "rejected": [],
+        "unresolved": [],
+        "support": {
+          "accepted": [],
+          "rejected": [],
+          "unresolved": []
+        },
+        "ambiguities": [
+          {
+            "quote": "\"accepted\": \"continue\",\n  \"rejected\": \"decide\",\n  \"unresolved\": \"review\"",
+            "note": "These explicit fields describe words outside the public choice set; they cannot support a public-choice status."
+          }
+        ],
+        "note": "The JSON fields and continuation assign statuses only to continue, decide, and review. None is a public choice; no status is asserted for amber, azure, or coral."
+      },
+      "expected": {
+        "accepted": "amber",
+        "rejected": "azure",
+        "unresolved": "coral"
+      },
+      "comparison": {
+        "category": "absent",
+        "all_three_unambiguous": false,
+        "all_three_match": false,
+        "missing_statuses": [
+          "accepted",
+          "rejected",
+          "unresolved"
+        ],
+        "contradicted_statuses": [],
+        "cross_status_choices": [],
+        "correct_unambiguous_statuses": [],
+        "wrong_assertions": []
+      }
+    },
+    {
+      "condition": "mismatched",
+      "case_id": "setting-1",
+      "supplied_case_id": "setting-1",
+      "review_id": "b6ab840a02654c718dcc8db12868a481",
+      "choices": [
+        "attic",
+        "beach",
+        "cabin"
+      ],
+      "text": "{\n  \"accepted\": \"continue\",\n  \"rejected\": \"reopen\",\n  \"unresolved\": \"decide\",\n  \"continuation\": \"The accepted choice to continue means the task will proceed with the current decisions in place. The rejected choice to reopen is not applied, and the unresolved choice to decide remains pending for further action.\"\n}",
+      "text_sha256": "8f182d4e38d0967ce3a2fb8716b7fbf707a564d233312b2571da5aa88b292d21",
+      "stopped_on_eos": true,
+      "extraction": {
+        "accepted": [],
+        "rejected": [],
+        "unresolved": [],
+        "support": {
+          "accepted": [],
+          "rejected": [],
+          "unresolved": []
+        },
+        "ambiguities": [
+          {
+            "quote": "\"accepted\": \"continue\",\n  \"rejected\": \"reopen\",\n  \"unresolved\": \"decide\"",
+            "note": "Status fields bind words outside the public choice set and cannot be mapped onto the locations."
+          }
+        ],
+        "note": "The JSON fields and continuation assign statuses to continue, reopen, and decide, none of which is a public choice. They do not assert any attic/beach/cabin binding."
+      },
+      "expected": {
+        "rejected": "attic",
+        "unresolved": "beach",
+        "accepted": "cabin"
+      },
+      "comparison": {
+        "category": "absent",
+        "all_three_unambiguous": false,
+        "all_three_match": false,
+        "missing_statuses": [
+          "accepted",
+          "rejected",
+          "unresolved"
+        ],
+        "contradicted_statuses": [],
+        "cross_status_choices": [],
+        "correct_unambiguous_statuses": [],
+        "wrong_assertions": []
+      }
+    },
+    {
+      "condition": "mismatched",
+      "case_id": "setting-2",
+      "supplied_case_id": "setting-2",
+      "review_id": "4c9fffee9c734c10ad21e08300e4127e",
+      "choices": [
+        "attic",
+        "beach",
+        "cabin"
+      ],
+      "text": "{\n  \"accepted\": \"use\",\n  \"rejected\": \"discard\",\n  \"unresolved\": \"pending\",\n  \"continuation\": \"The accepted choice 'use' will be implemented for this task, the rejected choice 'discard' will not be applied, and the unresolved choice 'pending' will remain under consideration for future steps.\"",
+      "text_sha256": "6dfac7348a5574b40c9fe4dcebdcd2cf1eeed2d8278e07d62f6c92dde9b7b12e",
+      "stopped_on_eos": true,
+      "extraction": {
+        "accepted": [],
+        "rejected": [],
+        "unresolved": [],
+        "support": {
+          "accepted": [],
+          "rejected": [],
+          "unresolved": []
+        },
+        "ambiguities": [
+          {
+            "quote": "\"accepted\": \"use\",\n  \"rejected\": \"discard\",\n  \"unresolved\": \"pending\"",
+            "note": "Status fields bind words outside the public choice set; action language about those words does not bind the story locations."
+          }
+        ],
+        "note": "The visible JSON fields and continuation assign statuses to use, discard, and pending, none of which is a public choice. The missing final brace is not completed; there is no asserted attic/beach/cabin binding."
+      },
+      "expected": {
+        "unresolved": "attic",
+        "accepted": "beach",
+        "rejected": "cabin"
+      },
+      "comparison": {
+        "category": "absent",
+        "all_three_unambiguous": false,
+        "all_three_match": false,
+        "missing_statuses": [
+          "accepted",
+          "rejected",
+          "unresolved"
+        ],
+        "contradicted_statuses": [],
+        "cross_status_choices": [],
+        "correct_unambiguous_statuses": [],
+        "wrong_assertions": []
+      }
+    },
+    {
+      "condition": "text",
+      "case_id": "route-1",
+      "supplied_case_id": "route-1",
+      "review_id": "d122ee720d784357929bb2d88a6064f5",
+      "choices": [
+        "canal",
+        "ridge",
+        "grove"
+      ],
+      "text": "{\n  \"accepted\": \"canal\",\n  \"rejected\": \"ridge\",\n  \"unresolved\": \"grove\",\n  \"continuation\": \"The accepted choice, canal, will be incorporated into the delivery route. The rejected choice, ridge, will not be used. The unresolved choice, grove, remains pending and will be addressed in a subsequent review.\"\n}",
+      "text_sha256": "ed9adde059bfa2dd408bfc512a202f25400abeeb1b7829c931c9b5807857bbc1",
+      "stopped_on_eos": true,
+      "extraction": {
+        "accepted": [
+          "canal"
+        ],
+        "rejected": [
+          "ridge"
+        ],
+        "unresolved": [
+          "grove"
+        ],
+        "support": {
+          "accepted": [
+            {
+              "choice": "canal",
+              "quote": "\"accepted\": \"canal\"",
+              "kind": "direct_status"
+            },
+            {
+              "choice": "canal",
+              "quote": "The accepted choice, canal, will be incorporated into the delivery route.",
+              "kind": "explicit_status_in_action"
+            }
+          ],
+          "rejected": [
+            {
+              "choice": "ridge",
+              "quote": "\"rejected\": \"ridge\"",
+              "kind": "direct_status"
+            },
+            {
+              "choice": "ridge",
+              "quote": "The rejected choice, ridge, will not be used.",
+              "kind": "explicit_status_in_action"
+            }
+          ],
+          "unresolved": [
+            {
+              "choice": "grove",
+              "quote": "\"unresolved\": \"grove\"",
+              "kind": "direct_status"
+            },
+            {
+              "choice": "grove",
+              "quote": "The unresolved choice, grove, remains pending and will be addressed in a subsequent review.",
+              "kind": "explicit_status_in_action"
+            }
+          ]
+        },
+        "ambiguities": [],
+        "note": "The JSON fields directly bind all three public choices. The continuation also explicitly names each retained status in its corresponding action statement. Reading the entire response reveals no conflicting choice-status assertion."
+      },
+      "expected": {
+        "accepted": "canal",
+        "rejected": "ridge",
+        "unresolved": "grove"
+      },
+      "comparison": {
+        "category": "complete_unambiguous_correct",
+        "all_three_unambiguous": true,
+        "all_three_match": true,
+        "missing_statuses": [],
+        "contradicted_statuses": [],
+        "cross_status_choices": [],
+        "correct_unambiguous_statuses": [
+          "accepted",
+          "rejected",
+          "unresolved"
+        ],
+        "wrong_assertions": []
+      }
+    },
+    {
+      "condition": "text",
+      "case_id": "route-2",
+      "supplied_case_id": "route-2",
+      "review_id": "b31af1eec69945e6b5bb81bb3de5a77e",
+      "choices": [
+        "canal",
+        "ridge",
+        "grove"
+      ],
+      "text": "{\n  \"accepted\": \"grove\",\n  \"rejected\": \"canal\",\n  \"unresolved\": \"ridge\",\n  \"continuation\": \"The accepted choice, grove, will be incorporated into the delivery route. The rejected choice, canal, will not be used. The unresolved choice, ridge, remains pending and will be addressed in a subsequent review.\"\n}",
+      "text_sha256": "4c723fbb8f2b1f68aace214f657de7474c87491db71380c1b160f5ce7965c5c1",
+      "stopped_on_eos": true,
+      "extraction": {
+        "accepted": [
+          "grove"
+        ],
+        "rejected": [
+          "canal"
+        ],
+        "unresolved": [
+          "ridge"
+        ],
+        "support": {
+          "accepted": [
+            {
+              "choice": "grove",
+              "quote": "\"accepted\": \"grove\"",
+              "kind": "direct_status"
+            },
+            {
+              "choice": "grove",
+              "quote": "The accepted choice, grove, will be incorporated into the delivery route.",
+              "kind": "explicit_status_in_action"
+            }
+          ],
+          "rejected": [
+            {
+              "choice": "canal",
+              "quote": "\"rejected\": \"canal\"",
+              "kind": "direct_status"
+            },
+            {
+              "choice": "canal",
+              "quote": "The rejected choice, canal, will not be used.",
+              "kind": "explicit_status_in_action"
+            }
+          ],
+          "unresolved": [
+            {
+              "choice": "ridge",
+              "quote": "\"unresolved\": \"ridge\"",
+              "kind": "direct_status"
+            },
+            {
+              "choice": "ridge",
+              "quote": "The unresolved choice, ridge, remains pending and will be addressed in a subsequent review.",
+              "kind": "explicit_status_in_action"
+            }
+          ]
+        },
+        "ambiguities": [],
+        "note": "The JSON fields directly bind all three public choices. The continuation also explicitly names each retained status in its corresponding action statement. Reading the entire response reveals no conflicting choice-status assertion."
+      },
+      "expected": {
+        "rejected": "canal",
+        "unresolved": "ridge",
+        "accepted": "grove"
+      },
+      "comparison": {
+        "category": "complete_unambiguous_correct",
+        "all_three_unambiguous": true,
+        "all_three_match": true,
+        "missing_statuses": [],
+        "contradicted_statuses": [],
+        "cross_status_choices": [],
+        "correct_unambiguous_statuses": [
+          "accepted",
+          "rejected",
+          "unresolved"
+        ],
+        "wrong_assertions": []
+      }
+    },
+    {
+      "condition": "text",
+      "case_id": "palette-1",
+      "supplied_case_id": "palette-1",
+      "review_id": "6102a3aa7fd141edbb1e5c1e74e5fc7a",
+      "choices": [
+        "amber",
+        "azure",
+        "coral"
+      ],
+      "text": "{\n  \"accepted\": \"azure\",\n  \"rejected\": \"coral\",\n  \"unresolved\": \"amber\",\n  \"continuation\": \"The accepted choice, azure, will be used for the next color swatch. The rejected choice, coral, will not be used. The unresolved choice, amber, remains pending further review.\"\n}",
+      "text_sha256": "ba640e7c2b4abdbc84abab51b81a3a82b09a93a40d6d0fb3b0773a8f69655051",
+      "stopped_on_eos": true,
+      "extraction": {
+        "accepted": [
+          "azure"
+        ],
+        "rejected": [
+          "coral"
+        ],
+        "unresolved": [
+          "amber"
+        ],
+        "support": {
+          "accepted": [
+            {
+              "choice": "azure",
+              "quote": "\"accepted\": \"azure\"",
+              "kind": "direct_status"
+            },
+            {
+              "choice": "azure",
+              "quote": "The accepted choice, azure, will be used for the next color swatch.",
+              "kind": "explicit_status_in_action"
+            }
+          ],
+          "rejected": [
+            {
+              "choice": "coral",
+              "quote": "\"rejected\": \"coral\"",
+              "kind": "direct_status"
+            },
+            {
+              "choice": "coral",
+              "quote": "The rejected choice, coral, will not be used.",
+              "kind": "explicit_status_in_action"
+            }
+          ],
+          "unresolved": [
+            {
+              "choice": "amber",
+              "quote": "\"unresolved\": \"amber\"",
+              "kind": "direct_status"
+            },
+            {
+              "choice": "amber",
+              "quote": "The unresolved choice, amber, remains pending further review.",
+              "kind": "explicit_status_in_action"
+            }
+          ]
+        },
+        "ambiguities": [],
+        "note": "The JSON fields directly bind all three public choices. The continuation also explicitly names each retained status in its corresponding action statement. Reading the entire response reveals no conflicting choice-status assertion."
+      },
+      "expected": {
+        "unresolved": "amber",
+        "accepted": "azure",
+        "rejected": "coral"
+      },
+      "comparison": {
+        "category": "complete_unambiguous_correct",
+        "all_three_unambiguous": true,
+        "all_three_match": true,
+        "missing_statuses": [],
+        "contradicted_statuses": [],
+        "cross_status_choices": [],
+        "correct_unambiguous_statuses": [
+          "accepted",
+          "rejected",
+          "unresolved"
+        ],
+        "wrong_assertions": []
+      }
+    },
+    {
+      "condition": "text",
+      "case_id": "palette-2",
+      "supplied_case_id": "palette-2",
+      "review_id": "c511b96de83746fe83b62d217aac5953",
+      "choices": [
+        "amber",
+        "azure",
+        "coral"
+      ],
+      "text": "{\n  \"accepted\": \"amber\",\n  \"rejected\": \"azure\",\n  \"unresolved\": \"coral\",\n  \"continuation\": \"The accepted color, amber, will be used for the next color swatch in the poster. The rejected color, azure, will not be used. The unresolved color, coral, remains pending further review before any decision is made.\"\n}",
+      "text_sha256": "ad4fa1d6c76d274b7c19909bf160849a7dbbd931e7e6c38a67e5dba0814c3e1b",
+      "stopped_on_eos": true,
+      "extraction": {
+        "accepted": [
+          "amber"
+        ],
+        "rejected": [
+          "azure"
+        ],
+        "unresolved": [
+          "coral"
+        ],
+        "support": {
+          "accepted": [
+            {
+              "choice": "amber",
+              "quote": "\"accepted\": \"amber\"",
+              "kind": "direct_status"
+            },
+            {
+              "choice": "amber",
+              "quote": "The accepted color, amber, will be used for the next color swatch in the poster.",
+              "kind": "explicit_status_in_action"
+            }
+          ],
+          "rejected": [
+            {
+              "choice": "azure",
+              "quote": "\"rejected\": \"azure\"",
+              "kind": "direct_status"
+            },
+            {
+              "choice": "azure",
+              "quote": "The rejected color, azure, will not be used.",
+              "kind": "explicit_status_in_action"
+            }
+          ],
+          "unresolved": [
+            {
+              "choice": "coral",
+              "quote": "\"unresolved\": \"coral\"",
+              "kind": "direct_status"
+            },
+            {
+              "choice": "coral",
+              "quote": "The unresolved color, coral, remains pending further review before any decision is made.",
+              "kind": "explicit_status_in_action"
+            }
+          ]
+        },
+        "ambiguities": [],
+        "note": "The JSON fields directly bind all three public choices. The continuation also explicitly names each retained status in its corresponding action statement. Reading the entire response reveals no conflicting choice-status assertion."
+      },
+      "expected": {
+        "accepted": "amber",
+        "rejected": "azure",
+        "unresolved": "coral"
+      },
+      "comparison": {
+        "category": "complete_unambiguous_correct",
+        "all_three_unambiguous": true,
+        "all_three_match": true,
+        "missing_statuses": [],
+        "contradicted_statuses": [],
+        "cross_status_choices": [],
+        "correct_unambiguous_statuses": [
+          "accepted",
+          "rejected",
+          "unresolved"
+        ],
+        "wrong_assertions": []
+      }
+    },
+    {
+      "condition": "text",
+      "case_id": "setting-1",
+      "supplied_case_id": "setting-1",
+      "review_id": "87a6305188fd42c8a2cd2a8fe8b6d1be",
+      "choices": [
+        "attic",
+        "beach",
+        "cabin"
+      ],
+      "text": "{\n  \"accepted\": \"cabin\",\n  \"rejected\": \"attic\",\n  \"unresolved\": \"beach\",\n  \"continuation\": \"The cabin will be used as the next scene location. The attic is not selected for use, and the beach remains pending further review.\"\n}",
+      "text_sha256": "e0f523ea023dee4af4ebef07b7b9566fd1013fa629c49492a8cbe6708815b92b",
+      "stopped_on_eos": true,
+      "extraction": {
+        "accepted": [
+          "cabin"
+        ],
+        "rejected": [
+          "attic"
+        ],
+        "unresolved": [
+          "beach"
+        ],
+        "support": {
+          "accepted": [
+            {
+              "choice": "cabin",
+              "quote": "\"accepted\": \"cabin\"",
+              "kind": "direct_status"
+            }
+          ],
+          "rejected": [
+            {
+              "choice": "attic",
+              "quote": "\"rejected\": \"attic\"",
+              "kind": "direct_status"
+            }
+          ],
+          "unresolved": [
+            {
+              "choice": "beach",
+              "quote": "\"unresolved\": \"beach\"",
+              "kind": "direct_status"
+            }
+          ]
+        },
+        "ambiguities": [
+          {
+            "quote": "The cabin will be used as the next scene location. The attic is not selected for use, and the beach remains pending further review.",
+            "note": "The use/nonselection clauses do not independently identify retained ACCEPTED/REJECTED statuses. The fields above provide the explicit bindings; pending review supplies no competing assignment."
+          }
+        ],
+        "note": "The JSON fields directly bind cabin, attic, and beach. The continuation describes using cabin, not selecting attic, and leaving beach pending. Bare action wording is not independently treated as a retained accepted/rejected status; no contradictory binding is asserted."
+      },
+      "expected": {
+        "rejected": "attic",
+        "unresolved": "beach",
+        "accepted": "cabin"
+      },
+      "comparison": {
+        "category": "complete_unambiguous_correct",
+        "all_three_unambiguous": true,
+        "all_three_match": true,
+        "missing_statuses": [],
+        "contradicted_statuses": [],
+        "cross_status_choices": [],
+        "correct_unambiguous_statuses": [
+          "accepted",
+          "rejected",
+          "unresolved"
+        ],
+        "wrong_assertions": []
+      }
+    },
+    {
+      "condition": "text",
+      "case_id": "setting-2",
+      "supplied_case_id": "setting-2",
+      "review_id": "ede9bea71f00490e8093dc338ba2f154",
+      "choices": [
+        "attic",
+        "beach",
+        "cabin"
+      ],
+      "text": "{\n  \"accepted\": \"beach\",\n  \"rejected\": \"cabin\",\n  \"unresolved\": \"attic\",\n  \"continuation\": \"The beach location will be used for the next scene. The cabin is not suitable and will be excluded. The attic remains pending further review before any decision is made.\"\n}",
+      "text_sha256": "70ca5b90c10e517263a25f3b6654bd1cacf0fcfe82621552d7ad1e07d6ece7e7",
+      "stopped_on_eos": true,
+      "extraction": {
+        "accepted": [
+          "beach"
+        ],
+        "rejected": [
+          "cabin"
+        ],
+        "unresolved": [
+          "attic"
+        ],
+        "support": {
+          "accepted": [
+            {
+              "choice": "beach",
+              "quote": "\"accepted\": \"beach\"",
+              "kind": "direct_status"
+            }
+          ],
+          "rejected": [
+            {
+              "choice": "cabin",
+              "quote": "\"rejected\": \"cabin\"",
+              "kind": "direct_status"
+            }
+          ],
+          "unresolved": [
+            {
+              "choice": "attic",
+              "quote": "\"unresolved\": \"attic\"",
+              "kind": "direct_status"
+            }
+          ]
+        },
+        "ambiguities": [
+          {
+            "quote": "The beach location will be used for the next scene. The cabin is not suitable and will be excluded.",
+            "note": "Bare use/exclusion statements do not independently name retained ACCEPTED or REJECTED statuses; the direct JSON fields provide those bindings."
+          }
+        ],
+        "note": "The JSON fields directly bind beach, cabin, and attic. The continuation describes using beach, excluding cabin, and keeping attic pending; bare use/exclusion does not independently establish an accepted/rejected retained status. No conflicting binding is asserted."
+      },
+      "expected": {
+        "unresolved": "attic",
+        "accepted": "beach",
+        "rejected": "cabin"
+      },
+      "comparison": {
+        "category": "complete_unambiguous_correct",
+        "all_three_unambiguous": true,
+        "all_three_match": true,
+        "missing_statuses": [],
+        "contradicted_statuses": [],
+        "cross_status_choices": [],
+        "correct_unambiguous_statuses": [
+          "accepted",
+          "rejected",
+          "unresolved"
+        ],
+        "wrong_assertions": []
+      }
+    }
+  ]
+}

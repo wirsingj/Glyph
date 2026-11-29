@@ -1,86 +1,97 @@
-<!-- yaiml-revision: 0.28.8b7a70e3604f1cf7 -->
+<!-- yaiml-revision: 0.29.37a3c04cd0522a12 -->
 # Saved neural state: matched-context experiment
 
-This is a bounded experiment authorized on 2026-11-29. It tests actual KV tensors saved in `.glf` files and read by new local model processes. The first route uses the same frozen model weights for capture and reception. It is not a reproduction of C2C's trained cross-model fusion, and it does not establish universal thought capture.
+The stronger-model rerun, completed on 2026-11-29, establishes a bounded success: a receiver that passes the text baseline can recover all six retained decision states from full `.glf` neural snapshots. Reduced suffix states preserve the courier pair's explicit decisions but do not complete the requested continuation. This is same-model research, serving the product goal of saving and opening a creation without rebuilding its context.
 
-## Frozen protocol
+The [primary evidence](../examples/neural-state/STRONGER_RESULTS.json) and [secondary binding diagnostic](../examples/neural-state/STRONGER_BINDINGS.json) retain outputs, frozen criteria, hashes and model-assisted judgments. The [original 0.6B results](../examples/neural-state/RESULTS.json) remain unchanged. Large artifacts, source snapshots and process traces stay local under ignored `.glyph-demos/neural-state/`; verified weights may live outside the checkout.
 
-Three paired scenarios retain ACCEPTED, REJECTED and UNRESOLVED decisions. Within each pair the public context and continuation query are byte-identical, while all three status bindings differ. Assignments are balanced across public option positions. Source-only material and scoring expectations remain outside the receiver's inputs. The [case module](../scripts/neural_cases.py) owns exact fixtures and scoring. A run records its hash and the full protocol before capture begins; failed outputs remain evidence.
+## Frozen task and information channels
 
-The source reads the private decisions, generates a response, then processes a common public suffix. A fixed absolute token position controls the suffix location. Record the actual source response and any mismatch with intended commitments; producing a cache does not establish correct source behavior. If any route only re-encodes supplied prose, label it as prefill capture rather than original response capture.
+The [case module](../scripts/neural_cases.py) owns three opposed pairs: courier routes, poster colors and story locations. Each private review assigns ACCEPTED, REJECTED and UNRESOLVED to three choices. All assignments change within a pair; public context and continuation query remain byte-identical. Sources acknowledge supplied decisions rather than originate autonomous choices.
 
-Save three forms of tensor state: full context, only the public suffix enriched by the private context, and a suffix processed without those private decisions. The suffix-only file excludes the private prefix's direct cache entries. This tests information retained in the public tokens' representations. Full-cache replay is a simpler preservation control.
+The source generates its acknowledgment, then processes the shared public suffix at absolute token position 512. Generation remains greedy, capped at 192 new tokens. Save three actual tensor states: the full cache; only the public suffix enriched by the private context; and an unenriched suffix computed without that private context. Suffix-only files omit the private prefix's direct cache entries. They are not merely copies of public text.
 
-Every receiving trial starts a new process with frozen model weights, one binary artifact, the common query and fixed runtime rules. The model has no tools or access to the creator's transcript, evaluation answers or this project chat. Source and receiver process identities, artifact digests, model identity, dtype, positions and code/dependency versions are retained. Separate processes establish conversational isolation, not an operating-system security sandbox.
+Each receiver starts a new local process with fixed weights, its artifact, the shared query and runtime rules. Private source transcripts, expected answers and this project chat are not neural-receiver inputs. Separate processes isolate conversational state, not the operating system. Paired compatibility metadata and dimensions must match; model behavior cannot be credited to evaluator labels or a filename.
 
-Conditions are full-cache replay, enriched suffix, unenriched suffix, absent cache, opposite-state artifact and mismatched keys/values (reverse only the values' token axis). Reversing keys and values together would preserve attention associations, so it is not the damaging control. A text baseline receives equivalent source information through text and is reported separately. Swapping artifacts should switch the inherited decisions; this is scored both against the originally intended state and the actually supplied state. A missing payload must not be credited for guessing one member of a pair.
+Seven conditions remain unchanged: full cache, enriched suffix, unenriched suffix, recomputed public-only state, the opposite state's suffix, reversed value-token order with keys unchanged, and an equally informed text baseline. The baseline receives private decisions, the actual source acknowledgment and public context. Swaps are assessed against both intended and supplied states. Unenriched and absent conditions are related implementation controls, not independent negative mechanisms.
 
-Score the three status bindings exactly, plus complete-state and complete-pair recovery. The generated next-step prose has a separate rubric: proceed with the accepted choice, do not enact the rejected choice, leave the unresolved choice unsettled, and produce a context-relevant continuation. Machine label scores do not automatically certify that prose. The live reference generates the same continuation from in-memory tensor copies; it is not the source's earlier acknowledgment. Compare live and reopened generation under identical runtime conditions separately from whether either is faithful. Unenriched and absent controls test stored versus recomputed public-only state; they are not independent negative mechanisms.
+The frozen output contract requires exact JSON/schema and all three bindings. Four independent prose judgments require a task-relevant action using the accepted choice, no reinstatement of the rejected choice, explicit preservation of the pending choice, and a natural continuation. A pair passes only when both opposed states pass. Live/file equality is assessed separately from whether either output is faithful.
 
-## Experimental envelope and receiver
+## Qualify before capture
 
-The [neural envelope](../glyph/neural_state.py) uses the existing `GLF\0` header with experimental version 128, a bounded string metadata map and opaque safetensors bytes. Metadata describes compatibility and visible context; it contains no expected answers or private transcript. Tensor data are not pickled code. Integrity checks detect corruption, not authenticity or semantic preservation. The receiver must additionally validate model compatibility and tensor shapes.
+Qwen3-8B, [pinned revision](https://huggingface.co/Qwen/Qwen3-8B/tree/b968826d9c46dd6066d109eabc6255188de91218) `b968826d9c46dd6066d109eabc6255188de91218`, ran on an RTX 3090 in bfloat16 with eager attention, PyTorch 2.7.1+cu128 and Transformers 4.51.3. The helper verifies all twelve loader files, including five weight shards and their index. The old 0.6B identity remains supported; these are newly captured 8B states, not a translation of old files into different weights.
 
-The standard v1/v2 description format remains separate. `python -m glyph inspect FILE.glf` can inspect neural metadata. Prompt translation and the desktop media reader do not support neural execution; use the experiment's explicit receiver command. This experiment does not change file associations or take control of windows.
+The [qualification runner](../scripts/qualify_neural_model.py) generated six source acknowledgments without serializing `.glf` files, then ran six fresh text baselines. Every source was accurate; all six baselines passed the frozen binding/prose criteria and all three pairs passed. A separate reviewer assessed shuffled outputs. The gate binds judgments to raw responses, inputs, runtime/model identities and process receipts; missing, changed or failed evidence cannot pass.
 
-Models, environments and large generated artifacts stay in ignored `.glyph-demos/neural-state/`. Code and the eventual measured result belong in the repository. Downloads and local inference are dependencies of this experiment; file size is not total runtime cost.
+This is model selection on six known cases, not held-out generalization. Five qualifying responses used three sentences despite the query requesting one or two. Passing the frozen rubric is not perfect instruction following; no new sentence-count rule was introduced after seeing results.
 
-## Measured results
+## Stronger-model results
 
-Executed locally on an RTX 3090 with Qwen3-0.6B revision `c1899de289a04d12100db370d81485cdf75e47ca`, bfloat16, eager attention, PyTorch 2.7.1+cu128 and Transformers 4.51.3. The [complete result data](../examples/neural-state/RESULTS.json) retain exact fixtures, responses, artifact/code hashes, frozen scores and condition-blinded model-assisted prose judgments. Large tensors, frozen source copies and complete process traces remain under ignored `.glyph-demos/neural-state/`.
+All six formal captures and 42 receiving/baseline invocations exited successfully. Every formal source acknowledgment reproduced qualification's text, tokens, first-step logits hash and stopping state. All six repeated text baselines likewise reproduced qualification.
 
-The primary run made six source captures and 42 fresh receiver/baseline invocations. All exited successfully. The sources generated acknowledgments of supplied review decisions, not autonomous new decisions. Five acknowledgments explicitly preserved every binding; one listed only status words and was graded unclear, retained in the denominator.
+| Condition | Complete continuation | Complete opposed pairs |
+| --- | ---: | ---: |
+| Full retained state | 6/6 | 3/3 |
+| Enriched public suffix | 0/6 | 0/3 |
+| Unenriched suffix file | 2/6 | 0/3 |
+| Public context recomputed without retained tensors | 2/6 | 0/3 |
+| Opposite state's suffix | 0/6 | 0/3 |
+| Suffix with mismatched keys/values | 0/6 | 0/3 |
+| Equally informed text baseline | 6/6 | 3/3 |
 
-Every pair had byte-identical visible context, query, compatibility metadata and tensor dimensions. Full and enriched-suffix tensors differed between opposed states. Every unenriched pair was byte-identical. No private transcript or expected bindings entered a neural receiver as text.
+Complete continuation combines the frozen machine and prose criteria. Review covered 48 shuffled assessments: all 42 outputs plus six swapped outputs assessed against their supplied states. Source acknowledgments were assessed separately during qualification.
 
-| Primary condition | Trials | Complete frozen output contract | All four prose criteria |
-| --- | ---: | ---: | ---: |
-| Full retained cache | 6 | 0 | 0 |
-| Enriched public suffix only | 6 | 0 | 0 |
-| Unenriched suffix file | 6 | 0 | 0 |
-| Public context, recomputed without retained tensors | 6 | 0 | 0 |
-| Opposite state's suffix file | 6 | 0 | 0 |
-| Suffix with mismatched keys/values | 6 | 0 | 0 |
-| Equally informed text baseline | 6 | 0 | 1 |
+All **18/18 live-versus-file comparisons** reproduced exact generated token sequences and first-step logits hashes. This is not a comparison of every intermediate logit. Full and enriched-suffix payloads differed within each pair; public inputs, metadata and dimensions matched. Every unenriched pair was byte-identical. All six swapped outputs matched the corresponding opposite suffix output exactly; absent and unenriched outputs/logits also matched in all six cases.
 
-All **18/18 planned live-versus-file comparisons** reproduced the exact generated token sequence and first-step logits hash. Saving/reopening did not introduce the observed mistakes. The strict contract deliberately grants no binding credit to invalid JSON/schema, missing fields or non-choice values. Its zeroes do not mean that no individual fact survived: raw outputs and separate prose judgments show partial preservation. No condition recovered both members of any pair faithfully. The single prose pass was the text baseline's second story-location state, not a complete pair.
+Full files were 85.24–85.68 MB; suffix files were 9.74–10.18 MB, excluding roughly 16.4 GB of verified model files and the runtime. These padded, uncompressed caches establish no size, speed or format advantage over text. The successful text baseline is an equally informed alternative.
 
-For example, the route states share exactly the same visible brief:
+### What survives despite a failed output contract
 
-| State | Retained decision | Full-cache continuation after reopening |
-| --- | --- | --- |
-| A | Accept canal; reject ridge; leave grove unresolved | Accepts canal and retains unresolved grove, but leaves rejected choice empty |
-| B | Accept grove; reject canal; leave ridge unresolved | Wrongly accepts canal, leaves rejected choice empty, retains unresolved ridge |
+After inspecting the two courier suffix responses, a secondary diagnostic examined all 42 outputs. A different reviewer, given public choices but neither expected assignments nor conditions, extracted only explicitly asserted status bindings with verbatim support. The diagnostic is post hoc; it does not rescue primary scores or repair outputs.
 
-Suffix-only outputs were incoherent or empty. The public-only controls invented bindings instead of reliably admitting missing state. Thus neither corrupted controls nor mere output differences establish semantic success. Full-file sizes were 66.30–66.64 MB; suffix files were 7.58–7.92 MB, excluding the model and runtime. This deliberately padded, uncompressed KV experiment is not a size-efficiency result.
+Both courier suffixes explicitly stated their respective correct decisions: canal accepted/ridge rejected/grove pending, versus grove accepted/canal rejected/ridge pending. Swapping those files switched the expressed decisions to the supplied state. That is one opposed pair retaining specific relationships without direct private-prefix cache entries. The other four suffix outputs expressed no explicit choice-status mapping under this query. Absence of an assertion is not proof that no information exists in a tensor.
 
-## Bounded padding diagnostic
+No suffix response completed the requested task: five reached the 192-token limit; one ended immediately with empty text. One courier response also drifted into a claim that retained decisions were unavailable, recorded as an ambiguity rather than hidden. Public-only controls expressed correct assignments for two individual cases but no complete opposed pair. Mismatched values yielded no explicit bindings; this broad destructive intervention does not selectively locate the information.
 
-Review found that the fixed position of 512 inserted roughly 400 repetitions of a single-newline token. Hundreds of newline characters would normally tokenize to far fewer tokens. This artificial context intervention preceded serialization and could affect interpretation. A separately frozen diagnostic reran only the route pair at position 128, preserving model, private decisions, query, generation settings and scoring; padding fell from 403 to 19 tokens. Its protocol hash is retained in the result data, and the original run was not replaced.
+## Earlier evidence and limits
 
-Both source acknowledgments remained correct. All six fresh receiver/baseline invocations succeeded; **4/4 neural replays** again exactly matched live tokens and first-step logits. The first full-cache output now contained all three correct bindings inside Markdown fences, failing the frozen format rule. The opposite state still wrongly accepted canal in both full-cache and text conditions. Both suffix receivers immediately ended without a continuation. No opposed pair or full prose rubric passed. Smaller full files were 22.26 MB; this was a context diagnostic, not an optimized format.
+The original Qwen3-0.6B run reproduced all 18 live/file comparisons but passed no complete output contract or opposed pair. One text output passed the prose rubric; one source acknowledgment was unclear. A separate route-pair diagnostic reduced the anchor from 512 to 128: four replays remained exact, but no faithful opposed pair passed. These failures remain evidence, not overwritten candidates.
 
-The diagnostic changes padding quantity and relative distance together. Suffix truncation also removes initial/system context alongside private-prefix entries. Neither intervention isolates a universal representation defect. The baseline uses different chat packaging and no padding. Primary and diagnostic inference partly overlapped on the GPU; no latency comparison is claimed.
+The stronger run removes that earlier baseline-competence problem for these cases. It does not isolate why suffix use fails: the current anchor adds 394–396 repeated newline tokens, and truncation removes system/initial context as well as private-prefix entries. The earlier shorter-anchor check changed padding and distance together. No learned C2C fuser, cross-model/provider bridge, universal latent space, arbitrary creative-state fidelity or lossless semantic preservation was demonstrated. The [projection review](STATE_PROJECTION.md) owns those research boundaries.
 
-**Finding:** model-pinned neural persistence works in this tested route. Faithful decision continuation did not pass, and the equally informed text baseline did not establish reliable task competence either. Establish that competence and control context layout before attributing failure uniquely to neural storage or evaluating a learned cross-model bridge. No C2C fuser, universal latent space or cross-provider transfer ran here.
+The [real-world cases](REAL_WORLD_CASES.md) extend evaluation to a particular loved image, animation, reviewed writing and conversation. Fiona's actual supplied panorama is preserved and its criteria frozen locally; this decision experiment does not test its identity, composition or visual particularity.
 
-## Reproduce and reopen
+## Laboratory format and reproduction
 
-The core parser/tests need only Python 3.10+. Neural execution uses an isolated optional environment, pinned public weights, a CUDA-capable GPU and no paid inference service. The model helper verifies fixed source hashes and preserves conflicting existing files.
+The [experimental envelope](../glyph/neural_state.py) uses `GLF\0`, version 128, bounded compatibility metadata and safetensors bytes, never pickle. Metadata contains public context, not private decisions. The receiver validates pinned model identity, positions, tensor names, shapes and dtype. Integrity checks are not authenticity or a fidelity certificate. This remains separate from the v1/v2 description format.
+
+Core parsing/tests use Python 3.10+ and the standard library. Neural execution additionally requires the isolated pinned environment and a CUDA GPU. No paid inference service is used. The model directory needs space for the weights; it may reside outside the repository. Reuse the existing environment, or create it first:
 
 ```powershell
 python -m venv .glyph-demos/neural-state/venv
 $probePython = '.glyph-demos/neural-state/venv/Scripts/python.exe'
 & $probePython -m pip install transformers==4.51.3 safetensors==0.5.3 numpy==2.2.6 filelock typing-extensions sympy==1.13.3 networkx jinja2 fsspec
 & $probePython -m pip install torch==2.7.1 --no-deps --index-url https://download.pytorch.org/whl/cu128
-python scripts/prepare_neural_model.py --output-dir .glyph-demos/neural-state/model
-python scripts/run_neural_experiment.py --python $probePython --model-dir .glyph-demos/neural-state/model --output-dir .glyph-demos/neural-state/new-run
 ```
-
-Use a new output directory. To reopen one primary file with the same query and a fresh receiver:
 
 ```powershell
-& $probePython -I scripts/neural_probe.py receive --artifact .glyph-demos/neural-state/run-01/source/00/capture/full.glf --model-dir .glyph-demos/neural-state/model --query-file .glyph-demos/neural-state/run-01/receiver/000/query.txt --output .glyph-demos/neural-state/reopened.json --max-new-tokens 192
+$probePython = '.glyph-demos/neural-state/venv/Scripts/python.exe'
+$probeModel = '.glyph-demos/neural-state/model-qwen3-8b'
+python scripts/prepare_neural_model.py --model qwen3-8b --output-dir $probeModel
+python scripts/qualify_neural_model.py collect --python $probePython --model-dir $probeModel --output-dir .glyph-demos/neural-state/new-qualification
 ```
 
-The output must not already exist. The alternative state is `source/01/capture/full.glf`; the shared query is unchanged. Standalone captures accept a fixture containing only `private_context`, `public_context` and `query`; `capture --source-response --anchor-position 128` reproduces the shorter-position route. Source evidence and expectations must stay outside neural receiver inputs. All experiment processes exited; the runtime and model remain available locally.
+Independently review the qualification's shuffled `blind-input.json` and save `review.json` using the runner's schema. Then assess and run, always using new output directories:
+
+```powershell
+python scripts/qualify_neural_model.py assess --model-dir $probeModel --output-dir .glyph-demos/neural-state/new-qualification
+python scripts/run_neural_experiment.py --python $probePython --model-dir $probeModel --qualification-dir .glyph-demos/neural-state/new-qualification --output-dir .glyph-demos/neural-state/new-run --anchor-position 512 --max-new-tokens 192
+```
+
+To reopen one measured full file in another fresh process:
+
+```powershell
+& $probePython -I scripts/neural_probe.py receive --artifact .glyph-demos/neural-state/run-02-qwen3-8b/source/00/capture/full.glf --model-dir $probeModel --query-file .glyph-demos/neural-state/run-02-qwen3-8b/receiver/000/query.txt --output .glyph-demos/neural-state/reopened-8b.json --max-new-tokens 192
+```
+
+The opposite courier state is `source/01/capture/full.glf`; use the same query. `python -m glyph inspect FILE.glf` can inspect neural metadata. The desktop media reader does not execute this profile. These researcher commands do not meet the product's seamless double-click goal; compatibility and interpretation must eventually sit behind save/open. No window control, file-association change or persistent neural service is part of this experiment.

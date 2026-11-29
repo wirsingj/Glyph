@@ -13,6 +13,7 @@ yaiml:
     retention_and_fidelity: ../docs/RETENTION_AND_FIDELITY.md
     state_projection: ../docs/STATE_PROJECTION.md
     neural_state_experiment: ../docs/NEURAL_STATE_EXPERIMENT.md
+    real_world_cases: ../docs/REAL_WORLD_CASES.md
     harness: ../docs/HARNESS.md
     reader: ../docs/READER.md
     operating_guide: YAIML_GUIDE.md

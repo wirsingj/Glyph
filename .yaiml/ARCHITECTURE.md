@@ -1,5 +1,5 @@
 ---
-yaiml-revision: "0.28.8b7a70e3604f1cf7"
+yaiml-revision: "0.29.37a3c04cd0522a12"
 role: architecture
 purpose: Own conceptual boundaries and distinguish them from implementation.
 not-here: Detailed history or duplicated project brief.
@@ -11,7 +11,7 @@ agent-guidance: Read changes.md receipt and pending records before relying on th
 
 # Glyph boundaries and initial harness
 
-The [harness](../docs/HARNESS.md) implements a binary `.glf` description graph and bounded interpreter. Single-form v1 remains supported; v2 declares several forms over shared records. Selecting a form derives its request without rewriting the file. The [reader](../docs/READER.md) provides Windows opening, agent selection and fresh jobs. A signed-in Codex worker generates images/text or plans [bounded animation](../docs/VIDEO_ADAPTER.md); trusted Blender code renders validated data, never model-produced code. Delivery and semantic fidelity have separate evidence. Universal capture, arbitrary video and lossless stable files remain unproved.
+The [harness](../docs/HARNESS.md) implements a binary `.glf` description graph and bounded interpreter. Single-form v1 remains supported; v2 declares several forms over shared records. Selecting a form derives its request without rewriting the file. The [reader](../docs/READER.md) provides Windows opening, agent selection and fresh jobs. Compatibility work belongs behind save/open; experimental setup is not the intended user workflow. A signed-in Codex worker generates images/text or plans [bounded animation](../docs/VIDEO_ADAPTER.md); trusted Blender code renders validated data, never model-produced code. Delivery and semantic fidelity have separate evidence. Universal capture, arbitrary video and lossless stable files remain unproved.
 
 The captured creation is the reference for fidelity. Direct agent use can precede or replace media realization. A definition, particular instance or bounded process may be captured; ambiguity, nonverbal relations and permitted dynamics can belong to its identity.
 
@@ -25,6 +25,6 @@ The [completed validation](../docs/CONCEPT_VALIDATION.md) extends the retained [
 
 ## Neural state and candidate projection
 
-The [neural experiment](../docs/NEURAL_STATE_EXPERIMENT.md) implements actual Qwen3 KV capture/replay through experimental version 128, separate from description records. Its receiver validates pinned models, positions and tensor shapes. Same-model replay, faithful continuation and cross-model projection require separate evidence. The [projection review](../docs/STATE_PROJECTION.md) retains C2C's trained-fusion precedent; no learned bridge is implemented here. An authored graph need not be the ceiling of capture. Universal semantics and permanent spec compatibility remain unproved. Unsupported neural content is dispensable only when the remaining route supports the promised operation.
+The [neural experiment](../docs/NEURAL_STATE_EXPERIMENT.md) implements Qwen3 KV capture/replay through experimental version 128, separate from description records. Its receiver validates pinned models, positions and tensor shapes; text qualification precedes capture in new experiments. Same-model replay, faithful continuation and cross-model projection require separate evidence. The [projection review](../docs/STATE_PROJECTION.md) retains C2C's trained-fusion precedent; no learned bridge is implemented here. An authored graph need not be the ceiling of capture. Universal semantics and permanent spec compatibility remain unproved. Unsupported neural content is dispensable only when the remaining route supports the promised operation.
 
-[Discovery](yaiml.yml) owns the document map. YAIML remains project memory and methods; it is not Glyph's payload or neural projector.
+YAIML supplies project memory and methods, not Glyph's payload or projector.

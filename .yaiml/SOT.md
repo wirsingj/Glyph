@@ -1,5 +1,5 @@
 ---
-yaiml-revision: "0.28.8b7a70e3604f1cf7"
+yaiml-revision: "0.29.37a3c04cd0522a12"
 role: state
 purpose: Own approved direction and current priorities.
 not-here: Detailed history or duplicated project brief.
@@ -15,7 +15,7 @@ agent-guidance: Read changes.md receipt and pending records before relying on th
 
 [The brief](../README.md) owns the concept: a file containing an agent's captured thought-state, for another agent to use, realize or continue. Avoid calling the files executables. Any provider, medium or arbitrary concept is in scope; no human participant or media realization is required. Glyph is the internal development name; public naming is deferred.
 
-The image-compression direction is superseded. The user authorized production work: the cat round trip, media/state harness and now the saved-neural-state experiment with identical visible contexts and opposed retained decisions. PNG, MP4, TXT and conversation continuation remain cases, not scope limits. Universal capture and the eventual format remain research questions. Advertising is peripheral.
+The image-compression direction is superseded. Production authority covers media/state harnesses and saved-neural-state experiments. These are research tools; the product goal remains save a file, open it, and it works, without reconstructing prompts or managing model internals. Media examples are not scope limits. Universal capture and the final format remain research questions. Advertising is peripheral.
 
 Glyph is philosophically YAIML's child while remaining distinct. Grow useful knowledge and reusable methods, prune stale or duplicated active context, and preserve human direction and governed records. Ordinary language selects relevant methods without skill syntax.
 
@@ -29,12 +29,12 @@ The VotT comparison realized one unchanged `.glf` as prose and animation, retain
 
 Work is on `glyph/concept-state-milestone`; the [maintainer guide](MAINTAINER_GUIDE.md) owns Git authority and setup evidence.
 
-The [neural trial](../docs/NEURAL_STATE_EXPERIMENT.md) saved actual KV states: 18/18 primary replays matched tokens/first-step logits. Faithful paired continuation failed, including the text baseline. Shorter padding changed behavior without recovering the opposed pair. No cross-model bridge ran.
+The [stronger neural trial](../docs/NEURAL_STATE_EXPERIMENT.md) qualified Qwen3-8B on text, then recovered six states across three opposed pairs from full `.glf` caches. All 18 replays matched live tokens/first logits. Suffixes expressed both courier states but completed no task. Earlier failures remain retained; no cross-model bridge ran.
 
 ## Next priorities
 
-- Establish receiver/task competence with an equally informed text baseline before further neural transfer tests.
-- Separate context-layout and truncation effects from the need for learned projection.
-- Compare reusable semantics with strong existing workflows and refine interpretation-route evidence before generalizing.
+- Test [realistic creations](../docs/REAL_WORLD_CASES.md), starting with the supplied Fiona panorama; then animation, reviewed prose and conversation.
+- Separate retained meaning, context-layout effects and useful continuation before evaluating learned projection.
+- Compare strong existing workflows and move compatibility behind seamless save/open.
 
 Implementation authority includes the saved-state experiment. Broader deployment, releases and claims of universal interoperability remain unestablished.

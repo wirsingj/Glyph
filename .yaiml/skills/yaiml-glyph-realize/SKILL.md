@@ -2,7 +2,7 @@
 name: yaiml-glyph-realize
 description: Open or realize a Glyph thought-state file, or service a bounded set of local reader jobs, while preserving the original creation and actual generation evidence.
 metadata:
-  yaiml-revision: "0.28.8b7a70e3604f1cf7"
+  yaiml-revision: "0.29.37a3c04cd0522a12"
 ---
 
 # Realize a Glyph file
@@ -17,6 +17,6 @@ Use an available capable agent or the configured local worker. For a bridge job,
 
 Long jobs may explicitly renew an unexpired claim through the documented authenticated route, within its fixed ceiling. Keep planning data separate from trusted execution; an agent-produced plan is not permission to execute generated code.
 
-For a direct realization, pass the exact decoded request or validated state through its compatible route. For a transfer experiment, isolate the recipient from source media, private transcripts and evaluation answers; record additional context and whether model weights are shared or translated. Retain original source responses and grade them separately from continuation: faithful file replay can reproduce a mistake. Keep delivery instructions separate from creative content. Unsupported kinds need an explicit capability result, not a fabricated animation or substituted still.
+For a direct realization, pass the decoded request or validated state through its compatible route. For a transfer experiment, isolate the recipient from source media, private transcripts and evaluation answers; record additional context and whether weights are shared or translated. First qualify receiver/task competence with an equally informed text baseline under frozen criteria. Bind that gate to actual source responses and the same model/runtime; retain failed candidates. Grade source responses separately from continuation: faithful replay can reproduce a mistake. Qualification on selected cases is not general fidelity. Keep delivery instructions separate from creative content. Unsupported kinds need an explicit capability result, not fabricated or substituted media.
 
 Verify unchanged `.glf` bytes, actual result delivery and whether the view is fresh or cached. File existence, a zero process exit or a different hash alone does not establish generation or fidelity. Preserve provider/tool evidence and its visibility limits. Compare preservation against criteria established before generation when assessment is requested; never relax those criteria to rescue a candidate. Report serialization, output-format compliance and semantic retention separately; malformed output need not mean every fact was lost. A useful realization, faithful capture and lossless preservation are separate claims.

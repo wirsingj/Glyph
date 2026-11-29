@@ -47,15 +47,33 @@ def invoke(command, directory, timeout=600):
                                  stdin=subprocess.DEVNULL, env=environment,
                                  creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
         timed_out = False
+        cleanup_error = None
         try:
             child.wait(timeout=timeout)
         except subprocess.TimeoutExpired:
             timed_out = True
-            child.kill()
+            if os.name == "nt":
+                # A Windows venv launcher may own a separate model process.
+                # Stop only this invocation's tree before starting another GPU job.
+                try:
+                    cleanup = subprocess.run(["taskkill", "/PID", str(child.pid), "/T", "/F"],
+                                   stdout=stderr, stderr=stderr, stdin=subprocess.DEVNULL,
+                                   creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0), timeout=30)
+                    if cleanup.returncode:
+                        cleanup_error = "process-tree cleanup returned " + str(cleanup.returncode)
+                except (OSError, subprocess.TimeoutExpired) as exc:
+                    cleanup_error = str(exc)
+            else:
+                child.kill()
+            if child.poll() is None:
+                child.kill()
             child.wait()
     receipt = {"pid": child.pid, "exit_code": child.returncode, "timed_out": timed_out,
                "elapsed_seconds": round(time.time() - started, 3), "command": command}
     write_json(directory / "process.json", receipt)
+    if cleanup_error:
+        write_json(directory / "cleanup-error.json", {"error": cleanup_error})
+        raise RuntimeError("timed-out process tree could not be confirmed stopped; see cleanup-error.json")
     return receipt
 
 
@@ -88,25 +106,47 @@ def main(argv=None):
     parser.add_argument("--output-dir", type=Path, required=True, help="New directory; never overwritten")
     parser.add_argument("--max-new-tokens", type=int, default=192)
     parser.add_argument("--anchor-position", type=int, default=512)
+    parser.add_argument("--qualification-dir", type=Path,
+                        help="Require a passed, independently reviewed frozen text qualification")
     args = parser.parse_args(argv)
+    qualification = None
+    qualified_rows = {}
+    if args.qualification_dir is not None:
+        from scripts.qualify_neural_model import evaluate_gate, read_json, same_response
+        qualification = evaluate_gate(args.qualification_dir, args.model_dir,
+                                      args.max_new_tokens, args.anchor_position)
+        if not qualification["passed"]:
+            raise ValueError("text qualification failed; no neural capture started")
+        qualified_protocol = read_json(args.qualification_dir / "protocol.json")
+        if Path(qualified_protocol["python"]).resolve() != args.python.resolve():
+            raise ValueError("qualification used a different Python environment")
+        qualified_rows = {row["case_id"]: row for row in
+                          read_json(args.qualification_dir / "collection.json")["rows"]}
     output = args.output_dir.resolve()
     output.mkdir(parents=True, exist_ok=False)
     model_dir = args.model_dir.resolve()
     command = [str(args.python.resolve()), "-I", str(ROOT / "scripts/neural_probe.py")]
     frozen_cases = cases()
     by_id = {case["id"]: case for case in frozen_cases}
-    code_paths = ["glyph/neural_state.py", "scripts/neural_probe.py", "scripts/neural_cases.py",
+    code_paths = ["glyph/neural_state.py", "scripts/neural_probe.py", "scripts/prepare_neural_model.py", "scripts/neural_cases.py",
                   "scripts/run_neural_experiment.py", "docs/NEURAL_STATE_EXPERIMENT.md"]
+    if qualification is not None:
+        code_paths.append("scripts/qualify_neural_model.py")
     protocol = {"created_utc": datetime.now(timezone.utc).isoformat(),
                 "scoring_version": SCORING_VERSION, "conditions": CONDITIONS,
                 "model_directory": str(model_dir), "max_new_tokens": args.max_new_tokens,
                 "anchor_position": args.anchor_position,
                 "code_sha256": {name: digest(ROOT / name) for name in code_paths},
                 "continuation_rubric": CONTINUATION_RUBRIC, "cases": frozen_cases,
+                "qualification": qualification,
                 "limits": "Same-model persistence and suffix enrichment; no cross-model projector. "
                           "Prose rubric awaits independent assessment."}
     write_json(output / "protocol.json", protocol)
     protocol_sha = digest(output / "protocol.json")
+    for name in code_paths:
+        destination = output / "runtime" / name
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(ROOT / name, destination)
     common = ["--model-dir", str(model_dir), "--max-new-tokens", str(args.max_new_tokens)]
     captures = {}
     for index, case in enumerate(frozen_cases):
@@ -122,13 +162,23 @@ def main(argv=None):
             write_json(output / "capture-failure.json", {"case_id": case["id"], "process": receipt})
             return 2
         captures[case["id"]] = {"directory": directory / "capture", "process": receipt}
+        if qualification is not None:
+            evidence = json.loads((directory / "capture" / "source-evidence.json").read_text(encoding="utf-8"))
+            qualified = qualified_rows[case["id"]]["source"]
+            matches = (same_response(evidence["source_response"], qualified["source_response"])
+                       and evidence["model"] == qualification["model"])
+            write_json(directory / "qualification-replay.json", {"source_response_equal": matches})
+            if not matches:
+                write_json(output / "capture-failure.json", {
+                    "case_id": case["id"], "reason": "source acknowledgment differs from qualification"})
+                return 2
 
     # Before scoring, enforce byte-identical public inputs and non-answer metadata.
     invariant_checks = []
     for pair_id in dict.fromkeys(case["pair_id"] for case in frozen_cases):
         pair = [case for case in frozen_cases if case["pair_id"] == pair_id]
-        assert pair[0]["public_context"] == pair[1]["public_context"]
-        assert pair[0]["query"] == pair[1]["query"]
+        if pair[0]["public_context"] != pair[1]["public_context"] or pair[0]["query"] != pair[1]["query"]:
+            raise ValueError("paired public inputs differ")
         for kind in ("full", "suffix", "unenriched"):
             paths = [captures[case["id"]]["directory"] / (kind + ".glf") for case in pair]
             packed = [read_neural(path) for path in paths]
@@ -179,12 +229,17 @@ def main(argv=None):
                    "process": receipt, "result": received, "score": score(text, case)}
             if condition == "swapped":
                 row["supplied_state_score"] = score(text, source_case)
+            if condition == "text" and qualification is not None:
+                row["qualification_response_equal"] = same_response(
+                    received, qualified_rows[case["id"]]["baseline"])
             if condition in ("full", "suffix", "unenriched"):
                 live = json.loads((source_directory / "live.json").read_text(encoding="utf-8"))
                 reference = live.get("results", {}).get(condition, {})
                 row["live_text_equal"] = reference.get("text") == text
                 row["live_tokens_equal"] = (isinstance(reference.get("token_ids"), list)
                                            and reference["token_ids"] == received.get("token_ids"))
+                row["live_first_logits_equal"] = (bool(reference.get("first_logits_sha256"))
+                    and reference["first_logits_sha256"] == received.get("first_logits_sha256"))
             results.append(row)
             write_json(trial / "assessment.json", row)
             print(json.dumps({"stage": "receive", "condition": condition, "case": case["id"],
@@ -194,12 +249,16 @@ def main(argv=None):
               "summary": summary_for(results), "results": results,
               "captures": {key: {"directory": str(value["directory"].relative_to(output)),
                                   "process": value["process"]} for key, value in captures.items()}}
-    assert digest(output / "protocol.json") == protocol_sha
-    assert all(digest(ROOT / name) == value for name, value in protocol["code_sha256"].items())
+    if digest(output / "protocol.json") != protocol_sha or any(
+            digest(ROOT / name) != value for name, value in protocol["code_sha256"].items()):
+        raise ValueError("experiment protocol or runtime code changed during execution")
     write_json(output / "report.json", report)
     print(json.dumps({"stage": "complete", "report": str(output / "report.json"),
                       "summary": report["summary"]}), flush=True)
-    return 0 if all(row["process"]["exit_code"] == 0 for row in results) else 2
+    return 0 if all(row["process"]["exit_code"] == 0 and
+                    row.get("qualification_response_equal", True) and
+                    row.get("live_tokens_equal", True) and row.get("live_first_logits_equal", True)
+                    for row in results) else 2
 
 
 if __name__ == "__main__":
