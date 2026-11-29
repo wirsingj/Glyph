@@ -1,7 +1,7 @@
-<!-- yaiml-revision: 0.17.f37ba48aec41f0c8 -->
+<!-- yaiml-revision: 0.22.e2d4a6b4999305c7 -->
 # What a Glyph must retain, and how fidelity can be assessed
 
-Status: conceptual working model. This advances the first priority in [current state](../.yaiml/SOT.md), following the [ten-round review](CONCEPT_VALIDATION.md). It specifies no file fields, encoding, runtime or universal ontology. Examples are stipulated paper cases, not measured transfer results.
+Status: conceptual working model, following the [ten-round review](CONCEPT_VALIDATION.md). It specifies no file fields, encoding, runtime or universal ontology. The boundary cases below are stipulated paper cases. The now-authorized [working harness](HARNESS.md) separately records actual execution and assessment.
 
 ## A promise has a scope; a result needs evidence
 
@@ -59,3 +59,7 @@ Dependencies can travel with the creation or remain available elsewhere. Their r
 Bound the claim with source-grounded evidence, material assumptions and challenges to plausible consequential variations. This is an evidenced boundary, not proof against every unknown influence. For example, an understood relation "A precedes B" may have an opaque qualification "unless C." Conditional reasoning can remain useful while unconditional scheduling is unsupported. Repeated success when C happens to be false would not settle that dependency.
 
 Likewise, a captured historical value and a definition that intentionally consults a live value make different promises. Today's input may fulfill the latter while falsifying reconstruction of the former. New facts can inform continuation if attributed to the new work. Partial understanding need not exclude unfamiliar creations; it must not silently convert assumptions into inherited certainty.
+
+## First observed pressure on the model
+
+The [cat round trip](../examples/surfing-cat/RESULTS.md) preserved recognizable essence through a fresh recipient while shifting camera/gaze relationships and composition. That is concrete evidence that retained descriptive distinctions and working interpretation do not by themselves establish particular-work fidelity. It supports retaining the separation among execution, essence and particularity, with source-grounded assessment for each new realization. It does not establish the limits of richer future representations.

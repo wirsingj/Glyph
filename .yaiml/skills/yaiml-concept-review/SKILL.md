@@ -2,7 +2,7 @@
 name: yaiml-concept-review
 description: Review a project's founding concept, intentions, possibilities and validation through coordinated specialist perspectives; use for concept audits rather than implementation audits.
 metadata:
-  yaiml-revision: "0.15.3e3fbed6215ad54d"
+  yaiml-revision: "0.22.e2d4a6b4999305c7"
 ---
 # Concept review
 
@@ -27,6 +27,8 @@ After initial reviews, route substantive objections and user corrections to the 
 Separate conceptual coherence, technical feasibility, novelty, usefulness, interoperability, demand, and commercial viability. Compare against strong existing practices with comparable information and effort. Do not use a weak caption or toy baseline to validate a rich proposed artifact.
 
 Freeze proposed success criteria before judging examples. Include cases that could fail despite polished outputs, cases with no obvious presentation, and cases exposing missing information or unsupported capabilities when relevant. Label thought experiments, paper exercises, empirical trials and research results distinctly. Proposed tests are not passed tests; source results are not project measurements.
+
+When implementation and transfer trials are authorized, isolate receiver inputs from source references and coordinator memory. Retain the actual artifact and derived request; identify any extra context supplied to the recipient. Distinguish successful execution from the promised preservation quality. Do not expand variation allowances after seeing a candidate; a revised capture or criterion starts a new claim.
 
 For requested repeated rounds, honor explicitly requested panel membership and count actual participation. When membership is unspecified, choose perspectives relevant to the current question rather than inheriting an earlier panel. Freeze each case, collect and challenge reviews, then synthesize before the next round. Carry forward concise current conclusions and consequential objections. A changed criterion starts a new claim, not a retroactive pass. Scope counterexamples to the promises they defeat; do not impose stronger guarantees than the user's ambition. New findings are not a quota; repeated agreement adds no independent evidence. Retain compact contribution traces. Check accumulated changes against original intent and independent source evidence, including relationships that summaries can lose; the latest summary must not become its own sole evaluator.
 
