@@ -1,5 +1,5 @@
 ---
-yaiml-revision: "0.26.166093999c03d24c"
+yaiml-revision: "0.27.1c106bf14417fe35"
 role: architecture
 purpose: Own conceptual boundaries and distinguish them from implementation.
 not-here: Detailed history or duplicated project brief.
@@ -25,6 +25,6 @@ The [completed validation](../docs/CONCEPT_VALIDATION.md) extends the retained [
 
 ## Candidate model-local projection
 
-The [projection review](../docs/STATE_PROJECTION.md) evaluates the user's proposed separation of canonical portable state, receiving adapters and optional model-pinned caches. Learned conditioning is a plausible research route; automatic capture, universal semantics, language-free transfer and permanent spec compatibility remain unproved. Today's record fields and generated requests still use natural language. A semantic graph must not be described as measured activation topology. An incompatible cache may be ignored only when the retained state and available receiver still support the promised operation.
+The [projection review](../docs/STATE_PROJECTION.md) distinguishes structural capture, meaning-bearing neural payloads and disposable caches. Cache-to-Cache supplies experimental precedent for trained cross-model fusion and a small shared latent space; saved-file fidelity remains untested. An authored graph need not be the ceiling of capture. Automatic capture, universal semantics and permanent spec compatibility remain unproved. Today's fields and requests use natural language; they are not measured activation topology. Unsupported neural material is dispensable only when the remaining route supports the promised operation.
 
 [Discovery](yaiml.yml) owns the document map. YAIML remains project memory and methods; it is not Glyph's payload or neural projector.
