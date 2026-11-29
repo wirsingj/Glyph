@@ -16,6 +16,7 @@ yaiml:
     state_projection: ../docs/STATE_PROJECTION.md
     neural_state_experiment: ../docs/NEURAL_STATE_EXPERIMENT.md
     real_world_cases: ../docs/REAL_WORLD_CASES.md
+    fiona_comparison: ../docs/FIONA_COMPARISON.md
     experiment_manifests: ../docs/EXPERIMENT_MANIFESTS.md
     harness: ../docs/HARNESS.md
     reader: ../docs/READER.md

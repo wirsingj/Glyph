@@ -292,7 +292,7 @@ def validate_generated_image(path, generated_root, thread_id, started_at, finish
 
 
 def run_generation(command_prefix, directory, request, generated_root, *,
-                   timeout=JOB_TIMEOUT, stop_event=None, kind="image"):
+                   timeout=JOB_TIMEOUT, stop_event=None, kind="image", exec_options=(), env=None):
     """Run a single bounded CLI session. command_prefix is injectable for tests."""
     if kind not in ("image", "text", "video"):
         raise WorkerError("Unsupported generation kind.")
@@ -307,7 +307,7 @@ def run_generation(command_prefix, directory, request, generated_root, *,
     prompt_value = build_prompt(request) if kind == "image" else build_text_prompt(request) if kind == "text" else build_video_prompt(request)
     schema.write_text(json.dumps(schema_value), encoding="utf-8")
     prompt.write_text(prompt_value, encoding="utf-8", newline="\n")
-    command = list(command_prefix) + ["-a", "never", "exec", "--sandbox", "workspace-write" if kind == "image" else "read-only",
+    command = list(command_prefix) + ["-a", "never", "exec"] + list(exec_options) + ["--sandbox", "workspace-write" if kind == "image" else "read-only",
         "--ephemeral", "--json", "-C", str(directory), "--skip-git-repo-check",
         "--output-schema", str(schema), "--output-last-message", str(final), "-"]
     started_at, deadline = time.time(), time.monotonic() + timeout
@@ -315,7 +315,7 @@ def run_generation(command_prefix, directory, request, generated_root, *,
                 "request_sha256": hashlib.sha256(request.encode("utf-8")).hexdigest()}
     atomic_write(directory / "invocation.json", json.dumps(metadata, indent=2).encode("utf-8"))
     with prompt.open("rb") as incoming, stdout.open("xb") as out, stderr.open("xb") as err:
-        process = subprocess.Popen(command, stdin=incoming, stdout=out, stderr=err, cwd=directory,
+        process = subprocess.Popen(command, stdin=incoming, stdout=out, stderr=err, cwd=directory, env=env,
             creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0), start_new_session=os.name != "nt")
         try:
             while process.poll() is None:

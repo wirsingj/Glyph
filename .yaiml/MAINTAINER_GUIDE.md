@@ -1,5 +1,5 @@
 ---
-yaiml-revision: "0.30.4dbd756846f45c66"
+yaiml-revision: "0.31.2de9ff78cf6cd0a2"
 role: maintainer-guide
 purpose: Own local maintenance procedures and setup evidence.
 not-here: Detailed history or duplicated project brief.
@@ -13,11 +13,13 @@ agent-guidance: Read changes.md receipt and pending records before relying on th
 
 Follow [the operating guide](YAIML_GUIDE.md), [revision rules](VERSIONING.md) and [change records](CHANGE_RECORDS.md). The brief owns the concept; [validation](../docs/CONCEPT_VALIDATION.md) owns review evidence and [landscape](../docs/LANDSCAPE.md) owns external comparisons. The initial audit remains history, not a second active brief. Record direction separately from proposals. Improve existing methods when useful; replace stale active accounts and preserve uncertainty, notices and governed records.
 
-The user authorized the first `.glf` round-trip harness and the [saved neural-state experiment](../docs/NEURAL_STATE_EXPERIMENT.md); their owners retain execution, dependencies and limits. Milestone commits and pushes on `glyph/concept-state-milestone` are authorized; force-push, cross-branch merges, releases and deployment require matching authority. Origin is `https://github.com/wirsingj/Glyph.git`; verify remote equality after pushes. Glyph has no selected public release version.
+The user gives standing authority for natural-language Glyph work: use current context, review from useful perspectives, delegate when helpful, build, check, preserve learning and iterate toward the requested outcome. “Just fucking do it” requires no new brief or command ritual. Select methods proportionately; full audits are not mandatory every turn. Reuse this explicit approval through [YAIMLACP](YAIMLACP.md); keep subagents within task/privacy/resource limits and assign clear edit ownership. Ask only for consequential information, choices or authority actually missing.
+
+Production authority covers media/state harnesses and optional [neural experiments](../docs/NEURAL_STATE_EXPERIMENT.md), with owners retaining their evidence and limits. Milestone commits/pushes on `glyph/concept-state-milestone` remain authorized; force-push, cross-branch merges, releases, deployment, destructive actions and outside contact require matching authority. Origin is `https://github.com/wirsingj/Glyph.git`; verify remote equality after pushes. No public release version is selected.
 
 The [reader guide](../docs/READER.md) owns current-user Windows setup, runtime storage and active-agent requirements. Use file edits and command-line checks for ongoing work; the user objected to screen control. Do not reopen or manipulate their windows to finish these checks.
 
-The [current project audit](../docs/AUDIT.md) owns the engineering/delivery/concept findings. Use the [single backlog](../docs/BACKLOG.md) for active actions and acceptance, with a short ordered summary in SoT. Do not turn every prior audit list into another queue. Record partial fixes honestly; passing unit checks cannot close an unexecuted realistic experiment. Keep private experiment inputs and failed trials local; ignored files still need explicit verified backup.
+The [project audit](../docs/AUDIT.md) owns engineering/delivery/concept findings. Use the [single backlog](../docs/BACKLOG.md) for actions and acceptance, with a short SoT summary. Re-rank by useful-state continuity and avoided reconstruction; neural internals are not a required destination. Prior audit lists are history. Record partial fixes honestly; unit checks cannot close unexecuted experiments. Keep private inputs and failures local; ignored files still need verified backup.
 
 ## Guidance and local ownership
 

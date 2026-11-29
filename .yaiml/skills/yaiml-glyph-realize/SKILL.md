@@ -2,7 +2,7 @@
 name: yaiml-glyph-realize
 description: Open or realize a Glyph thought-state file, or service a bounded set of local reader jobs, while preserving the original creation and actual generation evidence.
 metadata:
-  yaiml-revision: "0.30.4dbd756846f45c66"
+  yaiml-revision: "0.31.2de9ff78cf6cd0a2"
 ---
 
 # Realize a Glyph file
@@ -17,6 +17,6 @@ Use an available capable agent or the configured local worker. For a bridge job,
 
 Long jobs may explicitly renew an unexpired claim through the documented authenticated route, within its fixed ceiling. Keep planning data separate from trusted execution; an agent-produced plan is not permission to execute generated code.
 
-For a direct realization, pass the decoded request or validated state through its compatible route. For a transfer experiment, isolate the recipient from source media, private transcripts and evaluation answers; record additional context and whether weights are shared or translated. First qualify receiver/task competence with an equally informed text baseline under frozen criteria. Bind that gate to actual source responses and the same model/runtime; retain failed candidates. Grade source responses separately from continuation: faithful replay can reproduce a mistake. Qualification on selected cases is not general fidelity. Keep delivery instructions separate from creative content. Unsupported kinds need an explicit capability result, not fabricated or substituted media.
+For a direct realization, pass the decoded request or validated state through its compatible route. For experiments, freeze actual inputs and criteria, isolate recipients from sources and evaluation answers, and retain what they actually received. Use [recipient/review packages](../../../docs/EXPERIMENT_MANIFESTS.md); reviewers receive full references with conditions hidden. Conversation separation and requested tool restrictions are not OS isolation. Record extra context and shared/translated weights. Neural-transfer runs require an equally informed text qualification before capture, bound to actual source responses and the same runtime. Predeclared description comparisons assess their full decoded-text baseline alongside file openings; equivalent prompts cannot establish a semantic encoding advantage. Retain failures. Grade source responses separately from continuation: faithful replay can reproduce a mistake. Keep delivery instructions separate from creative content; unsupported kinds require an explicit capability result.
 
 Verify unchanged `.glf` bytes, actual result delivery and whether the view is fresh or cached. File existence, a zero process exit or a different hash alone does not establish generation or fidelity. Preserve provider/tool evidence and its visibility limits. Compare preservation against criteria established before generation when assessment is requested; never relax those criteria to rescue a candidate. Report serialization, output-format compliance and semantic retention separately; malformed output need not mean every fact was lost. A useful realization, faithful capture and lossless preservation are separate claims.

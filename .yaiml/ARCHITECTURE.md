@@ -1,5 +1,5 @@
 ---
-yaiml-revision: "0.29.37a3c04cd0522a12"
+yaiml-revision: "0.31.2de9ff78cf6cd0a2"
 role: architecture
 purpose: Own conceptual boundaries and distinguish them from implementation.
 not-here: Detailed history or duplicated project brief.
@@ -11,20 +11,22 @@ agent-guidance: Read changes.md receipt and pending records before relying on th
 
 # Glyph boundaries and initial harness
 
-The [harness](../docs/HARNESS.md) implements a binary `.glf` description graph and bounded interpreter. Single-form v1 remains supported; v2 declares several forms over shared records. Selecting a form derives its request without rewriting the file. The [reader](../docs/READER.md) provides Windows opening, agent selection and fresh jobs. Compatibility work belongs behind save/open; experimental setup is not the intended user workflow. A signed-in Codex worker generates images/text or plans [bounded animation](../docs/VIDEO_ADAPTER.md); trusted Blender code renders validated data, never model-produced code. Delivery and semantic fidelity have separate evidence. Universal capture, arbitrary video and lossless stable files remain unproved.
+Glyph's subject is useful developed state: a creation, its meaning, decisions, relationships and current standing beyond transient model context. The file supports faithful use and continuation with less reconstruction. A medium, generic memory store or literal neural snapshot does not define the whole product.
+
+The [harness](../docs/HARNESS.md) implements a binary description graph and bounded interpreter: v1 supports one form; v2 several forms over shared records. Form selection preserves file bytes. The [reader](../docs/READER.md) provides Windows opening, agent selection and fresh jobs; compatibility belongs behind save/open. A Codex worker generates images/text or plans [bounded animation](../docs/VIDEO_ADAPTER.md); trusted Blender code renders validated data, never model-produced code. Delivery and fidelity remain separate. Universal capture, arbitrary video and lossless stable files are unproved.
 
 The captured creation is the reference for fidelity. Direct agent use can precede or replace media realization. A definition, particular instance or bounded process may be captured; ambiguity, nonverbal relations and permitted dynamics can belong to its identity.
 
 Controlled realization should retain creation-specific constraints within receiving authority and resources. Interpretive support, rights and permission to act are separate. Preserving a source assertion does not certify its truth; new critique and correction remain distinguishable from the reference.
 
-Binary representation is authorized for the first experiment; the final representation remains open. JSON/YAML project-memory files describe this project; they do not specify Glyph's future encoding. Provider-independent state and the neural-layer analogy are research ambitions, not verified portability mechanisms.
+The final representation remains open. Native definitions, recorded working state and observational reconstruction warrant different origin claims. JSON/YAML project memory does not specify Glyph's payload. Source artifacts can preserve evidence without establishing hidden historical decisions.
 
 ## Conceptual validation boundaries
 
-The [completed validation](../docs/CONCEPT_VALIDATION.md) extends the retained [initial audit](../docs/CONCEPT_AUDIT.md). Recorded state, authored native definitions and reconstruction warrant different origin claims. Retained interpreters, learned bridges and native shared semantics remain research routes, with different dependencies. No universal ontology or unrestricted receiver capability is assumed. Missing interpretation today does not establish erased information. Useful operation claims need independent evidence against their obligations and relevant dependencies, including unknown ones. These are conceptual boundaries, not a runtime design.
+The [validation](../docs/CONCEPT_VALIDATION.md) retains conceptual challenges. Retained interpreters, learned bridges and shared semantics have different dependencies. No universal ontology or unrestricted receiver is assumed. Missing interpretation today does not establish erased information. Assess actual preservation obligations and relevant dependencies independently; measure avoided explanation and total workflow effort against informed alternatives.
 
 ## Neural state and candidate projection
 
-The [neural experiment](../docs/NEURAL_STATE_EXPERIMENT.md) implements Qwen3 KV capture/replay through experimental version 128, separate from description records. Its receiver validates pinned models, positions and tensor shapes; text qualification precedes capture in new experiments. Same-model replay, faithful continuation and cross-model projection require separate evidence. The [projection review](../docs/STATE_PROJECTION.md) retains C2C's trained-fusion precedent; no learned bridge is implemented here. An authored graph need not be the ceiling of capture. Universal semantics and permanent spec compatibility remain unproved. Unsupported neural content is dispensable only when the remaining route supports the promised operation.
+Literal internals are not the objective. The optional [neural experiment](../docs/NEURAL_STATE_EXPERIMENT.md) uses Qwen3 KV capture/replay in version 128, separate from description records. It validates pinned models, positions and tensor shapes; qualify text competence before new captures. Same-model replay, faithful continuation and cross-model projection require separate evidence. The [projection review](../docs/STATE_PROJECTION.md) retains C2C precedent; no learned bridge exists here. Authored graphs need not be the ceiling. Unsupported neural content is dispensable only if the remaining route supports the promised operation.
 
-YAIML supplies project memory and methods, not Glyph's payload or projector.
+YAIML supplies durable shared project understanding and methods; Glyph explores broader useful-state preservation. Neither determines the other's payload or final architecture.

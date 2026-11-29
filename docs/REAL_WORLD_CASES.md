@@ -1,13 +1,13 @@
-<!-- yaiml-revision: 0.30.4dbd756846f45c66 -->
+<!-- yaiml-revision: 0.31.2de9ff78cf6cd0a2 -->
 # Real-world Glyph test cases
 
-Status: planned, not executed. This pack follows the user's request for varied, recognizable creations. The [retention model](RETENTION_AND_FIDELITY.md) owns fidelity principles; this page owns practical cases, sources and comparisons. The deliverable is the saved `.glf`; rendered media and transcripts are evaluation evidence.
+Status: the first Fiona comparison is complete; the animation, reviewed-writing and ongoing-task cases remain planned. This pack follows the user's request for varied, recognizable creations. The [retention model](RETENTION_AND_FIDELITY.md) owns fidelity principles; this page owns practical cases, sources and comparisons. The deliverable is the saved `.glf`; rendered media and transcripts are evaluation evidence.
 
 ## Common comparison
 
 Freeze the actual source, capture boundary, opening operation, variation allowances, rubric and trial count before generation. Assess the particular work, including consequential details absent from its prompt. Keep source hashes and complete records.
 
-The [experiment manifest tool](EXPERIMENT_MANIFESTS.md) now freezes declarations and actual input hashes with exclusive publication and later verification. This preparation machinery has synthetic coverage; no real case below has been executed or frozen by it yet. Recipient isolation and review packs remain separate work.
+The [experiment manifest tool](EXPERIMENT_MANIFESTS.md) now freezes declarations and actual input hashes with exclusive publication and later verification. Recipient/result/review packages and a fixed image receiver now exercise the [completed Fiona comparison](FIONA_COMPARISON.md). Its retained evidence distinguishes tested input separation from unverified complete model-context isolation.
 
 Give a fresh recipient only the `.glf`, fixed public request and declared interpretation dependencies. Withhold the creator's chat, original prompt, separate source media and private assessment notes. Disclose source-reference dependencies; do not silently supply missing information. A fresh chat isolates conversational context, not provider internals.
 
@@ -25,9 +25,9 @@ The personal image, machine path and detailed private criteria stay out of the s
 
 **Assess:** Fourteen private checks cover identity, expression, pose, sheriff cues, props, relationships, composition and visual treatment. Review the full original too. The still does not demonstrate the previously mentioned fear of Luna; do not add it as a requirement. Check counts imply no fidelity percentage.
 
-**Controls:** For a description-based capture, supply its complete decoded request directly as the equally informed text baseline. A generic “cat sheriff in Utah” prompt is only an optional weaker control. Change a cat identity or composition for the wrong-state control. A source-image-conditioned workflow is another relevant comparator, with its additional pixel input disclosed.
+**Controls:** For a description-based capture, supply its complete decoded request directly as the equally informed text baseline. A generic “cat sheriff in Utah” prompt is only an optional weaker control. Change one material relationship for the wrong-state control; the first executed comparison changed badge ownership only. A source-image-conditioned workflow is another relevant comparator, with its additional pixel input disclosed.
 
-**Availability:** Source evidence is ready; no Fiona capture or realization has run. Do not replace the supplied original with a newly generated source.
+**Availability:** An observational capture and all six predeclared attempts completed; two blinded model-assisted reviews and a delivery audit are retained. The [result owner](FIONA_COMPARISON.md) records strong scene continuity, particularity differences and reviewer qualifications. The original was preserved unchanged.
 
 ## 2. A five-second animated moment
 
@@ -61,8 +61,8 @@ Report a rendering failure separately from a completed clip that loses its seque
 
 **Controls:** The retained conversation as an informed text baseline; a public task description without that state; a paired session with a different dependency or rejected approach. Use identical public requests and judge the continuation, not merely remembered facts.
 
-## Bounded next run
+## First bounded run and follow-up
 
-Capture Fiona's panorama once using a disclosed method. Observational reconstruction does not establish extraction of the original generator's hidden state. For the existing description-based route, predeclare two fresh openings, two full decoded-text baselines and two wrong-state controls using one fixed image adapter. Shuffle all six for two independent reviews against the original; record identity, pose, prop and composition differences before overall judgments. Withhold the original and private criteria from these recipients. Equivalent file/text results can establish usable packaging, not a new semantic-capture advantage. Six outputs can expose failures, not establish reliability.
+The first run used one corrected, frozen observational capture, two fresh file openings, two full decoded-text baselines and two one-relation controls through the same fixed adapter. All six outputs were shuffled for two independent review contexts against the original. Original criteria and reviews remain intact, with later methodological qualifications preserved separately. The [result owner](FIONA_COMPARISON.md) holds findings and evidence limits. Equivalent informed inputs cannot establish a semantic encoding advantage; six outputs cannot establish reliability. Further capture/receiver changes require a new declared comparison. The remaining cases test whether useful state reduces reconstruction beyond images.
 
 Keep this comparison separate from the frozen neural experiment; do not alter its cases or scoring. The [surfing-cat criteria](../examples/surfing-cat/CRITERIA.md) and [partial-particularity result](../examples/surfing-cat/RESULTS.md) remain separate references. Expand when real sources and capable recipients exist; plans and checklists are not completed tests.

@@ -1,4 +1,4 @@
-<!-- yaiml-revision: 0.30.4dbd756846f45c66 -->
+<!-- yaiml-revision: 0.31.2de9ff78cf6cd0a2 -->
 # Glyph project audit
 
 Audited 2026-11-29, starting at `ec0ee5f` on `glyph/concept-state-milestone`. The user requested engineering, project-management and concept review, a substantial to-do list, and execution. Three specialist subagents reviewed in parallel and exchanged challenges; the coordinating agent reviewed integration, core format boundaries, neural evidence and documentation. These are model-assisted perspectives, not independent human professional certification. The [backlog](BACKLOG.md) is the sole detailed owner of active work and completion status; this report owns the audit conclusions.
@@ -53,7 +53,7 @@ The strongest challenge is that current captures may encode an author's reconstr
 
 Three origin claims need to remain distinct: native authored state, recorded source state, and observational reconstruction. Reconstructing the supplied PNG does not recover its generator's historical hidden state. Replaying a pinned cache is real persistence but does not make its tensors intelligible to a different architecture. A learned graph or cache projector is a candidate research route, not a verified universal encoder or a promise that a future format never changes.
 
-The Fiona panorama is the next real-source test: two `.glf` openings, two equally informed decoded-text baselines and two wrong-state controls through a fixed adapter, with source withheld from recipients and two shuffled independent reviews against the full original and frozen private criteria. It remains a planned experiment, not a result. Reviewed prose, unfinished agent work, temporal creations and direct agent-only use are separate cases; image success cannot stand in for them. The user's broader vision remains intact.
+The audit selected the Fiona panorama as the next real-source test: two `.glf` openings, two equally informed decoded-text baselines and two wrong-state controls through a fixed adapter, with source withheld from recipients and two shuffled independent reviews against the full original and frozen private criteria. It was planned at audit time; the subsequent [completed comparison](FIONA_COMPARISON.md) now owns its observations and limitations. Reviewed prose, unfinished agent work, temporal creations and direct agent-only use are separate cases; image success cannot stand in for them. The user's broader vision remains intact.
 
 ### Existing work and the novelty claim
 

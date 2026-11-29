@@ -1,11 +1,13 @@
-<!-- yaiml-revision: 0.29.37a3c04cd0522a12 -->
+<!-- yaiml-revision: 0.31.2de9ff78cf6cd0a2 -->
 # Glyph project instructions
 
-Read [README.md](README.md) for the approved current brief. Glyph captures an AI response's concept-state so a local agent can faithfully realize or continue it. Any provider or medium is in scope. The old image-format/compression direction is superseded. Glyph is a distinct project and philosophically YAIML's child; YAIML supplies its project memory and methods.
+Read [README.md](README.md) for the approved brief. Glyph preserves useful developed state beyond transient model context: the artifact, meaning, decisions, relationships and where it stands, so another agent can faithfully use, realize or continue it with less repeated explanation. Any provider, medium or concept is in scope. Literal model internals are not the goal; neural capture is an optional research route. The old image-format/compression direction is superseded. YAIML supplies durable shared project understanding; Glyph explores the broader idea as a distinct project.
 
-The user explicitly authorized production work and the first working harness: generate a realistic surfing cat, export `.glf`, import and run it, and assess whether its essence survives. PNG, MP4, TXT and conversation continuation are proposed harness situations; start with the requested cat round trip. Implement this bounded experiment and meaningful tests. Experimental encoding and adapters do not settle the universal format design or prove arbitrary concept-state capture. The earlier conceptual-only restriction is superseded. Milestone commits and pushes on the current safe branch remain authorized. Do not force-push, merge to another branch, publish releases or deploy without matching authorization. Preserve existing and uncommitted work.
+The user gives standing authority for context-aware Glyph work from natural conversation, including “just fucking do it”: review from useful perspectives, use subagents when appropriate, implement, check, maintain understanding and continue iterating toward the requested outcome. Reuse the current idea, evidence and [backlog](docs/BACKLOG.md); do not demand a new brief, skill command or repeated permission for already authorized work. Select proportionate methods rather than requiring a full audit every turn. Ask only when a consequential choice, missing information or authority genuinely requires the user.
 
-The user also authorized building and running the [saved neural-state experiment](docs/NEURAL_STATE_EXPERIMENT.md): identical visible context, opposed retained decisions, actual `.glf` capture and fresh receivers. Preserve failed trials and distinguish same-model cache replay, faithful continuation and cross-model transfer.
+Production work includes the working media/state harness and realistic preservation experiments. The surfing-cat round trip is retained evidence, not an unstarted instruction. Experimental encoding and adapters do not settle the universal format or prove arbitrary capture. Preserve existing and uncommitted work. Milestone commits and pushes on the current safe branch remain authorized; force-push, cross-branch merges, public releases, deployment, destructive actions and contacting others require matching authority and are not implied by the standing workflow.
+
+The authorized [saved neural-state experiment](docs/NEURAL_STATE_EXPERIMENT.md) remains one optional route: identical visible context, opposed retained decisions, actual `.glf` capture and fresh receivers. Preserve successful and failed trials; distinguish same-model replay, faithful continuation and cross-model transfer. Choose further neural work for its contribution to useful-state preservation, not as a requirement to capture literal internals.
 
 Qualify a capable receiver on the text baseline before extending neural transfer tests. Include [realistic creations](docs/REAL_WORLD_CASES.md), not only diagnostic decision tasks. Experiments serve the user-facing goal: save a file, open it, and it works; their manual model setup is not the intended product workflow.
 
@@ -17,7 +19,7 @@ For reviews of the project concept, intentions, possibilities or validation, use
 
 Before finishing, maintain material understanding and revision/change records, including confirmed conversational decisions. Treat memory as a self-expanding seed: grow useful knowledge and reusable methods, replace stale accounts, and prune duplicated or dead active context. Keep one detailed owner per fact. Preserve human direction, uncertainty and governed history; do not erase audit records as cleanup. Respect read-only scope and no-op work.
 
-At startup/context refresh consider coordination without extra scans; for a concrete benefit read `.yaiml/YAIMLACP.md` and obtain its scoped affirmative confirmation before use. No delegation is authorized by initialization.
+At startup/context refresh consider coordination without extra scans. For useful delegation, follow `.yaiml/YAIMLACP.md` using the user's explicit standing project authorization above and its approval-reuse rule; do not repeat the confirmation ceremony. Keep delegated work within the actual task, available worker limits, privacy and clear edit ownership. Initialization alone does not create new work or expand that scope.
 
 ## Visual work if later authorized
 

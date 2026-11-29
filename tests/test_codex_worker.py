@@ -267,6 +267,15 @@ class CodexWorkerTests(unittest.TestCase):
         self.assertFalse(evidence["explicit_image_tool_event"])
         self.assertEqual(evidence["thread_id"], THREAD)
 
+    def test_trusted_exec_options_are_placed_after_exec_without_changing_default_runner(self):
+        work = self.base / "options-work"
+        options = ["--ignore-user-config", "--ignore-rules", "--strict-config"]
+        result = run_generation(self.fake_cli(), work, "One fixture image", self.generated,
+                                timeout=5, exec_options=options)
+        self.assertEqual(result, PNG)
+        command = json.loads((work / "invocation.json").read_bytes())["command"]
+        self.assertEqual(command[command.index("exec") + 1:command.index("exec") + 4], options)
+
     def test_exit_zero_does_not_turn_reported_failure_into_success(self):
         with self.assertRaisesRegex(WorkerError, "image tool unavailable"):
             run_generation(self.fake_cli("reported_error"), self.base / "work", "request", self.generated, timeout=5)
