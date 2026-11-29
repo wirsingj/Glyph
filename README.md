@@ -1,12 +1,12 @@
 # Glyph — current project brief
 
-Status: research and first working harness in development, authorized November 29, 2026. **Glyph is the internal development name; a public name has not been selected.** The founding concept below replaces the earlier image-format and lossless-compression direction. The [harness](docs/HARNESS.md) starts with a realistic surfing cat exported as `.glf`, imported and realized again.
+Status: research with a working experimental harness, authorized November 29, 2026. **Glyph is the internal development name; a public name has not been selected.** The founding concept below replaces the earlier image-format and lossless-compression direction. The [harness](docs/HARNESS.md) has realized image and story creations from binary `.glf` files. The [local reader](docs/READER.md) opens them and connects to an actively participating capable agent.
 
 ## The concept
 
 **Glyph is a proposed agent-native file format for an AI-created concept-state: a particular work, idea, or bounded moment of activity that another agent can use, realize, or continue.**
 
-You receive a `.glyph`. The primary artifact is the captured creation, with the meaning, relationships and relevant state needed to work with it. Images, words, sound, video and other presentations can be realizations of that artifact. Agents may use it directly without producing human-facing media at all.
+You receive a `.glf`. **The file created, saved and shared is the Glyph itself.** The primary artifact is the captured creation, with the meaning, relationships and relevant state needed to work with it. Images, words, sound, video and other presentations can be realizations of that artifact. Agents may use it directly without producing human-facing media at all.
 
 Any provider, medium or arbitrary concept is in scope. A human participant is not required. Images and videos inspired the idea; they do not define its limits. Sharing an agent space is one application, not the boundary of the project.
 
@@ -33,7 +33,7 @@ A native concept-state could itself be the original work, with media produced af
 
 ## Opening and using it
 
-**You double-click the file. Your local agent opens it appropriately for what it is.** The recipient should not have to rebuild the original prompt or explain the creation back to the agent. This is the proposed experience, not an implemented capability.
+**You double-click the file. Your local agent opens it appropriately for what it is.** The recipient should not have to rebuild the original prompt or explain the creation back to the agent. The experimental reader implements Windows file registration, opening and connected-agent selection; automatic discovery of arbitrary agents and a permanent generation service remain future work.
 
 | Captured creation | What useful continuity would mean |
 | --- | --- |
@@ -60,7 +60,7 @@ Composition and pruning also need that reference. Individually plausible changes
 
 Glyph is not a conventional media file with annotations attached or simply a saved prompt. Its intended role is to capture the creation and supply a controlled basis for realization and use through a compatible interpretation path. Its concept-state is primary; a particular rendering is one possible expression.
 
-A native binary representation or bytecode may eventually fit. Neither is selected. JSON or YAML packaging does not define the concept, and encoding alone cannot supply shared meaning.
+The first harness uses a bounded binary record format. A universal representation or bytecode has not been selected. JSON or YAML packaging does not define the concept, and encoding alone cannot supply shared meaning.
 
 Portability needs a usable interpretation path. Retained interpreters, tested bridges between models, and native definitions with shared operation semantics are possible research routes. An absent decoder today does not prove permanent loss; surviving bytes alone do not prove faithful interpretation. Support must be assessed against the operation's preservation obligations and relevant dependencies, not inferred from persuasive output. Partial interpretation does not establish complete understanding.
 

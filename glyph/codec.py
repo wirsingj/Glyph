@@ -98,8 +98,8 @@ def _validate_records(records: Iterable[Record]) -> tuple[Record, ...]:
             titles += 1
         elif record.op == "REALIZE":
             realizations += 1
-            if record.args[0] != "image":
-                raise GlyphError("only the image realization operation is supported")
+            if record.args[0] not in {"image", "text", "video", "conversation"}:
+                raise GlyphError("unsupported realization kind")
         elif record.op == "ENTITY":
             entity_id = record.args[0]
             if not _IDENTIFIER.fullmatch(entity_id) or entity_id == "scene":

@@ -1,0 +1,382 @@
+"use strict";
+
+const $ = (id) => document.getElementById(id);
+const ui = Object.fromEntries([
+  "file-input", "open-file", "empty-open", "creation-title", "filename",
+  "agent-select", "agent-note", "realize", "realize-label", "status-block",
+  "status-title", "status-detail", "error-message", "realization-label",
+  "stage", "image-action", "realization-image", "realization-text",
+  "realization-video", "empty-stage", "empty-title", "empty-detail",
+  "working-note", "working-label", "image-caption", "save-glyph",
+  "history-section", "history-items", "connection-state", "drop-overlay", "announcer",
+].map((id) => [id, $(id)]));
+
+let state = null;
+let requestPending = false;
+let connectionLost = false;
+let renderedResultKey = "";
+let historyKey = "";
+let selectedHistory = null;
+let lastAnnouncement = "";
+let dragDepth = 0;
+let pollTimer = null;
+let resultLoadId = 0;
+let polling = false;
+
+const busyStatuses = new Set(["queued", "pending", "running", "claimed"]);
+const busyJob = () => state?.latest_job && busyStatuses.has(state.latest_job.status);
+const kindName = (kind) => ({image: "image", text: "story", conversation: "conversation", video: "animation"}[kind] || "creation");
+const supportedKind = () => (state?.supported_kinds || ["image", "text", "conversation"]).includes(state?.creation?.kind);
+const capableAgents = () => supportedKind() ? (state?.agents || []).filter((agent) => agent.online && agent.capabilities?.includes(state?.creation?.kind)) : [];
+const mediaURL = (result) => typeof result?.url === "string" && /^\/media\/[A-Za-z0-9_-]+$/.test(result.url) ? result.url : null;
+
+function updateGlyphDownload() {
+  const creation = state?.creation;
+  const link = ui["save-glyph"];
+  const validId = typeof creation?.id === "string" && /^[a-f0-9]{64}$/i.test(creation.id);
+  link.hidden = !validId;
+  if (!validId) {
+    link.removeAttribute("href");
+    link.removeAttribute("download");
+    return;
+  }
+  const filename = creation.filename;
+  const safeName = typeof filename === "string"
+    && /^[^<>:"/\\|?*\x00-\x1f]{1,240}\.glf$/i.test(filename)
+    && filename === filename.trim()
+    && !/^(con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$)/i.test(filename);
+  link.href = `/glyph/${creation.id}.glf`;
+  link.download = safeName ? filename : "creation.glf";
+}
+
+function announce(message) {
+  if (message !== lastAnnouncement) {
+    ui.announcer.textContent = message;
+    lastAnnouncement = message;
+  }
+}
+
+function setError(message) {
+  ui["error-message"].textContent = message || "";
+  ui["error-message"].hidden = !message;
+}
+
+async function parseResponse(response) {
+  let body;
+  try { body = await response.json(); }
+  catch { throw new Error("The reader returned an unreadable response."); }
+  if (!response.ok) throw new Error(body.error || `The reader could not complete that action (${response.status}).`);
+  return body;
+}
+
+async function action(path, body, headers = {}) {
+  if (!state?.token) throw new Error("The reader is not connected yet. Please try again in a moment.");
+  const response = await fetch(path, {
+    method: "POST",
+    headers: {"X-Glyph-Token": state.token, ...headers},
+    body,
+    cache: "no-store",
+  });
+  return parseResponse(response);
+}
+
+function updateAgents() {
+  const select = ui["agent-select"];
+  const available = capableAgents();
+  const oldSelection = select.value;
+  const choice = available.some((a) => a.id === oldSelection) ? oldSelection
+    : available.some((a) => a.id === state.preferred_agent) ? state.preferred_agent
+    : available[0]?.id || "";
+  const options = (state.agents || []).map((agent) => ({
+    id: agent.id,
+    name: `${agent.name}${!agent.online ? " — disconnected" : !agent.capabilities?.includes(state.creation?.kind) ? " — unavailable for this creation" : ""}`,
+    disabled: !available.some((item) => item.id === agent.id),
+  }));
+  const signature = JSON.stringify(options);
+  if (select.dataset.signature !== signature) {
+    select.replaceChildren();
+    if (!available.length) {
+      const option = new Option("No capable agent connected", "");
+      select.add(option);
+    }
+    for (const item of options) {
+      const option = new Option(item.name, item.id);
+      option.disabled = item.disabled;
+      select.add(option);
+    }
+    select.dataset.signature = signature;
+  }
+  select.value = choice;
+  select.disabled = !state.creation || !available.length || requestPending || Boolean(busyJob()) || connectionLost;
+  const chosen = available.find((agent) => agent.id === choice);
+  ui["agent-note"].textContent = !state.creation
+    ? "Open a creation to find an agent that can realize it."
+    : !supportedKind() ? `This reader does not yet have a ${kindName(state.creation.kind)} rendering adapter.`
+    : chosen ? `${chosen.name} can make a fresh ${kindName(state.creation.kind)} from this file.`
+    : `Connect an agent that can create this ${kindName(state.creation.kind)}. Existing realizations remain available.`;
+  return Boolean(chosen);
+}
+
+function updateStatus(canRealize) {
+  const job = state.latest_job;
+  const busy = Boolean(busyJob());
+  let title, detail, tone = "quiet";
+  if (connectionLost) {
+    title = "Reader connection interrupted";
+    detail = "Your current realization stays here. Reconnecting to the local reader…";
+  } else if (!state.creation) {
+    title = "Ready to open a creation";
+    detail = "Choose a .glf file or drop one onto this page.";
+  } else if (busy) {
+    const agent = (state.agents || []).find((item) => item.id === job.agent_id);
+    title = job.status === "queued" || job.status === "pending" ? "Requested a fresh realization" : "A new realization is being made";
+    detail = `${agent?.name || "Your agent"} is working from the captured state. The current view stays available.`;
+    tone = "working";
+  } else if (job?.status === "failed" || job?.status === "expired") {
+    title = "That realization did not finish";
+    detail = job.error || "The agent could not complete this request. You can try again with a capable agent.";
+  } else if (!supportedKind()) {
+    title = "This kind needs another renderer";
+    detail = "The creation is open, but this reader cannot make a fresh realization of this kind yet.";
+  } else if (!canRealize) {
+    title = "Waiting for a capable agent";
+    detail = "The reader has opened the file. A connected agent is needed to bring a new realization into form.";
+  } else {
+    title = state.result ? "Ready for another realization" : "Ready to realize this creation";
+    detail = state.creation.kind === "image" && state.result
+      ? "Click the image or the button. The captured creation stays unchanged."
+      : "Ask your selected agent for a fresh realization of the same captured creation.";
+  }
+  ui["status-title"].textContent = title;
+  ui["status-detail"].textContent = detail;
+  ui["status-block"].dataset.tone = tone;
+  ui.stage.setAttribute("aria-busy", String(busy || requestPending));
+  ui["working-note"].hidden = !busy;
+  ui["working-label"].textContent = job?.status === "queued" ? "Your fresh realization is queued for the agent." : "A fresh realization is on its way.";
+  const disabled = !state.creation || !canRealize || busy || requestPending || connectionLost;
+  ui.realize.disabled = disabled;
+  ui["image-action"].disabled = disabled;
+  ui["realize-label"].textContent = busy ? "Realizing…" : state.result ? "Realize again" : "Realize this";
+  ui["connection-state"].textContent = connectionLost ? "Reader disconnected" : canRealize ? "Reader connected · agent available" : "Reader connected · waiting for agent";
+  announce(title);
+}
+
+async function showResult(result, historical = false) {
+  const url = mediaURL(result);
+  const key = url ? `${url}|${result.kind}|${historical}` : "empty";
+  const belongsToLatest = state?.latest_job?.status === "completed"
+    && mediaURL(state.latest_job.result) === url;
+  const fresh = Boolean(result && !historical && !result.existing && !result.cached && belongsToLatest);
+  ui["realization-label"].textContent = historical ? "Earlier realization" : fresh ? "Fresh agent realization" : result ? "Existing realization" : "Not realized yet";
+  ui["image-caption"].textContent = historical
+    ? "An earlier realization. Creating again still uses the captured file, not this image."
+    : result && busyJob()
+      ? "An existing realization stays visible while your agent makes the next one."
+      : fresh
+        ? "A new realization from the captured file. Similarity to the original is something to assess, not assume."
+        : result
+          ? "An existing realization of this creation. Click to ask a connected agent for a fresh one."
+          : "The captured creation stays the reference. Each realization can be different.";
+  if (key === renderedResultKey) return;
+  renderedResultKey = key;
+  const loadId = ++resultLoadId;
+  ui["image-action"].hidden = true;
+  ui["realization-text"].hidden = true;
+  ui["realization-video"].hidden = true;
+  ui["empty-stage"].hidden = Boolean(url);
+  if (!url) {
+    ui["empty-title"].textContent = state?.creation ? "The creation is here." : "A file is the beginning.";
+    ui["empty-detail"].textContent = state?.creation ? "Choose a capable agent and realize it for the first time." : "Open a creation to see what it can become.";
+    ui["empty-open"].hidden = Boolean(state?.creation);
+    return;
+  }
+  if (result.kind === "image") {
+    ui["realization-image"].alt = `Realization of ${state.creation?.title || "this Glyph"}`;
+    ui["realization-image"].src = url;
+    ui["image-action"].hidden = false;
+  } else if (result.kind === "video") {
+    ui["realization-video"].src = url;
+    ui["realization-video"].hidden = false;
+  } else if (result.kind === "text" || result.kind === "conversation") {
+    ui["realization-text"].textContent = "Opening the text…";
+    ui["realization-text"].hidden = false;
+    try {
+      const response = await fetch(url, {cache: "no-store"});
+      if (!response.ok) throw new Error("This text realization could not be opened.");
+      const text = await response.text();
+      if (loadId === resultLoadId) ui["realization-text"].textContent = text;
+    } catch (error) {
+      if (loadId === resultLoadId) {
+        ui["realization-text"].textContent = "";
+        setError(error.message);
+      }
+    }
+  } else {
+    ui["empty-stage"].hidden = false;
+    ui["empty-title"].textContent = "This realization needs another viewer.";
+    ui["empty-detail"].textContent = "Save the Glyph and open it with a reader that supports this kind.";
+  }
+}
+
+function updateHistory() {
+  const entries = (state.history || []).filter((job) => mediaURL(job.result));
+  const signature = JSON.stringify(entries.map((job) => [job.id, job.result.url, job.result.kind])) + selectedHistory;
+  if (signature === historyKey) return;
+  historyKey = signature;
+  ui["history-section"].hidden = entries.length < 2;
+  ui["history-items"].replaceChildren();
+  entries.slice(-8).forEach((job, index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.setAttribute("aria-label", `View realization ${index + 1}`);
+    button.setAttribute("aria-pressed", String(selectedHistory === job.id || (!selectedHistory && job.result.url === state.result?.url)));
+    if (job.result.kind === "image") {
+      const image = document.createElement("img");
+      image.src = mediaURL(job.result);
+      image.alt = "";
+      image.loading = "lazy";
+      button.append(image);
+    } else {
+      const label = document.createElement("span");
+      label.className = "history-type";
+      label.textContent = kindName(job.result.kind);
+      button.append(label);
+    }
+    const number = document.createElement("span");
+    number.className = "history-label";
+    number.textContent = String(index + 1).padStart(2, "0");
+    button.append(number);
+    button.addEventListener("click", () => {
+      selectedHistory = job.id;
+      showResult(job.result, true);
+      updateHistory();
+    });
+    ui["history-items"].append(button);
+  });
+}
+
+function applyState(next) {
+  const creationChanged = state?.creation?.id !== next.creation?.id;
+  const freshResult = state?.result?.url !== next.result?.url;
+  if (creationChanged || freshResult) selectedHistory = null;
+  if (creationChanged) renderedResultKey = "";
+  state = next;
+  ui["creation-title"].textContent = state.creation?.title || "Open something worth keeping.";
+  ui.filename.textContent = state.creation?.filename || "Drop a .glf anywhere on this page.";
+  document.title = state.creation ? `${state.creation.title} — Glyph` : "Glyph — Reader";
+  updateGlyphDownload();
+  const available = updateAgents();
+  updateStatus(available);
+  if (!selectedHistory) showResult(state.result);
+  updateHistory();
+}
+
+async function refresh() {
+  if (polling) return;
+  polling = true;
+  clearTimeout(pollTimer);
+  try {
+    const response = await fetch("/api/state", {cache: "no-store"});
+    const next = await parseResponse(response);
+    connectionLost = false;
+    if (!requestPending) applyState(next);
+  } catch (error) {
+    connectionLost = true;
+    if (state) updateStatus(false);
+    else {
+      ui["status-title"].textContent = "Cannot reach the reader";
+      ui["status-detail"].textContent = "Keep the local reader running. This page will reconnect automatically.";
+      ui["connection-state"].textContent = "Reader disconnected";
+    }
+  } finally {
+    polling = false;
+    pollTimer = window.setTimeout(refresh, document.hidden ? 5000 : 1800);
+  }
+}
+
+async function realize() {
+  if (ui.realize.disabled) return;
+  setError("");
+  selectedHistory = null;
+  requestPending = true;
+  updateStatus(true);
+  try {
+    const next = await action("/api/realize", JSON.stringify({agent_id: ui["agent-select"].value}), {"Content-Type": "application/json"});
+    requestPending = false;
+    applyState(next);
+  } catch (error) {
+    requestPending = false;
+    setError(error.message);
+    if (state) applyState(state);
+  }
+}
+
+async function openFile(file) {
+  if (!file || requestPending) return;
+  if (!file.name.toLowerCase().endsWith(".glf")) { setError("Choose a .glf file to open in this reader."); return; }
+  if (file.size > 1048617) { setError("This file is larger than this reader can open."); return; }
+  requestPending = true;
+  setError("");
+  ui["open-file"].disabled = true;
+  if (state) updateStatus(false);
+  try {
+    const next = await action("/api/open", await file.arrayBuffer(), {"Content-Type": "application/octet-stream", "X-Filename": encodeURIComponent(file.name)});
+    requestPending = false;
+    renderedResultKey = "";
+    applyState(next);
+    announce(`Opened ${next.creation?.title || file.name}`);
+  } catch (error) {
+    requestPending = false;
+    setError(error.message);
+    if (state) applyState(state);
+  } finally {
+    ui["open-file"].disabled = false;
+    ui["file-input"].value = "";
+  }
+}
+
+ui["open-file"].addEventListener("click", () => ui["file-input"].click());
+ui["empty-open"].addEventListener("click", () => ui["file-input"].click());
+ui["file-input"].addEventListener("change", () => openFile(ui["file-input"].files[0]));
+ui.realize.addEventListener("click", realize);
+ui["image-action"].addEventListener("click", realize);
+ui["realization-image"].addEventListener("error", () => setError("This image realization could not be loaded. The captured file is still open."));
+ui["agent-select"].addEventListener("change", async () => {
+  if (!ui["agent-select"].value) return;
+  setError("");
+  requestPending = true;
+  try {
+    const next = await action("/api/preference", JSON.stringify({agent_id: ui["agent-select"].value}), {"Content-Type": "application/json"});
+    requestPending = false;
+    applyState(next);
+  } catch (error) {
+    requestPending = false;
+    setError(error.message);
+    if (state) applyState(state);
+  }
+});
+document.addEventListener("dragenter", (event) => {
+  if (!event.dataTransfer?.types.includes("Files")) return;
+  event.preventDefault();
+  dragDepth += 1;
+  ui["drop-overlay"].hidden = false;
+});
+document.addEventListener("dragover", (event) => {
+  if (event.dataTransfer?.types.includes("Files")) { event.preventDefault(); event.dataTransfer.dropEffect = "copy"; }
+});
+document.addEventListener("dragleave", () => {
+  dragDepth = Math.max(0, dragDepth - 1);
+  if (!dragDepth) ui["drop-overlay"].hidden = true;
+});
+document.addEventListener("drop", (event) => {
+  event.preventDefault();
+  dragDepth = 0;
+  ui["drop-overlay"].hidden = true;
+  const files = event.dataTransfer?.files;
+  if (files?.length > 1) setError("Open one Glyph at a time.");
+  else if (files?.length) openFile(files[0]);
+});
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) { clearTimeout(pollTimer); refresh(); }
+});
+refresh();

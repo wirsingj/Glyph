@@ -1,4 +1,4 @@
-<!-- yaiml-revision: 0.22.e2d4a6b4999305c7 -->
+<!-- yaiml-revision: 0.23.015853b3f9531e7a -->
 # Surfing-cat round trip
 
 ## Capture and import
@@ -42,5 +42,7 @@ The actionable capture gap is the coupled relationship among camera, gaze, body,
 The reader used for this run is [glyph-reader.pyz](../reader/glyph-reader.pyz), SHA-256 `0010c93f67f5075ed64d2333b91e28b34828cd3ef4e32880bf51cc63e1e7a880`. It is 12,945 bytes and requires Python 3.10+; image generation remains an agent capability. The fresh-agent procedure separates conversational context by assignment, not an OS security sandbox or proof about the image provider's internal state.
 
 ## What another click means
+
+An actual click in the local reader queued a second image job. The connected agent used the exact same decoded request, with no source image, and delivered [realized-02.png](realized-02.png), 2,747,069 bytes, SHA-256 `745f79ec154286a9e33de55446c8b5810ba5e55a8d1b06eebaeffc85d9647327`. The viewer displayed the returned image. This establishes another executed realization through the bridge, not an independent fidelity assessment of the second candidate. The original `.glf` remained unchanged and is the reader's **Save Glyph** output.
 
 Create a fresh candidate realization from the unchanged captured state using the preferred available capable agent. A new result is not automatically a verified match; a cached image must remain labeled as an existing realization. Novelty alone neither proves nor defeats fidelity. Turning this still into new events requires continuation or an authored dynamic definition; the still-image result does not establish a previously captured five-second animation.

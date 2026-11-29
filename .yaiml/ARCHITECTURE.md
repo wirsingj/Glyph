@@ -1,5 +1,5 @@
 ---
-yaiml-revision: "0.19.6bdaa45186d13f31"
+yaiml-revision: "0.23.015853b3f9531e7a"
 role: architecture
 purpose: Own conceptual boundaries and distinguish them from implementation.
 not-here: Detailed history or duplicated project brief.
@@ -11,7 +11,7 @@ agent-guidance: Read changes.md receipt and pending records before relying on th
 
 # Glyph boundaries and initial harness
 
-The first harness implements an experimental binary `.glf` description graph and bounded Python importer/interpreter in `glyph/`. Its image-generation request is derived from imported records; a compatible agent supplies the image tool. The immediate case is a realistic surfing cat. The [harness](../docs/HARNESS.md) owns execution details and evidence; no universal format or offline generative runtime is claimed.
+The first harness implements an experimental binary `.glf` description graph and bounded Python importer/interpreter in `glyph/`. Its realization request is derived from imported records. The [local reader](../docs/READER.md) provides a loopback browser view, Windows opener, connected-agent selection and bounded job bridge for images and text. An active agent supplies generation; no permanent model service is installed. Saving returns the unchanged `.glf`; generated media is a realization. The [harness](../docs/HARNESS.md) owns experiment evidence; no universal format or offline generative runtime is claimed.
 
 The captured creation is the reference for fidelity. Direct agent use can precede or replace media realization. A definition, particular instance or bounded process may be captured; ambiguity, nonverbal relations and permitted dynamics can belong to its identity.
 

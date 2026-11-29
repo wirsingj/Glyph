@@ -1,7 +1,7 @@
-<!-- yaiml-revision: 0.21.5926d4c0e75d0e9f -->
+<!-- yaiml-revision: 0.23.015853b3f9531e7a -->
 # Glyph round-trip harness
 
-The user authorized a working experiment: create a realistic surfing cat, export `.glf`, import it and run it, then inspect whether the essence survives. This is the first implementation, not a declaration that the broad Glyph design is solved. PNG, MP4, TXT and conversation continuation are valid starting situations; the current execution target is the cat image.
+The user authorized a working experiment: create a realistic surfing cat, export `.glf`, import it and run it, then inspect whether the essence survives. This is the first implementation, not a declaration that the broad Glyph design is solved. PNG, MP4, TXT and conversation continuation are valid starting situations. Cat-image and story-text cases have run; the created, saved and shared output remains `.glf`.
 
 ## What the experiment must do
 
@@ -36,12 +36,12 @@ The Python 3.10+ standard-library implementation exposes `Record`, `encode`, `de
 
 The experimental binary layout is `GLF\0`, version 1, payload length and SHA-256 digest, followed by a bounded count of typed records with length-prefixed UTF-8 fields. Limits are 1 MiB of payload, 4,096 records and 65,536 bytes per field. Integrity is not authenticity. Unknown operations, malformed structure, invalid references and unsupported capabilities are rejected. No shell or executable code is accepted from an artifact.
 
-`python -m glyph inspect FILE.glf` displays imported state. `python -m glyph run FILE.glf --output REQUEST.txt` prepares its image-generation request; the command does not itself render an image. It caps input reads and creates output exclusively, preserving existing files. A compatible agent supplies that exact request to its image tool. No API key is needed for the built-in tool used in this experiment.
+`python -m glyph inspect FILE.glf` displays imported state. `python -m glyph run FILE.glf --output REQUEST.txt` prepares its realization request; the command does not itself generate media. It caps input reads and creates output exclusively, preserving existing files. A compatible agent supplies that exact request to the required capability. No API key was needed for the built-in image tool used in this experiment.
 
 ## Current execution status
 
 The [source image](../examples/surfing-cat/source.png), [exact original prompt](../examples/surfing-cat/source-prompt.txt) and [frozen criteria](../examples/surfing-cat/CRITERIA.md) are retained. A separate visual reviewer corrected face-blaze, posture and fur descriptions before candidate generation. The capture is agent-authored from the observed image, not an automatic vision encoder.
 
-The 22 importer/interpreter tests and five portable-reader tests pass. They cover malformed input, request sensitivity, file preservation and execution without a repository or installed packages. They do not test image fidelity. The [cat result record](../examples/surfing-cat/RESULTS.md) owns actual sizes, hashes and findings: a fresh recipient with only the 2,520-byte `.glf` and [portable reader](../examples/reader/OPEN.md) generated the first candidate without our source image or conversation. Visual assessment is separate from these execution checks.
+Sixty-six tests pass: 22 importer/interpreter, five portable-reader, 25 desktop-reader, three launcher and 11 mocked Windows-registration tests. They cover malformed input, request sensitivity, file preservation, isolated execution, capability dispatch, expiring claims, HTTP boundaries and exact `.glf` download bytes before and after realization. They do not test semantic fidelity. The [cat result record](../examples/surfing-cat/RESULTS.md) owns sizes, hashes and findings: a fresh recipient with only the 2,520-byte `.glf` and [portable reader](../examples/reader/OPEN.md) generated the first candidate without our source image or conversation. Visual assessment is separate from these execution checks.
 
-The user requests a clickable reader: opening a creation or clicking its realization should request another appropriate realization. The receiving environment should discover connected agents' capabilities and use a preferred capable agent or a selector. A receiver still needs reader software and a renderer; no agent or provider is assumed universally available. Image, story text and five-second animation should share that opening discipline; animation generation is not currently available in this tool environment.
+The [local reader](READER.md) supports opening creations, clicking for fresh realizations and selecting a connected capable agent. Actual image and [story](../examples/story/RESULTS.md) jobs completed through its UI. The reader document owns setup, bridge commands and observed UI limits. Fresh generation requires an active agent; video delivery and conversation-continuation fidelity have not been demonstrated. [Fiona's deferred animation brief](../examples/fiona/BRIEF.md) preserves the user's direction for a later `.glf` demo.

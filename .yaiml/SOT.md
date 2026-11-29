@@ -1,5 +1,5 @@
 ---
-yaiml-revision: "0.22.e2d4a6b4999305c7"
+yaiml-revision: "0.23.015853b3f9531e7a"
 role: state
 purpose: Own approved direction and current priorities.
 not-here: Detailed history or duplicated project brief.
@@ -23,13 +23,13 @@ Glyph is philosophically YAIML's child while remaining distinct. Grow useful kno
 
 The [completed review](../docs/CONCEPT_VALIDATION.md) records ten sequential rounds with the same ten specialists, two child studies and peer corrections. It sharpens a coherent conditional research objective; agreement is not empirical validation. General capture, independent fidelity assessment, interoperability, format necessity, superiority and demand remain unproved. [Existing work](../docs/LANDSCAPE.md) supplies substantial precedents and naming collisions. The initial audit remains retained history.
 
-The [retention model](../docs/RETENTION_AND_FIDELITY.md) separates scoped claims, necessary distinctions and interpretation evidence. Eight of ten audit-and-to-do cycles are complete. The [harness](../docs/HARNESS.md) has 27 passing tests; a fresh recipient generated an image from only the 2,520-byte cat `.glf` and reader. Two visual reviewers find retained essence but meaningful gaze/composition drift. Frozen criteria remain unchanged. The user requests clickable Windows opening, fresh realizations and default-capable-agent selection. File-derived recovery is valid; historical claims need evidence.
+The [retention model](../docs/RETENTION_AND_FIDELITY.md) separates scoped claims, necessary distinctions and interpretation evidence. Nine of ten audit-and-to-do cycles are complete. The [harness](../docs/HARNESS.md) has 66 passing tests. A fresh recipient generated an image from only the cat `.glf` and reader; two reviewers found retained essence with gaze/composition drift. Frozen criteria remain unchanged. The [local reader](../docs/READER.md) completed actual image and story jobs, supports Windows registration and connected-agent selection, and saves unchanged `.glf` files. Fresh generation requires an active capable agent. Video and conversation-continuation fidelity remain untested. File-derived recovery is valid; historical claims need evidence.
 
 Work is on `glyph/concept-state-milestone`; the [maintainer guide](MAINTAINER_GUIDE.md) owns Git authority and setup evidence.
 
 ## Next priorities
 
-- Build the clickable reader and agent capability/selection layer; preserve the observed clean-recipient round trip as a regression case.
+- Make file opening request a fresh realization when a capable agent is available; the user reports repeated opens show the cached image. Preserve the repeated workflow as a concise local method.
 - Challenge fidelity with concrete source distinctions, negative controls and continuation cases; retain failed or undetermined findings.
 - Compare reusable semantics with strong existing workflows and refine interpretation-route evidence before generalizing.
 
