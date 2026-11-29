@@ -1,0 +1,14 @@
+yaiml:
+  version: "0.2.0"
+  core:
+    state: SOT.md
+    architecture: ARCHITECTURE.md
+    maintainer_guide: MAINTAINER_GUIDE.md
+    changes: changes.md
+  supporting:
+    project_brief: ../README.md
+    operating_guide: YAIML_GUIDE.md
+    versioning: VERSIONING.md
+    change_records: CHANGE_RECORDS.md
+    skills: skills/INDEX.md
+    yaimlacp: YAIMLACP.md
