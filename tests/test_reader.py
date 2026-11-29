@@ -8,8 +8,10 @@ import sys
 import tempfile
 import unittest
 import zipfile
+from unittest.mock import patch
 
 from glyph import Record, decode, encode, realization_request
+from scripts import build_reader
 
 
 REPO = Path(__file__).resolve().parents[1]
@@ -57,12 +59,26 @@ class PortableReaderTests(unittest.TestCase):
                 names = {name for name in archive.namelist() if not name.endswith("/")}
                 self.assertEqual(names, {"__main__.py", "glyph/__init__.py",
                                          "glyph/__main__.py", "glyph/codec.py",
-                                         "glyph/interpreter.py", "glyph/neural_state.py", "glyph/inspection.py"})
+                                         "glyph/interpreter.py", "glyph/neural_state.py", "glyph/inspection.py",
+                                         "glyph/work_state.py"})
                 self.assertIsNone(archive.testzip())
                 for name in names:
                     self.assertNotIn(b"source.png", archive.read(name))
                     self.assertNotIn(b"source-prompt.txt", archive.read(name))
                     self.assertNotIn(b"capture_surfing_cat", archive.read(name))
+
+    def test_build_rejects_a_source_tree_missing_required_work_state_module(self):
+        with tempfile.TemporaryDirectory() as directory:
+            copied = Path(directory) / "glyph"
+            copied.mkdir()
+            for source in (REPO / "glyph").glob("*.py"):
+                if source.name != "work_state.py":
+                    (copied / source.name).write_bytes(source.read_bytes())
+            output = Path(directory) / "incomplete.pyz"
+            with patch.object(build_reader, "SOURCE_DIR", copied):
+                with self.assertRaisesRegex(ValueError, "required reader source modules are missing"):
+                    build_reader.build_reader(output)
+            self.assertFalse(output.exists())
 
     def test_builder_does_not_overwrite_existing_file(self):
         with tempfile.TemporaryDirectory() as directory:

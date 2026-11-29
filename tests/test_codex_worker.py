@@ -1,6 +1,7 @@
 """Worker boundaries exercised without credentials or real image generation."""
 
 import base64
+from contextlib import closing
 import hashlib
 import json
 import os
@@ -14,11 +15,12 @@ import unittest
 from unittest.mock import Mock, patch
 
 from glyph import Record, decode, encode, realization_request
+from glyph.work_state import PROFILE as WORK_STATE_PROFILE, records_for_state, continuation_request
 from reader.codex_worker import (Worker, WorkerError, WorkerLock, run_generation,
                                 run_text_generation, run_video_generation, find_blender,
                                 strict_json, video_output_schema, validate_generated_image, validate_text)
 from reader.film_plan import FilmPlanError, plan_json_schema, validate_plan
-from reader.server import MAX_TEXT_BYTES
+from reader.server import MAX_TEXT_BYTES, ReaderApp
 
 
 PNG = base64.b64decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+ip1sAAAAASUVORK5CYII=")
@@ -454,12 +456,113 @@ class CodexWorkerTests(unittest.TestCase):
         worker = Worker(self.base / "state", ["unused"], call=call,
                         runner=image_runner, text_runner=text_runner)
         worker.register()
-        self.assertEqual(call.call_args.args[2]["capabilities"], ["image", "text"])
-        for kind in ("conversation", "video"):
+        self.assertEqual(call.call_args.args[2]["capabilities"], ["image", "text", "conversation"])
+        for kind in ("audio", "video"):
             with self.assertRaises(WorkerError):
                 worker.handle_job({"id": JOB, "kind": kind})
         image_runner.assert_not_called()
         text_runner.assert_not_called()
+
+    def writing_state(self):
+        return {"profile": WORK_STATE_PROFILE, "title": "The unopened letter", "work_kind": "writing",
+                "artifact": {"media_type": "text/plain", "text": "Mara put the letter beside the lamp."},
+                "decisions": [{"id": "sealed", "status": "accepted", "decision": "Keep the letter sealed.",
+                               "reason": "Its contents remain a later discovery."},
+                              {"id": "reveal", "status": "rejected", "decision": "Reveal the sender now.",
+                               "reason": "The current viewpoint cannot know the sender."}],
+                "relationships": [{"subject": "sealed", "predicate": "governs", "object": "artifact"}],
+                "open_issues": [{"id": "sender", "question": "Who sent the letter?",
+                                 "context": "No answer is established."}],
+                "next_operation": "Continue with one paragraph, leaving the sender unresolved.",
+                "provenance": {"origin": "authored", "source": "Worker integration test",
+                               "boundary": "Draft and accepted editorial state only."}}
+
+    def make_writing_job(self):
+        state, job, _ = self.make_job("conversation")
+        raw = encode(records_for_state(self.writing_state()))
+        Path(job["artifact_path"]).write_bytes(raw)
+        Path(job["request_path"]).write_bytes(continuation_request(self.writing_state()).encode("utf-8"))
+        job["creation_id"] = hashlib.sha256(raw).hexdigest()
+        return state, job, raw
+
+    def test_saved_writing_opens_claims_generates_and_delivers_through_real_reader_store(self):
+        state = self.base / "reader-store"
+        with closing(ReaderApp(state)) as app:
+            expected_text = "Mara turned down the lamp. The seal remained unbroken."
+            expected_request = continuation_request(self.writing_state())
+            original = encode(records_for_state(self.writing_state()))
+            image_runner = Mock()
+
+            def call(directory, action, body):
+                self.assertEqual(Path(directory), state.resolve())
+                return {"register": app.register, "complete": app.complete}[action](body)
+
+            worker = Worker(state, self.fake_text_cli(expected_text), generated_root=self.generated,
+                            call=call, runner=image_runner)
+            worker.register()
+            previous = None
+            for _ in range(2):
+                app.open_and_realize(original, "writing.glf")
+                self.assertEqual(app.open_outcome["status"], "requested")
+                job = app.agent_next({"id": "codex-local"})["job"]
+                self.assertEqual(job["kind"], "conversation")
+                self.assertNotEqual(job["id"], previous)
+                previous = job["id"]
+                self.assertEqual(Path(job["request_path"]).read_bytes(), expected_request.encode("utf-8"))
+                worker.handle_job(job)
+                self.assertEqual(app.data["jobs"][job["id"]]["status"], "completed")
+                self.assertEqual(app.media(job["id"]), (expected_text.encode(), "text/plain; charset=utf-8"))
+                self.assertEqual(app.artifact(job["creation_id"]), original)
+                delivery = json.loads((state / "jobs" / job["id"] / "codex" / "delivery.json").read_bytes())
+                self.assertEqual(delivery["kind"], "conversation")
+                self.assertEqual(delivery["request_sha256"], hashlib.sha256(expected_request.encode()).hexdigest())
+            image_runner.assert_not_called()
+
+    def test_generic_future_and_malformed_conversation_profiles_never_generate(self):
+        state, job, generic = self.make_job("conversation")
+        valid = records_for_state(self.writing_state())
+        future = tuple(Record("ENTITY", ("work_state", "glyph.work-state/2", r.args[2]))
+                       if r.op == "ENTITY" and r.args[0] == "work_state" else r for r in valid)
+        malformed = tuple(r for r in valid if not (r.op == "ATTRIBUTE" and r.args[:2] == ("sealed", "reason")))
+        call, image_runner, text_runner = Mock(), Mock(), Mock()
+        worker = Worker(state, ["unused"], call=call, runner=image_runner, text_runner=text_runner)
+        for raw in (generic, encode(future), encode(malformed)):
+            Path(job["artifact_path"]).write_bytes(raw)
+            job["creation_id"] = hashlib.sha256(raw).hexdigest()
+            with self.assertRaisesRegex(WorkerError, "validated glyph.work-state/1"):
+                worker.handle_job(job)
+        call.assert_not_called()
+        image_runner.assert_not_called()
+        text_runner.assert_not_called()
+
+    def test_writing_continuation_retains_request_identity_and_lease_guards(self):
+        state, job, _ = self.make_writing_job()
+        runner, call = Mock(), Mock()
+        worker = Worker(state, ["unused"], call=call, text_runner=runner)
+        request_path = Path(job["request_path"])
+        original = request_path.read_bytes()
+        request_path.write_bytes(b"Substituted request")
+        with self.assertRaisesRegex(WorkerError, "does not match"):
+            worker.handle_job(job)
+        request_path.write_bytes(original)
+        job["lease_until"] = time.time() + 10
+        with self.assertRaisesRegex(WorkerError, "lease time"):
+            worker.handle_job(job)
+        call.assert_not_called()
+        runner.assert_not_called()
+
+    def test_writing_request_changed_during_generation_is_not_delivered(self):
+        state, job, _ = self.make_writing_job()
+        call = Mock()
+
+        def runner(*args, **kwargs):
+            Path(job["request_path"]).write_bytes(b"Substituted request")
+            return b"The letter stayed sealed."
+
+        worker = Worker(state, ["unused"], call=call, text_runner=runner)
+        with self.assertRaisesRegex(WorkerError, "request changed"):
+            worker.handle_job(job)
+        call.assert_not_called()
 
     def test_text_changed_during_generation_is_not_delivered(self):
         state, job, _ = self.make_job("text")

@@ -1,5 +1,5 @@
 ---
-yaiml-revision: "0.31.2de9ff78cf6cd0a2"
+yaiml-revision: "0.32.36e7cb263708afa4"
 role: architecture
 purpose: Own conceptual boundaries and distinguish them from implementation.
 not-here: Detailed history or duplicated project brief.
@@ -13,7 +13,7 @@ agent-guidance: Read changes.md receipt and pending records before relying on th
 
 Glyph's subject is useful developed state: a creation, its meaning, decisions, relationships and current standing beyond transient model context. The file supports faithful use and continuation with less reconstruction. A medium, generic memory store or literal neural snapshot does not define the whole product.
 
-The [harness](../docs/HARNESS.md) implements a binary description graph and bounded interpreter: v1 supports one form; v2 several forms over shared records. Form selection preserves file bytes. The [reader](../docs/READER.md) provides Windows opening, agent selection and fresh jobs; compatibility belongs behind save/open. A Codex worker generates images/text or plans [bounded animation](../docs/VIDEO_ADAPTER.md); trusted Blender code renders validated data, never model-produced code. Delivery and fidelity remain separate. Universal capture, arbitrary video and lossless stable files are unproved.
+The [harness](../docs/HARNESS.md) uses bounded binary records: v1 has one form; v2 several over shared state. The [work-state profile](../docs/WORK_STATE.md) captures exact text, decisions, reasons, relationships, open issues and an operation. The [reader](../docs/READER.md) routes supported files to image/text, bounded work continuation or [animation](../docs/VIDEO_ADAPTER.md); trusted Blender code renders validated data. Opening preserves source bytes. Compatibility belongs behind save/open. Delivery and fidelity remain separate; universal capture and lossless stable files are unproved.
 
 The captured creation is the reference for fidelity. Direct agent use can precede or replace media realization. A definition, particular instance or bounded process may be captured; ambiguity, nonverbal relations and permitted dynamics can belong to its identity.
 

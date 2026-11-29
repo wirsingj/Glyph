@@ -1,7 +1,7 @@
-<!-- yaiml-revision: 0.31.2de9ff78cf6cd0a2 -->
+<!-- yaiml-revision: 0.32.36e7cb263708afa4 -->
 # Real-world Glyph test cases
 
-Status: the first Fiona comparison is complete; the animation, reviewed-writing and ongoing-task cases remain planned. This pack follows the user's request for varied, recognizable creations. The [retention model](RETENTION_AND_FIDELITY.md) owns fidelity principles; this page owns practical cases, sources and comparisons. The deliverable is the saved `.glf`; rendered media and transcripts are evaluation evidence.
+Status: the first Fiona and reviewed-writing comparisons are complete; the new animation-source and ongoing-task cases remain planned. This pack follows the user's request for varied, recognizable creations. The [retention model](RETENTION_AND_FIDELITY.md) owns fidelity principles; this page owns practical cases, sources and comparisons. The deliverable is the saved `.glf`; rendered media and transcripts are evaluation evidence.
 
 ## Common comparison
 
@@ -45,11 +45,11 @@ Report a rendering failure separately from a completed clip that loses its seque
 
 **Opening:** Continue a reviewed response, preserving its argument or story, voice, consequential wording and editorial decisions.
 
-**Source needed:** An actual draft, review and subsequent response at a defined stopping point. The [existing story](../examples/story/RESULTS.md) supplies a real source and documented omission, but needs a real review exchange before it supports this case. Do not invent editorial history.
+**Source available:** The Sluice was newly authored for the [writing experiment](WRITING_COMPARISON.md), actually reviewed by a separate editor, then given two explicit author responses before continuation. Its same draft carries opposed settled decisions. This recorded exchange is not recovered user history. The [existing story](../examples/story/RESULTS.md) remains a separate source and omission case.
 
 **Assess:** Apply an accepted change in a useful paragraph, avoid rejected material and preserve an unresolved issue. Check whole-work consistency; distinguish inherited assertions from newly justified changes.
 
-**Controls:** The full draft/review transcript as an informed baseline; the draft alone as a weaker control; paired captures sharing visible text but carrying different review decisions. Test actual continuation, not status-label repetition. Public context must not reveal the paired answers.
+**Executed comparison:** Two fresh openings per `.glf` branch, two complete draft/review/author-response baselines per branch and two draft-only controls: ten single attempts. The fixed public operation withheld branch decisions. Two fresh condition-blind reviews assess actual prose, unresolved questions and handoff distinctions; the [result owner](WRITING_COMPARISON.md) preserves findings and limits.
 
 ## 4. An ongoing agent conversation
 
@@ -63,6 +63,6 @@ Report a rendering failure separately from a completed clip that loses its seque
 
 ## First bounded run and follow-up
 
-The first run used one corrected, frozen observational capture, two fresh file openings, two full decoded-text baselines and two one-relation controls through the same fixed adapter. All six outputs were shuffled for two independent review contexts against the original. Original criteria and reviews remain intact, with later methodological qualifications preserved separately. The [result owner](FIONA_COMPARISON.md) holds findings and evidence limits. Equivalent informed inputs cannot establish a semantic encoding advantage; six outputs cannot establish reliability. Further capture/receiver changes require a new declared comparison. The remaining cases test whether useful state reduces reconstruction beyond images.
+The first run used one corrected, frozen observational capture, two fresh file openings, two full decoded-text baselines and two one-relation controls through the same fixed adapter. All six outputs were shuffled for two independent review contexts against the original. Original criteria and reviews remain intact, with later methodological qualifications preserved separately. The [result owner](FIONA_COMPARISON.md) holds findings and evidence limits. Equivalent informed inputs cannot establish a semantic encoding advantage; six outputs cannot establish reliability. Further capture/receiver changes require a new declared comparison. The writing run extends the comparison beyond images; ongoing agent-task work remains the next case.
 
 Keep this comparison separate from the frozen neural experiment; do not alter its cases or scoring. The [surfing-cat criteria](../examples/surfing-cat/CRITERIA.md) and [partial-particularity result](../examples/surfing-cat/RESULTS.md) remain separate references. Expand when real sources and capable recipients exist; plans and checklists are not completed tests.

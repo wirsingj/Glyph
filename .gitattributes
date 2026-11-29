@@ -5,3 +5,4 @@
 *.glf binary
 *.png binary
 *.pyz binary
+examples/writing/*.json -text

@@ -1,6 +1,6 @@
 # Glyph — current project brief
 
-Status: research with a working experimental harness, authorized November 29, 2026. **Glyph is the internal development name; a public name has not been selected.** The founding concept below replaces the earlier image-format and lossless-compression direction. The [harness](docs/HARNESS.md) has realized image and story creations from binary `.glf` files. The [local reader](docs/READER.md) opens them and connects to an actively participating capable agent.
+Status: research with a working experimental harness, authorized November 29, 2026. **Glyph is the internal development name; a public name has not been selected.** The founding concept below replaces the earlier image-format and lossless-compression direction. The [harness](docs/HARNESS.md) has realized image and story creations from binary `.glf` files and [reopened reviewed writing](docs/WRITING_COMPARISON.md) in fresh agents. The [local reader](docs/READER.md) opens them and connects to an actively participating capable agent.
 
 ## The concept
 
@@ -11,6 +11,8 @@ You receive a `.glf`. **The file created, saved and shared is the Glyph itself.*
 Any provider, medium or arbitrary concept is in scope. A human participant is not required. Images and videos inspired the idea; they do not define its limits. Sharing an agent space is one application, not the boundary of the project.
 
 The practical problem is repeated reconstruction: an idea becomes a prompt, the model interprets it and produces an artifact, then someone interprets and explains that work again for the next interaction. Glyph explores how files can carry more of what was developed across those boundaries. A picture, video, text, test, project or another representation can contribute to that preserved state. The ambition is to reduce repeated explanation and effort while keeping the particular creation available for further work. Whether this requires a new encoding, and where it improves on existing artifacts, remain research questions.
+
+The intended interaction shifts the burden of continuity toward the AI. The person can speak naturally and delegate the work; the agent carries decisions forward, checks its contribution, preserves what it learns and exposes consequential uncertainty. Trust should rest on useful continuity and inspectable evidence, without making the person supervise every transition.
 
 ```mermaid
 flowchart LR

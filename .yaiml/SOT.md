@@ -1,5 +1,5 @@
 ---
-yaiml-revision: "0.31.2de9ff78cf6cd0a2"
+yaiml-revision: "0.32.36e7cb263708afa4"
 role: state
 purpose: Own approved direction and current priorities.
 not-here: Detailed history or duplicated project brief.
@@ -25,7 +25,7 @@ The [concept review](../docs/CONCEPT_VALIDATION.md) and [landscape](../docs/LAND
 
 The [retention model](../docs/RETENTION_AND_FIDELITY.md) separates capture coverage and interpretation evidence. The [harness](../docs/HARNESS.md) supports several forms over one binary state. The [reader](../docs/READER.md) preserves bytes and requests fresh image, text and bounded animation jobs. The [Fiona comparison](../docs/FIONA_COMPARISON.md) completed two file openings, two equally informed text baselines and two changed-state controls. Main relationships survived; particularity drift and interpretation limits remain. Review qualifications are preserved; no semantic encoding advantage was established.
 
-The VotT comparison used one unchanged `.glf` for prose and animation with finer drift; receiver changes corrected film relations without recapture. Private sources and failed candidates remain local. Optional Glyph Stable remains proposed; its extension and lossless preservation are unestablished.
+The [writing comparison](../docs/WRITING_COMPARISON.md) preserved opposed editorial decisions in four fresh file continuations; four full-transcript baselines matched them. Both draft-only outputs missed the complete states. Generic [work-state saving](../docs/WORK_STATE.md) now exists; automatic capture and broader agent tasks remain open. Optional Glyph Stable remains proposed and unproved.
 
 Work is on `glyph/concept-state-milestone`.
 
@@ -35,8 +35,8 @@ The [project audit](../docs/AUDIT.md) identifies reader defects and recipient-us
 
 ## Next priorities
 
-- Provide generic saving and useful continuation for [reviewed writing and agent tasks](../docs/REAL_WORLD_CASES.md).
+- Capture a real unfinished agent task and support parent-linked branch-and-save; [reviewed writing](../docs/WRITING_COMPARISON.md) provides the first bounded continuation evidence.
 - Investigate capture omissions and receiving deviations without weakening the original assessment; close consequential reader recovery/queue gaps.
 - Measure faithful continuity and avoided reconstruction against strong workflows; pursue neural diagnostics only when they inform this objective.
 
-Grow useful memory, replace stale context and preserve governed history; do not accumulate a second diary here.
+The user wants the AI to carry continuity and verification, earning trust through useful work and inspectable evidence.

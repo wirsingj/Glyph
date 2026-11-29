@@ -7,6 +7,7 @@ Validation cannot establish their truth, consistency, completeness, or image fid
 from typing import Iterable
 
 from .codec import GlyphError, Record, _validate_records
+from .work_state import continuation_request, has_work_state_profile, state_from_records
 
 
 def available_forms(records: Iterable[Record]) -> dict[str, str]:
@@ -23,6 +24,10 @@ def realization_request(records: Iterable[Record], kind: str | None = None) -> s
     it does not certify an external model's interpretation of arbitrary text.
     """
     checked = _validate_records(records)
+    if has_work_state_profile(checked):
+        if kind is not None and kind != "conversation":
+            raise GlyphError("work-state continuation requires the conversation form")
+        return continuation_request(state_from_records(checked))
     title = next(record.args[0] for record in checked if record.op == "TITLE")
     forms = {record.args[0]: record.args[1] for record in checked if record.op == "REALIZE"}
     if kind is None:

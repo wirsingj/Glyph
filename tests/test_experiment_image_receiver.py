@@ -12,13 +12,21 @@ from unittest.mock import patch
 
 from glyph import Record, decode, encode, realization_request
 from scripts.build_reader import build_reader
-from scripts.experiment_image_receiver import CLI_VERSION, ROOT, descriptor, run_trial
+from scripts.experiment_image_receiver import CLI_VERSION, DEPENDENCIES, ROOT, descriptor, run_trial
+from scripts.neural_dependencies import local_sources
 
 
 PNG = base64.b64decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+ip1sAAAAASUVORK5CYII=")
 
 
 class ImageExperimentReceiverTests(unittest.TestCase):
+    def test_frozen_dependencies_cover_actual_static_import_closure(self):
+        reachable = local_sources(ROOT, ["scripts/experiment_image_receiver.py"])
+        self.assertEqual(set(DEPENDENCIES), set(reachable))
+        self.assertEqual(len(DEPENDENCIES), len(set(DEPENDENCIES)))
+        self.assertIn("glyph/work_state.py", reachable)
+        self.assertEqual(set(descriptor(sys.executable)["dependency_sha256"]), set(reachable))
+
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory(prefix="glyph-image-adapter-test-")
         self.root = Path(self.temporary.name).resolve()

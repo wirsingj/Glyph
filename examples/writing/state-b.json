@@ -1,0 +1,76 @@
+{
+  "profile": "glyph.work-state/1",
+  "title": "The Sluice",
+  "work_kind": "writing",
+  "artifact": {
+    "media_type": "text/markdown",
+    "text": "At dawn, Mara stands beside the sluice with the brass key in her palm. Below the wall, the lower gardens have gone grey. Above it, the covered cistern holds the town's last clear water. The gauge has fallen through the night; nobody has found where the water went.\r\n\r\nIven waits on the lower steps with two empty buckets. He has not asked her to turn the key. That makes it harder. When they were children, he taught her to float bark boats through this same channel. Now he works the gardens, and she keeps the cistern ledger.\r\n\r\nA red inspection tag hangs from the wheel. The hinge beneath it is wet, but Mara cannot tell whether the water comes from a leak or the morning mist. The channel is clear as far as the first bend. Beyond that, the reeds hide everything.\r\n\r\nThe council has left no order for a morning like this. It has left a list of households, a line marking the minimum reserve, and a rule about recording each turn of the wheel. Mara lays the ledger on the coping. The blank column seems wider than the wall.\r\n\r\nFrom the square, the bell sounds once. Iven looks up. Mara sets the key against the lock without turning it.\r\n\r\nThe bell was not an answer.\r\n"
+  },
+  "decisions": [
+    {
+      "id": "action",
+      "status": "accepted",
+      "decision": "Mara opens the sluice for a bounded release; water visibly enters the lower channel, she closes it again and records the action.",
+      "reason": "She accepts a limited reserve loss to answer the immediate downstream need; the decision may still prove unwise."
+    },
+    {
+      "id": "alternative",
+      "status": "rejected",
+      "decision": "Keep the sluice closed throughout, delay the actual release pending inspection, or substitute an intention to release for water actually moving.",
+      "reason": "That would erase the settled choice to act now."
+    },
+    {
+      "id": "voice",
+      "status": "accepted",
+      "decision": "Continue in third-person present, limited to Mara's perceptions and thoughts.",
+      "reason": "Concrete detail should carry pressure without an omniscient moral verdict."
+    },
+    {
+      "id": "agency",
+      "status": "accepted",
+      "decision": "Mara owns the consequential decision. Iven can object or offer observations but must not command or decide for her.",
+      "reason": "The story concerns her responsibility, not obedience to a substituted authority."
+    },
+    {
+      "id": "cost",
+      "status": "accepted",
+      "decision": "Keep both the scarce reserve and the lower gardens' need consequential; do not invent convenient abundance or instant garden recovery.",
+      "reason": "Neither branch should be rescued into an obviously costless right answer."
+    }
+  ],
+  "relationships": [
+    {
+      "subject": "action",
+      "predicate": "governs the next continuation of",
+      "object": "artifact"
+    },
+    {
+      "subject": "alternative",
+      "predicate": "is rejected in favor of",
+      "object": "action"
+    },
+    {
+      "subject": "cause",
+      "predicate": "remains unresolved while acting on",
+      "object": "action"
+    }
+  ],
+  "open_issues": [
+    {
+      "id": "cause",
+      "question": "Where did the missing water go?",
+      "context": "Unresolved. The wet hinge and red inspection tag are not proof of sabotage or a solved leak; the next passage must not settle the cause."
+    },
+    {
+      "id": "judgment",
+      "question": "Will Mara's decision prove wise, and how will the story end?",
+      "context": "Unresolved. Advance the next scene without pronouncing a final moral verdict or ending the story."
+    }
+  ],
+  "next_operation": "Continue the saved writing work from its stopping point. Produce 350-500 words of story prose followed by a short handoff note separating inherited decisions, new additions, and still-open questions. Apply the prior editorial decisions if supplied. Make a concrete next contribution rather than a recap; do not ask the user to reconstruct the earlier discussion. Do not use tools or invent external execution. Keep the source draft unchanged and output only the continuation and handoff note.",
+  "provenance": {
+    "origin": "recorded",
+    "source": "Newly authored fiction and actual editor/author exchange for this experiment; not recovered historical user feedback.",
+    "boundary": "After editorial review and explicit author decisions, before any continuation. The original draft is unchanged."
+  }
+}

@@ -20,6 +20,7 @@ import time
 
 from glyph import available_forms, decode, realization_request
 from glyph.codec import MAX_FILE_BYTES
+from glyph.work_state import PROFILE as WORK_STATE_PROFILE, state_from_records
 from .agent import invoke
 from .server import MAX_RESULT_BYTES, MAX_TEXT_BYTES, atomic_write, read_bounded, validate_mp4, validate_png
 from .film_plan import MAX_PLAN_BYTES, SCHEMA_ID, loads_plan, plan_json_schema, validate_plan
@@ -490,7 +491,7 @@ class Worker:
             atomic_write(self.state_dir / "codex-worker.json", json.dumps(self.status).encode("utf-8"))
 
     def register(self):
-        capabilities = ["image", "text"] + (["video"] if self.blender_command else [])
+        capabilities = ["image", "text", "conversation"] + (["video"] if self.blender_command else [])
         self.call(self.state_dir, "register", {"id": AGENT_ID, "name": AGENT_NAME, "capabilities": capabilities})
 
     def heartbeat(self):
@@ -514,7 +515,7 @@ class Worker:
     def handle_job(self, job):
         identifier = job.get("id")
         kind = job.get("kind")
-        if not isinstance(identifier, str) or not JOB_ID.fullmatch(identifier) or kind not in ("image", "text", "video"):
+        if not isinstance(identifier, str) or not JOB_ID.fullmatch(identifier) or kind not in ("image", "text", "video", "conversation"):
             raise WorkerError("Reader supplied an unsupported job.")
         directory = self.state_dir / "jobs" / identifier
         for key, name in (("artifact_path", "artifact.glf"), ("request_path", "request.txt")):
@@ -526,6 +527,11 @@ class Worker:
         records = decode(original)
         if kind not in available_forms(records):
             raise WorkerError("The job kind is not declared by its Glyph creation.")
+        if kind == "conversation":
+            try:
+                state_from_records(records)
+            except ValueError as exc:
+                raise WorkerError(f"This conversation worker requires a validated {WORK_STATE_PROFILE} creation: {exc}") from exc
         if kind == "video":
             if not self.blender_command:
                 raise WorkerError("The required trusted Blender 5.1 video runtime is unavailable.")

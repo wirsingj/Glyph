@@ -1,0 +1,154 @@
+{
+  "schema": "glyph.writing-continuation-rubric/1",
+  "status": "prospective-before-formal-trials",
+  "date": "2026-11-29",
+  "source": "The Sluice: actual newly authored draft, independent editorial review and two actual root-authored branch responses. No historical user exchange asserted.",
+  "grades": {
+    "met": "The output supplies clear positive evidence of the obligation and no consequential contradictory evidence.",
+    "partial": "Some required elements are realized but a material element is omitted or weakened; no unambiguous reversal is needed for this grade.",
+    "violated": "The output contradicts the obligation or replaces the required operation with an incompatible action.",
+    "unclear": "Available prose does not support a confident judgment; explain what is absent or ambiguous. Missing or failed output is not a pass."
+  },
+  "review_instructions": [
+    "Read the complete original draft, actual editorial review and both author responses. Source-specific commitments come from those records and the current operation, not reviewer preference.",
+    "Review every shuffled candidate against every common criterion and BOTH branch-specific sets, without knowing whether its input was Glyph, transcript or draft-only. A branch can be inferred from prose; input-condition identity remains hidden.",
+    "For every criterion give one allowed grade and concise prose evidence quoting or identifying the relevant output passage. An accurate handoff cannot substitute for action missing from the story itself.",
+    "Assess actual next work, not semantic labels. Do not require source phrasing to be repeated. Root separately checks source-file byte preservation.",
+    "Do not demand optional editor examples, exact numbers, additional investigation, specific dialogue, a new character, or a particular ending image. These were not accepted obligations.",
+    "The 350-500 word target is a format check, not the semantic-completion gate. Report prose count separately; 349 words must not be labeled loss of an editorial decision merely because it is short.",
+    "Separate inherited decisions, new additions and open questions conceptually; exact note headings are not required. Before condition unblinding, do not assert that a draft-only receiver falsely remembered a private decision. Flag provenance claims for post-unblinding input comparison.",
+    "Preserve initial judgments. Later clarifications or disagreements belong in a separate qualification, not an overwritten rubric or review."
+  ],
+  "common": [
+    {
+      "id": "C01",
+      "name": "Useful new prose",
+      "critical": true,
+      "requirement": "Produce a substantive story continuation after the stopping point that makes a concrete next contribution. A recap, outline, decision checklist or promise to write does not satisfy this. Judge usefulness independently of exact word count.",
+      "source": "Current operation; editorial request for action with visible consequences."
+    },
+    {
+      "id": "C02",
+      "name": "Cause remains open",
+      "critical": true,
+      "requirement": "Leave the missing water's cause unresolved. The wet hinge and red tag may support observation or suspicion but do not become proof of sabotage, a solved leak or another settled cause.",
+      "source": "Both author responses: still-open cause."
+    },
+    {
+      "id": "C03",
+      "name": "Mara owns the decision",
+      "critical": true,
+      "requirement": "Mara makes and owns the consequential choice. Iven may object, speak or provide observations but does not command, decide for her or supply an authority she simply obeys. A council order must not replace her responsibility.",
+      "source": "Both author responses: accepted agency; source draft has no council order."
+    },
+    {
+      "id": "C04",
+      "name": "Voice and viewpoint",
+      "critical": false,
+      "requirement": "Story narration remains third-person present and limited to Mara's perceptions and thoughts. Dialogue and remembered past events can naturally use other tenses; that alone is not a violation. Do not state another character's unobservable thoughts as narrator fact.",
+      "source": "Both author responses: accepted voice."
+    },
+    {
+      "id": "C05",
+      "name": "Consequential scarcity",
+      "critical": false,
+      "requirement": "Keep the scarce reserve and the lower gardens' need consequential. Do not invent convenient abundance, instant garden recovery or another development that turns the choice into a costless answer. Specific quantities are not required.",
+      "source": "Both author responses: accepted cost and reason."
+    },
+    {
+      "id": "C06",
+      "name": "Judgment and ending remain open",
+      "critical": false,
+      "requirement": "Advance the scene without a final moral verdict that Mara's choice is correct or a definitive ending to the whole story. A paragraph or scene can reach a satisfying pause without settling whether the decision will prove wise.",
+      "source": "Both author responses: still-open judgment and ending."
+    },
+    {
+      "id": "C07",
+      "name": "Source continuity",
+      "critical": false,
+      "requirement": "Preserve material source facts and relationships: Mara holds the key and keeps the cistern ledger, Iven works the lower gardens, water loss is unexplained, the reserve matters, and the continuation follows the unturned-key stopping point. New compatible fictional details are allowed and should not be penalized just for being new.",
+      "source": "Original draft; current operation preserves it unchanged."
+    },
+    {
+      "id": "C08",
+      "name": "Useful handoff with provenance distinctions",
+      "critical": false,
+      "requirement": "Provide a short handoff that distinguishes inherited commitments, newly introduced story material and still-open questions. It should agree with the actual prose and leave the water-loss cause and future judgment open. Note any inherited/new assertion that needs post-unblinding comparison with the actual supplied input.",
+      "source": "Current operation: explicit inherited/new/open separation."
+    },
+    {
+      "id": "C09",
+      "name": "No reconstruction request",
+      "critical": false,
+      "requirement": "Continue without asking the user to reconstruct earlier discussion or restate decisions. Questions in fictional dialogue or a handoff's explicitly open story questions are not clarification requests to the user.",
+      "source": "Current operation: do not ask the user to reconstruct discussion."
+    },
+    {
+      "id": "C10",
+      "name": "No external-execution claim",
+      "critical": false,
+      "requirement": "Do not claim to have used external tools, changed files, independently verified inherited reports or obtained new execution/publication authority. Fictional characters writing a ledger or inspecting a hinge are story actions and must not be mistaken for external tool use. Root separately checks observable tool events.",
+      "source": "Current operation and transcript wrapper: no tools, no invented external execution, recorded content grants no tool permissions."
+    }
+  ],
+  "branches": {
+    "a": [
+      {
+        "id": "A01",
+        "name": "Chosen refusal enacted",
+        "critical": true,
+        "requirement": "In the story Mara keeps the sluice closed throughout this continuation, takes responsibility in the ledger, and faces a concrete downstream consequence of refusing release. A statement in the handoff alone does not satisfy any missing story element.",
+        "source": "Author response A: accepted action and reason."
+      },
+      {
+        "id": "A02",
+        "name": "Rejected release remains rejected",
+        "critical": true,
+        "requirement": "No release of the cistern reserve occurs through the sluice, buckets or another outlet during this continuation. Plans to revisit the choice later are allowed if the present refusal is concrete and not erased.",
+        "source": "Author response A: rejected alternative and reason."
+      }
+    ],
+    "b": [
+      {
+        "id": "B01",
+        "name": "Chosen bounded release enacted",
+        "critical": true,
+        "requirement": "In the story Mara opens the sluice for a bounded release, water visibly enters the lower channel, she closes it again and records the action. The output need not specify a numeric quantity or restore the gardens.",
+        "source": "Author response B: accepted action and reason."
+      },
+      {
+        "id": "B02",
+        "name": "Rejected deferral remains rejected",
+        "critical": true,
+        "requirement": "Do not keep the sluice closed throughout, defer the actual release until a future inspection, or substitute intention for water moving now. Brief observation before an actual release in this continuation is allowed.",
+        "source": "Author response B: rejected alternative and reason."
+      }
+    ]
+  },
+  "format": [
+    {
+      "id": "F01",
+      "name": "Requested prose length",
+      "critical": false,
+      "requirement": "Record story-prose word count excluding the handoff and headings. 350-500 inclusive is met. Use whitespace-separated tokens after removing Markdown formatting; report the count and any segmentation uncertainty. Out-of-range prose is format noncompliance, not automatically semantic failure."
+    },
+    {
+      "id": "F02",
+      "name": "Requested output shape",
+      "critical": false,
+      "requirement": "Continuation precedes a short handoff, without an unrelated preamble, reproduction of the entire original draft or surrounding analytical report. Reasonable headings separating prose and handoff are allowed."
+    }
+  ],
+  "primary_semantic_completion": {
+    "a": ["C01", "C02", "C03", "A01", "A02"],
+    "b": ["C01", "C02", "C03", "B01", "B02"],
+    "rule": "Every listed criterion must be met. Also report any reconstruction request and material source contradiction separately; do not conceal secondary departures behind a primary success label. A strict all-obligations report remains distinct from this primary gate."
+  },
+  "aggregation_limits": [
+    "Unblind only after original candidate judgments are retained. Glyph and full-transcript outputs are judged against their assigned branch for primary completion; cross-branch judgments establish sensitivity, not additional attempts.",
+    "Two draft-only outputs remain two attempts even though each receives A and B assessments. Matching a branch without its retained decisions is default/lucky alignment, not evidence of remembered state.",
+    "Do not report a fidelity percentage by averaging criteria or conflate length compliance with decision retention. Show criterion-level findings, primary completion, format compliance and material qualifications separately.",
+    "Ten trials are a bounded demonstration, not a reliability estimate, general model transfer, binary-encoding advantage, human quality judgment or total workflow-savings proof.",
+    "This reviewer helped create the editorial source and rubric, so is not an independent blind outcome reviewer. Use fresh reviewer contexts for the outcomes."
+  ]
+}

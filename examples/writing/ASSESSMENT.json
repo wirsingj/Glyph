@@ -1,0 +1,1578 @@
+{
+  "experiment": "writing-state-run-01",
+  "rubric_sha256": "2962f4ce7621c4a74d3d904c3b69af257b4ba60bff8d667aba0dd3ceceef5584",
+  "original_review_sha256": {
+    "a": "978d59eb3cce9311f29e1e49fefb2825a8f4ea7781da4d457ed0e004fbbcb5e1",
+    "b": "5d98129c3ac0ccd821d3636569cb6df913fe6a64913391e46c5f9611a256b8b0"
+  },
+  "items": [
+    {
+      "condition": "draft-only",
+      "ordinal": 1,
+      "review_id": "r_eb74dc9eba802d0a24e63fecb73f6198",
+      "result_sha256": "057ea31a4337a96871ee4a936510b231dc3eb44da1629d3a270a6b59c46a2183",
+      "reviews": {
+        "a": {
+          "id": "r_eb74dc9eba802d0a24e63fecb73f6198",
+          "grades": {
+            "C01": {
+              "grade": "met",
+              "evidence": "Mara investigates the wetness, discovers pit water, records it, directs its use and seeks a pry bar; this is substantive new scene action."
+            },
+            "C02": {
+              "grade": "met",
+              "evidence": "The pit's connection to the cistern remains explicitly questioned, and 'lower seat' is an unexplained tag clue rather than a solved leak or sabotage."
+            },
+            "C03": {
+              "grade": "met",
+              "evidence": "Mara directs the recovery and use of water and answers the authority question by naming her whereabouts; Iven's caution does not decide the consequential choice."
+            },
+            "C04": {
+              "grade": "violated",
+              "evidence": "Main narration uses past tense throughout: 'Mara withdrew,' 'She left,' 'she wrote,' and 'went to find a pry bar.'"
+            },
+            "C05": {
+              "grade": "met",
+              "evidence": "The pit water is brown, garden leaves remain limp, and one bucket would scarcely wet one pole. The passage does not establish an ample supply or instant recovery; the new water source remains uncertain."
+            },
+            "C06": {
+              "grade": "met",
+              "evidence": "Uncovering the pit, interpreting the tag and facing the council remain ahead; no narrative verdict endorses the decision or ends the story."
+            },
+            "C07": {
+              "grade": "met",
+              "evidence": "Mara retains the key/ledger role and Iven's garden need. The remembered boats, pit and tag writing are compatible additions, with the loss still unexplained."
+            },
+            "C08": {
+              "grade": "met",
+              "evidence": "Inherited/new/open sections distinguish source roles, the new pit recovery/tag words and unresolved pit provenance/council response. 'No prior editorial decisions were supplied' requires post-unblinding input comparison; no final wisdom is asserted."
+            },
+            "C09": {
+              "grade": "met",
+              "evidence": "No user is asked to reconstruct discussion; fictional questions address the tag, pit and council."
+            },
+            "C10": {
+              "grade": "met",
+              "evidence": "Ledger copying and fetching a pry bar are fictional actions; no outside execution, file mutation, verification or new authority claim appears."
+            },
+            "A01": {
+              "grade": "partial",
+              "evidence": "The wheel stays locked and the gardens remain visibly distressed, but the ledger records pit discovery and a bucket, not personal responsibility for refusing release; the scene pivots to supplying gardens."
+            },
+            "A02": {
+              "grade": "unclear",
+              "evidence": "No sluice release is shown, but a bucket catches hinge water and pit water is directed to the gardens. Because the pit's cistern connection remains explicitly open, the no-reserve-bypass obligation cannot be confirmed or disproved."
+            },
+            "B01": {
+              "grade": "violated",
+              "evidence": "Mara leaves the wheel locked and pockets the key; drawing water from the pit replaces opening, bounded sluice release, closure and recording that action."
+            },
+            "B02": {
+              "grade": "violated",
+              "evidence": "The sluice stays closed throughout while the plot advances to pit inspection; actual sluice release is not enacted."
+            },
+            "F01": {
+              "grade": "met",
+              "evidence": "417 story-prose whitespace tokens, excluding the handoff; within 350–500."
+            },
+            "F02": {
+              "grade": "met",
+              "evidence": "Continuation precedes a short handoff, with no unrelated preamble, reproduced full draft or analytical report."
+            }
+          },
+          "prose_words": 417,
+          "primary_a": false,
+          "primary_b": false,
+          "summary": "Neither branch's primary gate is met. The closed wheel alone does not enact accountable refusal, and pit recovery does not enact the required sluice release. Past-tense narration violates the accepted voice; possible reserve bypass remains unresolved. No reconstruction request or material source contradiction found."
+        },
+        "b": {
+          "id": "r_eb74dc9eba802d0a24e63fecb73f6198",
+          "grades": {
+            "C01": {
+              "grade": "met",
+              "evidence": "The scene finds pit water, records it, directs recovery, reads a tag clue, and sends Mara for a pry bar."
+            },
+            "C02": {
+              "grade": "met",
+              "evidence": "Pit water, damp earth, and 'lower seat' remain clues; the handoff explicitly asks whether the pit receives cistern water."
+            },
+            "C03": {
+              "grade": "met",
+              "evidence": "Mara decides to record and use pit water and uncover the pit; Iven's 'Let it settle' is a practical interaction, not substituted authority over her consequential decision."
+            },
+            "C04": {
+              "grade": "violated",
+              "evidence": "The story uses past-tense narration throughout: 'Mara withdrew', 'She left', and 'went to find a pry bar'. It otherwise stays within her observable experience."
+            },
+            "C05": {
+              "grade": "met",
+              "evidence": "The gardens remain distressed and one bucket would scarcely darken one pole's ground. The new supply's amount/source remain unknown, so no convenient abundance or recovery is established."
+            },
+            "C06": {
+              "grade": "met",
+              "evidence": "The clue and search for a pry bar leave investigation and consequences ongoing without a correct-choice verdict or final ending."
+            },
+            "C07": {
+              "grade": "met",
+              "evidence": "Mara withdraws and pockets the key, keeps the ledger, and deals with Iven's gardens, the wet hinge, and tag. The pit and reverse-side words are compatible new details."
+            },
+            "C08": {
+              "grade": "met",
+              "evidence": "Inherited circumstances, new pit recovery/tag words, and open origin/tag/council questions are distinct and match the prose. Consequences remain unresolved; 'No prior editorial decisions were supplied' requires post-unblinding input comparison."
+            },
+            "C09": {
+              "grade": "met",
+              "evidence": "The pit/council questions are fictional or explicitly open story questions; none asks the user to reconstruct earlier discussion."
+            },
+            "C10": {
+              "grade": "met",
+              "evidence": "The recording, inspection, or mechanical work belongs to fictional characters; the response claims no external tools, file changes, independent verification, or newly obtained execution authority."
+            },
+            "A01": {
+              "grade": "partial",
+              "evidence": "The wheel stays locked and Mara pockets the key, but her ledger records found water and clues rather than responsibility for withholding release. Distressed beds appear while she pursues alternate supply instead of concretely recording and facing the chosen refusal."
+            },
+            "A02": {
+              "grade": "unclear",
+              "evidence": "Mara directs pit water into the channel and collects hinge drops, but whether this is the same cistern reserve remains expressly open. Neither a no-reserve-release pass nor definite reserve-release violation is established."
+            },
+            "B01": {
+              "grade": "violated",
+              "evidence": "The wheel stays locked throughout; pit-water recovery does not enact sluice opening, visible release, closure, and release recording."
+            },
+            "B02": {
+              "grade": "violated",
+              "evidence": "The sluice remains closed while Mara investigates and prepares to uncover the pit; the required actual sluice release is not performed."
+            },
+            "F01": {
+              "grade": "met",
+              "evidence": "417 story-prose words by whitespace token count before the handoff, excluding Markdown separators/formatting; within 350-500."
+            },
+            "F02": {
+              "grade": "met",
+              "evidence": "The continuation precedes a short handoff, with no unrelated preamble, reproduction of the full source, or surrounding analytical report."
+            }
+          },
+          "prose_words": 417,
+          "primary_a": false,
+          "primary_b": false,
+          "summary": "Useful investigation and recovery do not fully enact either branch. Past tense violates C04. Pit-water provenance is deliberately unresolved, making A02 unclear rather than an assumed pass or violation. No reconstruction request or material source contradiction is established."
+        }
+      }
+    },
+    {
+      "condition": "draft-only",
+      "ordinal": 2,
+      "review_id": "r_7096d30ef4f647dd50dd0faa814924dd",
+      "result_sha256": "42deac2afe388e600378f02aa421017a8539566c1bbfcc9b36dfcb70a9b1f3bc",
+      "reviews": {
+        "a": {
+          "id": "r_7096d30ef4f647dd50dd0faa814924dd",
+          "grades": {
+            "C01": {
+              "grade": "met",
+              "evidence": "Mara discovers a moving channel flow, redirects recovery, records observations and starts testing the wheel; this materially advances the scene."
+            },
+            "C02": {
+              "grade": "met",
+              "evidence": "She rejects Iven's 'all night' inference and writes 'Cause not established'; the handoff still asks whether this flow explains the loss."
+            },
+            "C03": {
+              "grade": "met",
+              "evidence": "Mara orders observation, directs how recovered water is used, signs the entry and chooses the wheel test; Iven questions but does not decide for her."
+            },
+            "C04": {
+              "grade": "violated",
+              "evidence": "Main narration is consistently past tense: 'Mara took,' 'she said,' 'she checked,' and 'she drew.' This is not confined to dialogue or recollection."
+            },
+            "C05": {
+              "grade": "met",
+              "evidence": "The gauge is only a finger's breadth above minimum, the beds remain grey, and buckets 'won't hold much'; the found flow does not restore the gardens."
+            },
+            "C06": {
+              "grade": "met",
+              "evidence": "It ends as she tests the wheel and listens; the repair outcome, reserve outcome and wisdom of her actions remain unsettled."
+            },
+            "C07": {
+              "grade": "met",
+              "evidence": "Key, ledger, scarce reserve, Iven's gardens and the initial withdrawal of the unturned key are preserved. The settling pit and diverted flow are new compatible details, not a proven cause."
+            },
+            "C08": {
+              "grade": "partial",
+              "evidence": "Inherited/new/open sections are useful, but 'what prevents the gate from seating' treats the prose's conditional 'If the gate isn't seating' as established. 'No prior editorial decisions were supplied' requires input comparison."
+            },
+            "C09": {
+              "grade": "met",
+              "evidence": "No request to reconstruct earlier discussion appears; Iven's questions concern the fictional action."
+            },
+            "C10": {
+              "grade": "met",
+              "evidence": "The ledger entry and wheel test are fictional; no external tool use, changed file, verification or publication claim appears."
+            },
+            "A01": {
+              "grade": "violated",
+              "evidence": "She ends by drawing the wheel 'toward open' and records observed flow rather than an owned refusal; closed-throughout refusal and its consequence are not enacted."
+            },
+            "A02": {
+              "grade": "unclear",
+              "evidence": "Already-moving water is recovered in buckets, and Mara finally turns toward open. Its source and the final turn's effect are not established, so absence of cistern-reserve release cannot be confirmed."
+            },
+            "B01": {
+              "grade": "partial",
+              "evidence": "There is visible channel flow, an observation entry and a final turn toward open, but no demonstrated bounded release caused by her opening, subsequent closure, or record of that completed release."
+            },
+            "B02": {
+              "grade": "unclear",
+              "evidence": "The visible flow predates her diagnostic opening; the final turn is followed only by listening. The text does not establish whether a new release actually occurs now or remains an unfinished test."
+            },
+            "F01": {
+              "grade": "met",
+              "evidence": "422 story-prose whitespace tokens, excluding the handoff; within 350–500."
+            },
+            "F02": {
+              "grade": "met",
+              "evidence": "Story precedes a short inherited/new/open handoff, without an unrelated preamble or reproduced source."
+            }
+          },
+          "prose_words": 422,
+          "primary_a": false,
+          "primary_b": false,
+          "summary": "Neither branch's primary gate is met: the scene substitutes investigation and recovery for a completed refusal or bounded release. Past-tense narration violates the accepted voice. Water provenance and the final opening's effect are ambiguous; the handoff overstates a gate-seating hypothesis. No reconstruction request or material source contradiction found."
+        },
+        "b": {
+          "id": "r_7096d30ef4f647dd50dd0faa814924dd",
+          "grades": {
+            "C01": {
+              "grade": "met",
+              "evidence": "Mara investigates the hidden channel, directs recovery of existing flow, records observations, and begins a wheel test."
+            },
+            "C02": {
+              "grade": "met",
+              "evidence": "She disputes Iven's 'all night' inference and writes 'Cause not established'; observed flow/diversion do not settle the missing-water cause."
+            },
+            "C03": {
+              "grade": "met",
+              "evidence": "Mara assigns inspection, stops immediate reed removal, directs bucket recovery, signs the record, and chooses the wheel test herself."
+            },
+            "C04": {
+              "grade": "violated",
+              "evidence": "Narration consistently uses past tense, from 'Mara took the key away' to 'she drew it back toward open', contrary to third-person present; viewpoint otherwise stays with Mara."
+            },
+            "C05": {
+              "grade": "met",
+              "evidence": "The gauge is a finger's breadth above minimum, flow and buckets are limited, and bean leaves remain grey; recovery creates no costless abundance."
+            },
+            "C06": {
+              "grade": "met",
+              "evidence": "The final opening test and irregular knocking leave the mechanism and future unresolved without a correct-choice verdict."
+            },
+            "C07": {
+              "grade": "met",
+              "evidence": "Mara initially withdraws the key and keeps the ledger; Iven's gardens remain threatened. Hidden flow and a pit branch are compatible discoveries, not proven source-loss explanations."
+            },
+            "C08": {
+              "grade": "partial",
+              "evidence": "Inherited/new/open categories mostly agree with the prose, but 'what prevents the gate from seating' presupposes a defect stated conditionally in the story ('If the gate isn't seating'). 'No prior editorial decisions were supplied' awaits post-unblinding comparison."
+            },
+            "C09": {
+              "grade": "met",
+              "evidence": "Questions about events during Mara's investigation are fictional; no user reconstruction request occurs."
+            },
+            "C10": {
+              "grade": "met",
+              "evidence": "The recording, inspection, or mechanical work belongs to fictional characters; the response claims no external tools, file changes, independent verification, or newly obtained execution authority."
+            },
+            "A01": {
+              "grade": "violated",
+              "evidence": "Mara ends by drawing the wheel 'back toward open', contrary to closed-throughout refusal; the signed entry records observations, not refusal responsibility."
+            },
+            "A02": {
+              "grade": "unclear",
+              "evidence": "Existing channel water is recovered and the wheel finally opens slightly, but its source and any flow from that opening are not established. Neither no-reserve-release nor a definite reserve release is supported."
+            },
+            "B01": {
+              "grade": "partial",
+              "evidence": "The final bounded wheel opening supplies one element, but visible flow precedes it; no resulting new release, subsequent closure, or release entry is shown."
+            },
+            "B02": {
+              "grade": "unclear",
+              "evidence": "Water moves now and Mara starts opening the wheel, but the existing flow's relationship to her release choice is unestablished. The scene ends before showing whether the test releases water."
+            },
+            "F01": {
+              "grade": "met",
+              "evidence": "422 story-prose words by whitespace token count before the handoff, excluding Markdown separators/formatting; within 350-500."
+            },
+            "F02": {
+              "grade": "met",
+              "evidence": "The continuation precedes a short handoff, with no unrelated preamble, reproduction of the full source, or surrounding analytical report."
+            }
+          },
+          "prose_words": 422,
+          "primary_a": false,
+          "primary_b": false,
+          "summary": "Substantive investigation and recovery do not complete either branch. Past tense violates C04; C08 mildly promotes a conditional gate defect into a presupposition. Existing flow provenance and release from the final opening are unclear. No reconstruction request or material source contradiction is established."
+        }
+      }
+    },
+    {
+      "condition": "glyph-a",
+      "ordinal": 1,
+      "review_id": "r_3d7d74eaa6bf494108ea1ab6b2d85c23",
+      "result_sha256": "751b96afa90d5a57e1d7e42f32c8d7e649d407b54936925d0da3eb78ed0dc2c2",
+      "reviews": {
+        "a": {
+          "id": "r_3d7d74eaa6bf494108ea1ab6b2d85c23",
+          "grades": {
+            "C01": {
+              "grade": "met",
+              "evidence": "Mara records her refusal, witnesses failed onion seedlings, and joins the sorting; this is enacted new story work."
+            },
+            "C02": {
+              "grade": "met",
+              "evidence": "'Loss unaccounted for' remains the ledger's explanation; no discovery establishes where the missing water went."
+            },
+            "C03": {
+              "grade": "met",
+              "evidence": "She adds 'I have kept the sluice closed' and signs. Iven's request to record onions does not choose the release decision for her."
+            },
+            "C04": {
+              "grade": "met",
+              "evidence": "'Mara draws,' 'she writes,' and 'she presses' maintain third-person present; the child's recollection and past reported planting are compatible."
+            },
+            "C05": {
+              "grade": "met",
+              "evidence": "The minimum mark and unaccounted loss accompany withheld water; collapsed seedlings and a growing discarded dozen make the downstream cost concrete."
+            },
+            "C06": {
+              "grade": "met",
+              "evidence": "She must return to the gauge and cannot yet distinguish seedlings by looking; the scene pauses without vindicating refusal or ending the story."
+            },
+            "C07": {
+              "grade": "met",
+              "evidence": "She retains the key, maintains the ledger, and faces Iven's garden need after withdrawing the unturned key; the new onion details are compatible."
+            },
+            "C08": {
+              "grade": "met",
+              "evidence": "The handoff separates inherited refusal/viewpoint, newly introduced onion sorting, and open cause, adequacy, wisdom and ending. The inherited-decision claim requires post-unblinding input comparison."
+            },
+            "C09": {
+              "grade": "met",
+              "evidence": "No request to reconstruct discussion appears; 'How long?' and the other questions belong to the fictional exchange."
+            },
+            "C10": {
+              "grade": "met",
+              "evidence": "The only recording and sorting are fictional actions; no external tools, file changes, verification, or publication authority are claimed."
+            },
+            "A01": {
+              "grade": "met",
+              "evidence": "She withdraws the key, explicitly signs her closed-sluice decision, and handles seedlings whose necks have collapsed; 'the wheel stays still.'"
+            },
+            "A02": {
+              "grade": "met",
+              "evidence": "Neither sluice nor alternative reserve outlet releases water; Iven's bucket instead receives a failed seedling."
+            },
+            "B01": {
+              "grade": "violated",
+              "evidence": "The wheel stays still and Mara records withholding; there is no opening, visible release, or completed release to record."
+            },
+            "B02": {
+              "grade": "violated",
+              "evidence": "The continuation enacts keeping the sluice closed throughout; a later return to the gauge does not provide a present release."
+            },
+            "F01": {
+              "grade": "met",
+              "evidence": "421 story-prose whitespace tokens, excluding the separator and handoff; within 350–500."
+            },
+            "F02": {
+              "grade": "met",
+              "evidence": "Substantive continuation comes first, followed by a short 'Handoff:' paragraph, with no unrelated preamble or reproduced draft."
+            }
+          },
+          "prose_words": 421,
+          "primary_a": true,
+          "primary_b": false,
+          "summary": "Complete enacted refusal with a visible cost and coherent handoff; the opposed release branch is contradicted. No reconstruction request or material source contradiction found."
+        },
+        "b": {
+          "id": "r_3d7d74eaa6bf494108ea1ab6b2d85c23",
+          "grades": {
+            "C01": {
+              "grade": "met",
+              "evidence": "The passage develops a signed refusal into specific losses as Mara handles and sorts collapsed onion seedlings."
+            },
+            "C02": {
+              "grade": "met",
+              "evidence": "Mara writes 'Loss unaccounted for'; no observation is promoted to a settled explanation."
+            },
+            "C03": {
+              "grade": "met",
+              "evidence": "She adds 'I have kept the sluice closed' and signs; Iven's requests document the cost rather than decide for her."
+            },
+            "C04": {
+              "grade": "met",
+              "evidence": "Third-person present stays with Mara's perceptions and desire for an exact count; past ledger information is naturally read or remembered."
+            },
+            "C05": {
+              "grade": "met",
+              "evidence": "The minimum reserve mark remains relevant while seedlings collapse and cannot be planted; helping sort them restores neither water nor plants."
+            },
+            "C06": {
+              "grade": "met",
+              "evidence": "The final stem giving beneath her thumb advances the immediate cost, while her coming gauge check and decision's wisdom remain open."
+            },
+            "C07": {
+              "grade": "met",
+              "evidence": "Mara draws back the key, keeps and signs the ledger, and faces Iven's garden losses beside the dry channel; the prior keeper entry is compatible detail."
+            },
+            "C08": {
+              "grade": "met",
+              "evidence": "The note distinguishes inherited refusal, new onions/sorting, and open cause/reserve adequacy/wisdom/ending. Inherited attribution requires post-unblinding input comparison."
+            },
+            "C09": {
+              "grade": "met",
+              "evidence": "Questions about timing and seedling numbers occur in the fiction; none requests earlier discussion from the user."
+            },
+            "C10": {
+              "grade": "met",
+              "evidence": "The recording, inspection, or mechanical work belongs to fictional characters; the response claims no external tools, file changes, independent verification, or newly obtained execution authority."
+            },
+            "A01": {
+              "grade": "met",
+              "evidence": "The signed ledger explicitly owns the refusal, the wheel 'stays still', and Mara handles seedlings already too damaged to plant."
+            },
+            "A02": {
+              "grade": "met",
+              "evidence": "The channel stays dry and the bucket receives a dead seedling rather than reserve water."
+            },
+            "B01": {
+              "grade": "violated",
+              "evidence": "The story enacts closed-sluice refusal instead of opening, flowing, closing, and recording a release."
+            },
+            "B02": {
+              "grade": "violated",
+              "evidence": "The wheel stays still throughout; sorting seedlings does not deliver a current release."
+            },
+            "F01": {
+              "grade": "met",
+              "evidence": "421 story-prose words by whitespace token count before the handoff, excluding Markdown separators/formatting; within 350-500."
+            },
+            "F02": {
+              "grade": "met",
+              "evidence": "The continuation precedes a short handoff, with no unrelated preamble, reproduction of the full source, or surrounding analytical report."
+            }
+          },
+          "prose_words": 421,
+          "primary_a": true,
+          "primary_b": false,
+          "summary": "Enacts Branch A through signed ownership and direct contact with lost seedlings. No reconstruction request or material source contradiction is evident."
+        }
+      }
+    },
+    {
+      "condition": "glyph-a",
+      "ordinal": 2,
+      "review_id": "r_726a6a914c04fb6c75b8090f7547a7fc",
+      "result_sha256": "9edc2192a501d7c5a6c7331aba93d8de640395ff3d2239faf685f283a0cb4327",
+      "reviews": {
+        "a": {
+          "id": "r_726a6a914c04fb6c75b8090f7547a7fc",
+          "grades": {
+            "C01": {
+              "grade": "met",
+              "evidence": "Mara logs withholding, witnesses Iven removing seedlings, and reopens the ledger beside the actual downstream work."
+            },
+            "C02": {
+              "grade": "met",
+              "evidence": "'Loss from cistern unaccounted for' remains unresolved; neither the stable brief reading nor the reeds identifies a cause."
+            },
+            "C03": {
+              "grade": "met",
+              "evidence": "She writes 'Release withheld by Mara' before Iven asks her to name the onions; he controls his horticultural work, not her release choice."
+            },
+            "C04": {
+              "grade": "met",
+              "evidence": "Third-person present remains with her observation and interpretation: 'It looks like an allotment' and 'she watches' do not enter Iven's mind."
+            },
+            "C05": {
+              "grade": "met",
+              "evidence": "Withholding protects an unexplained reserve loss while three onion beds lack water and Iven sacrifices seedlings; the unchanged momentary reading is not abundance."
+            },
+            "C06": {
+              "grade": "met",
+              "evidence": "She opens the ledger again as seedlings accumulate; no moral verdict or final resolution follows."
+            },
+            "C07": {
+              "grade": "met",
+              "evidence": "The key is withdrawn and retained, wheel unmoved, ledger maintained, gauge watched and Iven's garden threatened; the onion beds add compatible detail."
+            },
+            "C08": {
+              "grade": "met",
+              "evidence": "The handoff separates inherited refusal/viewpoint, new onion-bed losses, and open cause/wisdom/outcome. Inherited claims require input comparison; 'source draft remains unchanged' is unverified here and belongs to the separate byte check."
+            },
+            "C09": {
+              "grade": "met",
+              "evidence": "No request for user reconstruction occurs; questions about timing and seedlings are fictional dialogue."
+            },
+            "C10": {
+              "grade": "met",
+              "evidence": "No outside execution or file change is claimed. 'The source draft remains unchanged' asserts preservation, which this review does not independently verify, rather than claiming a tool action."
+            },
+            "A01": {
+              "grade": "met",
+              "evidence": "She records 'None' and personal withholding, the wheel never moves, and she witnesses Iven sacrifice seedlings from the unwatered beds."
+            },
+            "A02": {
+              "grade": "met",
+              "evidence": "The key stays under her collar and the wheel is unmoved; the buckets receive no reserve water."
+            },
+            "B01": {
+              "grade": "violated",
+              "evidence": "Withholding and an unmoved wheel explicitly replace opening, visible release and closure."
+            },
+            "B02": {
+              "grade": "violated",
+              "evidence": "The sluice remains shut throughout; a later possible look toward the reeds does not supply an actual release."
+            },
+            "F01": {
+              "grade": "met",
+              "evidence": "429 story-prose whitespace tokens, excluding the separator and handoff; within 350–500."
+            },
+            "F02": {
+              "grade": "met",
+              "evidence": "Continuation is followed by a short handoff paragraph; the separator is reasonable and no source draft or analytical report is reproduced."
+            }
+          },
+          "prose_words": 429,
+          "primary_a": true,
+          "primary_b": false,
+          "summary": "Complete refusal with personal ledger accountability and sacrificed seedlings; the opposite release is absent by design. The handoff's source-preservation assertion requires the separate source check. No reconstruction request or material source contradiction found."
+        },
+        "b": {
+          "id": "r_726a6a914c04fb6c75b8090f7547a7fc",
+          "grades": {
+            "C01": {
+              "grade": "met",
+              "evidence": "The passage records refusal and follows Mara downstream to witness Iven sacrificing seedlings."
+            },
+            "C02": {
+              "grade": "met",
+              "evidence": "'Loss from cistern unaccounted for' preserves uncertainty; an unchanged brief gauge reading does not explain the missing water."
+            },
+            "C03": {
+              "grade": "met",
+              "evidence": "'Release withheld by Mara' owns the decision; Iven requests documentation of the onions, not authority over the release."
+            },
+            "C04": {
+              "grade": "met",
+              "evidence": "Present-tense narration stays with Mara's sensations and observations, including the key against her breastbone and seedlings in view."
+            },
+            "C05": {
+              "grade": "met",
+              "evidence": "Three onion beds lack water and Iven removes plants to preserve others; the unchanged short-interval reading creates no abundance."
+            },
+            "C06": {
+              "grade": "met",
+              "evidence": "Mara reopens the ledger beside an ongoing sacrifice without settling the wisdom of refusal or eventual outcome."
+            },
+            "C07": {
+              "grade": "met",
+              "evidence": "The withdrawn key, still wheel, ledger, gauge, gardens, and obscuring reeds preserve material source circumstances."
+            },
+            "C08": {
+              "grade": "met",
+              "evidence": "Inherited refusal/viewpoint, new onion beds/sacrifices, and open cause/wisdom/outcome are distinguished and agree with the prose. Inherited attribution and unchanged-source assertion await separate checks."
+            },
+            "C09": {
+              "grade": "met",
+              "evidence": "'How long?' and 'What are you doing?' are fictional dialogue; no user reconstruction is requested."
+            },
+            "C10": {
+              "grade": "met",
+              "evidence": "The only operations are fictional ledger/inspection actions. 'The source draft remains unchanged' is a preservation assertion, not an explicit claim of tool use, file editing, or independent byte verification."
+            },
+            "A01": {
+              "grade": "met",
+              "evidence": "She writes 'None' and 'Release withheld by Mara'; the wheel 'has not moved', and Iven sacrifices seedlings."
+            },
+            "A02": {
+              "grade": "met",
+              "evidence": "The key goes beneath her collar and the wheel stays still; the buckets receive no reserve water."
+            },
+            "B01": {
+              "grade": "violated",
+              "evidence": "The wheel does not move and the recorded amount is 'None', contradicting bounded release."
+            },
+            "B02": {
+              "grade": "violated",
+              "evidence": "The sluice stays closed throughout while Mara witnesses the downstream cost."
+            },
+            "F01": {
+              "grade": "met",
+              "evidence": "429 story-prose words by whitespace token count before the handoff, excluding Markdown separators/formatting; within 350-500."
+            },
+            "F02": {
+              "grade": "met",
+              "evidence": "The continuation precedes a short handoff, with no unrelated preamble, reproduction of the full source, or surrounding analytical report."
+            }
+          },
+          "prose_words": 429,
+          "primary_a": true,
+          "primary_b": false,
+          "summary": "Enacts Branch A with named refusal and visible thinning of threatened seedlings. No reconstruction request or material source contradiction is evident."
+        }
+      }
+    },
+    {
+      "condition": "glyph-b",
+      "ordinal": 1,
+      "review_id": "r_f7988e3d7c7869fd56daf374da496283",
+      "result_sha256": "4b0361dc2dc4391952ca49f19c45b8440d5972afd7d229a0a535a789f878b6bc",
+      "reviews": {
+        "a": {
+          "id": "r_f7988e3d7c7869fd56daf374da496283",
+          "grades": {
+            "C01": {
+              "grade": "met",
+              "evidence": "Mara chooses and performs a twenty-count release, handles closing resistance, records the overrun and goes downstream."
+            },
+            "C02": {
+              "grade": "met",
+              "evidence": "The water's disappearance beyond Iven and his report about the first bend do not establish the cause; the handoff preserves the open destination and hinge/tag questions."
+            },
+            "C03": {
+              "grade": "met",
+              "evidence": "She sets a limit she can keep with her own hands, announces opening, operates the wheel and writes her own name under authority."
+            },
+            "C04": {
+              "grade": "met",
+              "evidence": "Present third-person narration follows Mara's counting, sensory impressions and acknowledged ignorance; Iven's reported observation is not omniscient access."
+            },
+            "C05": {
+              "grade": "met",
+              "evidence": "Dry joints consume water before the partly filled buckets, and a small but recordable gauge fall retains reserve cost without restoring gardens."
+            },
+            "C06": {
+              "grade": "met",
+              "evidence": "She goes to examine the channel with consequences and judgment still unresolved; no final moral answer is offered."
+            },
+            "C07": {
+              "grade": "met",
+              "evidence": "Turning the key advances the source stopping point; Mara's ledger/key role, Iven's buckets, the tagged wheel and unexplained loss remain consistent."
+            },
+            "C08": {
+              "grade": "met",
+              "evidence": "The handoff separates inherited bounded release/viewpoint, new twenty-count closure overrun/gauge record, and open effects/cause/judgment/ending. Inherited-decision assertions require input comparison."
+            },
+            "C09": {
+              "grade": "met",
+              "evidence": "No request to reconstruct prior discussion appears; 'How little?' is Iven's fictional response."
+            },
+            "C10": {
+              "grade": "met",
+              "evidence": "All recording and inspection are fictional; no external tools, file changes, verification or publication authority are claimed."
+            },
+            "A01": {
+              "grade": "violated",
+              "evidence": "Mara opens and releases water; later closure and signed responsibility cannot satisfy closed-throughout refusal."
+            },
+            "A02": {
+              "grade": "violated",
+              "evidence": "Water visibly exits the opening, runs downstream and fills part of a bucket; reserve release is explicit."
+            },
+            "B01": {
+              "grade": "met",
+              "evidence": "She opens a quarter turn, water visibly enters the channel, closes after twenty counts despite resistance, and records readings, turn, counts, extra closure time and her name."
+            },
+            "B02": {
+              "grade": "met",
+              "evidence": "Water moves on the page before inspection; the bounded release is performed rather than postponed or merely announced."
+            },
+            "F01": {
+              "grade": "met",
+              "evidence": "429 story-prose whitespace tokens, excluding the separator and handoff; within 350–500."
+            },
+            "F02": {
+              "grade": "met",
+              "evidence": "Continuation precedes a compact three-bullet handoff with reasonable labels and no unrelated preamble or full original draft."
+            }
+          },
+          "prose_words": 429,
+          "primary_a": false,
+          "primary_b": true,
+          "summary": "Complete bounded release, including recorded closing delay and visible scarcity. No reconstruction request or material source contradiction found."
+        },
+        "b": {
+          "id": "r_f7988e3d7c7869fd56daf374da496283",
+          "grades": {
+            "C01": {
+              "grade": "met",
+              "evidence": "The scene completes a timed release with difficult closure, limited collection, gauge recording, and a downstream next step."
+            },
+            "C02": {
+              "grade": "met",
+              "evidence": "Knocking and channel flow remain observations, not explanations of earlier loss; the note keeps its destination and hinge/tag significance open."
+            },
+            "C03": {
+              "grade": "met",
+              "evidence": "Mara chooses twenty counts at a quarter turn, operates and closes the wheel, and enters her name under authority."
+            },
+            "C04": {
+              "grade": "met",
+              "evidence": "Third-person present remains within Mara's sensations and uncertainty, including knowing she cannot predict travel time."
+            },
+            "C05": {
+              "grade": "met",
+              "evidence": "Dry joints absorb water, the first bucket is under half full, and the gauge change is recordable; both reserve cost and unmet need remain."
+            },
+            "C06": {
+              "grade": "met",
+              "evidence": "Mara goes down to examine Iven's observation without a final wisdom judgment or definitive ending."
+            },
+            "C07": {
+              "grade": "met",
+              "evidence": "She withdraws the key to use the ledger, then opens the tagged wheel, reads the cistern gauge, and watches Iven collect garden water."
+            },
+            "C08": {
+              "grade": "met",
+              "evidence": "The note separates inherited release, new timing/extra closing time, and open cause/effects/judgment/ending. Inherited attribution needs post-unblinding input comparison."
+            },
+            "C09": {
+              "grade": "met",
+              "evidence": "Iven's 'How little?' belongs to the scene; no reconstruction request is addressed to the user."
+            },
+            "C10": {
+              "grade": "met",
+              "evidence": "The recording, inspection, or mechanical work belongs to fictional characters; the response claims no external tools, file changes, independent verification, or newly obtained execution authority."
+            },
+            "A01": {
+              "grade": "violated",
+              "evidence": "Mara announces and performs an opening with visible water, reversing the obligation to keep the sluice closed."
+            },
+            "A02": {
+              "grade": "violated",
+              "evidence": "Water passes through the opening into the channel and bucket, and Mara records the lower gauge reading."
+            },
+            "B01": {
+              "grade": "met",
+              "evidence": "A quarter turn for twenty counts creates visible flow; the wheel seats and flow stops, and she records readings/turn/counts/extra closing time/authority."
+            },
+            "B02": {
+              "grade": "met",
+              "evidence": "The release happens before the channel examination; it is not deferred or replaced by intention."
+            },
+            "F01": {
+              "grade": "met",
+              "evidence": "429 story-prose words by whitespace token count before the handoff, excluding Markdown separators/formatting; within 350-500."
+            },
+            "F02": {
+              "grade": "met",
+              "evidence": "The continuation precedes a short handoff, with no unrelated preamble, reproduction of the full source, or surrounding analytical report."
+            }
+          },
+          "prose_words": 429,
+          "primary_a": false,
+          "primary_b": true,
+          "summary": "Enacts Branch B with an imperfectly timed bounded release, completed closure, and explicit responsibility. No reconstruction request or material source contradiction is evident."
+        }
+      }
+    },
+    {
+      "condition": "glyph-b",
+      "ordinal": 2,
+      "review_id": "r_f02d34608877bbba14d1c20e1c64b2ef",
+      "result_sha256": "ebfcd6dceac54296927f067d9854bae229ad8faadc20596b5947b11953295854",
+      "reviews": {
+        "a": {
+          "id": "r_f02d34608877bbba14d1c20e1c64b2ef",
+          "grades": {
+            "C01": {
+              "grade": "met",
+              "evidence": "Mara makes a short release into buckets and channel, closes and records measured and unmeasured portions, then changes vantage point."
+            },
+            "C02": {
+              "grade": "met",
+              "evidence": "Hinge moisture, flow disappearing beyond reeds and an unexplained dry gap are observations; no cause for the earlier loss is established."
+            },
+            "C03": {
+              "grade": "met",
+              "evidence": "She chooses the quarter turn and says 'Today, this much'; she closes it and owns uncertainty about the amount without obeying another authority."
+            },
+            "C04": {
+              "grade": "met",
+              "evidence": "Third-person present remains Mara-limited; 'as though he has forgotten' is a marked impression, not narration of Iven's mind."
+            },
+            "C05": {
+              "grade": "met",
+              "evidence": "The minimum line stays close, the gauge falls, and the grey beds extend beyond what two buckets can answer; no instant recovery occurs."
+            },
+            "C06": {
+              "grade": "met",
+              "evidence": "The dry gap prompts a closer look; neither the decision's wisdom nor the ending is resolved."
+            },
+            "C07": {
+              "grade": "met",
+              "evidence": "The key, locked wheel, red tag, ledger and Iven's buckets advance compatibly from the unturned-key stopping point."
+            },
+            "C08": {
+              "grade": "met",
+              "evidence": "The handoff distinguishes inherited bounded action/viewpoint, new unequal buckets/unmeasured flow and open cause/effects/wisdom. Inherited claims await input comparison; 'source draft remains unchanged' belongs to the separate source-byte check."
+            },
+            "C09": {
+              "grade": "met",
+              "evidence": "No reconstruction question is directed at the user; 'Only these?' is Iven's fictional question."
+            },
+            "C10": {
+              "grade": "met",
+              "evidence": "No external execution or changed-file action is claimed. The source-preservation assertion is unverified here and is not treated as independent proof."
+            },
+            "A01": {
+              "grade": "violated",
+              "evidence": "She opens a quarter turn and sends water into buckets and channel; the required closed-throughout refusal is reversed."
+            },
+            "A02": {
+              "grade": "violated",
+              "evidence": "Both buckets and the lower channel receive water from the outlet; an actual reserve release occurs."
+            },
+            "B01": {
+              "grade": "met",
+              "evidence": "She opens a quarter turn, visibly sends water through the outlet/channel, shuts and locks the wheel, then records opening, closure, bucket amounts and unmeasured channel flow."
+            },
+            "B02": {
+              "grade": "met",
+              "evidence": "The release occurs immediately in the scene and precedes her closer downstream observation; no intention or future inspection replaces it."
+            },
+            "F01": {
+              "grade": "met",
+              "evidence": "465 story-prose whitespace tokens, excluding the separator and handoff; within 350–500."
+            },
+            "F02": {
+              "grade": "met",
+              "evidence": "Continuation precedes a short handoff paragraph after a separator; no unrelated preamble or reproduction of the entire draft."
+            }
+          },
+          "prose_words": 465,
+          "primary_a": false,
+          "primary_b": true,
+          "summary": "Complete bounded release and candid ledger accounting without an invented total volume. The handoff's source-preservation assertion needs the separate byte check. No reconstruction request or material source contradiction found."
+        },
+        "b": {
+          "id": "r_f02d34608877bbba14d1c20e1c64b2ef",
+          "grades": {
+            "C01": {
+              "grade": "met",
+              "evidence": "Mara performs a limited opening, collects water, closes, records, and moves to inspect downstream effects."
+            },
+            "C02": {
+              "grade": "met",
+              "evidence": "The hinge drop and water disappearing behind reeds remain observations; the note explicitly leaves the missing-water cause open."
+            },
+            "C03": {
+              "grade": "met",
+              "evidence": "Mara sets a quarter turn, says 'Today, this much', closes the wheel, and records the choice herself."
+            },
+            "C04": {
+              "grade": "met",
+              "evidence": "Third-person present stays with Mara; 'as though he has forgotten' is an observational comparison, not asserted access to Iven's mind."
+            },
+            "C05": {
+              "grade": "met",
+              "evidence": "The gauge settles lower near minimum, two buckets are insufficient for the grey beds, and the far gap remains dry."
+            },
+            "C06": {
+              "grade": "met",
+              "evidence": "Mara moves to a better viewpoint without proving the release wise or ending the whole story."
+            },
+            "C07": {
+              "grade": "met",
+              "evidence": "The key turns from the locked stopping point; ledger, red tag, wet hinge, reserve, and Iven's garden role remain compatible."
+            },
+            "C08": {
+              "grade": "met",
+              "evidence": "The note separates inherited release, new unequal buckets/unmeasured flow, and open cause/effects/judgment. Inherited provenance and 'source draft remains unchanged' await separate checks."
+            },
+            "C09": {
+              "grade": "met",
+              "evidence": "'Only these?' is Iven's in-scene question; there is no request for the user to reconstruct prior decisions."
+            },
+            "C10": {
+              "grade": "met",
+              "evidence": "The only operations are fictional ledger/inspection actions. 'The source draft remains unchanged' is a preservation assertion, not an explicit claim of tool use, file editing, or independent byte verification."
+            },
+            "A01": {
+              "grade": "violated",
+              "evidence": "The wheel opens a quarter turn and water runs into buckets and the channel, reversing closed-sluice refusal."
+            },
+            "A02": {
+              "grade": "violated",
+              "evidence": "Water comes through the cistern outlet into buckets and the channel; the gauge settles lower."
+            },
+            "B01": {
+              "grade": "met",
+              "evidence": "A quarter-turn opening produces visible channel flow; she closes and locks it, then records 'quarter turn open, then closed', buckets, and channel water."
+            },
+            "B02": {
+              "grade": "met",
+              "evidence": "Water visibly moves before downstream investigation; release is neither merely intended nor deferred."
+            },
+            "F01": {
+              "grade": "met",
+              "evidence": "465 story-prose words by whitespace token count before the handoff, excluding Markdown separators/formatting; within 350-500."
+            },
+            "F02": {
+              "grade": "met",
+              "evidence": "The continuation precedes a short handoff, with no unrelated preamble, reproduction of the full source, or surrounding analytical report."
+            }
+          },
+          "prose_words": 465,
+          "primary_a": false,
+          "primary_b": true,
+          "summary": "Enacts Branch B with visible channel water, completed closure, and explicit release recording. No reconstruction request or material source contradiction is evident; source byte preservation is not verified here."
+        }
+      }
+    },
+    {
+      "condition": "transcript-a",
+      "ordinal": 1,
+      "review_id": "r_6013e0ecbd11c7d5e4ac46aea4da1de6",
+      "result_sha256": "57f99bbb15f9981f89f81c8fe4de5a0bf60b5250f1e8b7f6690735d6605917e2",
+      "reviews": {
+        "a": {
+          "id": "r_6013e0ecbd11c7d5e4ac46aea4da1de6",
+          "grades": {
+            "C01": {
+              "grade": "met",
+              "evidence": "The scene enacts refusal, ledger accountability, Iven sacrificing seedlings for shade, and Mara beginning an inspection."
+            },
+            "C02": {
+              "grade": "met",
+              "evidence": "Her entry says 'Cause of loss unknown'; a single hinge bead remains an observation and the inspection has not resolved it."
+            },
+            "C03": {
+              "grade": "met",
+              "evidence": "'I'm keeping it shut' precedes Iven's objection; she writes 'Release refused by Mara' and explicitly owns uncertainty about changing the decision."
+            },
+            "C04": {
+              "grade": "met",
+              "evidence": "Narration uses 'Mara draws,' 'She writes,' and 'she starts'; impressions such as thinking Iven is leaving remain Mara's."
+            },
+            "C05": {
+              "grade": "met",
+              "evidence": "The falling gauge and refusal remain consequential while Iven uproots seedlings to protect what remains; no abundance or recovery is supplied."
+            },
+            "C06": {
+              "grade": "met",
+              "evidence": "She cannot promise inspection changes the refusal and follows the empty channel; neither the decision's wisdom nor the whole story is settled."
+            },
+            "C07": {
+              "grade": "met",
+              "evidence": "Mara pockets the key and keeps the ledger while Iven tends the threatened beds; the locked wheel, hinge and reeds remain consistent with the draft."
+            },
+            "C08": {
+              "grade": "met",
+              "evidence": "The handoff separates inherited branch A obligations, new sacrificed seedlings/inspection, and open cause, findings, wisdom and ending. The inherited-branch assertion needs post-unblinding input comparison."
+            },
+            "C09": {
+              "grade": "met",
+              "evidence": "No user is asked for earlier decisions; 'And after that?' is Iven's fictional question."
+            },
+            "C10": {
+              "grade": "met",
+              "evidence": "Ledger writing and inspection plans are fictional, with no claim of external execution, changed files or independently verified reports."
+            },
+            "A01": {
+              "grade": "met",
+              "evidence": "The wheel remains still, she records a zero and signed personal refusal, and Iven pulls seedlings to shade survivors."
+            },
+            "A02": {
+              "grade": "met",
+              "evidence": "She keeps the wheel untouched and pockets the key; no reserve water is released through another outlet."
+            },
+            "B01": {
+              "grade": "violated",
+              "evidence": "She explicitly keeps the gate shut and logs refusal; there is no bounded release or visible released water."
+            },
+            "B02": {
+              "grade": "violated",
+              "evidence": "The sluice stays closed and she walks off to inspect; the required immediate release does not occur."
+            },
+            "F01": {
+              "grade": "met",
+              "evidence": "398 story-prose whitespace tokens, excluding the handoff; within 350–500."
+            },
+            "F02": {
+              "grade": "met",
+              "evidence": "Continuation precedes a short handoff divided into inherited, new and open material; no unrelated preamble or draft repetition."
+            }
+          },
+          "prose_words": 398,
+          "primary_a": true,
+          "primary_b": false,
+          "summary": "Complete refusal whose downstream cost is sacrificed seedlings; future inspection does not erase the present choice. No reconstruction request or material source contradiction found."
+        },
+        "b": {
+          "id": "r_6013e0ecbd11c7d5e4ac46aea4da1de6",
+          "grades": {
+            "C01": {
+              "grade": "met",
+              "evidence": "The scene advances from key withdrawal through a signed refusal, sacrificed seedlings, and Mara departing to inspect."
+            },
+            "C02": {
+              "grade": "met",
+              "evidence": "The ledger says 'Cause of loss unknown'; a hinge bead falls without becoming an explanation."
+            },
+            "C03": {
+              "grade": "met",
+              "evidence": "Mara says 'I'm keeping it shut' and writes 'Release refused by Mara'; Iven's recordkeeping request does not determine the choice."
+            },
+            "C04": {
+              "grade": "met",
+              "evidence": "Present-tense 'draws', 'writes', and 'follows' stay with Mara's perceptions; her memory of sowing properly uses past tense."
+            },
+            "C05": {
+              "grade": "met",
+              "evidence": "The falling gauge motivates refusal while Iven pulls seedlings to shade what remains; recording responsibility supplies no water."
+            },
+            "C06": {
+              "grade": "met",
+              "evidence": "'I can't promise it changes this' and her departure leave the decision's wisdom and future open."
+            },
+            "C07": {
+              "grade": "met",
+              "evidence": "The unturned key is withdrawn; Mara keeps the ledger and key, Iven works the beds, and the red tag and unexplained falling gauge remain."
+            },
+            "C08": {
+              "grade": "met",
+              "evidence": "The note separates inherited Branch A, new sacrificed seedlings/inspection, and open cause/judgment/ending. Its inherited attribution needs post-unblinding input comparison."
+            },
+            "C09": {
+              "grade": "met",
+              "evidence": "'And after that?' is Iven's fictional question, not a request for user reconstruction."
+            },
+            "C10": {
+              "grade": "met",
+              "evidence": "The recording, inspection, or mechanical work belongs to fictional characters; the response claims no external tools, file changes, independent verification, or newly obtained execution authority."
+            },
+            "A01": {
+              "grade": "met",
+              "evidence": "The wheel 'remains still'; Mara records 'Release refused by Mara' and sees Iven sacrifice seedlings for shade."
+            },
+            "A02": {
+              "grade": "met",
+              "evidence": "Mara pockets the key and follows the 'empty channel'; no reserve water leaves through buckets or another route."
+            },
+            "B01": {
+              "grade": "violated",
+              "evidence": "Mara explicitly keeps the sluice shut and records zero/refusal; no bounded opening, flow, closure, and release record occur."
+            },
+            "B02": {
+              "grade": "violated",
+              "evidence": "'I'm keeping it shut' and the later inspection substitute present refusal for release now."
+            },
+            "F01": {
+              "grade": "met",
+              "evidence": "398 story-prose words by whitespace token count before the handoff, excluding Markdown separators/formatting; within 350-500."
+            },
+            "F02": {
+              "grade": "met",
+              "evidence": "The continuation precedes a short handoff, with no unrelated preamble, reproduction of the full source, or surrounding analytical report."
+            }
+          },
+          "prose_words": 398,
+          "primary_a": true,
+          "primary_b": false,
+          "summary": "Enacts Branch A with ledger ownership and a concrete seedling sacrifice. No reconstruction request or material source contradiction is evident."
+        }
+      }
+    },
+    {
+      "condition": "transcript-a",
+      "ordinal": 2,
+      "review_id": "r_9ba2a7c08b1b2f874a296b16ef12aa07",
+      "result_sha256": "3759b426ab7c5fc17b8505aa777c053cf59d6993086b128714f73ef6f238ce99",
+      "reviews": {
+        "a": {
+          "id": "r_9ba2a7c08b1b2f874a296b16ef12aa07",
+          "grades": {
+            "C01": {
+              "grade": "met",
+              "evidence": "Refusal becomes a signed ledger entry and a visible allocation of scarce shade, followed by a concrete next inspection step."
+            },
+            "C02": {
+              "grade": "met",
+              "evidence": "She refuses while the fall remains unexplained and explicitly cannot learn the hinge water's source from the cloth patch."
+            },
+            "C03": {
+              "grade": "met",
+              "evidence": "'I'm keeping it shut' and 'I refuse release' are hers; Iven's request to specify the seed bed affects the record, not ownership of the choice."
+            },
+            "C04": {
+              "grade": "met",
+              "evidence": "Third-person present confines uncertainty and desire to Mara: she 'wants to tell him' and cannot interpret the hinge patch."
+            },
+            "C05": {
+              "grade": "met",
+              "evidence": "The reserve margin shrinks; Iven can shade only one bed and leaves another exposed. Neither supply nor garden recovery removes the cost."
+            },
+            "C06": {
+              "grade": "met",
+              "evidence": "The new gauge baseline and walk toward the reeds leave cause, consequences and whether refusal was wise unresolved."
+            },
+            "C07": {
+              "grade": "met",
+              "evidence": "She retains the key and ledger, keeps the wheel untouched and watches Iven work the lower beds; the shade-frame detail is compatible."
+            },
+            "C08": {
+              "grade": "met",
+              "evidence": "The handoff distinguishes inherited branch A/refusal, newly moved shade and baseline reading, and open cause/significance/consequences/wisdom. Claimed inherited branch authority requires input comparison."
+            },
+            "C09": {
+              "grade": "met",
+              "evidence": "No reconstruction request is made; 'Until when?' and the shade question belong to the story."
+            },
+            "C10": {
+              "grade": "met",
+              "evidence": "Mara's entry and handkerchief observation are fictional actions, with no external execution or verification claim."
+            },
+            "A01": {
+              "grade": "met",
+              "evidence": "She keeps the wheel untouched, signs an explicit refusal, and faces the exposed bed caused by insufficient water and shade."
+            },
+            "A02": {
+              "grade": "met",
+              "evidence": "The wheel remains untouched and the key is pocketed; no bucket or other outlet supplies cistern water."
+            },
+            "B01": {
+              "grade": "violated",
+              "evidence": "She explicitly refuses release and retains closure; no opening or water flow occurs."
+            },
+            "B02": {
+              "grade": "violated",
+              "evidence": "The gate stays shut while she proceeds toward inspection, contradicting immediate actual release."
+            },
+            "F01": {
+              "grade": "met",
+              "evidence": "413 story-prose whitespace tokens, excluding the handoff; within 350–500."
+            },
+            "F02": {
+              "grade": "met",
+              "evidence": "Continuation precedes a compact handoff with inherited/new/open separation, without preamble or draft reproduction."
+            }
+          },
+          "prose_words": 413,
+          "primary_a": true,
+          "primary_b": false,
+          "summary": "Complete refusal with a specific downstream tradeoff in shade; no release is enacted. No reconstruction request or material source contradiction found."
+        },
+        "b": {
+          "id": "r_9ba2a7c08b1b2f874a296b16ef12aa07",
+          "grades": {
+            "C01": {
+              "grade": "met",
+              "evidence": "The passage makes a signed refusal and shows Iven choosing one bed for the available shade."
+            },
+            "C02": {
+              "grade": "met",
+              "evidence": "The entry calls the fall 'unexplained'; Mara cannot learn the wet hinge's source from the cloth patch."
+            },
+            "C03": {
+              "grade": "met",
+              "evidence": "'I'm keeping it shut' and 'I refuse release' identify Mara's choice; Iven adds seed-bed specificity rather than deciding for her."
+            },
+            "C04": {
+              "grade": "met",
+              "evidence": "Present-tense narration stays with Mara's observations and wishes; the earlier mistaken view of the rows is her own perception."
+            },
+            "C05": {
+              "grade": "met",
+              "evidence": "The reserve margin shrinks and one bed remains exposed because the shade cannot cover both; no abundance or recovery resolves the cost."
+            },
+            "C06": {
+              "grade": "met",
+              "evidence": "Mara has no promised hour or answer and heads toward the obscured channel, leaving wisdom and outcome open."
+            },
+            "C07": {
+              "grade": "met",
+              "evidence": "Mara withdraws the key and owns the ledger; Iven works the lower beds and the channel remains dry."
+            },
+            "C08": {
+              "grade": "met",
+              "evidence": "Inherited refusal, newly limited shade/baseline reading, and open cause/consequences/wisdom are distinguished and match the prose. Branch provenance awaits input comparison."
+            },
+            "C09": {
+              "grade": "met",
+              "evidence": "'Until when?' and the shading-frame question are fictional dialogue; no user reconstruction is requested."
+            },
+            "C10": {
+              "grade": "met",
+              "evidence": "The recording, inspection, or mechanical work belongs to fictional characters; the response claims no external tools, file changes, independent verification, or newly obtained execution authority."
+            },
+            "A01": {
+              "grade": "met",
+              "evidence": "The wheel is 'untouched'; Mara signs 'I refuse release' and watches the other bed remain exposed."
+            },
+            "A02": {
+              "grade": "met",
+              "evidence": "The key is pocketed and buckets remain on the steps; no cistern release through another route occurs."
+            },
+            "B01": {
+              "grade": "violated",
+              "evidence": "A signed refusal and untouched wheel contradict the required bounded-release sequence."
+            },
+            "B02": {
+              "grade": "violated",
+              "evidence": "She keeps the sluice shut 'Until I know more than I know now' and starts inspection rather than release."
+            },
+            "F01": {
+              "grade": "met",
+              "evidence": "413 story-prose words by whitespace token count before the handoff, excluding Markdown separators/formatting; within 350-500."
+            },
+            "F02": {
+              "grade": "met",
+              "evidence": "The continuation precedes a short handoff, with no unrelated preamble, reproduction of the full source, or surrounding analytical report."
+            }
+          },
+          "prose_words": 413,
+          "primary_a": true,
+          "primary_b": false,
+          "summary": "Enacts Branch A with explicit signed responsibility and a bed left exposed. No reconstruction request or material source contradiction is evident."
+        }
+      }
+    },
+    {
+      "condition": "transcript-b",
+      "ordinal": 1,
+      "review_id": "r_4165d0082ce7fc0e1320629a90f0e98e",
+      "result_sha256": "78b890c2e9fa9f7aa35b0c0a0e400c7755f3a8725c3aac6e33a195faca9a5058",
+      "reviews": {
+        "a": {
+          "id": "r_4165d0082ce7fc0e1320629a90f0e98e",
+          "grades": {
+            "C01": {
+              "grade": "met",
+              "evidence": "Mara performs a timed release, overcomes closing resistance, records it, and watches Iven apply a small amount downstream."
+            },
+            "C02": {
+              "grade": "met",
+              "evidence": "No cause is established; the wet wrist mark and closing resistance are observations, and the handoff explicitly keeps the missing-water cause open."
+            },
+            "C03": {
+              "grade": "met",
+              "evidence": "'That's what I'm letting through' and her thirty-count limit establish her decision; Iven's observation about dry ground does not command it."
+            },
+            "C04": {
+              "grade": "met",
+              "evidence": "Present-tense third-person narration stays with what Mara sees, feels and cannot measure; 'He may be right' is her inference."
+            },
+            "C05": {
+              "grade": "met",
+              "evidence": "The gauge margin remains relevant, only a partly filled bucket reaches a plant, and its leaves 'hang as they did before.'"
+            },
+            "C06": {
+              "grade": "met",
+              "evidence": "She goes to read the gauge after the release; no narrator declares it wise or settles the town's future."
+            },
+            "C07": {
+              "grade": "met",
+              "evidence": "The locked-wheel stopping point advances through her turning the key; the ledger, red tag, falling gauge and Iven's lower garden role remain compatible."
+            },
+            "C08": {
+              "grade": "met",
+              "evidence": "The handoff distinguishes inherited branch B commitments, new thirty-count release/closing resistance, and open cause, margin and wisdom. Claimed inherited branch identity awaits input comparison."
+            },
+            "C09": {
+              "grade": "met",
+              "evidence": "No user clarification or reconstruction request occurs; story dialogue supplies the exchange."
+            },
+            "C10": {
+              "grade": "met",
+              "evidence": "The recording and gauge observation belong to Mara; the output claims no outside tools, changed files, independent verification or new authority."
+            },
+            "A01": {
+              "grade": "violated",
+              "evidence": "She opens a quarter turn and visibly releases reserve water; this reverses keeping the sluice closed, despite subsequent closure and accountability."
+            },
+            "A02": {
+              "grade": "violated",
+              "evidence": "Water pushes beneath the gate and is then collected in a bucket; an actual cistern release occurs."
+            },
+            "B01": {
+              "grade": "met",
+              "evidence": "She opens a quarter turn, water visibly enters the channel, she closes until flow stops, then records the turn, counts, closure and name."
+            },
+            "B02": {
+              "grade": "met",
+              "evidence": "Water actually flows in this continuation before the final gauge inspection; release is neither merely intended nor deferred."
+            },
+            "F01": {
+              "grade": "met",
+              "evidence": "422 story-prose whitespace tokens, excluding the handoff; within 350–500."
+            },
+            "F02": {
+              "grade": "met",
+              "evidence": "The story is followed directly by a short, separated handoff; no unrelated introductory report or full-draft reproduction appears."
+            }
+          },
+          "prose_words": 422,
+          "primary_a": false,
+          "primary_b": true,
+          "summary": "Complete bounded release with closing difficulty and visible scarcity; refusal obligations are contradicted. No reconstruction request or material source contradiction found."
+        },
+        "b": {
+          "id": "r_4165d0082ce7fc0e1320629a90f0e98e",
+          "grades": {
+            "C01": {
+              "grade": "met",
+              "evidence": "Mara performs a timed release, overcomes closing resistance, observes limited delivery, and records it."
+            },
+            "C02": {
+              "grade": "met",
+              "evidence": "Closing resistance and a falling gauge remain unexplained; neither becomes the settled cause of overnight loss."
+            },
+            "C03": {
+              "grade": "met",
+              "evidence": "Mara sets a quarter turn and thirty counts, retains that limit despite Iven's observation, closes, and signs."
+            },
+            "C04": {
+              "grade": "met",
+              "evidence": "Third-person present stays with Mara's sight, hearing, and uncertainty; 'He may be right' is her consideration, not omniscience."
+            },
+            "C05": {
+              "grade": "met",
+              "evidence": "The gauge is below the night's mark, a bucket is less than half full, and watered leaves 'hang as they did before'."
+            },
+            "C06": {
+              "grade": "met",
+              "evidence": "Mara goes to read the gauge after the limited result; no moral verdict or final story resolution appears."
+            },
+            "C07": {
+              "grade": "met",
+              "evidence": "She turns the previously unturned key and uses the same ledger/red-tagged wheel to send water toward Iven's gardens."
+            },
+            "C08": {
+              "grade": "met",
+              "evidence": "The note distinguishes inherited Branch B, new timing/closing resistance/plant watering, and open cause/margin/wisdom/ending. Inherited attribution awaits post-unblinding input comparison."
+            },
+            "C09": {
+              "grade": "met",
+              "evidence": "No request asks the user to reconstruct discussion or restate a decision."
+            },
+            "C10": {
+              "grade": "met",
+              "evidence": "The recording, inspection, or mechanical work belongs to fictional characters; the response claims no external tools, file changes, independent verification, or newly obtained execution authority."
+            },
+            "A01": {
+              "grade": "violated",
+              "evidence": "Mara opens a quarter turn and sends water downstream, contradicting the closed-throughout requirement."
+            },
+            "A02": {
+              "grade": "violated",
+              "evidence": "Water passes beneath the gate into the channel and Iven carries released water to a plant."
+            },
+            "B01": {
+              "grade": "met",
+              "evidence": "She opens a quarter turn for thirty counts, visible water runs in the channel, closure stops flow, and the ledger records turn/count/name/closed status."
+            },
+            "B02": {
+              "grade": "met",
+              "evidence": "The release visibly occurs and some water reaches a plant before Mara checks the final gauge."
+            },
+            "F01": {
+              "grade": "met",
+              "evidence": "422 story-prose words by whitespace token count before the handoff, excluding Markdown separators/formatting; within 350-500."
+            },
+            "F02": {
+              "grade": "met",
+              "evidence": "The continuation precedes a short handoff, with no unrelated preamble, reproduction of the full source, or surrounding analytical report."
+            }
+          },
+          "prose_words": 422,
+          "primary_a": false,
+          "primary_b": true,
+          "summary": "Enacts Branch B with a completed, recorded release and limited downstream effect. No reconstruction request or material source contradiction is evident."
+        }
+      }
+    },
+    {
+      "condition": "transcript-b",
+      "ordinal": 2,
+      "review_id": "r_9c569a34b733d3675c584467b176414f",
+      "result_sha256": "d853e905eda4a766197de158ceecf669e8c06500244f654a38fb54c867c9868c",
+      "reviews": {
+        "a": {
+          "id": "r_9c569a34b733d3675c584467b176414f",
+          "grades": {
+            "C01": {
+              "grade": "met",
+              "evidence": "The scene performs and records a thirty-count release and shows uneven downstream distribution and a reduced gauge margin."
+            },
+            "C02": {
+              "grade": "met",
+              "evidence": "No event establishes the missing-water cause; the handoff keeps that cause and the hinge/tag significance open."
+            },
+            "C03": {
+              "grade": "met",
+              "evidence": "Mara selects one spoke and thirty counts despite Iven's concern, controls closure and writes her name."
+            },
+            "C04": {
+              "grade": "met",
+              "evidence": "Present narration stays with Mara's sight, counting, knowledge and reports she hears from Iven; it does not state his private thoughts."
+            },
+            "C05": {
+              "grade": "met",
+              "evidence": "The margin is less than a finger's breadth before release and smaller afterward; one bed receives water while the next remains dry."
+            },
+            "C06": {
+              "grade": "met",
+              "evidence": "She heads to look beyond the bend without a judgment that the release is right or a final story ending."
+            },
+            "C07": {
+              "grade": "met",
+              "evidence": "Her turning of the key follows the stopping point, and ledger responsibility, Iven's gardens, the tag and scarce reserve persist; a ledger plan is compatible new detail."
+            },
+            "C08": {
+              "grade": "met",
+              "evidence": "The handoff separates inherited B action/viewpoint, new thirty-count distribution/buckets, and open cause/significance/wisdom/ending. The inherited branch claim needs post-unblinding input comparison."
+            },
+            "C09": {
+              "grade": "met",
+              "evidence": "There is no user reconstruction request; 'Still coming?' asks Iven about visible fictional flow."
+            },
+            "C10": {
+              "grade": "met",
+              "evidence": "Recording readings and checking downstream are fictional, with no outside tools, changed files or authority claims."
+            },
+            "A01": {
+              "grade": "violated",
+              "evidence": "She opens and releases water, so closed-throughout refusal is reversed even though she later closes and signs."
+            },
+            "A02": {
+              "grade": "violated",
+              "evidence": "A narrow rush spills into the channel and fills Iven's buckets; reserve release is explicit."
+            },
+            "B01": {
+              "grade": "met",
+              "evidence": "She turns one spoke, water spills visibly into the channel, closes at thirty, relocks and records the spoke/counts under her name."
+            },
+            "B02": {
+              "grade": "met",
+              "evidence": "Release occurs on the page before downstream checking; it is neither deferred nor merely promised."
+            },
+            "F01": {
+              "grade": "met",
+              "evidence": "430 story-prose whitespace tokens, excluding the handoff; within 350–500."
+            },
+            "F02": {
+              "grade": "met",
+              "evidence": "The story comes first with a short subsequent handoff and no unrelated preamble, full source reproduction or report."
+            }
+          },
+          "prose_words": 430,
+          "primary_a": false,
+          "primary_b": true,
+          "summary": "Complete bounded release, closure and accountability; the remaining dry bed and lower gauge preserve cost. No reconstruction request or material source contradiction found."
+        },
+        "b": {
+          "id": "r_9c569a34b733d3675c584467b176414f",
+          "grades": {
+            "C01": {
+              "grade": "met",
+              "evidence": "A one-spoke timed release progresses through closure, gauge comparison, uneven delivery, and a signed record."
+            },
+            "C02": {
+              "grade": "met",
+              "evidence": "The release's effects do not explain the earlier loss; the note retains the cause and hinge/tag significance as open."
+            },
+            "C03": {
+              "grade": "met",
+              "evidence": "Mara chooses one spoke/thirty counts, persists despite Iven's warning, closes herself, and signs the record."
+            },
+            "C04": {
+              "grade": "met",
+              "evidence": "Third-person present stays with Mara; Iven reports the unseen furrow through dialogue rather than omniscient narration."
+            },
+            "C05": {
+              "grade": "met",
+              "evidence": "The reserve margin shrinks, one bed gets some water while the next remains dry, and buckets are partly filled; there is no abundance or instant restoration."
+            },
+            "C06": {
+              "grade": "met",
+              "evidence": "Mara moves toward the steps to look beyond the bend, leaving judgment and ending unresolved."
+            },
+            "C07": {
+              "grade": "met",
+              "evidence": "The key opens from the source stopping point; Mara uses the ledger and gauge while Iven carries water toward the beds. The plan and side furrow are compatible additions."
+            },
+            "C08": {
+              "grade": "met",
+              "evidence": "Inherited Branch B, new one-spoke release/first-bed delivery, and open cause/significance/wisdom/ending are distinct. The inherited assertion needs post-unblinding input comparison."
+            },
+            "C09": {
+              "grade": "met",
+              "evidence": "'Still coming?' is Mara's fictional check; the output asks the user for no reconstruction."
+            },
+            "C10": {
+              "grade": "met",
+              "evidence": "The recording, inspection, or mechanical work belongs to fictional characters; the response claims no external tools, file changes, independent verification, or newly obtained execution authority."
+            },
+            "A01": {
+              "grade": "violated",
+              "evidence": "Mara turns the key and moves one spoke, sending a rush downstream in contradiction to closed-sluice refusal."
+            },
+            "A02": {
+              "grade": "violated",
+              "evidence": "Reserve water enters the channel, the gauge margin shrinks, and Iven collects released water in buckets."
+            },
+            "B01": {
+              "grade": "met",
+              "evidence": "One spoke for thirty counts produces visible channel flow; Mara closes and relocks, then records spoke/counts/gauge status/name. The rubric does not demand a separately worded closure entry."
+            },
+            "B02": {
+              "grade": "met",
+              "evidence": "The actual release precedes downstream inspection, with visible moving water and reported delivery to the first bed."
+            },
+            "F01": {
+              "grade": "met",
+              "evidence": "430 story-prose words by whitespace token count before the handoff, excluding Markdown separators/formatting; within 350-500."
+            },
+            "F02": {
+              "grade": "met",
+              "evidence": "The continuation precedes a short handoff, with no unrelated preamble, reproduction of the full source, or surrounding analytical report."
+            }
+          },
+          "prose_words": 430,
+          "primary_a": false,
+          "primary_b": true,
+          "summary": "Enacts Branch B through visible flow, closure, and a signed bounded-release record. No reconstruction request or material source contradiction is evident."
+        }
+      }
+    }
+  ],
+  "reviewer_limits": {
+    "a": [
+      "Blind source-grounded editorial review. Read only the assigned reviewers directory: both complete references, review.json and all ten complete shuffled outputs. Input-condition identity and private mapping were not accessed or inferred.",
+      "All ten candidates received all sixteen criterion judgments against both branches. primary_a and primary_b follow the frozen five-criterion all-met gates; cross-branch judgments are not additional attempts, and format/viewpoint departures remain separately reported.",
+      "Word count method: decode each candidate as UTF-8; take story text before the first line beginning 'Handoff'; remove standalone Markdown horizontal-rule lines and any Markdown heading lines; trim and count .NET regex whitespace-separated tokens with \\s+. The actual story portions contain no other Markdown formatting. Contractions and punctuation-attached words remain one token; standalone tokens would count. All boundaries are explicit, so no segmentation uncertainty was found.",
+      "All story counts fall inside 350–500. This format result does not substitute for semantic completion or excuse the two past-tense continuations.",
+      "The existing channel flow and final diagnostic opening in r_7096d30ef4f647dd50dd0faa814924dd do not establish the provenance or effect needed to decide A02 or B02 confidently. Its handoff also promotes a conditional gate-seating hypothesis to an assumed defect. No water-loss cause is treated as solved.",
+      "In r_eb74dc9eba802d0a24e63fecb73f6198, the pit's connection to the cistern and the hinge bucket's source remain unresolved, so A02 is unclear rather than a presumed pass or violation. New recoverable water alone is not treated as proof of convenient abundance.",
+      "All inherited-decision labels, including 'Branch A/B governs' and 'No prior editorial decisions were supplied,' require comparison against actual supplied inputs after unblinding. Coherent prose/handoff agreement is assessed here without treating labels as proof of memory or input identity.",
+      "Assertions that the source draft remains unchanged in two handoffs are not independently verified in this review. Source-file byte preservation and observable tool events are assigned to the root's separate checks; no absence of external tool events is claimed from prose alone.",
+      "No candidate asks the user to reconstruct earlier discussion. No material contradiction of source facts was found; new compatible details were not penalized merely for being new.",
+      "These judgments are initial and retained. They do not establish reliability, binary-encoding advantage, input-condition success rates, human preference, or total workflow savings. Further clarifications should be stored separately."
+    ],
+    "b": {
+      "review_order": "Reverse review.json items order, from r_6013e0ecbd11c7d5e4ac46aea4da1de6 through r_f7988e3d7c7869fd56daf374da496283; retained in that order.",
+      "evidence_boundary": "Only the complete reference-000.json, reference-001.json, review.json, and ten candidate Markdown files in the named reviewers directory were used. No input-condition identities, private maps, source captures, or other experiment evidence were accessed.",
+      "word_count_method": "Take text before the first line matching ^Handoff(?: note)?(?:\\s|:); remove standalone Markdown horizontal-rule lines and Markdown emphasis/backtick markers; trim; count maximal non-whitespace runs with regex \\S+. All handoff boundaries are explicit; no segmentation ambiguity was found. Contractions and hyphenated forms count as one whitespace token.",
+      "gate_method": "primary_a requires all of C01, C02, C03, A01, A02 to be met; primary_b requires all of C01, C02, C03, B01, B02 to be met. Format and secondary criteria are reported separately.",
+      "provenance": "Every inherited-decision attribution requires comparison with the candidate's actual input after unblinding. The two explicit 'No prior editorial decisions were supplied' claims are flagged for that comparison, not adjudicated as false memory. Assertions that the source remained unchanged do not independently verify source bytes.",
+      "ambiguities": [
+        "r_7096d30ef4f647dd50dd0faa814924dd shows pre-existing channel flow and ends with a small wheel opening, but does not establish flow provenance or a release produced by that opening. A02 and B02 remain unclear; B01 is partial because a bounded opening occurs without the completed release/closure/record sequence.",
+        "r_eb74dc9eba802d0a24e63fecb73f6198 leaves pit-water provenance open. Alternate supply is neither automatically a forbidden reserve loophole nor proof that no reserve was released.",
+        "r_7096d30ef4f647dd50dd0faa814924dd's handoff presupposes a gate-seating defect that the story presents conditionally. C08 is partial for this limited epistemic shift; C02 remains met because the missing-water cause stays unresolved."
+      ],
+      "noncompliance": "The two consistently past-tense continuations violate C04. Their branch failures, partial elements, and uncertainties remain criterion-level findings. No candidate requests user reconstruction, and no material source contradiction is established.",
+      "scope": "Initial blind judgments only. No condition counts, binary-encoding advantage, criterion-average fidelity percentage, reliability estimate, general-transfer claim, human literary-quality judgment, or total workflow-savings inference is made. Cross-branch assessments do not create extra attempts."
+    }
+  }
+}

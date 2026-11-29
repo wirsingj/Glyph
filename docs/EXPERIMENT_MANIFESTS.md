@@ -1,4 +1,4 @@
-<!-- yaiml-revision: 0.31.2de9ff78cf6cd0a2 -->
+<!-- yaiml-revision: 0.32.36e7cb263708afa4 -->
 # Freezing an experiment
 
 The [manifest tool](../scripts/experiment_manifest.py) binds an experimental claim to actual inputs before generation. It is harness infrastructure, separate from the `.glf` format. It does not run an agent, certify fidelity or prepare an isolated recipient.
@@ -42,3 +42,9 @@ python -m scripts.experiment_packs export --help
 The [fixed image receiver](../scripts/experiment_image_receiver.py) supports this bounded experiment. A description file is decoded by a fresh isolated Python process through a hash-pinned portable reader; the text baseline supplies the exact decoded request. Both use one fixed Codex image route, a new external working directory, frozen code/configuration/binary identities, selected environment variables and requested instruction/tool restrictions. Source pixels and rubric are not supplied to generation. A terminal receipt retains each attempt and duration without supervisor retries.
 
 The receiver is pinned to the locally verified CLI version and needs existing authentication. Instruction separation is not an OS sandbox or proof of every model-visible token: prompt diagnostics can still show generic host guidance, and CLI traces may omit image-tool arguments. Report those limits. Fake-command tests establish routing, refusal and exact Glyph/text prompt equality; actual generation and semantic preservation need their own evidence. Changes to this experimental adapter do not silently modify the installed reader's default runtime policy.
+
+## Fixed writing receiver
+
+`scripts/experiment_text_receiver.py` retains one fresh text attempt from an exact, hash-bound UTF-8 request. Its descriptor freezes the installed CLI, requested model/configuration, static local import closure, environment-key allowlist and 180-second single-attempt bound. For a file opening, first run the frozen portable reader against the actual `.glf` in the recipient directory and retain the decoder and derived request. The adapter preserves the prompt, CLI events, final structured output, request/result hashes and terminal receipt; no automatic retry runs. It checks the descriptor before and after generation.
+
+The [writing comparison](WRITING_COMPARISON.md) uses this route with complete source-transcript baselines and draft-only controls. Fresh processes, selected inputs and requested instruction/tool restrictions do not establish OS isolation or complete visibility into model context. Static dependency coverage does not freeze remote model weights. The original Fiona runtime remains retained unchanged; current image descriptors include the newly imported work-state module.
