@@ -1,5 +1,5 @@
 ---
-yaiml-revision: "0.25.96897ccff9eec1e1"
+yaiml-revision: "0.26.166093999c03d24c"
 role: architecture
 purpose: Own conceptual boundaries and distinguish them from implementation.
 not-here: Detailed history or duplicated project brief.
@@ -23,15 +23,8 @@ Binary representation is authorized for the first experiment; the final represen
 
 The [completed validation](../docs/CONCEPT_VALIDATION.md) extends the retained [initial audit](../docs/CONCEPT_AUDIT.md). Recorded state, authored native definitions and reconstruction warrant different origin claims. Retained interpreters, learned bridges and native shared semantics remain research routes, with different dependencies. No universal ontology or unrestricted receiver capability is assumed. Missing interpretation today does not establish erased information. Useful operation claims need independent evidence against their obligations and relevant dependencies, including unknown ones. These are conceptual boundaries, not a runtime design.
 
-## Current files
+## Candidate model-local projection
 
-- `../README.md`: approved project brief.
-- `../docs/RETENTION_AND_FIDELITY.md`, `../docs/HARNESS.md`: current fidelity model and working experiment.
-- `../docs/CONCEPT_VALIDATION.md`, `../docs/LANDSCAPE.md`: current review evidence and external comparisons.
-- `../AGENTS.md`: project scope and agent instructions.
-- `yaiml.yml`: discovery of memory and supporting documents.
-- `SOT.md`, `MAINTAINER_GUIDE.md`, `changes.md`: direction, procedures and audit.
-- `skills/`: canonical acquired YAIML methods.
-- `../.agents/skills/`: thin native discovery routes to those methods.
+The [projection review](../docs/STATE_PROJECTION.md) evaluates the user's proposed separation of canonical portable state, receiving adapters and optional model-pinned caches. Learned conditioning is a plausible research route; automatic capture, universal semantics, language-free transfer and permanent spec compatibility remain unproved. Today's record fields and generated requests still use natural language. A semantic graph must not be described as measured activation topology. An incompatible cache may be ignored only when the retained state and available receiver still support the promised operation.
 
-YAIML remains documentation and workflow support; the authorized Glyph harness is separate application work.
+[Discovery](yaiml.yml) owns the document map. YAIML remains project memory and methods; it is not Glyph's payload or neural projector.

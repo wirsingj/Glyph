@@ -1,5 +1,5 @@
 ---
-yaiml-revision: "0.25.96897ccff9eec1e1"
+yaiml-revision: "0.26.166093999c03d24c"
 role: state
 purpose: Own approved direction and current priorities.
 not-here: Detailed history or duplicated project brief.
@@ -31,7 +31,7 @@ Work is on `glyph/concept-state-milestone`; the [maintainer guide](MAINTAINER_GU
 
 ## Next priorities
 
-- Compare other receivers against the same captured state and frozen obligations.
+- Evaluate the [portable-state/local-projection hypothesis](../docs/STATE_PROJECTION.md) against equally informed receivers and frozen obligations.
 - Challenge an agent-only continuation case, including accepted corrections, unresolved questions and rejected alternatives.
 - Compare reusable semantics with strong existing workflows and refine interpretation-route evidence before generalizing.
 

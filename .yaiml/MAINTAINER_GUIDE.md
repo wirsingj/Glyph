@@ -1,5 +1,5 @@
 ---
-yaiml-revision: "0.24.c4c2bd29f8d1d48f"
+yaiml-revision: "0.26.166093999c03d24c"
 role: maintainer-guide
 purpose: Own local maintenance procedures and setup evidence.
 not-here: Detailed history or duplicated project brief.
@@ -25,6 +25,6 @@ Thirteen acquired methods retain upstream bodies and stamps. Glyph owns `yaiml-c
 
 ## Verified capability and limits
 
-Local destinations, discovery, native metadata pairs, revision records and preservation checks passed; earlier milestone pushes were verified. Coordinator host metadata exposed the original fourteen skills. Concept-review passed validation and was used for ten review rounds. The new realization skill and route pass structural checks; a fresh recipient used the method for one text realization. Native discovery of that new route, menu activation and independently launched project-session startup remain unobserved.
+Local destinations, discovery, native metadata pairs, revision records and preservation checks passed; earlier milestone pushes were verified. Host metadata now exposes all fifteen skills, including the added realization route. This establishes current-host availability, not menu activation or independently launched project-session startup. Concept-review passed validation and was used for ten review rounds. The realization skill and route pass structural checks; a fresh recipient used the method for one text realization.
 
 The review records 100 original-panel contributions, two child research reviews and peer corrections. These establish participation and conceptual analysis, not independent human expertise, transfer performance or demand. Check documentation links, current-state consistency, exact revision receipts, changed paths and retained history after material edits. Run meaningful importer/interpreter and artifact tests as implementation arrives; documentation checks do not establish semantic fidelity. Detailed verification remains in change records rather than accumulating here.
