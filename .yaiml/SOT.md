@@ -1,5 +1,5 @@
 ---
-yaiml-revision: "0.4.ef00f218c669b493"
+yaiml-revision: "0.5.c5a05a24811e5e62"
 role: state
 purpose: Own approved direction and current priorities.
 not-here: Detailed history or duplicated project brief.
@@ -22,6 +22,8 @@ The user describes Glyph as philosophically YAIML's child while retaining its di
 ## Current evidence
 
 [The audit](../docs/CONCEPT_AUDIT.md) contains ten coordinated specialist reviews and cross-review. It supports conceptual coherence; capture sufficiency, interoperability, novelty and demand remain unverified. Its commitments and evaluations are proposals, not adopted architecture. No empirical validation or Glyph implementation exists.
+
+The requested [ten-round validation](../docs/CONCEPT_VALIDATION.md) has completed round 01 with all ten original reviewers. [Existing work](../docs/LANDSCAPE.md) includes direct agent-state portability precedents; a distinct encoding or capability advantage is not established. Glyph is an internal development name; public naming is deferred.
 
 The repository tracks `glyph/concept-state-milestone` at https://github.com/wirsingj/Glyph.git. Milestone commits and pushes are authorized. The local concept-review skill preserves the repeatable method.
 

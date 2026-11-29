@@ -2,6 +2,8 @@
 
 Status: thought-concept. Updated November 28, 2026.
 
+Glyph is the internal development name. A public name has not been selected.
+
 This brief records the agreed project direction and supersedes the earlier image-format and lossless-compression brief. No implementation is authorized by this brief.
 
 ## The concept

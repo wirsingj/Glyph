@@ -8,6 +8,8 @@ yaiml:
   supporting:
     project_brief: ../README.md
     concept_audit: ../docs/CONCEPT_AUDIT.md
+    concept_validation: ../docs/CONCEPT_VALIDATION.md
+    existing_work: ../docs/LANDSCAPE.md
     operating_guide: YAIML_GUIDE.md
     versioning: VERSIONING.md
     change_records: CHANGE_RECORDS.md
