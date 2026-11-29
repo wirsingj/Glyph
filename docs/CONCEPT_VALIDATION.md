@@ -1,7 +1,7 @@
-<!-- yaiml-revision: 0.12.02932a5d8f495e23 -->
+<!-- yaiml-revision: 0.13.79f3a42d17f0370b -->
 # Ten-round concept validation
 
-Status: rounds 01–08 of 10 completed. Conceptual exercises, not implementation or empirical validation. This extends the [initial audit](CONCEPT_AUDIT.md); [existing work and naming](LANDSCAPE.md) owns the external comparison.
+Status: rounds 01–09 of 10 completed. Conceptual exercises, not implementation or empirical validation. This extends the [initial audit](CONCEPT_AUDIT.md); [existing work and naming](LANDSCAPE.md) owns the external comparison.
 
 The user requested ten sequential rounds, with all ten original specialist agents in each. The coordinator freezes a case, collects individual reviews, challenges the synthesis, and carries the changed question into the next round. Specialists may recruit up to two children each; four concurrent host slots require scheduling. Reviewers are AI perspectives, not credentialed human experts or independent empirical corroboration. No votes or aggregate scores establish truth.
 
@@ -180,3 +180,26 @@ Each section retains the actual contribution of every perspective, the strongest
 **Coordinator challenge:** This does not prove that faithful transformations cannot compose. The local checks were weaker than equivalence to the original; the evaluation design failed to establish the claimed result. Likewise, “keep everything” neither guarantees correct interpretation nor satisfies the user's pruning goal. Preserve necessary relationships for supported uses and governed records, with truthful limits when material context is removed.
 
 **Disposition:** Recheck accumulated changes against original intent and source evidence. The local concept-review method now includes that correction, replacing its earlier repeated-round paragraph instead of adding another skill or parallel checklist. Active YAIML state continues to be replaced with a concise synthesis; retained change records remain intact. Next: whether these useful obligations justify a common format, given strong existing implementations and the costs of introducing shared semantics.
+
+## 09 — Earning a common format
+
+**Frozen comparison:** Particular cat, essay revision, unresolved agent-only concept and dynamic definition. Baseline B uses strong existing artifacts, actual source/context and competent receivers. Candidate G proposes shared agent-native operations. Both have equivalent available information/resources and pay actual capture, integration, verification, correction and preservation costs. Neither receives unbuilt interoperability for free.
+
+| Reviewer | Consequential contribution |
+| --- | --- |
+| Philosopher | A new primary subject can be coherent without exclusive expressive power. |
+| Honest advocate | Reusable continuity across unlike creations could avoid rebuilding interpretation agreements repeatedly. |
+| Computer scientist | Arbitrary per-file plugins demonstrate extensibility, not necessarily shared operation meaning. |
+| AI engineer | Demos can hide privileged source access, manual construction, adaptation and curated evaluation. |
+| Experience/creator | Repeated direct use inside one environment matters too; handoff is not the whole purpose. |
+| Standards/preservation | Extensions need not flatten unfamiliar content, but ignoring them cannot count as successful interpretation. |
+| Security | Both sides pay for trust and conformance; a new format confers neither automatically. |
+| Marketing | Four bespoke demos do not prove a common category; media obsolescence remains unestablished. |
+| Business | Initial costs and repeated costs differ; network benefits may arrive too late to justify adoption. |
+| Legal | Novelty, ownership, rights and implementation/specification licensing are separate claims. |
+
+**Coordinator challenge:** A strong baseline is not an omniscient one. Earlier “equal information and effort” language must not give B all proposed integration benefits for free, nor hide G's costs. Preserve comparable access/resources and measure actual work. Conversely, coordination savings are one proposed advantage, not a replacement for the broader purpose of making the creation itself available for agent processing.
+
+**Disposition:** The panel conditionally supports further conceptual research and rejects inevitable media obsolescence or binary necessity as established conclusions. A common convention could earn value even where its ingredients are familiar; a fresh encoding must separately earn its complexity. If existing workflows match fidelity, useful operations and total repeated-use burden as participants/creations expand, the claimed incremental advantage fails for that scope. No such comparison has been run, and no profile or encoding is selected. Potential interpreter, migration or assurance businesses remain hypotheses without demand evidence.
+
+The coordinator additionally checked [Meta's original LCM research](https://ai.meta.com/research/publications/large-concept-models-language-modeling-in-a-sentence-representation-space/): its sentence-level concept representations provide another direct precedent, not evidence of the entire arbitrary-creation file promise. The final round tests the refined brief against fresh subjects and regression traps rather than treating panel convergence as validation.

@@ -1,5 +1,5 @@
 ---
-yaiml-revision: "0.12.02932a5d8f495e23"
+yaiml-revision: "0.13.79f3a42d17f0370b"
 role: state
 purpose: Own approved direction and current priorities.
 not-here: Detailed history or duplicated project brief.
@@ -23,7 +23,7 @@ The user describes Glyph as philosophically YAIML's child while retaining its di
 
 [The audit](../docs/CONCEPT_AUDIT.md) contains ten coordinated specialist reviews and cross-review. It supports conceptual coherence; capture sufficiency, interoperability, novelty and demand remain unverified. Its commitments and evaluations are proposals, not adopted architecture. No empirical validation or Glyph implementation exists.
 
-The requested [ten-round validation](../docs/CONCEPT_VALIDATION.md) has completed rounds 01–08 with all ten original reviewers, plus two focused child reviews. The brief includes bounded fidelity, ambiguous/nonverbal state and dynamic definitions versus instances. Portability, authority and achieved utility require separate evidence. Composition/pruning must retain consequential relationships; adjacent similarity does not establish original fidelity. The local review method now checks accumulated changes against independent source evidence. [Existing work](../docs/LANDSCAPE.md) supplies strong precedents; superiority remains unestablished. Glyph is an internal development name; public naming is deferred.
+The requested [ten-round validation](../docs/CONCEPT_VALIDATION.md) has completed rounds 01–09 with all ten original reviewers, plus two focused child reviews. Shared operation semantics may reduce repeated interpretation costs without novel expressive power. Both candidate and existing workflows must pay for actual integrations; equal information does not provide free interoperability. Direct agent use remains central, not only handoff. [Existing work](../docs/LANDSCAPE.md) supplies strong precedents; necessity of a fresh encoding, superiority and demand remain unestablished. Glyph is an internal development name; public naming is deferred.
 
 The repository tracks `glyph/concept-state-milestone` at https://github.com/wirsingj/Glyph.git. Milestone commits and pushes are authorized. The local concept-review skill preserves the repeatable method.
 
