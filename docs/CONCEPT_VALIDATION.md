@@ -1,7 +1,7 @@
-<!-- yaiml-revision: 0.6.5363d8d615f702e3 -->
+<!-- yaiml-revision: 0.7.204c268cb927ef5f -->
 # Ten-round concept validation
 
-Status: rounds 01–02 of 10 completed. Conceptual exercises, not implementation or empirical validation. This extends the [initial audit](CONCEPT_AUDIT.md); [existing work and naming](LANDSCAPE.md) owns the external comparison.
+Status: rounds 01–03 of 10 completed. Conceptual exercises, not implementation or empirical validation. This extends the [initial audit](CONCEPT_AUDIT.md); [existing work and naming](LANDSCAPE.md) owns the external comparison.
 
 The user requested ten sequential rounds, with all ten original specialist agents in each. The coordinator freezes a case, collects individual reviews, challenges the synthesis, and carries the changed question into the next round. Specialists may recruit up to two children each; four concurrent host slots require scheduling. Reviewers are AI perspectives, not credentialed human experts or independent empirical corroboration. No votes or aggregate scores establish truth.
 
@@ -50,3 +50,24 @@ Each section retains the actual contribution of every perspective, the strongest
 **Coordinator challenge:** Most reviews call the case a fidelity failure. The creator reviewer correctly limits that conclusion: the founder permits near-identical realization, not unlimited recovery of all future details. It would be equally wrong to impose universal losslessness or to excuse every omission after seeing the result. The logical failure concerns the requested distinction after all evidence for it has been discarded.
 
 **Disposition:** Retain bounded, creation-specific fidelity without requiring human annotation or readable state. Reject recovery by inference as evidence of historical preservation. This does not select an encoding or revive image compression as the project's purpose. Next: the same distinction problem in nonvisual revision state, where even identical final text can conceal different moments.
+
+## 03 — Identical essay, different moment
+
+**Frozen case:** A and B display essay E. A has accepted critique C but not applied it; B rejected C for reason R and leaves D unresolved. A later exporter has only E and invents a plausible acceptance summary. Compare recorded working state, a native definition authored alongside E, and later reconstruction.
+
+| Reviewer | Consequential contribution |
+| --- | --- |
+| Philosopher | What a creation establishes now and what it preserves historically are different claims. |
+| Honest advocate | Native state can constitute a primary creation without pretending to extract a mind. |
+| Computer scientist | E alone underdetermines continuation; explicit labels fit this case but cannot be imposed universally. |
+| AI engineer | Fidelity need not predict the source agent's next sampled wording or preserve its whole computation. |
+| Experience/creator | Continuation may reconsider R through new work if the change remains attributable. |
+| Standards/preservation | Records may be incomplete or contradictory; a complete-looking summary can preserve less. |
+| Security | A guess presented as historical acceptance could reverse the inherited decision. |
+| Marketing | Recorded, authored and inferred state support different promises even when equally useful. |
+| Business | Reconstruction may offer equal value at lower cost when historical continuity does not matter. |
+| Legal | Calling something a creation here does not decide legal authorship or ownership. |
+
+**Coordinator challenge:** Honest origin attribution is necessary for historical claims, but it is not a reason to demote constructed native state into an inferior substitute. Such a definition could be the original creation. Conversely, usefulness alone cannot make a reconstruction historical. The business objection survives: preserving history is not automatically worth its acquisition and verification cost.
+
+**Disposition:** Keep all three origin routes open with claims proportional to their evidence. No whole-agent capture, introspective explanation or universal accepted/rejected vocabulary is required. Failure: silently treating B's rejected C as already accepted, or inventing a resolution of D on opening. Next test removes the final media entirely and challenges whether the emerging distinctions accidentally require crisp, human-readable decisions.
