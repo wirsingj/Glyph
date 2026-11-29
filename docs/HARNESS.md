@@ -1,4 +1,4 @@
-<!-- yaiml-revision: 0.18.e3daf73012a1eff4 -->
+<!-- yaiml-revision: 0.19.6bdaa45186d13f31 -->
 # Glyph round-trip harness
 
 The user authorized a working experiment: create a realistic surfing cat, export `.glf`, import it and run it, then inspect whether the essence survives. This is the first implementation, not a declaration that the broad Glyph design is solved. PNG, MP4, TXT and conversation continuation are valid starting situations; the current execution target is the cat image.
@@ -30,6 +30,16 @@ For the cat, the essence is a photograph-like domestic cat actively balancing on
 
 Use model-assisted visual review and retain the images for human inspection. Do not convert a single pair into a fidelity percentage, cross-provider result or general reliability claim. Test malformed artifacts and unauthorized operation handling separately from semantic fidelity. No numerical image metric alone settles whether the work's essence survived.
 
+## Initial interpreter
+
+The Python 3.10+ standard-library implementation exposes `Record`, `encode`, `decode` and `realization_request` from `glyph`. It accepts typed TITLE, ENTITY, ATTRIBUTE, RELATION, REQUIRE, ALLOW and REALIZE records. These preserve explicit descriptions and relationships; natural-language predicates are not an enforced geometric model.
+
+The experimental binary layout is `GLF\0`, version 1, payload length and SHA-256 digest, followed by a bounded count of typed records with length-prefixed UTF-8 fields. Limits are 1 MiB of payload, 4,096 records and 65,536 bytes per field. Integrity is not authenticity. Unknown operations, malformed structure, invalid references and unsupported capabilities are rejected. No shell or executable code is accepted from an artifact.
+
+`python -m glyph inspect FILE.glf` displays imported state. `python -m glyph run FILE.glf --output REQUEST.txt` prepares its image-generation request; the command does not itself render an image. It caps input reads and creates output exclusively, preserving existing files. A compatible agent supplies that exact request to its image tool. No API key is needed for the built-in tool used in this experiment.
+
 ## Current execution status
 
-Harness design and source generation are underway. No exported artifact or completed round trip is claimed yet. Actual commands, artifacts, criteria and findings will replace this paragraph as the experiment runs.
+The [source image](../examples/surfing-cat/source.png), [exact original prompt](../examples/surfing-cat/source-prompt.txt) and [frozen criteria](../examples/surfing-cat/CRITERIA.md) are retained. A separate visual reviewer corrected face-blaze, posture and fur descriptions before candidate generation. The capture is agent-authored from the observed image, not an automatic vision encoder.
+
+All 22 importer/interpreter tests pass with an unrelated boat-and-lantern fixture and independently constructed malformed binaries. They cover references, corruption, truncation, unsupported operations, request sensitivity and preservation of existing files. They do not test image fidelity. Export and actual image realization are next; no completed generative round trip is claimed yet.
