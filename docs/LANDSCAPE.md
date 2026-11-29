@@ -1,7 +1,7 @@
-<!-- yaiml-revision: 0.5.c5a05a24811e5e62 -->
+<!-- yaiml-revision: 0.9.8cf8de0691a2e40c -->
 # Existing work and naming
 
-Scope: primary-source reconnaissance during the conceptual review, November 28, 2026. Published capabilities were inspected; implementations and interoperability were not tested. This is neither an exhaustive prior-art search nor a legal clearance. Product support can change.
+Scope: primary-source reconnaissance during the conceptual review, November 28–29, 2026. Published capabilities were inspected; implementations and interoperability were not tested. This is neither an exhaustive prior-art search nor a legal clearance. Product support can change.
 
 ## Closest comparisons
 
@@ -12,6 +12,7 @@ Scope: primary-source reconnaissance during the conceptual review, November 28, 
 | [Neumenon/GLYPH](https://github.com/Neumenon/glyph), [canonical profile](https://github.com/Neumenon/glyph/blob/main/SPEC-CANON.md) | Structured agent-state values, canonical identity, patches and multimodal references. | Stable byte/value identity is useful but does not alone establish faithful interpretation. Existing state formats could carry the proposed obligations. |
 | [Gabrieli/Glyph](https://github.com/francescogabrieli/glyph) | Agent instructions compiled into `.glp` semantic manifests with provenance and inspection. Its scope explicitly excludes arbitrary Markdown preservation and identical agent behavior. | Controlled agent instructions and semantic artifacts are established adjacent work. Glyph must explain the subject being preserved, not claim novelty from the words “agent-native” or “semantic.” |
 | [OpenUSD](https://openusd.org/release/intro.html) | Composition of structured scene descriptions, beyond a flattened final image. | Source-versus-realization and compositional artifacts predate this proposal. Compare against capable native representations, including exact assets when relevant. |
+| [Wolfram CDF](https://reference.wolfram.com/language/ref/file/file.cdf.html.en), [current status](https://www.wolfram.com/cdf/adopting-cdf/index.html) | Computable documents can contain interactive text, graphics, sound and calculations. The current site labels CDF a legacy document type. | Dynamic, executable content is a precedent, not Glyph's novelty by itself. The source does not establish general AI concept-state capture. Legacy status does not establish why adoption changed. |
 | [RO-Crate](https://www.researchobject.org/ro-crate/specification/1.3/introduction.html) and [C2PA](https://spec.c2pa.org/specifications/specifications/2.4/explainer/Explainer.html) | Research-object context and content provenance, respectively. | Packaging, provenance and interpretation are different obligations. Neither provenance nor a rich bundle by itself proves semantic fidelity; a bundle is nevertheless a serious baseline. |
 | [A2A](https://a2a-protocol.org/latest/specification/) | Agent communication and task/artifact exchange. | Exchange is adjacent to durable meaning. A shared artifact could complement a protocol; a new extension is not automatically necessary. |
 | [Interlat](https://arxiv.org/html/2511.09149v5) | Research on learned latent communication between models using trained adapters. | Neural communication is research, not merely metaphor. A trained channel is not evidence of arbitrary, durable, provider-independent captured creations. |

@@ -46,6 +46,8 @@ The recipient should not have to reconstruct the original prompt or explain what
 
 This is the proposed experience, not a claim that current agents can already do it.
 
+What was captured matters. A generative definition may permit new motion or variation during ordinary playback; a captured instance may require preserving one particular occurrence. A bounded process can itself be the creation. “Opening” should honor that subject, rather than impose either static replay or unrestricted regeneration on everything.
+
 ## Faithful realization
 
 Opening a Glyph should preserve the identity of the captured response.
@@ -67,6 +69,8 @@ For an essay, that could mean resuming the response-and-critique process with th
 **Faithful opening and deliberate branching are distinct experiences.** Imagining The Big Lebowski with events beginning one week later illustrates a deliberate branch: consequences should follow from the changed premise, rather than only a date changing. Ordinary opening should not silently rewrite the creation.
 
 The captured moment remains the reference for either experience.
+
+Continuing an unresolved idea can add findings or make a new decision without changing an established premise. A deliberate branch changes such a premise and must account for its relevant consequences. Several continuations may be consistent; Glyph does not imply one uniquely correct future.
 
 ## A file format in its own right
 

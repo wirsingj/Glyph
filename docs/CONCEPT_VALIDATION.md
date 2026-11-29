@@ -1,7 +1,7 @@
-<!-- yaiml-revision: 0.8.b56596e53645acdb -->
+<!-- yaiml-revision: 0.9.8cf8de0691a2e40c -->
 # Ten-round concept validation
 
-Status: rounds 01–04 of 10 completed. Conceptual exercises, not implementation or empirical validation. This extends the [initial audit](CONCEPT_AUDIT.md); [existing work and naming](LANDSCAPE.md) owns the external comparison.
+Status: rounds 01–05 of 10 completed. Conceptual exercises, not implementation or empirical validation. This extends the [initial audit](CONCEPT_AUDIT.md); [existing work and naming](LANDSCAPE.md) owns the external comparison.
 
 The user requested ten sequential rounds, with all ten original specialist agents in each. The coordinator freezes a case, collects individual reviews, challenges the synthesis, and carries the changed question into the next round. Specialists may recruit up to two children each; four concurrent host slots require scheduling. Reviewers are AI perspectives, not credentialed human experts or independent empirical corroboration. No votes or aggregate scores establish truth.
 
@@ -92,3 +92,24 @@ Each section retains the actual contribution of every perspective, the strongest
 **Coordinator challenge:** The previous distinction vocabulary was in danger of becoming an imposed ontology. Retain the actual relationships or dispositions relevant to the work; do not require every state to fit accepted/rejected boxes. Conversely, keeping opaque bytes or refusing every task is not demonstrated useful preservation. The business and technical critiques jointly reject equating immobility with fidelity.
 
 **Disposition:** Opening cannot pass off selection of P as an inherited decision. Useful analysis may add findings while preserving the captured reference. Continuation can resolve uncertainty; not every state change is a branch. This sharpens the brief without selecting a representation. Next: dynamic creations whose normal realization already includes change, where an overly rigid “opening changes nothing” rule would defeat the concept.
+
+## 05 — Living definition, instance and counterfactual
+
+**Frozen cases:** D defines a cat-and-ocean scene with permitted procedural foam and motion. I captures one particular crest. S begins on Monday with a ticket expiring that Friday; a branch moves the start seven days while keeping expiry fixed. One receiver changes the date but retains successful ticket use; another refuses all new foam as branching.
+
+| Reviewer | Consequential contribution |
+| --- | --- |
+| Philosopher | A definition, occurrence or process can be the subject; expiry does not logically entail failed boarding. |
+| Honest advocate | Live behavior can belong to identity; revised an initially overstrong ticket conclusion after peer challenge. |
+| Computer scientist | An execution trace can contain information not determined by its rules; tightened the outcome-based falsifier. |
+| AI engineer | Evaluate changed facts and causal claims; a post hoc excuse does not establish captured history. |
+| Experience/creator | Ordinary opening can play D; its variability cannot excuse substituting I's crest. |
+| Standards/preservation | Current environment may be an intended input or an invalid replacement for historical conditions. |
+| Security | Fidelity and permission for effects remain separate; accepted the ticket correction. |
+| Marketing | Executable documents defeat “comes alive” as standalone novelty; accepted the causal correction. |
+| Business | Repeated evaluations and interventions could save work; include consequence-checking and repair costs. |
+| Legal | Material source/new-choice distinctions matter; labeling every generated droplet is unnecessary. |
+
+**Cross-review correction:** Several reviewers initially treated unchanged successful ticket use as sufficient proof of failure. The philosopher and AI engineer challenged that inference; an inspector might overlook expiry. The coordinator routed the objection to advocate, computer scientist, security and marketing, each of whom revised the overstatement. The frozen outcome alone underdetermines whether the branch violates the story. A claim of continued validity contradicts fixed expiry; a supported or explicitly new, permissible exception need not. This is a corrected criterion, not a retrospectively passed experiment.
+
+**Disposition:** Preserve the identified subject and relevant dependencies, including defined variability. A counterfactual needs consistent consequences, not a uniquely correct future or necessarily a changed outcome. Opening, continuation and branching are useful distinctions, not a mandatory vocabulary or a ban on runtime change. The brief now makes these boundaries explicit. [CDF](LANDSCAPE.md) adds a concrete executable-document precedent. Next: whether any such subject remains usable after its original model or interpreter disappears.

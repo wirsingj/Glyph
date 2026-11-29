@@ -1,5 +1,5 @@
 ---
-yaiml-revision: "0.3.86d4d1a6a77cdedc"
+yaiml-revision: "0.9.8cf8de0691a2e40c"
 role: architecture
 purpose: Own conceptual boundaries and distinguish them from implementation.
 not-here: Detailed history or duplicated project brief.
@@ -19,9 +19,9 @@ Controlled realization should retain creation-specific constraints and respect t
 
 A native binary representation or bytecode is a candidate, not an approved design. JSON/YAML project-memory files describe this project; they do not specify Glyph's future encoding. Provider-independent state and the neural-layer analogy are research ambitions, not verified portability mechanisms.
 
-## Concept audit findings
+## Conceptual validation boundaries
 
-The [concept audit](../docs/CONCEPT_AUDIT.md) proposes accountable preservation of particular states, including unresolved alternatives. Medium-independent content may still require exact words, appearance or timing. Neural capture and constructed native definitions remain competing research routes; no encoding is chosen. Opening, continuation and branching need distinct obligations, and universal scope does not imply universal receiver capability. These findings refine the questions; they are not adopted architecture.
+The [current validation](../docs/CONCEPT_VALIDATION.md) extends the [initial audit](../docs/CONCEPT_AUDIT.md). The captured subject may be a definition, instance or bounded process; its identity can include variability, unresolved tension or unnamed particulars. Useful interpretation need not force these into a universal ontology. Recorded state, authored native definitions and reconstruction require different origin claims. Neural and constructed routes remain open; no encoding is selected. Universal scope does not imply universal receiver capability. These findings refine the concept, not an implementation architecture.
 
 ## Current files
 

@@ -1,5 +1,5 @@
 ---
-yaiml-revision: "0.8.b56596e53645acdb"
+yaiml-revision: "0.9.8cf8de0691a2e40c"
 role: state
 purpose: Own approved direction and current priorities.
 not-here: Detailed history or duplicated project brief.
@@ -23,7 +23,7 @@ The user describes Glyph as philosophically YAIML's child while retaining its di
 
 [The audit](../docs/CONCEPT_AUDIT.md) contains ten coordinated specialist reviews and cross-review. It supports conceptual coherence; capture sufficiency, interoperability, novelty and demand remain unverified. Its commitments and evaluations are proposals, not adopted architecture. No empirical validation or Glyph implementation exists.
 
-The requested [ten-round validation](../docs/CONCEPT_VALIDATION.md) has completed rounds 01–04 with all ten original reviewers. Recorded state, authored native definitions and reconstruction have different historical claims. The brief now includes ambiguous/nonverbal state, bounded fidelity and unnamed particulars. Useful operations need not freeze all change or impose a universal decision vocabulary. [Existing work](../docs/LANDSCAPE.md) includes direct portability precedents; superiority remains unestablished. Glyph is an internal development name; public naming is deferred.
+The requested [ten-round validation](../docs/CONCEPT_VALIDATION.md) has completed rounds 01–05 with all ten original reviewers. The brief now includes bounded fidelity, ambiguous/nonverbal state and dynamic definitions versus particular instances. Historical capture and reconstruction warrant different claims; useful change need not be branching, and counterfactual consistency need not produce one unique future. [Existing work](../docs/LANDSCAPE.md) includes direct portability/executable-content precedents; superiority remains unestablished. Glyph is an internal development name; public naming is deferred.
 
 The repository tracks `glyph/concept-state-milestone` at https://github.com/wirsingj/Glyph.git. Milestone commits and pushes are authorized. The local concept-review skill preserves the repeatable method.
 
