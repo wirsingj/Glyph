@@ -1,4 +1,4 @@
-<!-- yaiml-revision: 0.19.6bdaa45186d13f31 -->
+<!-- yaiml-revision: 0.20.985f3f2c3dc0759f -->
 # Glyph round-trip harness
 
 The user authorized a working experiment: create a realistic surfing cat, export `.glf`, import it and run it, then inspect whether the essence survives. This is the first implementation, not a declaration that the broad Glyph design is solved. PNG, MP4, TXT and conversation continuation are valid starting situations; the current execution target is the cat image.
@@ -42,4 +42,4 @@ The experimental binary layout is `GLF\0`, version 1, payload length and SHA-256
 
 The [source image](../examples/surfing-cat/source.png), [exact original prompt](../examples/surfing-cat/source-prompt.txt) and [frozen criteria](../examples/surfing-cat/CRITERIA.md) are retained. A separate visual reviewer corrected face-blaze, posture and fur descriptions before candidate generation. The capture is agent-authored from the observed image, not an automatic vision encoder.
 
-All 22 importer/interpreter tests pass with an unrelated boat-and-lantern fixture and independently constructed malformed binaries. They cover references, corruption, truncation, unsupported operations, request sensitivity and preservation of existing files. They do not test image fidelity. Export and actual image realization are next; no completed generative round trip is claimed yet.
+All 22 importer/interpreter tests pass with an unrelated boat-and-lantern fixture and independently constructed malformed binaries. They cover references, corruption, truncation, unsupported operations, request sensitivity and preservation of existing files. They do not test image fidelity. The [cat result record](../examples/surfing-cat/RESULTS.md) owns actual artifact sizes, hashes, commands and independent checks: a 2,520-byte `.glf` now produces the same request with only the reader and artifact present. Image realization is next.

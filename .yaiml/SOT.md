@@ -1,5 +1,5 @@
 ---
-yaiml-revision: "0.19.6bdaa45186d13f31"
+yaiml-revision: "0.20.985f3f2c3dc0759f"
 role: state
 purpose: Own approved direction and current priorities.
 not-here: Detailed history or duplicated project brief.
@@ -23,7 +23,7 @@ Glyph is philosophically YAIML's child while remaining distinct. Grow useful kno
 
 The [completed review](../docs/CONCEPT_VALIDATION.md) records ten sequential rounds with the same ten specialists, two child studies and peer corrections. It sharpens a coherent conditional research objective; agreement is not empirical validation. General capture, independent fidelity assessment, interoperability, format necessity, superiority and demand remain unproved. [Existing work](../docs/LANDSCAPE.md) supplies substantial precedents and naming collisions. The initial audit remains retained history.
 
-The [retention model](../docs/RETENTION_AND_FIDELITY.md) establishes scoped claims, necessary distinctions and evidenced dependency boundaries. Five of ten requested audit-and-to-do cycles are complete. The [harness](../docs/HARNESS.md) now has a binary encoder, bounded importer/interpreter and 22 passing tests. Source cat and criteria are retained; generation from the exported state is next. File-derived concept recovery is valid; individual historical claims need evidence.
+The [retention model](../docs/RETENTION_AND_FIDELITY.md) establishes scoped claims, necessary distinctions and evidenced dependency boundaries. Six of ten requested audit-and-to-do cycles are complete. The [harness](../docs/HARNESS.md) has 22 passing tests and an exported 2,520-byte cat `.glf`; an isolated reader reproduces the request without source assets. Next is actual generation by a recipient without our conversation. The user wants one-file sharing after a receiving agent acquires reader capability. File-derived concept recovery is valid; historical claims need evidence.
 
 Work is on `glyph/concept-state-milestone`; the [maintainer guide](MAINTAINER_GUIDE.md) owns Git authority and setup evidence.
 
