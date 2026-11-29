@@ -1,5 +1,5 @@
 ---
-yaiml-revision: "0.9.8cf8de0691a2e40c"
+yaiml-revision: "0.10.c7fb7480bc33868e"
 role: state
 purpose: Own approved direction and current priorities.
 not-here: Detailed history or duplicated project brief.
@@ -23,7 +23,7 @@ The user describes Glyph as philosophically YAIML's child while retaining its di
 
 [The audit](../docs/CONCEPT_AUDIT.md) contains ten coordinated specialist reviews and cross-review. It supports conceptual coherence; capture sufficiency, interoperability, novelty and demand remain unverified. Its commitments and evaluations are proposals, not adopted architecture. No empirical validation or Glyph implementation exists.
 
-The requested [ten-round validation](../docs/CONCEPT_VALIDATION.md) has completed rounds 01–05 with all ten original reviewers. The brief now includes bounded fidelity, ambiguous/nonverbal state and dynamic definitions versus particular instances. Historical capture and reconstruction warrant different claims; useful change need not be branching, and counterfactual consistency need not produce one unique future. [Existing work](../docs/LANDSCAPE.md) includes direct portability/executable-content precedents; superiority remains unestablished. Glyph is an internal development name; public naming is deferred.
+The requested [ten-round validation](../docs/CONCEPT_VALIDATION.md) has completed rounds 01–06 with all ten original reviewers, plus two focused child reviews. The brief includes bounded fidelity, ambiguous/nonverbal state and dynamic definitions versus instances. Portability requires operation-specific interpretation evidence; currently unsupported opaque state is not necessarily erased information. Retained interpreters, learned bridges and native shared semantics remain open routes. [Existing work](../docs/LANDSCAPE.md) supplies strong precedents; superiority remains unestablished. Glyph is an internal development name; public naming is deferred.
 
 The repository tracks `glyph/concept-state-milestone` at https://github.com/wirsingj/Glyph.git. Milestone commits and pushes are authorized. The local concept-review skill preserves the repeatable method.
 

@@ -1,4 +1,4 @@
-<!-- yaiml-revision: 0.9.8cf8de0691a2e40c -->
+<!-- yaiml-revision: 0.10.c7fb7480bc33868e -->
 # Existing work and naming
 
 Scope: primary-source reconnaissance during the conceptual review, November 28–29, 2026. Published capabilities were inspected; implementations and interoperability were not tested. This is neither an exhaustive prior-art search nor a legal clearance. Product support can change.
@@ -16,6 +16,7 @@ Scope: primary-source reconnaissance during the conceptual review, November 28�
 | [RO-Crate](https://www.researchobject.org/ro-crate/specification/1.3/introduction.html) and [C2PA](https://spec.c2pa.org/specifications/specifications/2.4/explainer/Explainer.html) | Research-object context and content provenance, respectively. | Packaging, provenance and interpretation are different obligations. Neither provenance nor a rich bundle by itself proves semantic fidelity; a bundle is nevertheless a serious baseline. |
 | [A2A](https://a2a-protocol.org/latest/specification/) | Agent communication and task/artifact exchange. | Exchange is adjacent to durable meaning. A shared artifact could complement a protocol; a new extension is not automatically necessary. |
 | [Interlat](https://arxiv.org/html/2511.09149v5) | Research on learned latent communication between models using trained adapters. | Neural communication is research, not merely metaphor. A trained channel is not evidence of arbitrary, durable, provider-independent captured creations. |
+| [ONNX IR](https://onnx.ai/onnx/repo-docs/IR.html) and [Wasm semantics](https://webassembly.github.io/spec/core/intro/overview.html) | Defined computation can be separated from particular runtime implementations, while supported operations, imports and execution conditions still matter. | A retained compatible interpreter can outlive a supplier. Neither common syntax nor executable portability alone establishes arbitrary creation fidelity. |
 | [Generative semantic communication](https://arxiv.org/abs/2306.04321) | Research on generative reconstruction from semantic information. | Task-relevant reconstruction and preservation of a particular creation may require different information. Attractive output does not settle that distinction. |
 | [Glif](https://glif.app/) | An agent-based creative workflow across generative media tools with retained project context. | “An agent opens/generates the appropriate media” alone is not a differentiator. Compare the preservation and continuation behavior. |
 

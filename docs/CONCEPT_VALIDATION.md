@@ -1,7 +1,7 @@
-<!-- yaiml-revision: 0.9.8cf8de0691a2e40c -->
+<!-- yaiml-revision: 0.10.c7fb7480bc33868e -->
 # Ten-round concept validation
 
-Status: rounds 01–05 of 10 completed. Conceptual exercises, not implementation or empirical validation. This extends the [initial audit](CONCEPT_AUDIT.md); [existing work and naming](LANDSCAPE.md) owns the external comparison.
+Status: rounds 01–06 of 10 completed. Conceptual exercises, not implementation or empirical validation. This extends the [initial audit](CONCEPT_AUDIT.md); [existing work and naming](LANDSCAPE.md) owns the external comparison.
 
 The user requested ten sequential rounds, with all ten original specialist agents in each. The coordinator freezes a case, collects individual reviews, challenges the synthesis, and carries the changed question into the next round. Specialists may recruit up to two children each; four concurrent host slots require scheduling. Reviewers are AI perspectives, not credentialed human experts or independent empirical corroboration. No votes or aggregate scores establish truth.
 
@@ -113,3 +113,26 @@ Each section retains the actual contribution of every perspective, the strongest
 **Cross-review correction:** Several reviewers initially treated unchanged successful ticket use as sufficient proof of failure. The philosopher and AI engineer challenged that inference; an inspector might overlook expiry. The coordinator routed the objection to advocate, computer scientist, security and marketing, each of whom revised the overstatement. The frozen outcome alone underdetermines whether the branch violates the story. A claim of continued validity contradicts fixed expiry; a supported or explicitly new, permissible exception need not. This is a corrected criterion, not a retrospectively passed experiment.
 
 **Disposition:** Preserve the identified subject and relevant dependencies, including defined variability. A counterfactual needs consistent consequences, not a uniquely correct future or necessarily a changed outcome. Opening, continuation and branching are useful distinctions, not a mandatory vocabulary or a ban on runtime change. The brief now makes these boundaries explicit. [CDF](LANDSCAPE.md) adds a concrete executable-document precedent. Next: whether any such subject remains usable after its original model or interpreter disappears.
+
+## 06 — When the original model disappears
+
+**Frozen case:** An opaque tensor R survives, but its original model/decoder and every currently sufficient interpretation path are unavailable. Q generates convincing content and claims universal faithful continuation. Compare a retained usable interpreter, a tested model-pair bridge and a creation originally defined through shared semantics.
+
+**Additional challenge:** The computer-science reviewer recruited two child agents, one examining [Interlat](https://arxiv.org/html/2511.09149v5), the other [ONNX](https://onnx.ai/onnx/repo-docs/IR.html) and [Wasm](https://webassembly.github.io/spec/core/intro/overview.html). The first supports learned, task-useful transfer through adapted receivers; the second provides a countercase to permanent loss through interpreter retention and defined semantics. Their evidence concerns different targets and establishes no general creation-identity guarantee. Neither ran implementations. Both completed before parent integration; these are additional reviews, not substitutes for panel members.
+
+| Reviewer | Consequential contribution |
+| --- | --- |
+| Philosopher | Meaning need not be self-explaining in bytes; absence of warranted interpretation today is not permanent loss. |
+| Honest advocate | Compatibility cannot excuse unlimited private adaptation with no common benefit. |
+| Computer scientist | Integrated both children; distinguished supplier survival, interpreter availability and cross-model support. |
+| AI engineer | Equal benchmark utility can hide different continuation obligations; behavior may still legitimately define some creations. |
+| Experience/creator | Storage-only access must not masquerade as successful opening; honest limits alone supply no immediate utility. |
+| Standards/preservation | Requiring a current decoder before accepting an archive could discard recoverable evidence. |
+| Security | Interpretive capability, trust and recipient authority are separate. |
+| Marketing | Compatibility must entail useful, predeclared operations across different producers and recipients. |
+| Business | Bridges and retained runtimes exchange dependencies for ongoing costs; shared semantics may amortize some of them. |
+| Legal | Possession, interpretation capability and rights evidence answer different questions. |
+
+**Coordinator challenge:** Do not reuse round 02's erased-information argument here: R may retain information that nobody currently knows how to interpret. Conversely, a trained channel's task accuracy does not by itself establish fidelity to a particular creation. The advocate's escape-clause objection remains live: declaring every difficult receiver “incompatible” could protect the claim while delivering no useful portability.
+
+**Disposition:** Treat portability as evidenced support for stated operations with remaining dependencies. Supplier independence need not mean interpreter independence; bounded transfer need not prove universal semantics. Copying can preserve a recovery option without demonstrating interpretation. All three research routes remain open; no runtime is selected. Next: whether an available interpretation may be used when permissions, private material or resources do not allow its full execution.
