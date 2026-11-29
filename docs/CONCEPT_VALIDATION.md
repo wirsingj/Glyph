@@ -1,11 +1,31 @@
-<!-- yaiml-revision: 0.13.79f3a42d17f0370b -->
+<!-- yaiml-revision: 0.14.63e3e7fb254453a8 -->
 # Ten-round concept validation
 
-Status: rounds 01–09 of 10 completed. Conceptual exercises, not implementation or empirical validation. This extends the [initial audit](CONCEPT_AUDIT.md); [existing work and naming](LANDSCAPE.md) owns the external comparison.
+Status: **all ten rounds completed, with all ten original specialist agents in every round: 100 role reviews, plus two child research reviews and targeted peer corrections.** Completed November 29, 2026. These are conceptual exercises, not implementation or empirical validation. This extends the [initial audit](CONCEPT_AUDIT.md); [existing work and naming](LANDSCAPE.md) owns the external comparison.
 
 The user requested ten sequential rounds, with all ten original specialist agents in each. The coordinator freezes a case, collects individual reviews, challenges the synthesis, and carries the changed question into the next round. Specialists may recruit up to two children each; four concurrent host slots require scheduling. Reviewers are AI perspectives, not credentialed human experts or independent empirical corroboration. No votes or aggregate scores establish truth.
 
 Each section retains the actual contribution of every perspective, the strongest objection, the coordinator's disposition and the next falsifier. Current conclusions replace stale working context; this report retains only decision-relevant review evidence. The founding scope remains arbitrary AI-created concepts, including agent-only states. No implementation is authorized.
+
+## Current assessment
+
+**The concept survives these cases as a coherent research objective: make an AI-created concept-state the primary artifact that agents can use, realize and continue.** Its strongest purpose is continuity of the particular creation through useful work, including work with no presentation or human participant. Shared interpretation could reduce repeated reconstruction and integration, but that benefit remains a hypothesis. Handoff is one use, not the whole concept.
+
+| Question | What this review supports |
+| --- | --- |
+| Is the subject coherent? | The selected cases can be distinguished consistently after the recorded corrections. This is not proof covering every arbitrary concept. |
+| Can it be captured and portably interpreted? | No general mechanism demonstrated. Retained interpreters, learned bridges and native shared semantics remain distinct research routes. |
+| Is it already being done? | Strong precedents cover important parts. This reconnaissance established neither an existing implementation of the complete proposed obligation nor Glyph's novelty. |
+| Does it need a fresh encoding? | Unestablished. A common semantic convention could earn value using familiar techniques; expressive capacity alone does not settle operational value. |
+| Is there a product or business? | Plausible jobs and service hypotheses; no measured advantage, demand, adoption or viable business model established. |
+| Is the name or IP cleared? | No. Glyph is only the internal name; observed collisions are recorded. Public naming and any future legal clearance are separate work. |
+| Is controlled execution solved? | No enforcement or privacy mechanism tested. Meaning, truth, trust, authority, rights and resources require distinct evidence. |
+
+The hardest unresolved problem is **independently substantiating fidelity for unfamiliar or partially understood creations**. A persuasive receiver must not define the source's identity retrospectively from whatever it happened to recover. The second is whether useful shared operations persist across unlike creations and independently prepared recipients, rather than hiding bespoke integrations behind one extension.
+
+Further conceptual work should select bounded preservation claims and independent evidence for them, then specify a fair future comparison against actual existing workflows. Neither side receives unavailable integrations, privileged source information or verification work for free. If a matched baseline delivers equivalent fidelity and useful operations with equal or lower total lifecycle burden, the claimed incremental advantage fails for that evaluated scope. A success in one scope would still not prove universality or demand.
+
+No prototype, schema, runtime, benchmark execution, customer contact, trademark clearance or patent analysis was performed. The ten rounds provide clearer questions and rejection conditions, not a favorable vote count or technical certification. The [brief](../README.md) owns the distilled concept; the round evidence below explains why it changed.
 
 ## 01 — Existing work and distinctiveness
 
@@ -203,3 +223,26 @@ Each section retains the actual contribution of every perspective, the strongest
 **Disposition:** The panel conditionally supports further conceptual research and rejects inevitable media obsolescence or binary necessity as established conclusions. A common convention could earn value even where its ingredients are familiar; a fresh encoding must separately earn its complexity. If existing workflows match fidelity, useful operations and total repeated-use burden as participants/creations expand, the claimed incremental advantage fails for that scope. No such comparison has been run, and no profile or encoding is selected. Potential interpreter, migration or assurance businesses remain hypotheses without demand evidence.
 
 The coordinator additionally checked [Meta's original LCM research](https://ai.meta.com/research/publications/large-concept-models-language-modeling-in-a-sentence-representation-space/): its sentence-level concept representations provide another direct precedent, not evidence of the entire arbitrary-creation file promise. The final round tests the refined brief against fresh subjects and regression traps rather than treating panel convergence as validation.
+
+## 10 — Fresh subjects and regression challenge
+
+**Frozen cases:** M is a pulse-responsive musical definition, contrasted with a particular past performance; pulse access is absent but some offline inquiry may be supported. T is a proof sketch with conjectural lemma L and an asserted but actually false K. U is an unfamiliar nonverbal concept with partial interpretation. Every reviewer inspected the proposed final brief, tested at least one fresh case and checked the remaining cases for fatal contradictions and regressions. These were fresh thought cases, not empirical holdouts.
+
+| Reviewer | Consequential contribution |
+| --- | --- |
+| Philosopher | Preserve source status without endorsing falsehood; source fidelity must coexist with attributed critique. |
+| Honest advocate | Broad primary-artifact scope survives; shallow common semantics could still conceal unchanged integration effort. |
+| Computer scientist | Operational conformance is not mathematical proof or truth verification; compatibility cannot be defined retrospectively. |
+| AI engineer | Partial unfamiliar content creates the hardest independent-evidence problem; task success alone cannot establish identity. |
+| Experience/creator | Offline musical inquiry can be useful while responsive performance is unsupported; no invented pulse is a recovered historical input. |
+| Standards/preservation | Unknown dependencies might invalidate even apparently interpretable relations; partial access needs a justified boundary. |
+| Security | An interpreter cannot certify fidelity merely by asserting it; correct refusal still cannot replace supported useful inspection. |
+| Marketing | Qualify the controlled-definition wording as an intended role, not an achieved property of every opaque payload. |
+| Business | Include continuing governance and dependency replacement in lifecycle costs. |
+| Legal | Distinguish source assertions from recipient proposals, inferences and verified conclusions without implying legal ownership or clearance. |
+
+**Coordinator disposition:** Add the source-status-versus-truth clarification; qualify the intended controlled realization role; tie support to preservation obligations and relevant dependencies; explicitly include governance and dependency replacement. These are integrated into the brief. U remains in scope without forced vocabulary or presumed complete understanding. In T, attributed correction is useful work, while silently rewriting the captured assertion misstates the source. In M, definition and occurrence remain different subjects.
+
+**Residual challenge:** These corrections make the account more consistent, not implemented. A candidate that conflates L's status, claims invented historical input, ignores consequential unknown dependencies, or supplies only custody while advertising useful interpretation fails the corresponding claim. A common format still needs advantages beyond a collection of separate adapters. The panel's conditional research judgment does not resolve these empirical and coordination questions.
+
+**YAIML outcome:** One current brief and concise core memory own current understanding. This report retains the requested review trace; the earlier audit and all change records remain intact. The existing local concept-review skill grew through two focused revisions rather than a proliferation of new skills. Its method now includes actual round/panel accounting, scoped counterexamples and checking accumulated changes against original intent and independent evidence.
