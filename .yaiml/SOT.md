@@ -1,5 +1,5 @@
 ---
-yaiml-revision: "0.24.c4c2bd29f8d1d48f"
+yaiml-revision: "0.25.96897ccff9eec1e1"
 role: state
 purpose: Own approved direction and current priorities.
 not-here: Detailed history or duplicated project brief.
@@ -23,16 +23,16 @@ Glyph is philosophically YAIML's child while remaining distinct. Grow useful kno
 
 The [completed review](../docs/CONCEPT_VALIDATION.md) records ten sequential rounds with the same ten specialists, two child studies and peer corrections. It sharpens a coherent conditional research objective; agreement is not empirical validation. General capture, independent fidelity assessment, interoperability, format necessity, superiority and demand remain unproved. [Existing work](../docs/LANDSCAPE.md) supplies substantial precedents and naming collisions. The initial audit remains retained history.
 
-The [retention model](../docs/RETENTION_AND_FIDELITY.md) separates scoped claims, capture coverage and interpretation evidence. Ten audit-and-to-do cycles are complete; the [harness](../docs/HARNESS.md) has 91 passing tests. Cat trials retain essence with particularity drift; criteria remain frozen. The [reader](../docs/READER.md) saves unchanged `.glf` files and requests fresh realizations on opening. Its background Codex image worker completed two separate opening jobs without manual generation in this chat. Other kinds still need compatible agents. A local realization skill was forward-tested with a fresh text recipient; new native host discovery is unobserved.
+The [retention model](../docs/RETENTION_AND_FIDELITY.md) separates capture coverage and interpretation evidence. Ten audit-and-to-do cycles are complete. The [harness](../docs/HARNESS.md) now supports several declared forms over one binary state. The [reader](../docs/READER.md) preserves file bytes and requests fresh realizations. Its background Codex worker has completed image, text and bounded animation jobs. Cat trials retain essence with particularity drift; criteria remain frozen. The local realization method now distinguishes shared obligations, form-specific presentation and knowledge supplied by an adapter.
 
-The user requests VotT short-story and video Glyphs with before/after comparisons. Work uses a documented private-vows scene; adaptation artifacts stay local under ignored `.glyph-demos/`. Optional Glyph Stable is proposed, with a short extension preferred; `.gls` is a candidate with existing uses. Stable and lossless preservation remain requirements, not demonstrated capabilities.
+The VotT comparison realized one unchanged `.glf` as prose and animation. Prose retained core criteria with fine gesture-order drift. The first film misplaced a ring effect and broke hand contact; a better receiver corrected those relations in a fresh trial. Sources, frozen criteria, candidates and comparisons remain local under ignored `.glyph-demos/`. This does not validate the entire category. Optional Glyph Stable remains proposed; `.gls` is a short candidate with existing uses. Lossless preservation is not demonstrated.
 
 Work is on `glyph/concept-state-milestone`; the [maintainer guide](MAINTAINER_GUIDE.md) owns Git authority and setup evidence.
 
 ## Next priorities
 
-- Complete the requested VotT story/video captures, fresh realizations and source-grounded comparisons; retain `.glf` as the deliverable.
-- Challenge fidelity with concrete source distinctions, negative controls and continuation cases; retain failed or undetermined findings.
+- Compare other receivers against the same captured state and frozen obligations.
+- Challenge an agent-only continuation case, including accepted corrections, unresolved questions and rejected alternatives.
 - Compare reusable semantics with strong existing workflows and refine interpretation-route evidence before generalizing.
 
 Implementation authority covers the first harness. Broader deployment, releases and claims of universal interoperability remain unestablished.

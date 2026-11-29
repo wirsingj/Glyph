@@ -1,9 +1,11 @@
-"""Bounded experimental GLF v1 records; SHA-256 detects corruption, not authorship.
+"""Bounded experimental GLF records; SHA-256 detects corruption, not authorship.
 
 Header (big endian): 4-byte magic, uint8 version, uint32 payload length,
 32-byte SHA-256 of payload. Payload: uint32 record count, then uint8 opcode,
 uint8 arity and uint32 byte-length-prefixed UTF-8 fields per record.
 This is an explicit scene-description experiment, not neural-state extraction.
+Version 1 has one realization form. Version 2 permits multiple distinct forms;
+the first declared form is the default. All other record meanings are unchanged.
 """
 
 from dataclasses import dataclass
@@ -16,6 +18,7 @@ from typing import Iterable
 
 MAGIC = b"GLF\x00"
 VERSION = 1
+MULTIFORM_VERSION = 2
 HEADER = struct.Struct(">4sBI32s")
 MAX_PAYLOAD_BYTES = 1024 * 1024
 MAX_RECORDS = 4096
@@ -74,7 +77,7 @@ def _validate_records(records: Iterable[Record]) -> tuple[Record, ...]:
     entities = set()
     attributes = set()
     titles = 0
-    realizations = 0
+    realizations = set()
     try:
         iterator = iter(records)
     except TypeError as exc:
@@ -97,9 +100,11 @@ def _validate_records(records: Iterable[Record]) -> tuple[Record, ...]:
         if record.op == "TITLE":
             titles += 1
         elif record.op == "REALIZE":
-            realizations += 1
             if record.args[0] not in {"image", "text", "video", "conversation"}:
                 raise GlyphError("unsupported realization kind")
+            if record.args[0] in realizations:
+                raise GlyphError("duplicate realization kind")
+            realizations.add(record.args[0])
         elif record.op == "ENTITY":
             entity_id = record.args[0]
             if not _IDENTIFIER.fullmatch(entity_id) or entity_id == "scene":
@@ -113,8 +118,8 @@ def _validate_records(records: Iterable[Record]) -> tuple[Record, ...]:
                 raise GlyphError("duplicate attribute key for entity")
             attributes.add(key)
         checked.append(record)
-    if titles != 1 or realizations != 1:
-        raise GlyphError("exactly one TITLE and one REALIZE are required")
+    if titles != 1 or not realizations:
+        raise GlyphError("exactly one TITLE and at least one REALIZE are required")
     if not entities:
         raise GlyphError("at least one ENTITY is required")
     for record in checked:
@@ -143,7 +148,8 @@ def encode(records: Iterable[Record]) -> bytes:
             payload.extend(_U32.pack(len(field)))
             payload.extend(field)
     body = bytes(payload)
-    return HEADER.pack(MAGIC, VERSION, len(body), hashlib.sha256(body).digest()) + body
+    version = MULTIFORM_VERSION if sum(record.op == "REALIZE" for record in checked) > 1 else VERSION
+    return HEADER.pack(MAGIC, version, len(body), hashlib.sha256(body).digest()) + body
 
 
 def decode(data: bytes) -> tuple[Record, ...]:
@@ -155,7 +161,7 @@ def decode(data: bytes) -> tuple[Record, ...]:
     magic, version, length, digest = HEADER.unpack_from(data)
     if magic != MAGIC:
         raise GlyphError("invalid GLF magic")
-    if version != VERSION:
+    if version not in (VERSION, MULTIFORM_VERSION):
         raise GlyphError("unsupported GLF version")
     if length > MAX_PAYLOAD_BYTES or len(data) != HEADER.size + length:
         raise GlyphError("payload length mismatch or trailing bytes")
@@ -195,4 +201,7 @@ def decode(data: bytes) -> tuple[Record, ...]:
         records.append(Record(name, tuple(args)))
     if position != len(body):
         raise GlyphError("unconsumed trailing payload bytes")
-    return _validate_records(records)
+    checked = _validate_records(records)
+    if version == VERSION and sum(record.op == "REALIZE" for record in checked) != 1:
+        raise GlyphError("GLF v1 requires exactly one realization form")
+    return checked

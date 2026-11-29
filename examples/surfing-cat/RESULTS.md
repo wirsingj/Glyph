@@ -1,4 +1,4 @@
-<!-- yaiml-revision: 0.24.c4c2bd29f8d1d48f -->
+<!-- yaiml-revision: 0.25.96897ccff9eec1e1 -->
 # Surfing-cat round trip
 
 ## Capture and import
@@ -39,7 +39,7 @@ Two specialist agents independently viewed both images against the frozen criter
 
 The actionable capture gap is the coupled relationship among camera, gaze, body, board direction and spatial proportions. Merely retaining those words did not enforce the intended geometry. A later revised capture should be evaluated as a new candidate while retaining this original case and its result.
 
-The reader used for this run is [glyph-reader.pyz](../reader/glyph-reader.pyz), SHA-256 `0010c93f67f5075ed64d2333b91e28b34828cd3ef4e32880bf51cc63e1e7a880`. It is 12,945 bytes and requires Python 3.10+; image generation remains an agent capability. The fresh-agent procedure separates conversational context by assignment, not an OS security sandbox or proof about the image provider's internal state.
+The reader used for this run is retained as [glyph-reader-v1.pyz](../reader/glyph-reader-v1.pyz), SHA-256 `0010c93f67f5075ed64d2333b91e28b34828cd3ef4e32880bf51cc63e1e7a880`. It is 12,945 bytes and requires Python 3.10+; image generation remains an agent capability. The fresh-agent procedure separates conversational context by assignment, not an OS security sandbox or proof about the image provider's internal state.
 
 ## What another click means
 

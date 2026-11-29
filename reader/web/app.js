@@ -9,10 +9,12 @@ const ui = Object.fromEntries([
   "realization-video", "empty-stage", "empty-title", "empty-detail",
   "working-note", "working-label", "image-caption", "save-glyph",
   "history-section", "history-items", "connection-state", "drop-overlay", "announcer",
+  "form-control", "form-select",
 ].map((id) => [id, $(id)]));
 
 let state = null;
 let requestPending = false;
+let mutationEpoch = 0;
 let connectionLost = false;
 let renderedResultKey = "";
 let historyKey = "";
@@ -28,7 +30,7 @@ const noFreshOpeningStatuses = new Set(["no_capable_agent", "unsupported", "bloc
 const busyJob = () => state?.latest_job && busyStatuses.has(state.latest_job.status);
 const currentOpening = () => state?.open_outcome?.creation_id === state?.creation?.id ? state?.open_outcome : null;
 const openingWithoutFresh = () => noFreshOpeningStatuses.has(currentOpening()?.status) ? currentOpening() : null;
-const kindName = (kind) => ({image: "image", text: "story", conversation: "conversation", video: "animation"}[kind] || "creation");
+const kindName = (kind) => ({image: "image", text: "text", conversation: "conversation", video: "video"}[kind] || "creation");
 const supportedKind = () => (state?.supported_kinds || ["image", "text", "conversation"]).includes(state?.creation?.kind);
 const capableAgents = () => supportedKind() ? (state?.agents || []).filter((agent) => agent.online && agent.capabilities?.includes(state?.creation?.kind)) : [];
 const mediaURL = (result) => typeof result?.url === "string" && /^\/media\/[A-Za-z0-9_-]+$/.test(result.url) ? result.url : null;
@@ -81,6 +83,44 @@ async function action(path, body, headers = {}) {
     cache: "no-store",
   });
   return parseResponse(response);
+}
+
+function beginMutation() {
+  if (requestPending) return false;
+  requestPending = true;
+  mutationEpoch += 1;
+  ui["open-file"].disabled = true;
+  ui["empty-open"].disabled = true;
+  if (state) {
+    updateForms();
+    updateStatus(updateAgents());
+  }
+  return true;
+}
+
+function finishMutation(next = state) {
+  // Polls begun before or during this mutation must not replace its response.
+  mutationEpoch += 1;
+  requestPending = false;
+  ui["open-file"].disabled = false;
+  ui["empty-open"].disabled = false;
+  if (next) applyState(next);
+}
+
+function updateForms() {
+  const forms = state?.creation?.forms || [];
+  const select = ui["form-select"];
+  ui["form-control"].hidden = forms.length < 2;
+  const signature = JSON.stringify(forms);
+  if (select.dataset.signature !== signature) {
+    select.replaceChildren();
+    for (const kind of forms) {
+      select.add(new Option({image: "Image", text: "Text", video: "Video", conversation: "Conversation"}[kind] || kind, kind));
+    }
+    select.dataset.signature = signature;
+  }
+  select.value = state?.creation?.kind || "";
+  select.disabled = requestPending || connectionLost;
 }
 
 function updateAgents() {
@@ -214,6 +254,9 @@ async function showResult(result, historical = false) {
     ui["empty-open"].hidden = Boolean(state?.creation);
   }
   if (key === renderedResultKey) return;
+  ui["realization-video"].pause();
+  ui["realization-video"].removeAttribute("src");
+  ui["realization-video"].load();
   renderedResultKey = key;
   const loadId = ++resultLoadId;
   ui["image-action"].hidden = true;
@@ -256,7 +299,7 @@ function updateHistory() {
   historyKey = signature;
   ui["history-section"].hidden = entries.length < 2;
   ui["history-items"].replaceChildren();
-  entries.slice(-8).forEach((job, index) => {
+  entries.slice(0, 8).forEach((job, index) => {
     const button = document.createElement("button");
     button.type = "button";
     button.setAttribute("aria-label", `View realization ${index + 1}`);
@@ -288,15 +331,17 @@ function updateHistory() {
 
 function applyState(next) {
   const creationChanged = state?.creation?.id !== next.creation?.id;
+  const formChanged = state?.creation?.kind !== next.creation?.kind;
   const freshResult = state?.result?.url !== next.result?.url;
   const openingChanged = Boolean(next.open_outcome?.open_id && next.open_outcome.open_id !== state?.open_outcome?.open_id);
-  if (creationChanged || freshResult || openingChanged) selectedHistory = null;
-  if (creationChanged) renderedResultKey = "";
+  if (creationChanged || formChanged || freshResult || openingChanged) selectedHistory = null;
+  if (creationChanged || formChanged) renderedResultKey = "";
   state = next;
   ui["creation-title"].textContent = state.creation?.title || "Open something worth keeping.";
   ui.filename.textContent = state.creation?.filename || "Drop a .glf anywhere on this page.";
   document.title = state.creation ? `${state.creation.title} — Glyph` : "Glyph — Reader";
   updateGlyphDownload();
+  updateForms();
   const available = updateAgents();
   updateStatus(available);
   if (!selectedHistory) showResult(state.result);
@@ -307,13 +352,17 @@ function applyState(next) {
 async function refresh() {
   if (polling) return;
   polling = true;
+  const startedEpoch = mutationEpoch;
   clearTimeout(pollTimer);
   try {
     const response = await fetch("/api/state", {cache: "no-store"});
     const next = await parseResponse(response);
-    connectionLost = false;
-    if (!requestPending) applyState(next);
+    if (!requestPending && startedEpoch === mutationEpoch) {
+      connectionLost = false;
+      applyState(next);
+    }
   } catch (error) {
+    if (requestPending || startedEpoch !== mutationEpoch) return;
     connectionLost = true;
     if (state) updateStatus(false);
     else {
@@ -328,19 +377,17 @@ async function refresh() {
 }
 
 async function realize() {
-  if (ui.realize.disabled) return;
+  if (requestPending || ui.realize.disabled) return;
+  const agentId = ui["agent-select"].value;
+  if (!beginMutation()) return;
   setError("");
   selectedHistory = null;
-  requestPending = true;
-  updateStatus(true);
   try {
-    const next = await action("/api/realize", JSON.stringify({agent_id: ui["agent-select"].value}), {"Content-Type": "application/json"});
-    requestPending = false;
-    applyState(next);
+    const next = await action("/api/realize", JSON.stringify({agent_id: agentId}), {"Content-Type": "application/json"});
+    finishMutation(next);
   } catch (error) {
-    requestPending = false;
     setError(error.message);
-    if (state) applyState(state);
+    finishMutation();
   }
 }
 
@@ -348,22 +395,17 @@ async function openFile(file) {
   if (!file || requestPending) return;
   if (!file.name.toLowerCase().endsWith(".glf")) { setError("Choose a .glf file to open in this reader."); return; }
   if (file.size > 1048617) { setError("This file is larger than this reader can open."); return; }
-  requestPending = true;
+  if (!beginMutation()) return;
   setError("");
-  ui["open-file"].disabled = true;
-  if (state) updateStatus(false);
   try {
     const next = await action("/api/open", await file.arrayBuffer(), {"Content-Type": "application/octet-stream", "X-Filename": encodeURIComponent(file.name)});
-    requestPending = false;
     renderedResultKey = "";
-    applyState(next);
+    finishMutation(next);
     if (!next.open_outcome) announce(`Opened ${next.creation?.title || file.name}`);
   } catch (error) {
-    requestPending = false;
     setError(error.message);
-    if (state) applyState(state);
+    finishMutation();
   } finally {
-    ui["open-file"].disabled = false;
     ui["file-input"].value = "";
   }
 }
@@ -374,18 +416,30 @@ ui["file-input"].addEventListener("change", () => openFile(ui["file-input"].file
 ui.realize.addEventListener("click", realize);
 ui["image-action"].addEventListener("click", realize);
 ui["realization-image"].addEventListener("error", () => setError("This image realization could not be loaded. The captured file is still open."));
-ui["agent-select"].addEventListener("change", async () => {
-  if (!ui["agent-select"].value) return;
+ui["form-select"].addEventListener("change", async () => {
+  if (requestPending || !state?.creation || !ui["form-select"].value) return;
+  const kind = ui["form-select"].value;
+  if (!beginMutation()) return;
   setError("");
-  requestPending = true;
   try {
-    const next = await action("/api/preference", JSON.stringify({agent_id: ui["agent-select"].value}), {"Content-Type": "application/json"});
-    requestPending = false;
-    applyState(next);
+    const next = await action("/api/form", JSON.stringify({kind}), {"Content-Type": "application/json"});
+    finishMutation(next);
   } catch (error) {
-    requestPending = false;
     setError(error.message);
-    if (state) applyState(state);
+    finishMutation();
+  }
+});
+ui["agent-select"].addEventListener("change", async () => {
+  if (requestPending || !ui["agent-select"].value) return;
+  const agentId = ui["agent-select"].value;
+  if (!beginMutation()) return;
+  setError("");
+  try {
+    const next = await action("/api/preference", JSON.stringify({agent_id: agentId}), {"Content-Type": "application/json"});
+    finishMutation(next);
+  } catch (error) {
+    setError(error.message);
+    finishMutation();
   }
 });
 document.addEventListener("dragenter", (event) => {

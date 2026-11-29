@@ -1,4 +1,4 @@
-"""Windows/open-with entry point for the local reader; no rendering is implicit."""
+"""Windows/open-with entry point; a user file-open requests a fresh realization."""
 
 from pathlib import Path
 import hashlib
@@ -51,15 +51,55 @@ def connect():
         return None
 
 
-def send_artifact(info, artifact, data):
+def send_artifact(info, artifact, data, kind=None):
+    headers = {"Content-Type": "application/octet-stream",
+               "X-Glyph-Token": info["token"],
+               "X-Filename": quote(artifact.name, safe="")}
+    if kind is not None:
+        headers["X-Glyph-Form"] = kind
     request = urllib.request.Request(
         info["url"].rstrip("/") + "/api/open", data=data, method="POST",
-        headers={"Content-Type": "application/octet-stream",
-                 "X-Glyph-Token": info["token"],
-                 "X-Filename": quote(artifact.name, safe="")},
+        headers=headers,
     )
     with HTTP.open(request, timeout=5) as response:
         response.read(1024 * 1024 + 1)
+
+
+def process_alive(pid):
+    if not isinstance(pid, int) or isinstance(pid, bool) or pid <= 0:
+        return False
+    if os.name == "nt":
+        import ctypes
+        kernel = ctypes.WinDLL("kernel32", use_last_error=True)
+        kernel.OpenProcess.argtypes = [ctypes.c_uint32, ctypes.c_int, ctypes.c_uint32]
+        kernel.OpenProcess.restype = ctypes.c_void_p
+        kernel.GetExitCodeProcess.argtypes = [ctypes.c_void_p, ctypes.POINTER(ctypes.c_uint32)]
+        kernel.CloseHandle.argtypes = [ctypes.c_void_p]
+        handle = kernel.OpenProcess(0x1000, False, pid)
+        if not handle:
+            return False
+        try:
+            code = ctypes.c_uint32()
+            return bool(kernel.GetExitCodeProcess(handle, ctypes.byref(code))) and code.value == 259
+        finally:
+            kernel.CloseHandle(handle)
+    try:
+        os.kill(pid, 0)
+        return True
+    except PermissionError:
+        return True
+    except OSError:
+        return False
+
+
+def worker_status():
+    try:
+        with (STATE / "codex-worker.json").open("rb") as stream:
+            raw = stream.read(8193)
+        status = json.loads(raw) if len(raw) <= 8192 else {}
+        return status if isinstance(status, dict) else {}
+    except (OSError, ValueError):
+        return {}
 
 
 def has_capable_agent(info, kind):
@@ -68,31 +108,31 @@ def has_capable_agent(info, kind):
     if len(raw) > 1024 * 1024:
         return False
     state = json.loads(raw)
+    local = worker_status()
+    local_ready = local.get("registered") is True and local.get("status") in ("ready", "busy") \
+        and process_alive(local.get("pid"))
     return state.get("token") == info["token"] and any(
         agent.get("online") and kind in agent.get("capabilities", [])
+        and (agent.get("id") != "codex-local" or local_ready)
         for agent in state.get("agents", []))
 
 
 def ensure_local_agent(info, kind):
-    """Reuse a capable agent or start this checkout's verified image adapter.
+    """Reuse a capable agent or start this checkout's bounded local adapter.
 
     Missing capability still opens the file; the reader explains that no fresh
     realization was made. This helper never opens or controls a window.
     """
-    if kind != "image":
+    if kind not in ("image", "text", "video"):
         return False
     try:
         if has_capable_agent(info, kind):
             return True
-        status_path = STATE / "codex-worker.json"
-        status = {}
-        if status_path.is_file():
-            with status_path.open("rb") as stream:
-                raw = stream.read(8193)
-            if len(raw) <= 8192:
-                status = json.loads(raw)
-        alive = isinstance(status, dict) and status.get("status") in ("starting", "ready", "busy") \
-            and time.time() - status.get("updated_at", 0) < 45
+        status = worker_status()
+        updated = status.get("updated_at")
+        alive = status.get("status") in ("starting", "ready", "busy") \
+            and isinstance(updated, (int, float)) and 0 <= time.time() - updated < 45 \
+            and process_alive(status.get("pid"))
         process = None
         if not alive:
             STATE.mkdir(parents=True, exist_ok=True)

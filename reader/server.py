@@ -24,12 +24,13 @@ from urllib.parse import unquote, urlsplit
 import webbrowser
 import zlib
 
-from glyph import GlyphError, decode, realization_request
+from glyph import GlyphError, decode, realization_request, available_forms
 from glyph.codec import MAX_FILE_BYTES
 
 
 AGENT_TTL = 120
 LEASE_SECONDS = 300
+VIDEO_JOB_SECONDS = 30 * 60
 MAX_RESULT_BYTES = 32 * 1024 * 1024
 MAX_TEXT_BYTES = 2 * 1024 * 1024
 MAX_JSON_BYTES = (MAX_RESULT_BYTES * 4 // 3) + 8192
@@ -38,7 +39,7 @@ MAX_JOBS = 200
 MAX_CREATIONS = 100
 MAX_AGENTS = 32
 KINDS = {"image", "text", "video", "conversation"}
-DELIVERY_KINDS = {"image", "text", "conversation"}
+DELIVERY_KINDS = {"image", "text", "video", "conversation"}
 IDENTIFIER = re.compile(r"[A-Za-z][A-Za-z0-9_-]{0,63}\Z")
 WEB_ROOT = Path(__file__).resolve().parent / "web"
 
@@ -105,6 +106,134 @@ def validate_png(data: bytes) -> None:
     raise ReaderError("PNG result has no complete ending.")
 
 
+def validate_mp4(data: bytes) -> None:
+    """Check a bounded ordinary H.264/AAC MP4 delivery profile.
+
+    This checks box framing, declared video/sample types and self-contained data
+    references. It does not decode samples, validate every sample-table offset,
+    certify playback, or establish that a video faithfully realizes its Glyph.
+    Fragmented/encrypted movies and external data references are unsupported.
+    """
+    if not data or len(data) > MAX_RESULT_BYTES:
+        raise ReaderError("MP4 size is outside supported bounds.", 413)
+    box_count = 0
+
+    def boxes(start, end):
+        nonlocal box_count
+        found = []
+        while start < end:
+            box_count += 1
+            if box_count > 4096 or end - start < 8:
+                raise ReaderError("MP4 box count or framing is invalid.")
+            size, kind = struct.unpack_from(">I4s", data, start)
+            header = 8
+            if size == 1:
+                if end - start < 16:
+                    raise ReaderError("Truncated extended MP4 box.")
+                size = struct.unpack_from(">Q", data, start + 8)[0]
+                header = 16
+            elif size == 0:
+                if kind != b"mdat" or end != len(data):
+                    raise ReaderError("Only a final media-data box may extend to the file end.")
+                size = end - start
+            if size < header or size > end - start:
+                raise ReaderError("MP4 box extends beyond its containing data.")
+            found.append((kind, start + header, start + size))
+            start += size
+        return found
+
+    def one(items, kind):
+        matches = [(start, end) for tag, start, end in items if tag == kind]
+        if len(matches) != 1:
+            raise ReaderError("MP4 is missing or duplicates a required " + kind.decode("ascii") + " box.")
+        return matches[0]
+
+    def full_entries(start, end):
+        if end - start < 8 or data[start:start + 4] != b"\x00\x00\x00\x00":
+            raise ReaderError("Unsupported MP4 full-box header.")
+        count = struct.unpack_from(">I", data, start + 4)[0]
+        entries = boxes(start + 8, end)
+        if not 1 <= count <= 64 or len(entries) != count:
+            raise ReaderError("MP4 entry count does not match its bounded contents.")
+        return entries
+
+    top = boxes(0, len(data))
+    if not top or top[0][0] != b"ftyp" or any(tag == b"moof" for tag, _, _ in top):
+        raise ReaderError("Only an ordinary nonfragmented MP4 file is supported.")
+    start, end = one(top, b"ftyp")
+    if not 8 <= end - start <= 8 + 4 * 64 or (end - start - 8) % 4:
+        raise ReaderError("Invalid MP4 file-type box.")
+    brands = {data[start:start + 4]} | {data[p:p + 4] for p in range(start + 8, end, 4)}
+    if not brands.intersection({b"isom", b"iso2", b"mp41", b"mp42", b"avc1"}):
+        raise ReaderError("Unsupported MP4 brand.")
+    if not any(tag == b"mdat" and end > start for tag, start, end in top):
+        raise ReaderError("MP4 has no nonempty media-data box.")
+    movie = boxes(*one(top, b"moov"))
+    if any(tag in (b"mvex", b"pssh") for tag, _, _ in movie):
+        raise ReaderError("Fragmented or encrypted MP4 is unsupported.")
+    tracks = [(start, end) for tag, start, end in movie if tag == b"trak"]
+    if not 1 <= len(tracks) <= 16:
+        raise ReaderError("MP4 requires a bounded set of tracks.")
+    video_found = False
+    for track in tracks:
+        media = boxes(*one(boxes(*track), b"mdia"))
+        start, end = one(media, b"hdlr")
+        if end - start < 24 or data[start:start + 4] != b"\x00\x00\x00\x00":
+            raise ReaderError("Invalid MP4 media-handler box.")
+        handler = data[start + 8:start + 12]
+        if handler not in (b"vide", b"soun"):
+            raise ReaderError("Only video and audio tracks are supported.")
+        info = boxes(*one(media, b"minf"))
+        references = full_entries(*one(boxes(*one(info, b"dinf")), b"dref"))
+        if any(tag != b"url " or data[start:end] != b"\x00\x00\x00\x01"
+               for tag, start, end in references):
+            raise ReaderError("MP4 must use self-contained media data references.")
+        samples = full_entries(*one(boxes(*one(info, b"stbl")), b"stsd"))
+        for tag, start, end in samples:
+            if end - start < 8 or not 1 <= struct.unpack_from(">H", data, start + 6)[0] <= len(references):
+                raise ReaderError("Invalid MP4 sample data-reference index.")
+            if handler == b"vide":
+                if tag not in (b"avc1", b"avc3") or end - start < 78:
+                    raise ReaderError("Only ordinary H.264 video sample entries are supported.")
+                width, height = struct.unpack_from(">HH", data, start + 24)
+                if not width or not height or width * height > 64 * 1024 * 1024:
+                    raise ReaderError("MP4 video dimensions exceed supported bounds.")
+                config_start, config_end = one(boxes(start + 78, end), b"avcC")
+                if config_end - config_start < 7 or data[config_start] != 1:
+                    raise ReaderError("MP4 has no supported AVC decoder configuration.")
+                video_found = True
+            elif tag != b"mp4a" or end - start < 28:
+                raise ReaderError("Only ordinary MPEG-4 audio sample entries are supported.")
+    if not video_found:
+        raise ReaderError("MP4 contains no video track.")
+
+
+def video_range(header: str | None, size: int):
+    """Return one inclusive byte range, or None when ignoring an unsupported unit/set."""
+    if header is None:
+        return None
+    header = header.strip()
+    if not header.startswith("bytes="):
+        return None
+    if len(header) > 256:
+        raise ReaderError("Video byte range is too long.", 416)
+    if "," in header:
+        return None  # No multipart ranges; send the complete bounded representation.
+    match = re.fullmatch(r"bytes=([0-9]*)-([0-9]*)", header)
+    if match is None or not any(match.groups()):
+        raise ReaderError("Invalid video byte range.", 416)
+    first, last = match.groups()
+    if not first:
+        length = int(last)
+        if length == 0:
+            raise ReaderError("Empty suffix byte range.", 416)
+        return max(0, size - length), size - 1
+    start, end = int(first), int(last) if last else size - 1
+    if start >= size or start > end:
+        raise ReaderError("Video byte range is not satisfiable.", 416)
+    return start, min(end, size - 1)
+
+
 class ReaderApp:
     def __init__(self, state_dir: Path):
         self.state_dir = Path(state_dir).resolve()
@@ -145,6 +274,8 @@ class ReaderApp:
                     if not isinstance(loaded.get(field), dict):
                         raise ReaderError("Invalid persisted reader state.")
                 self.data = loaded
+            current = self.data["creations"].get(self.data["current"])
+            self.current_kind = current["kind"] if current is not None else None
             (self.state_dir / "artifacts").mkdir(exist_ok=True)
             (self.state_dir / "jobs").mkdir(exist_ok=True)
             (self.state_dir / "previews").mkdir(exist_ok=True)
@@ -172,29 +303,34 @@ class ReaderApp:
             if job["status"] == "queued" and job["created_at"] + LEASE_SECONDS <= now:
                 job.update(status="failed", error="Agent did not claim this realization before the queue deadline expired.", updated_at=now)
                 changed = True
-            elif job["status"] == "claimed" and job.get("lease_until", 0) <= now:
+            elif job["status"] == "claimed" and min(job.get("lease_until", 0), job.get("hard_deadline", job.get("lease_until", 0))) <= now:
                 job.update(status="failed", error="Agent claim expired before completion.", updated_at=now)
                 changed = True
         if changed:
             self.save()
 
-    def open_artifact(self, raw: bytes, filename: str):
+    def open_artifact(self, raw: bytes, filename: str, kind: str | None = None):
         records = decode(raw)
+        forms = available_forms(records)
+        if kind is not None and (not isinstance(kind, str) or kind not in forms):
+            raise ReaderError("Requested form is not declared by this Glyph.")
+        default_kind = next(iter(forms))
         if not filename or len(filename) > 255 or any(c in filename for c in "/\\\x00\r\n") or filename in (".", ".."):
             raise ReaderError("Upload filename must be a simple filename.")
         identifier = hashlib.sha256(raw).hexdigest()
         if identifier not in self.data["creations"] and len(self.data["creations"]) >= MAX_CREATIONS:
             raise ReaderError("Reader artifact capacity reached.", 409)
         title = next(r.args[0] for r in records if r.op == "TITLE")
-        kind = next(r.args[0] for r in records if r.op == "REALIZE")
         atomic_write(self.state_dir / "artifacts" / (identifier + ".glf"), raw)
-        self.data["creations"][identifier] = {"id": identifier, "title": title, "kind": kind, "filename": filename}
+        self.data["creations"][identifier] = {"id": identifier, "title": title, "kind": default_kind,
+                                              "forms": list(forms), "filename": filename}
         self.data["current"] = identifier
+        self.current_kind = default_kind if kind is None else kind
         self.view = secrets.token_hex(16)
         self.open_outcome = None
         self.save()
 
-    def open_and_realize(self, raw: bytes, filename: str):
+    def open_and_realize(self, raw: bytes, filename: str, kind: str | None = None):
         """Handle an explicit open action, without treating cached media as output.
 
         Startup and passive loading use open_artifact instead. The launcher or
@@ -202,21 +338,23 @@ class ReaderApp:
         Repeated opens share an unfinished request; completed work is never
         relabeled as a new realization merely because the file was opened.
         """
-        self.open_artifact(raw, filename)
+        self.open_artifact(raw, filename, kind)
         self.expire()
         current = self.data["current"]
-        creation = self.data["creations"][current]
+        kind = self.current_kind
 
         def outcome(status, message, job=None):
             self.open_outcome = {"open_id": self.view, "creation_id": current,
+                                 "kind": kind,
                                  "status": status, "message": message,
                                  "job_id": job["id"] if job is not None else None}
 
-        if creation["kind"] not in DELIVERY_KINDS:
-            outcome("unsupported", "No fresh realization was made: this reader has no video delivery adapter.")
+        if kind not in DELIVERY_KINDS:
+            outcome("unsupported", "No fresh realization was made: no delivery adapter supports this creation kind.")
             return
         pending = next((job for job in self.data["jobs"].values()
-                        if job["creation_id"] == current and job["status"] in ("queued", "claimed")), None)
+                        if job["creation_id"] == current and job["kind"] == kind
+                        and job["status"] in ("queued", "claimed")), None)
         if pending is not None:
             # This same-artifact request now serves the latest open as well.
             # Its original ID and status remain visible; no extra job is invented.
@@ -225,10 +363,10 @@ class ReaderApp:
             outcome("coalesced", "This opening is using the existing unfinished realization request.", pending)
             return
         eligible = [agent for agent in self.state()["agents"]
-                    if agent["online"] and creation["kind"] in agent["capabilities"]]
+                    if agent["online"] and kind in agent["capabilities"]]
         if not eligible:
             outcome("no_capable_agent",
-                    f"No fresh realization was made: connect an active agent that supports {creation['kind']}.")
+                    f"No fresh realization was made: connect an active agent that supports {kind}.")
             return
         try:
             job = self.realize({})
@@ -237,11 +375,22 @@ class ReaderApp:
         else:
             outcome("requested", "A fresh realization is queued for the selected agent.", job)
 
+    def select_form(self, body):
+        """Deliberately open another declared form of the unchanged current artifact."""
+        self.fields(body, ("kind",))
+        if not isinstance(body["kind"], str):
+            raise ReaderError("Requested form must be a declared kind string.")
+        current = self.data["current"]
+        if current is None:
+            raise ReaderError("Open a Glyph creation first.", 409)
+        raw = self.artifact(current)
+        self.open_and_realize(raw, self.data["creations"][current]["filename"], body["kind"])
+
     def set_preview(self, preview: Path):
         raw = read_bounded(preview, MAX_RESULT_BYTES)
         validate_png(raw)
         current = self.data["current"]
-        if self.data["creations"][current]["kind"] != "image":
+        if self.current_kind != "image":
             raise ReaderError("An image preview can only accompany an image creation.")
         identifier = "preview-" + current
         atomic_write(self.state_dir / "previews" / (identifier + ".png"), raw)
@@ -261,11 +410,13 @@ class ReaderApp:
     def state(self):
         self.expire()
         current = self.data["current"]
-        jobs = sorted((j for j in self.data["jobs"].values() if j["creation_id"] == current), key=lambda j: j["created_at"], reverse=True)
+        jobs = sorted((j for j in self.data["jobs"].values()
+                       if j["creation_id"] == current and j["kind"] == self.current_kind),
+                      key=lambda j: j["created_at"], reverse=True)
         result = next((self.result_view(j) for j in jobs if j["status"] == "completed"), None)
         if result is not None and jobs and result["job_id"] != jobs[0]["id"]:
             result["cached"] = True
-        if result is None and current in self.data["previews"]:
+        if result is None and self.current_kind == "image" and current in self.data["previews"]:
             preview = self.data["previews"][current]
             result = {"url": "/media/" + preview["id"], "kind": "image", "label": "Existing realization",
                       "existing": True, "cached": True, "created_at": preview["created_at"]}
@@ -275,7 +426,10 @@ class ReaderApp:
         if open_outcome is not None:
             job = self.data["jobs"].get(open_outcome["job_id"])
             open_outcome["job_status"] = job["status"] if job is not None else None
-        return {"token": self.token, "supported_kinds": sorted(DELIVERY_KINDS), "creation": self.data["creations"].get(current), "agents": agents,
+        stored = self.data["creations"].get(current)
+        creation = None if stored is None else dict(stored, kind=self.current_kind,
+            default_kind=stored["kind"], forms=list(stored.get("forms", [stored["kind"]])))
+        return {"token": self.token, "supported_kinds": sorted(DELIVERY_KINDS), "creation": creation, "agents": agents,
                 "preferred_agent": self.data["preferred_agent"], "latest_job": self.job_view(jobs[0]) if jobs else None,
                 "result": result, "history": [self.job_view(j) for j in jobs[:50]], "open_outcome": open_outcome}
 
@@ -290,10 +444,9 @@ class ReaderApp:
         current = self.data["current"]
         if current is None:
             raise ReaderError("Open a Glyph creation first.", 409)
-        creation = self.data["creations"][current]
-        kind = creation["kind"]
+        kind = self.current_kind
         if kind not in DELIVERY_KINDS:
-            raise ReaderError("No video delivery adapter is available in this reader.", 409)
+            raise ReaderError("No delivery adapter supports this creation kind.", 409)
         agents = self.state()["agents"]
         eligible = [a for a in agents if a["online"] and kind in a["capabilities"]]
         selected = body.get("agent_id")
@@ -307,10 +460,10 @@ class ReaderApp:
         jobs = self.data["jobs"]
         if len(jobs) >= MAX_JOBS or sum(j["status"] in ("queued", "claimed") for j in jobs.values()) >= MAX_PENDING:
             raise ReaderError("Reader job capacity reached.", 409)
-        if any(j["creation_id"] == current and j["status"] in ("queued", "claimed") for j in jobs.values()):
-            raise ReaderError("This creation already has an unfinished realization.", 409)
+        if any(j["creation_id"] == current and j["kind"] == kind and j["status"] in ("queued", "claimed") for j in jobs.values()):
+            raise ReaderError("This form already has an unfinished realization.", 409)
         raw = self.artifact(current)
-        request = realization_request(decode(raw))
+        request = realization_request(decode(raw), kind=kind)
         identifier = secrets.token_hex(16)
         directory = self.state_dir / "jobs" / identifier
         directory.mkdir()
@@ -358,10 +511,14 @@ class ReaderApp:
         response = None
         if job is not None:
             now = time.time()
-            job.update(status="claimed", updated_at=now, lease_until=now + LEASE_SECONDS, lease_token=secrets.token_hex(24))
+            lifetime = VIDEO_JOB_SECONDS if job["kind"] == "video" else LEASE_SECONDS
+            job.update(status="claimed", updated_at=now, claimed_at=now,
+                       lease_until=now + LEASE_SECONDS, hard_deadline=now + lifetime,
+                       lease_token=secrets.token_hex(24))
             directory = self.state_dir / "jobs" / job["id"]
             response = {"id": job["id"], "creation_id": job["creation_id"], "kind": job["kind"], "request_path": str(directory / "request.txt"),
-                        "artifact_path": str(directory / "artifact.glf"), "lease_token": job["lease_token"], "lease_until": job["lease_until"]}
+                        "artifact_path": str(directory / "artifact.glf"), "lease_token": job["lease_token"],
+                        "lease_until": job["lease_until"], "hard_deadline": job["hard_deadline"]}
         self.save()
         return {"job": response}
 
@@ -387,6 +544,16 @@ class ReaderApp:
             raise ReaderError("Invalid job claim token.", 403)
         return job
 
+    def renew(self, body):
+        """Extend an active owner's claim only within its original hard deadline."""
+        self.fields(body, ("id", "job_id", "lease_token"))
+        job = self.claimed(body)
+        now = time.time()
+        deadline = job.get("hard_deadline", job["lease_until"])
+        job.update(lease_until=min(now + LEASE_SECONDS, deadline), updated_at=now)
+        self.save()
+        return {"job_id": job["id"], "lease_until": job["lease_until"], "hard_deadline": deadline}
+
     def complete(self, body):
         self.fields(body, ("id", "job_id", "result_base64"), ("lease_token",))
         job = self.claimed(body)
@@ -401,6 +568,9 @@ class ReaderApp:
         if job["kind"] == "image":
             validate_png(raw)
             suffix, mime = ".png", "image/png"
+        elif job["kind"] == "video":
+            validate_mp4(raw)
+            suffix, mime = ".mp4", "video/mp4"
         elif job["kind"] in ("text", "conversation"):
             if len(raw) > MAX_TEXT_BYTES:
                 raise ReaderError("Text result exceeds size limit.", 413)
@@ -542,7 +712,25 @@ class Handler(BaseHTTPRequestHandler):
                     raise ReaderError("Unknown result.", 404)
                 with self.server.app.lock:
                     data, content_type = self.server.app.media(identifier)
-                self.send_bytes(200, data, content_type)
+                if content_type == "video/mp4":
+                    headers = {"Accept-Ranges": "bytes"}
+                    # No validators are advertised. An If-Range condition cannot
+                    # be established, so return the complete representation.
+                    requested = None if self.headers.get("If-Range") is not None else self.headers.get("Range")
+                    try:
+                        span = video_range(requested, len(data))
+                    except ReaderError:
+                        headers["Content-Range"] = f"bytes */{len(data)}"
+                        self.send_bytes(416, b"", content_type, headers)
+                        return
+                    if span is not None:
+                        start, end = span
+                        headers["Content-Range"] = f"bytes {start}-{end}/{len(data)}"
+                        self.send_bytes(206, data[start:end + 1], content_type, headers)
+                        return
+                    self.send_bytes(200, data, content_type, headers)
+                else:
+                    self.send_bytes(200, data, content_type)
             elif path in ("/", "/index.html", "/app.js", "/style.css"):
                 name = "index.html" if path == "/" else path[1:]
                 content_type = {"index.html": "text/html; charset=utf-8", "app.js": "text/javascript; charset=utf-8", "style.css": "text/css; charset=utf-8"}[name]
@@ -560,19 +748,24 @@ class Handler(BaseHTTPRequestHandler):
             raw = self.body(MAX_FILE_BYTES if path == "/api/open" else MAX_JSON_BYTES if path == "/api/agent/complete" else 8192)
             with app.lock:
                 if path == "/api/open":
-                    app.open_and_realize(raw, unquote(self.headers.get("X-Filename", "creation.glf"), errors="strict"))
+                    app.open_and_realize(raw, unquote(self.headers.get("X-Filename", "creation.glf"), errors="strict"),
+                                         self.headers.get("X-Glyph-Form"))
                     response, status = app.state(), 200
                 else:
                     body = json.loads(raw.decode("utf-8"))
                     if path == "/api/realize":
                         app.realize(body)
                         response, status = app.state(), 202
+                    elif path == "/api/form":
+                        app.select_form(body)
+                        response, status = app.state(), 200
                     elif path == "/api/preference":
                         app.preference(body)
                         response, status = app.state(), 200
                     else:
                         actions = {"/api/agent/register": app.register, "/api/agent/next": app.agent_next,
                                    "/api/agent/offline": app.offline,
+                                   "/api/agent/renew": app.renew,
                                    "/api/agent/complete": app.complete, "/api/agent/fail": app.fail}
                         if path not in actions:
                             raise ReaderError("Not found.", 404)

@@ -33,7 +33,7 @@ A native concept-state could itself be the original work, with media produced af
 
 ## Opening and using it
 
-**You double-click the file. Your local agent opens it appropriately for what it is.** The recipient should not have to rebuild the original prompt or explain the creation back to the agent. The experimental reader implements Windows opening, connected-agent selection and automatic image realization through a local Codex worker. Other providers and media need compatible adapters; no universal discovery is claimed.
+**You double-click the file. Your local agent opens it appropriately for what it is.** The recipient should not have to rebuild the original prompt or explain the creation back to the agent. The experimental reader implements Windows opening, connected-agent selection and fresh realization through a local Codex worker. One captured state can declare several forms; selecting one preserves the same file. Current adapters are bounded experiments, not the limits of Glyph or universal provider discovery.
 
 Opening an ordinary `.glf` asks an agent to interpret its captured thought-state and produce a fresh, faithful realization or continuation. The user proposes an optional **Glyph Stable** form for faithful, repeatable opening of a chosen realization. Its extension should be short and easy to type; `.gls` is a working candidate with [existing uses](docs/LANDSCAPE.md), not an adopted format. Losslessness is a preservation requirement to establish, separate from whether an opening varies. A previous realization may help while a new one is pending or unavailable, but displaying it alone does not fulfill the ordinary opening experience.
 

@@ -6,10 +6,16 @@ Validation cannot establish their truth, consistency, completeness, or image fid
 
 from typing import Iterable
 
-from .codec import Record, _validate_records
+from .codec import GlyphError, Record, _validate_records
 
 
-def realization_request(records: Iterable[Record]) -> str:
+def available_forms(records: Iterable[Record]) -> dict[str, str]:
+    """Return declared kind-to-style mappings in order; the first is the default."""
+    checked = _validate_records(records)
+    return {record.args[0]: record.args[1] for record in checked if record.op == "REALIZE"}
+
+
+def realization_request(records: Iterable[Record], kind: str | None = None) -> str:
     """Return a request derived solely from the validated records and fixed rules.
 
     This function neither renders an image nor authorizes downstream tool use.
@@ -18,7 +24,12 @@ def realization_request(records: Iterable[Record]) -> str:
     """
     checked = _validate_records(records)
     title = next(record.args[0] for record in checked if record.op == "TITLE")
-    kind, style = next(record.args for record in checked if record.op == "REALIZE")
+    forms = {record.args[0]: record.args[1] for record in checked if record.op == "REALIZE"}
+    if kind is None:
+        kind = next(iter(forms))
+    if not isinstance(kind, str) or kind not in forms:
+        raise GlyphError("requested realization kind is not declared by this creation")
+    style = forms[kind]
     opening = {
         "image": "Create one image from the following captured scene definition.",
         "text": "Realize the following captured creation as text.",
@@ -57,7 +68,7 @@ def inspection_text(records: Iterable[Record]) -> str:
     """Human-readable records, with controls escaped for terminal inspection."""
     checked = _validate_records(records)
     lines = [
-        "GLF v1 experimental concept state",
+        "GLF experimental concept state",
         "Integrity checked; origin/authenticity and image fidelity are not certified.",
     ]
     lines.extend(f"{record.op} {record.args!r}" for record in checked)

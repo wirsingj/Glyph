@@ -34,6 +34,7 @@ a { color: inherit; text-underline-offset: .25em; }
 h1 { margin: 0; font: normal clamp(28px, 2.7vw, 42px)/1.13 Georgia, "Times New Roman", serif; letter-spacing: -.035em; overflow-wrap: anywhere; }
 .filename { margin: 17px 0 34px; color: var(--muted); font-size: 12px; line-height: 1.7; overflow-wrap: anywhere; }
 .controls { border-top: 1px solid var(--rule); padding-top: 24px; }
+.form-control { margin-bottom: 20px; }
 .controls label { display: block; font-size: 12px; font-weight: 650; margin-bottom: 10px; }
 select { width: 100%; padding: 12px 34px 12px 10px; background: transparent; border: 1px solid #a19b8e; color: var(--ink); font-size: 13px; }
 select:disabled { color: var(--muted); opacity: 1; }
@@ -100,6 +101,8 @@ select:disabled { color: var(--muted); opacity: 1; }
   h1 { grid-column: 1 / -1; max-width: 650px; font-size: clamp(30px,6vw,42px); }
   .filename { grid-column: 1 / -1; margin: 11px 0 22px; }
   .controls { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 0 15px; padding-top: 18px; }
+  .form-control { grid-column: 1 / -1; }
+  .controls:has(.form-control:not([hidden])) .realize-button { grid-row: 3; }
   .controls label { grid-column: 1; }
   .controls select { grid-column: 1; }
   .realize-button { grid-column: 2; grid-row: 2; }

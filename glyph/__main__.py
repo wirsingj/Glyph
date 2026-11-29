@@ -16,6 +16,7 @@ def main(argv: list[str] | None = None) -> int:
     run = commands.add_parser("run", help="write a realization request without generating media")
     run.add_argument("file", type=Path)
     run.add_argument("--output", type=Path, required=True)
+    run.add_argument("--as", dest="kind", help="Select a declared realization form; the first is the default.")
     args = parser.parse_args(argv)
     try:
         # Bound the read even when the on-disk file is unexpectedly large.
@@ -24,7 +25,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "inspect":
             sys.stdout.write(inspection_text(records))
         else:
-            request = realization_request(records)
+            request = realization_request(records, kind=args.kind)
             # Exclusive creation protects existing files, including the input artifact.
             with args.output.open("x", encoding="utf-8", newline="\n") as target:
                 target.write(request)

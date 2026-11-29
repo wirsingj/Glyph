@@ -4,9 +4,11 @@ from contextlib import contextmanager
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import importlib.util
 import json
+import os
 from pathlib import Path
 import tempfile
 import threading
+import time
 import unittest
 from unittest.mock import Mock, patch
 from urllib.error import HTTPError
@@ -87,12 +89,13 @@ class LauncherTests(unittest.TestCase):
             with patch.dict("os.environ", {"http_proxy": proxy, "HTTP_PROXY": proxy,
                                            "no_proxy": "", "NO_PROXY": ""}):
                 self.assertEqual(launcher.connect(), info)
-                launcher.send_artifact(info, Path("Fiona’s moment.glf"), b"exact-glyph-bytes")
+                launcher.send_artifact(info, Path("Fiona’s moment.glf"), b"exact-glyph-bytes", kind="text")
             self.assertEqual(proxy_calls, [])
             method, path, headers, body = calls[-1]
             self.assertEqual((method, path, body), ("POST", "/api/open", b"exact-glyph-bytes"))
             self.assertEqual(unquote(headers["X-Filename"]), "Fiona’s moment.glf")
             self.assertEqual(headers["X-Glyph-Token"], "test-token")
+            self.assertEqual(headers["X-Glyph-Form"], "text")
 
     def test_missing_mismatched_and_malformed_connection_are_unavailable(self):
         self.assertIsNone(launcher.connect())
@@ -131,7 +134,8 @@ class LauncherTests(unittest.TestCase):
     def test_connected_agent_is_reused_without_spawning_a_worker(self):
         with patch.object(launcher, "has_capable_agent", return_value=True), \
              patch.object(launcher.subprocess, "Popen") as spawn:
-            self.assertTrue(launcher.ensure_local_agent({}, "image"))
+            for kind in ("image", "text", "video"):
+                self.assertTrue(launcher.ensure_local_agent({}, kind))
             spawn.assert_not_called()
 
     def test_missing_image_agent_starts_hidden_worker_before_open_request(self):
@@ -142,10 +146,46 @@ class LauncherTests(unittest.TestCase):
             self.assertIn("creationflags", spawn.call_args.kwargs)
             self.assertNotIn("--open", spawn.call_args.args[0])
 
-    def test_other_kinds_do_not_start_an_image_worker(self):
+    def test_unsupported_kinds_do_not_start_a_local_worker(self):
         with patch.object(launcher.subprocess, "Popen") as spawn:
-            self.assertFalse(launcher.ensure_local_agent({}, "video"))
+            self.assertFalse(launcher.ensure_local_agent({}, "conversation"))
             spawn.assert_not_called()
+
+    def test_process_liveness_is_read_only_and_rejects_invalid_ids(self):
+        self.assertTrue(launcher.process_alive(os.getpid()))
+        self.assertFalse(launcher.process_alive(0))
+        self.assertFalse(launcher.process_alive(None))
+        self.assertFalse(launcher.process_alive(True))
+
+    def test_stale_agent_registration_does_not_make_starting_worker_ready(self):
+        payload = json.dumps({"token": "test-token", "agents": [{
+            "id": "codex-local", "online": True, "capabilities": ["video"]}]}).encode()
+        info = {"url": "http://127.0.0.1:8765", "token": "test-token"}
+        for status, registered, expected in (("starting", False, False),
+                ("ready", False, False), ("ready", True, True), ("busy", True, True)):
+            with self.subTest(status=status, registered=registered), \
+                 patch.object(launcher.HTTP, "open") as opened, \
+                 patch.object(launcher, "worker_status", return_value={
+                     "pid": 123, "status": status, "registered": registered}), \
+                 patch.object(launcher, "process_alive", return_value=True):
+                opened.return_value.__enter__.return_value.read.return_value = payload
+                self.assertEqual(launcher.has_capable_agent(info, "video"), expected)
+
+    def test_dead_worker_is_restarted_even_with_a_recent_ready_status(self):
+        (self.state / "codex-worker.json").write_text(json.dumps({
+            "status": "ready", "registered": True, "updated_at": time.time(), "pid": 1234}), encoding="utf-8")
+        with patch.object(launcher, "has_capable_agent", side_effect=[False, True]), \
+             patch.object(launcher, "process_alive", return_value=False), \
+             patch.object(launcher.subprocess, "Popen") as spawn:
+            self.assertTrue(launcher.ensure_local_agent({}, "text"))
+            spawn.assert_called_once()
+
+    def test_malformed_status_does_not_prevent_starting_a_new_worker(self):
+        (self.state / "codex-worker.json").write_text("{broken", encoding="utf-8")
+        with patch.object(launcher, "has_capable_agent", side_effect=[False, True]), \
+             patch.object(launcher.subprocess, "Popen") as spawn:
+            self.assertTrue(launcher.ensure_local_agent({}, "image"))
+            spawn.assert_called_once()
 
 
 if __name__ == "__main__":

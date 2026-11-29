@@ -6,18 +6,44 @@ import http.client
 import json
 from pathlib import Path
 import subprocess
+import struct
 import sys
 import tempfile
 import threading
 import unittest
+from unittest.mock import patch
 
 from glyph import Record, decode, encode, realization_request
-from reader.server import ReaderError, create_server
+from reader.server import ReaderError, create_server, validate_mp4, MAX_RESULT_BYTES, LEASE_SECONDS, VIDEO_JOB_SECONDS
 
 
 PNG = base64.b64decode(
     "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+ip1sAAAAASUVORK5CYII="
 )
+
+
+def mp4_box(kind, payload):
+    return struct.pack(">I4s", len(payload) + 8, kind) + payload
+
+
+def mp4_fixture(*, external=False, handler=b"vide", codec=b"avc1", media=b"sample fixture",
+                fragmented=False, reference_index=1):
+    """Synthetic container framing, deliberately not a decodable movie fixture."""
+    file_type = mp4_box(b"ftyp", b"isom" + b"\0" * 4 + b"isomavc1")
+    reference = (b"\0" * 4 + b"https://example.invalid/media\0") if external else b"\0\0\0\1"
+    references = mp4_box(b"dref", b"\0" * 4 + struct.pack(">I", 1) + mp4_box(b"url ", reference))
+    sample = bytearray(78 if handler == b"vide" else 28)
+    struct.pack_into(">H", sample, 6, reference_index)
+    if handler == b"vide":
+        struct.pack_into(">HH", sample, 24, 16, 16)
+        sample.extend(mp4_box(b"avcC", b"\1\x64\0\x1f\xff\xe1\0"))
+    else:
+        codec = b"mp4a"
+    descriptions = mp4_box(b"stsd", b"\0" * 4 + struct.pack(">I", 1) + mp4_box(codec, sample))
+    info = mp4_box(b"minf", mp4_box(b"dinf", references) + mp4_box(b"stbl", descriptions))
+    media_handler = mp4_box(b"hdlr", b"\0" * 8 + handler + b"\0" * 12)
+    movie = mp4_box(b"moov", mp4_box(b"trak", mp4_box(b"mdia", media_handler + info)))
+    return file_type + movie + (mp4_box(b"moof", b"") if fragmented else b"") + mp4_box(b"mdat", media)
 
 
 def artifact(kind="image", title="Lantern suspended above a paper boat"):
@@ -28,6 +54,15 @@ def artifact(kind="image", title="Lantern suspended above a paper boat"):
         Record("RELATION", ("lantern", "hangs above", "boat")),
         Record("REQUIRE", ("scene", "Retain the relationship unless explicitly revising it")),
         Record("REALIZE", (kind, "Preserve the stated relationships and qualifications")),
+    ))
+
+
+def multi_form_artifact():
+    shared = decode(artifact())[:-1]
+    return encode(shared + (
+        Record("REALIZE", ("image", "A natural photograph")),
+        Record("REALIZE", ("text", "A short reflective story")),
+        Record("REALIZE", ("video", "A brief animation of the same relationship")),
     ))
 
 
@@ -117,6 +152,15 @@ class DesktopReaderTests(unittest.TestCase):
                 "result_base64": base64.b64encode(result).decode("ascii")}
         data.update(changes)
         return self.request("POST", "/api/agent/complete", data)
+
+    def video_job(self, claim=True):
+        incoming = artifact("video", "A short animated relationship")
+        status, response = self.request("POST", "/api/open", raw=incoming,
+                                        headers={"X-Filename": "animation.glf"})
+        self.assertEqual(status, 200, response)
+        self.register("video-worker", ["video"])
+        queued = self.realize("video-worker")
+        return incoming, self.claim("video-worker") if claim else queued
 
     def assert_rejected(self, status, response):
         self.assertTrue(400 <= status < 500, (status, response))
@@ -299,20 +343,167 @@ class DesktopReaderTests(unittest.TestCase):
         self.assertEqual(status, 200)
         self.assertEqual(body.decode("utf-8"), output)
 
-    def test_video_state_is_readable_but_missing_delivery_is_explicit(self):
+    def test_video_state_requires_a_capable_agent_even_with_delivery_support(self):
         incoming = artifact("video", "An event sequence")
         status, response = self.request("POST", "/api/open", raw=incoming,
                                         headers={"X-Filename": "video.glf"})
         self.assertEqual(status, 200, response)
         self.assertEqual(self.state()["creation"]["kind"], "video")
-        self.assertEqual(self.state()["open_outcome"]["status"], "unsupported")
+        self.assertIn("video", self.state()["supported_kinds"])
+        self.assertEqual(self.state()["open_outcome"]["status"], "no_capable_agent")
         self.assertIsNone(self.state()["open_outcome"]["job_id"])
-        self.register("declared-video", ["video"])
-        status, response = self.request("POST", "/api/realize", {"agent_id": "declared-video"})
+        self.register("image-only", ["image"])
+        status, response = self.request("POST", "/api/realize", {"agent_id": "image-only"})
         self.assert_rejected(status, response)
-        self.assertIn("video", json.dumps(response).lower())
+        self.assertIn("capable agent", json.dumps(response).lower())
         self.assertIsNone(self.state()["latest_job"])
         self.assertIsNone(self.state()["result"])
+
+    def test_video_delivery_preserves_glyph_and_exact_container_bytes(self):
+        incoming, job = self.video_job()
+        payload = mp4_fixture()
+        status, response = self.complete("video-worker", job, result=payload)
+        self.assertEqual(status, 200, response)
+        self.assertEqual(response["receipt"]["sha256"], hashlib.sha256(payload).hexdigest())
+        state = self.state()
+        self.assertEqual(state["result"]["kind"], "video")
+        self.assertFalse(state["result"]["cached"])
+        status, received = self.request("GET", state["result"]["url"])
+        self.assertEqual((status, received), (200, payload))
+        status, saved = self.request("GET", f"/glyph/{job['creation_id']}.glf")
+        self.assertEqual((status, saved), (200, incoming))
+
+    def test_video_rejects_malformed_external_fragmented_or_audio_only_containers(self):
+        _, job = self.video_job()
+        malformed = (b"not an mp4", PNG, mp4_fixture()[:-1],
+                     mp4_fixture(external=True), mp4_fixture(handler=b"soun"),
+                     mp4_fixture(fragmented=True), mp4_fixture(codec=b"encv"),
+                     mp4_fixture(reference_index=2), mp4_fixture(media=b""))
+        for index, payload in enumerate(malformed):
+            with self.subTest(case=index):
+                status, response = self.complete("video-worker", job, result=payload)
+                self.assert_rejected(status, response)
+                self.assertIsNone(self.state()["result"])
+                self.assertEqual(self.state()["latest_job"]["status"], "claimed")
+        with patch("reader.server.MAX_RESULT_BYTES", len(mp4_fixture()) - 1):
+            status, response = self.complete("video-worker", job, result=mp4_fixture())
+        self.assertEqual(status, 413, response)
+
+    def test_mp4_parser_bounds_box_lengths_brand_count_and_total_size(self):
+        valid = mp4_fixture()
+        first_size = struct.unpack_from(">I", valid)[0]
+        cases = [struct.pack(">I4s", 4, b"ftyp") + valid[8:],
+                 struct.pack(">I4s", 0xFFFFFFFF, b"ftyp") + valid[8:],
+                 mp4_box(b"ftyp", b"isom" + b"\0" * 4 + b"isom" * 65) + valid[first_size:],
+                 mp4_box(b"ftyp", b"isom" + b"\0" * 4) + mp4_box(b"free", b"") * 4096]
+        for index, payload in enumerate(cases):
+            with self.subTest(case=index), self.assertRaises(ReaderError):
+                validate_mp4(payload)
+        with self.assertRaises(ReaderError):
+            validate_mp4(b"x" * (MAX_RESULT_BYTES + 1))
+
+    def test_video_http_ranges_have_exact_bytes_and_consistent_headers(self):
+        _, job = self.video_job()
+        payload = mp4_fixture()
+        status, response = self.complete("video-worker", job, result=payload)
+        self.assertEqual(status, 200, response)
+        url = self.state()["result"]["url"]
+        cases = (({}, 200, payload, None),
+                 ({"Range": "bytes=0-7"}, 206, payload[:8], f"bytes 0-7/{len(payload)}"),
+                 ({"Range": "bytes=8-"}, 206, payload[8:], f"bytes 8-{len(payload)-1}/{len(payload)}"),
+                 ({"Range": "bytes=-5"}, 206, payload[-5:], f"bytes {len(payload)-5}-{len(payload)-1}/{len(payload)}"),
+                 ({"Range": "bytes=0-99999"}, 206, payload, f"bytes 0-{len(payload)-1}/{len(payload)}"),
+                 ({"Range": "items=0-1"}, 200, payload, None),
+                 ({"Range": "items=" + "1" * 300}, 200, payload, None),
+                 ({"Range": "bytes=0-1,4-5"}, 200, payload, None),
+                 ({"Range": "bytes=0-1", "If-Range": '"unknown"'}, 200, payload, None),
+                 ({"Range": "bytes=99999-"}, 416, b"", f"bytes */{len(payload)}"),
+                 ({"Range": "bytes=9-2"}, 416, b"", f"bytes */{len(payload)}"),
+                 ({"Range": "bytes=-0"}, 416, b"", f"bytes */{len(payload)}"))
+        for headers, expected_status, expected_body, content_range in cases:
+            with self.subTest(headers=headers):
+                connection = http.client.HTTPConnection("127.0.0.1", self.port, timeout=5)
+                try:
+                    connection.request("GET", url, headers=headers)
+                    response = connection.getresponse()
+                    body = response.read()
+                    self.assertEqual((response.status, body), (expected_status, expected_body))
+                    self.assertEqual(response.getheader("Content-Type"), "video/mp4")
+                    self.assertEqual(response.getheader("Content-Length"), str(len(body)))
+                    self.assertEqual(response.getheader("Accept-Ranges"), "bytes")
+                    self.assertEqual(response.getheader("Content-Range"), content_range)
+                    self.assertEqual(response.getheader("X-Content-Type-Options"), "nosniff")
+                finally:
+                    connection.close()
+
+    def test_video_claim_renewal_is_bounded_by_one_original_hard_deadline(self):
+        _, job = self.video_job()
+        claimed_at = job["hard_deadline"] - VIDEO_JOB_SECONDS
+        self.assertAlmostEqual(job["lease_until"], claimed_at + LEASE_SECONDS)
+        body = {"id": "video-worker", "job_id": job["id"], "lease_token": job["lease_token"]}
+        previous_lease = job["lease_until"]
+        for elapsed in range(250, VIDEO_JOB_SECONDS, 250):
+            with patch("reader.server.time.time", return_value=claimed_at + elapsed):
+                status, renewed = self.request("POST", "/api/agent/renew", body)
+                self.assertEqual(status, 200, renewed)
+                self.assertEqual(renewed["hard_deadline"], job["hard_deadline"])
+                self.assertGreaterEqual(renewed["lease_until"], previous_lease)
+                self.assertEqual(renewed["lease_until"],
+                                 min(claimed_at + elapsed + LEASE_SECONDS, job["hard_deadline"]))
+                self.assertEqual(self.state()["latest_job"]["status"], "claimed")
+                previous_lease = renewed["lease_until"]
+        self.assertEqual(previous_lease, job["hard_deadline"])
+        with patch("reader.server.time.time", return_value=job["hard_deadline"]):
+            status, response = self.request("POST", "/api/agent/renew", body)
+            self.assertEqual(status, 409, response)
+            self.assertEqual(self.state()["latest_job"]["status"], "failed")
+        status, response = self.request("POST", "/api/agent/renew", body)
+        self.assertEqual(status, 409, response)
+        self.assertEqual(len(self.state()["history"]), 1)
+        self.assertIsNone(self.state()["result"])
+
+    def test_renewal_requires_exact_claim_owner_token_and_fields(self):
+        _, job = self.video_job()
+        good = {"id": "video-worker", "job_id": job["id"], "lease_token": job["lease_token"]}
+        invalid = ({"id": "video-worker", "job_id": job["id"]},
+                   {**good, "id": "other"}, {**good, "job_id": "unknown"},
+                   {**good, "lease_token": "wrong"}, {**good, "lease_token": None},
+                   {**good, "seconds": 999999})
+        before = self.server.app.data["jobs"][job["id"]].copy()
+        for body in invalid:
+            with self.subTest(body=body):
+                status, response = self.request("POST", "/api/agent/renew", body)
+                self.assert_rejected(status, response)
+                self.assertEqual(self.server.app.data["jobs"][job["id"]], before)
+        status, response = self.request("POST", "/api/agent/renew", good, authenticated=False)
+        self.assertEqual(status, 403, response)
+        status, response = self.complete("video-worker", job, result=mp4_fixture())
+        self.assertEqual(status, 200, response)
+        status, response = self.request("POST", "/api/agent/renew", good)
+        self.assertEqual(status, 409, response)
+
+    def test_queued_video_job_cannot_be_renewed_without_a_claim(self):
+        _, queued = self.video_job(claim=False)
+        status, response = self.request("POST", "/api/agent/renew", {
+            "id": "video-worker", "job_id": queued["id"], "lease_token": "not-a-claim"})
+        self.assertEqual(status, 409, response)
+        self.assertEqual(self.state()["latest_job"]["status"], "queued")
+
+    def test_image_and_text_renewal_cannot_extend_their_original_lifetime(self):
+        self.register("worker", ["image", "text"])
+        for kind in ("image", "text"):
+            with self.subTest(kind=kind):
+                status, response = self.request("POST", "/api/open", raw=artifact(kind, kind + " lifetime"),
+                                                headers={"X-Filename": kind + ".glf"})
+                self.assertEqual(status, 200, response)
+                job = self.claim("worker")
+                self.assertEqual(job["lease_until"], job["hard_deadline"])
+                with patch("reader.server.time.time", return_value=job["hard_deadline"] - 10):
+                    status, renewed = self.request("POST", "/api/agent/renew", {
+                        "id": "worker", "job_id": job["id"], "lease_token": job["lease_token"]})
+                    self.assertEqual(status, 200, renewed)
+                    self.assertEqual(renewed["lease_until"], job["hard_deadline"])
+                    self.assertEqual(renewed["hard_deadline"], job["hard_deadline"])
 
     def test_glyph_download_is_the_uploaded_artifact_before_and_after_realization(self):
         incoming = artifact(title="The artifact stays primary")
@@ -630,6 +821,130 @@ class DesktopReaderTests(unittest.TestCase):
         self.assertIsNone(state["latest_job"])
         self.assertIsNone(state["open_outcome"])
         self.assertEqual(state["history"], [])
+
+    def test_one_artifact_realizes_multiple_forms_with_separate_jobs_and_history(self):
+        incoming = multi_form_artifact()
+        self.assertEqual(incoming[4], 2)
+        identity = hashlib.sha256(incoming).hexdigest()
+        self.register("multi-worker", ["image", "text", "video"])
+        status, image_open = self.request("POST", "/api/open", raw=incoming,
+                                          headers={"X-Filename": "one-state.glf"})
+        self.assertEqual(status, 200, image_open)
+        self.assertEqual(image_open["creation"]["forms"], ["image", "text", "video"])
+        self.assertEqual(image_open["creation"]["kind"], "image")
+        self.assertEqual(image_open["creation"]["default_kind"], "image")
+        image_id = image_open["latest_job"]["id"]
+        status, text_open = self.request("POST", "/api/form", {"kind": "text"})
+        self.assertEqual(status, 200, text_open)
+        self.assertEqual(text_open["creation"]["id"], identity)
+        self.assertEqual(text_open["creation"]["kind"], "text")
+        self.assertEqual(text_open["creation"]["default_kind"], "image")
+        self.assertEqual(text_open["open_outcome"]["kind"], "text")
+        self.assertEqual(self.server.app.data["creations"][identity]["kind"], "image")
+        self.assertNotEqual(text_open["latest_job"]["id"], image_id)
+        self.assertEqual([job["kind"] for job in text_open["history"]], ["text"])
+        image_job = self.claim("multi-worker")
+        text_job = self.claim("multi-worker")
+        for kind, job in (("image", image_job), ("text", text_job)):
+            self.assertEqual(job["kind"], kind)
+            self.assertEqual(job["creation_id"], identity)
+            self.assertEqual(Path(job["artifact_path"]).read_bytes(), incoming)
+            self.assertEqual(Path(job["request_path"]).read_text(encoding="utf-8"),
+                             realization_request(decode(incoming), kind=kind))
+        status, response = self.complete("multi-worker", image_job, result=PNG)
+        self.assertEqual(status, 200, response)
+        self.assertIsNone(self.state()["result"])
+        status, response = self.complete("multi-worker", text_job, result=b"One shared idea, realized as text.")
+        self.assertEqual(status, 200, response)
+        self.assertEqual(self.state()["result"]["kind"], "text")
+        status, video_open = self.request("POST", "/api/form", {"kind": "video"})
+        self.assertEqual(status, 200, video_open)
+        self.assertIsNone(video_open["result"])
+        video_job = self.claim("multi-worker")
+        self.assertEqual(video_job["creation_id"], identity)
+        self.assertEqual(Path(video_job["request_path"]).read_text(encoding="utf-8"),
+                         realization_request(decode(incoming), kind="video"))
+        status, response = self.complete("multi-worker", video_job, result=mp4_fixture())
+        self.assertEqual(status, 200, response)
+        self.assertEqual(self.state()["result"]["kind"], "video")
+        status, reopened = self.request("POST", "/api/form", {"kind": "image"})
+        self.assertEqual(status, 200, reopened)
+        self.assertEqual(reopened["latest_job"]["status"], "queued")
+        self.assertEqual(reopened["result"]["job_id"], image_job["id"])
+        self.assertTrue(reopened["result"]["cached"])
+        self.assertEqual({job["kind"] for job in reopened["history"]}, {"image"})
+        status, saved = self.request("GET", f"/glyph/{identity}.glf")
+        self.assertEqual((status, saved), (200, incoming))
+
+    def test_pending_opens_coalesce_only_within_the_selected_form(self):
+        incoming = multi_form_artifact()
+        self.register("multi-worker", ["image", "text"])
+        status, image_open = self.request("POST", "/api/open", raw=incoming,
+                                          headers={"X-Filename": "forms.glf"})
+        self.assertEqual(status, 200, image_open)
+        status, text_open = self.request("POST", "/api/form", {"kind": "text"})
+        self.assertEqual(status, 200, text_open)
+        image_id, text_id = image_open["latest_job"]["id"], text_open["latest_job"]["id"]
+        self.assertNotEqual(image_id, text_id)
+        for kind, expected_id in (("image", image_id), ("text", text_id)):
+            status, reopened = self.request("POST", "/api/form", {"kind": kind})
+            self.assertEqual(status, 200, reopened)
+            self.assertEqual(reopened["open_outcome"]["status"], "coalesced")
+            self.assertEqual(reopened["latest_job"]["id"], expected_id)
+            self.assertEqual([job["id"] for job in reopened["history"]], [expected_id])
+        self.assertEqual(len(self.server.app.data["jobs"]), 2)
+
+    def test_open_header_selects_a_declared_form_and_missing_header_restores_default(self):
+        incoming = multi_form_artifact()
+        status, selected = self.request("POST", "/api/open", raw=incoming,
+                                        headers={"X-Filename": "forms.glf", "X-Glyph-Form": "video"})
+        self.assertEqual(status, 200, selected)
+        self.assertEqual(selected["creation"]["kind"], "video")
+        self.assertEqual(selected["creation"]["default_kind"], "image")
+        self.assertEqual(selected["open_outcome"]["status"], "no_capable_agent")
+        status, default = self.request("POST", "/api/open", raw=incoming,
+                                       headers={"X-Filename": "forms.glf"})
+        self.assertEqual(status, 200, default)
+        self.assertEqual(default["creation"]["kind"], "image")
+        self.assertEqual(default["creation"]["id"], selected["creation"]["id"])
+
+    def test_invalid_form_leaves_current_selection_and_open_outcome_unchanged(self):
+        incoming = multi_form_artifact()
+        status, response = self.request("POST", "/api/open", raw=incoming,
+                                        headers={"X-Filename": "forms.glf", "X-Glyph-Form": "text"})
+        self.assertEqual(status, 200, response)
+        before = self.state()
+        for body in ({"kind": "audio"}, {"kind": None}, {"kind": []}, {},
+                     {"kind": "image", "unexpected": True}):
+            with self.subTest(body=body):
+                status, response = self.request("POST", "/api/form", body)
+                self.assert_rejected(status, response)
+                self.assertEqual(self.state(), before)
+        status, response = self.request("POST", "/api/open", raw=incoming,
+                                        headers={"X-Filename": "must-not-change.glf", "X-Glyph-Form": "audio"})
+        self.assert_rejected(status, response)
+        self.assertIn("not declared", response["error"])
+        self.assertEqual(self.state(), before)
+
+    def test_other_forms_do_not_reuse_image_previews_and_restart_is_passive_default(self):
+        incoming = multi_form_artifact()
+        status, opened = self.request("POST", "/api/open", raw=incoming,
+                                      headers={"X-Filename": "forms.glf"})
+        self.assertEqual(status, 200, opened)
+        preview = self.base / "preview.png"
+        preview.write_bytes(PNG)
+        self.server.app.set_preview(preview)
+        self.assertEqual(self.state()["result"]["kind"], "image")
+        status, selected = self.request("POST", "/api/form", {"kind": "text"})
+        self.assertEqual(status, 200, selected)
+        self.assertIsNone(selected["result"])
+        self.restart()
+        restarted = self.state()
+        self.assertEqual(restarted["creation"]["id"], hashlib.sha256(incoming).hexdigest())
+        self.assertEqual(restarted["creation"]["kind"], "image")
+        self.assertEqual(restarted["creation"]["forms"], ["image", "text", "video"])
+        self.assertIsNone(restarted["open_outcome"])
+        self.assertEqual(restarted["history"], [])
 
     def test_two_servers_cannot_own_one_persisted_store(self):
         with self.assertRaises(ReaderError):

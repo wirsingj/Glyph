@@ -81,7 +81,7 @@ class CodecTests(unittest.TestCase):
     def test_magic_version_and_declared_length_are_validated(self):
         valid = wire(minimal_wire_records())
         bad_magic = b"PNG\0" + valid[4:]
-        for artifact in (bad_magic, wire(minimal_wire_records(), version=2),
+        for artifact in (bad_magic, wire(minimal_wire_records(), version=3),
                          wire(minimal_wire_records(), declared_length=0),
                          wire(minimal_wire_records(), declared_length=2**32 - 1)):
             with self.subTest(header=artifact[:9]), self.assertRaises(GlyphError):

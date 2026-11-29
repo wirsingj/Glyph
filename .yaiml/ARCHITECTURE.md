@@ -1,5 +1,5 @@
 ---
-yaiml-revision: "0.24.c4c2bd29f8d1d48f"
+yaiml-revision: "0.25.96897ccff9eec1e1"
 role: architecture
 purpose: Own conceptual boundaries and distinguish them from implementation.
 not-here: Detailed history or duplicated project brief.
@@ -11,7 +11,7 @@ agent-guidance: Read changes.md receipt and pending records before relying on th
 
 # Glyph boundaries and initial harness
 
-The first harness implements an experimental binary `.glf` description graph and bounded Python importer/interpreter in `glyph/`. Requests derive from imported records. The [reader](../docs/READER.md) provides a loopback view, Windows opener, agent selection and bounded jobs. Opening requests fresh realization; a background worker uses signed-in Codex CLI for images and validates returned thread-local PNGs. Text delivery is supported through other capable agents. Saving preserves `.glf`; generated media is a realization. The [harness](../docs/HARNESS.md) owns evidence; universal capture, video delivery and lossless stable files remain unproved.
+The [harness](../docs/HARNESS.md) implements a binary `.glf` description graph and bounded interpreter. Single-form v1 remains supported; v2 declares several forms over shared records. Selecting a form derives its request without rewriting the file. The [reader](../docs/READER.md) provides Windows opening, agent selection and fresh jobs. A signed-in Codex worker generates images/text or plans [bounded animation](../docs/VIDEO_ADAPTER.md); trusted Blender code renders validated data, never model-produced code. Delivery and semantic fidelity have separate evidence. Universal capture, arbitrary video and lossless stable files remain unproved.
 
 The captured creation is the reference for fidelity. Direct agent use can precede or replace media realization. A definition, particular instance or bounded process may be captured; ambiguity, nonverbal relations and permitted dynamics can belong to its identity.
 

@@ -1,4 +1,4 @@
-<!-- yaiml-revision: 0.24.c4c2bd29f8d1d48f -->
+<!-- yaiml-revision: 0.25.96897ccff9eec1e1 -->
 # Glyph round-trip harness
 
 The user authorized a working experiment: create a realistic surfing cat, export `.glf`, import it and run it, then inspect whether the essence survives. This is the first implementation, not a declaration that the broad Glyph design is solved. PNG, MP4, TXT and conversation continuation are valid starting situations. Cat-image and story-text cases have run; the created, saved and shared output remains `.glf`.
@@ -34,14 +34,27 @@ Use model-assisted visual review and retain the images for human inspection. Do 
 
 The Python 3.10+ standard-library implementation exposes `Record`, `encode`, `decode` and `realization_request` from `glyph`. It accepts typed TITLE, ENTITY, ATTRIBUTE, RELATION, REQUIRE, ALLOW and REALIZE records. These preserve explicit descriptions and relationships; natural-language predicates are not an enforced geometric model.
 
-The experimental binary layout is `GLF\0`, version 1, payload length and SHA-256 digest, followed by a bounded count of typed records with length-prefixed UTF-8 fields. Limits are 1 MiB of payload, 4,096 records and 65,536 bytes per field. Integrity is not authenticity. Unknown operations, malformed structure, invalid references and unsupported capabilities are rejected. No shell or executable code is accepted from an artifact.
+The experimental header is exactly 41 bytes; multibyte integers are big-endian:
 
-`python -m glyph inspect FILE.glf` displays imported state. `python -m glyph run FILE.glf --output REQUEST.txt` prepares its realization request; the command does not itself generate media. It caps input reads and creates output exclusively, preserving existing files. A compatible agent supplies that exact request to the required capability. No API key was needed for the built-in image tool used in this experiment.
+| Offset | Bytes | Meaning |
+| --- | --- | --- |
+| 0 | 4 | Magic `GLF\0` |
+| 4 | 1 | Wire version: 1 for one form, 2 for multiple forms |
+| 5 | 4 | Payload byte length |
+| 9 | 32 | SHA-256 digest of payload |
+
+The payload begins with a uint32 record count. Each record has a uint8 opcode, uint8 arity, then uint32 byte-length-prefixed UTF-8 fields. Limits are 1 MiB payload, 4,096 records and 65,536 bytes per field. This is a typed binary description graph containing natural-language meaning, not extracted neural bytecode or a YAIML payload. Integrity is not authenticity. Unknown operations, malformed structure and invalid references are rejected. Artifact content cannot select arbitrary executable code.
+
+Several distinct REALIZE records in v2 declare ways to use the same state; the first is the default. The reader keeps the original bytes when changing form or saving. Old single-form encoding remains byte-identical. Decoding and re-encoding every accepted file is not a byte-preservation guarantee: an accepted v2 file with only one form canonically encodes as v1.
+
+`python -m glyph inspect FILE.glf` displays imported state. `python -m glyph run FILE.glf --as text --output REQUEST.txt` prepares a declared form's request; omit `--as` for the default. This command does not generate media. It caps reads and creates output exclusively. A compatible agent supplies that exact request to its capability. No separate API key was needed for the built-in image tool or signed-in Codex worker used here.
 
 ## Current execution status
 
 The [source image](../examples/surfing-cat/source.png), [exact original prompt](../examples/surfing-cat/source-prompt.txt) and [frozen criteria](../examples/surfing-cat/CRITERIA.md) are retained. A separate visual reviewer corrected face-blaze, posture and fur descriptions before candidate generation. The capture is agent-authored from the observed image, not an automatic vision encoder.
 
-Ninety-one tests pass: 22 importer/interpreter, five portable-reader, 32 desktop-reader, seven launcher, 14 local-worker and 11 mocked Windows-registration tests. They cover malformed input, request sensitivity, file preservation, isolated execution, capability dispatch, expiring claims, HTTP boundaries and exact `.glf` download bytes before and after realization. They do not test semantic fidelity. The [cat result record](../examples/surfing-cat/RESULTS.md) owns sizes, hashes and findings: a fresh recipient with only the 2,520-byte `.glf` and [portable reader](../examples/reader/OPEN.md) generated the first candidate without our source image or conversation. Visual assessment is separate from these execution checks.
+The current suite passes 156 tests: 22 importer/interpreter, nine forms, five portable-reader, 45 desktop-reader, 11 launcher, 34 worker, 19 film-plan and 11 mocked Windows-registration tests. These cover parsing, unchanged files, selected-form routing, claims/renewal, HTTP ranges, isolated execution, generation boundaries and explicit animation events. They do not establish semantic fidelity. The [cat result record](../examples/surfing-cat/RESULTS.md) owns its source-grounded findings; its original portable archive remains retained separately from the rebuilt multi-form reader.
 
-The [local reader](READER.md) supports opening creations, clicking for fresh realizations and selecting a connected capable agent. Actual image and [story](../examples/story/RESULTS.md) jobs completed through its UI. The reader document owns setup, bridge commands and observed UI limits. Fresh generation requires an active agent; video delivery and conversation-continuation fidelity have not been demonstrated. [Fiona's deferred animation brief](../examples/fiona/BRIEF.md) preserves the user's direction for a later `.glf` demo.
+The [local reader](READER.md) supports fresh openings, declared forms and connected agents. Earlier image and [story](../examples/story/RESULTS.md) jobs completed through its UI. The reader guide owns setup and UI verification limits. The [bounded stage adapter](VIDEO_ADAPTER.md) has actual rendered controls, including an empty timeline that inserts no story. Conversation-continuation fidelity remains untested. [Fiona's deferred animation brief](../examples/fiona/BRIEF.md) preserves a separate `.glf` case.
+
+A later local VotT experiment used one 11,485-byte v2 file for a fresh 353-word story and a 22-second silent animation. Both jobs preserved its SHA-256 `8cabb5c22a4c014f7c51313d06f7a1fbfe0f317ba776c578d57fad3bd346f8a9` and selected requests. Prose retained nine broad criteria while shifting a finer gesture order and carrying some staged detail into text. The first film failed relational checks; a second trial from the same file/request corrected ring placement, facing and hand continuity after receiver changes. Source media stayed withheld from generation. Captures are agent-authored descriptions, and the finite renderer supplies geometry and gestures. Campaign artifacts, frozen criteria, failed candidate and detailed comparisons remain local under ignored `.glyph-demos/`; this is neither a public campaign release nor universal state-capture evidence.
