@@ -1,5 +1,5 @@
 ---
-yaiml-revision: "0.14.63e3e7fb254453a8"
+yaiml-revision: "0.18.e3daf73012a1eff4"
 role: maintainer-guide
 purpose: Own local maintenance procedures and setup evidence.
 not-here: Detailed history or duplicated project brief.
@@ -13,7 +13,7 @@ agent-guidance: Read changes.md receipt and pending records before relying on th
 
 Follow [the operating guide](YAIML_GUIDE.md), [revision rules](VERSIONING.md) and [change records](CHANGE_RECORDS.md). The brief owns the concept; [validation](../docs/CONCEPT_VALIDATION.md) owns review evidence and [landscape](../docs/LANDSCAPE.md) owns external comparisons. The initial audit remains history, not a second active brief. Record direction separately from proposals. Improve existing methods when useful; replace stale active accounts and preserve uncertainty, notices and governed records.
 
-Scope remains conceptual. Milestone commits and pushes on `glyph/concept-state-milestone` are authorized; force-push, cross-branch merges, releases and deployment require matching authority. Origin is `https://github.com/wirsingj/Glyph.git`; verify remote equality after pushes. Glyph has no selected release version or implementation.
+The user authorized implementation of the first `.glf` round-trip harness; its [own document](../docs/HARNESS.md) owns execution and limits. Milestone commits and pushes on `glyph/concept-state-milestone` are authorized; force-push, cross-branch merges, releases and deployment require matching authority. Origin is `https://github.com/wirsingj/Glyph.git`; verify remote equality after pushes. Glyph has no selected public release version.
 
 ## Guidance and local ownership
 
@@ -25,4 +25,4 @@ Thirteen acquired methods retain upstream bodies and stamps. The catalog has a s
 
 Local destinations, discovery, native metadata pairs, revision records and preservation checks passed; milestone pushes were verified. Coordinator host metadata exposes all fourteen skills. Concept-review passed structural validation and was used for all ten requested rounds. Interactive menu activation and independently launched project-session startup remain unobserved.
 
-The review records 100 original-panel contributions, two child research reviews and peer corrections. These establish participation and conceptual analysis, not independent human expertise, transfer performance or demand. Check documentation links, current-state consistency, exact revision receipts, changed paths and retained history after material edits. Application tests do not apply without implementation. Detailed verification remains in change records rather than accumulating here.
+The review records 100 original-panel contributions, two child research reviews and peer corrections. These establish participation and conceptual analysis, not independent human expertise, transfer performance or demand. Check documentation links, current-state consistency, exact revision receipts, changed paths and retained history after material edits. Run meaningful importer/interpreter and artifact tests as implementation arrives; documentation checks do not establish semantic fidelity. Detailed verification remains in change records rather than accumulating here.

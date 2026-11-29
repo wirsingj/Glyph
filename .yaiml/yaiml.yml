@@ -11,6 +11,7 @@ yaiml:
     concept_validation: ../docs/CONCEPT_VALIDATION.md
     existing_work: ../docs/LANDSCAPE.md
     retention_and_fidelity: ../docs/RETENTION_AND_FIDELITY.md
+    harness: ../docs/HARNESS.md
     operating_guide: YAIML_GUIDE.md
     versioning: VERSIONING.md
     change_records: CHANGE_RECORDS.md

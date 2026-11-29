@@ -1,5 +1,5 @@
 ---
-yaiml-revision: "0.14.63e3e7fb254453a8"
+yaiml-revision: "0.18.e3daf73012a1eff4"
 role: architecture
 purpose: Own conceptual boundaries and distinguish them from implementation.
 not-here: Detailed history or duplicated project brief.
@@ -9,15 +9,15 @@ update-when: Relevant human direction or verified project evidence changes.
 agent-guidance: Read changes.md receipt and pending records before relying on this snapshot; distinguish direction from evidence.
 ---
 
-# Glyph conceptual boundaries
+# Glyph boundaries and initial harness
 
-No software architecture or file schema has been selected. There is no implemented encoder, decoder, agent integration or runtime.
+The user authorized the first working harness. Its planned vertical slice is an experimental binary `.glf` concept-state, a bounded importer/interpreter and agent-mediated image realization. The immediate case is a realistic surfing cat. Implementation and evidence belong in the [harness](../docs/HARNESS.md); no universal format or offline generative runtime is claimed.
 
 The captured creation is the reference for fidelity. Direct agent use can precede or replace media realization. A definition, particular instance or bounded process may be captured; ambiguity, nonverbal relations and permitted dynamics can belong to its identity.
 
 Controlled realization should retain creation-specific constraints within receiving authority and resources. Interpretive support, rights and permission to act are separate. Preserving a source assertion does not certify its truth; new critique and correction remain distinguishable from the reference.
 
-A native binary representation or bytecode is a candidate, not an approved design. JSON/YAML project-memory files describe this project; they do not specify Glyph's future encoding. Provider-independent state and the neural-layer analogy are research ambitions, not verified portability mechanisms.
+Binary representation is authorized for the first experiment; the final representation remains open. JSON/YAML project-memory files describe this project; they do not specify Glyph's future encoding. Provider-independent state and the neural-layer analogy are research ambitions, not verified portability mechanisms.
 
 ## Conceptual validation boundaries
 
@@ -25,7 +25,8 @@ The [completed validation](../docs/CONCEPT_VALIDATION.md) extends the retained [
 
 ## Current files
 
-- `../README.md`: approved conceptual brief.
+- `../README.md`: approved project brief.
+- `../docs/RETENTION_AND_FIDELITY.md`, `../docs/HARNESS.md`: current fidelity model and working experiment.
 - `../docs/CONCEPT_VALIDATION.md`, `../docs/LANDSCAPE.md`: current review evidence and external comparisons.
 - `../AGENTS.md`: project scope and agent instructions.
 - `yaiml.yml`: discovery of memory and supporting documents.
@@ -33,4 +34,4 @@ The [completed validation](../docs/CONCEPT_VALIDATION.md) extends the retained [
 - `skills/`: canonical acquired YAIML methods.
 - `../.agents/skills/`: thin native discovery routes to those methods.
 
-YAIML is documentation and workflow support only; it adds no Glyph runtime or background execution.
+YAIML remains documentation and workflow support; the authorized Glyph harness is separate application work.

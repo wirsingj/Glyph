@@ -1,9 +1,9 @@
-<!-- yaiml-revision: 0.4.ef00f218c669b493 -->
+<!-- yaiml-revision: 0.18.e3daf73012a1eff4 -->
 # Glyph project instructions
 
-Read [README.md](README.md) for the approved current brief. Glyph is a thought-concept for capturing an AI response's concept-state and letting a local agent faithfully realize or continue it. Any provider or medium is in scope. The old image-format/compression direction is superseded. Glyph is a distinct project and philosophically YAIML's child; YAIML supplies its project memory and methods.
+Read [README.md](README.md) for the approved current brief. Glyph captures an AI response's concept-state so a local agent can faithfully realize or continue it. Any provider or medium is in scope. The old image-format/compression direction is superseded. Glyph is a distinct project and philosophically YAIML's child; YAIML supplies its project memory and methods.
 
-Keep work conceptual. Do not implement a format, runtime, codec, schema or prototype without new user direction. Binary representation and bytecode remain possibilities, not decisions. The user authorizes milestone commits and pushes on a new safe branch. Do not force-push, merge to another branch, publish releases or deploy without matching authorization. Preserve existing and uncommitted work.
+The user explicitly authorized production work and the first working harness: generate a realistic surfing cat, export `.glf`, import and run it, and assess whether its essence survives. PNG, MP4, TXT and conversation continuation are proposed harness situations; start with the requested cat round trip. Implement this bounded experiment and meaningful tests. Experimental encoding and adapters do not settle the universal format design or prove arbitrary concept-state capture. The earlier conceptual-only restriction is superseded. Milestone commits and pushes on the current safe branch remain authorized. Do not force-push, merge to another branch, publish releases or deploy without matching authorization. Preserve existing and uncommitted work.
 
 ## YAIML context and skills
 
@@ -17,4 +17,4 @@ At startup/context refresh consider coordination without extra scans; for a conc
 
 ## Visual work if later authorized
 
-Use a distinct product-appropriate direction informed by concrete, varied references. Avoid generic dark navy/teal interfaces, repetitive rounded cards and pill controls unless explicitly requested. Preserve approved identities, use accessible responsive behavior, and inspect rendered output before claiming visual verification. Conceptual documentation does not authorize building a UI.
+Use a distinct product-appropriate direction informed by concrete, varied references. Avoid generic dark navy/teal interfaces, repetitive rounded cards and pill controls unless explicitly requested. Preserve approved identities, use accessible responsive behavior, and inspect rendered output before claiming visual verification. Build only the interface needed for the authorized harness.

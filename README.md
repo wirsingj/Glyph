@@ -1,6 +1,6 @@
 # Glyph — current project brief
 
-Status: thought-concept. Updated November 29, 2026. **Glyph is the internal development name; a public name has not been selected.** This replaces the earlier image-format and lossless-compression direction.
+Status: research and first working harness in development, authorized November 29, 2026. **Glyph is the internal development name; a public name has not been selected.** The founding concept below replaces the earlier image-format and lossless-compression direction. The [harness](docs/HARNESS.md) starts with a realistic surfing cat exported as `.glf`, imported and realized again.
 
 ## The concept
 
@@ -29,7 +29,7 @@ Unfinished, ambiguous, contradictory and nonverbal states belong in this ambitio
 
 The “middle neural net layer” analogy expresses the wish to capture something between processing and flattened output. Literal neural activations are one research possibility, not a selected or proven portable representation.
 
-A native concept-state could itself be the original work, with media produced afterward. Recorded working state, a newly authored native definition, and a later inferred reconstruction can all be useful. Their historical claims differ: a plausible reconstruction cannot establish what the earlier AI actually produced or decided.
+A native concept-state could itself be the original work, with media produced afterward. Recorded working state, a newly authored native definition, and a reconstruction from existing files can all be useful. Source files are valid evidence of a work's content and recoverable relationships. Historical claims require evidence; plausibility alone does not establish hidden earlier decisions.
 
 ## Opening and using it
 
@@ -78,7 +78,7 @@ The broad primary-artifact vision remains the objective. The comparison must det
 
 ## Scope and project philosophy
 
-Keep the work conceptual. No implementation, runtime, codec, schema, programming language or prototype architecture is selected. Compression is not the defining objective. Optional monetization hooks remain peripheral and outside the current focus.
+The user has authorized implementation of the first working harness. Its experimental encoding and interpretation path will test a bounded round trip; they do not settle a universal format or prove the broader ambition. The [retention model](docs/RETENTION_AND_FIDELITY.md) owns the current fidelity reasoning. Compression is not the defining objective. Optional monetization hooks remain peripheral and outside the current focus.
 
 Glyph is philosophically YAIML's child while remaining a distinct project. Follow the self-expanding-seed principle: grow useful knowledge and reusable methods, prune stale or duplicated active context, and retain governed history without making every future agent reload it.
 
