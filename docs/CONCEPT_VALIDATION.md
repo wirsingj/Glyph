@@ -1,7 +1,7 @@
-<!-- yaiml-revision: 0.5.c5a05a24811e5e62 -->
+<!-- yaiml-revision: 0.6.5363d8d615f702e3 -->
 # Ten-round concept validation
 
-Status: round 01 of 10 completed. Conceptual exercises, not implementation or empirical validation. This extends the [initial audit](CONCEPT_AUDIT.md); [existing work and naming](LANDSCAPE.md) owns the external comparison.
+Status: rounds 01–02 of 10 completed. Conceptual exercises, not implementation or empirical validation. This extends the [initial audit](CONCEPT_AUDIT.md); [existing work and naming](LANDSCAPE.md) owns the external comparison.
 
 The user requested ten sequential rounds, with all ten original specialist agents in each. The coordinator freezes a case, collects individual reviews, challenges the synthesis, and carries the changed question into the next round. Specialists may recruit up to two children each; four concurrent host slots require scheduling. Reviewers are AI perspectives, not credentialed human experts or independent empirical corroboration. No votes or aggregate scores establish truth.
 
@@ -29,3 +29,24 @@ Each section retains the actual contribution of every perspective, the strongest
 **Coordinator challenge:** All ten converge on an obligation that an equally careful existing system might satisfy. Repeating that obligation is not validation. The meaningful distinction to investigate is a creation that remains usable under shared interpretation obligations, independent of the producing agent; neither the terminology nor a different extension proves it.
 
 **Disposition:** Reject assumed naming distinctiveness. Retain a plausible research objective; leave novelty, format necessity, performance, adoption and business value unresolved. Do not make public naming a research gate. Next test must expose information a plausible recreation can lose, rather than reward the presence of declarations about fidelity.
+
+## 02 — The particular surfing cat
+
+**Frozen case:** A and B share composition and broad meaning but differ in an unprompted scar and spray silhouette. One candidate capture discards every distinguishing trace. A later request requires A's original scar. Separately consider a rich opaque capture that might retain the difference. The baseline has the original asset/native state and equal context.
+
+| Reviewer | Consequential contribution |
+| --- | --- |
+| Philosopher | A lucky guess is not recovered knowledge; unnamed particulars can constitute the creation. |
+| Honest advocate | The bad capture fails, not every agent-native representation; bound fidelity by supported operations. |
+| Computer scientist | Identical available evidence cannot reliably distinguish A/B; an overlooked side channel changes the premise. |
+| AI engineer | Opaque state could retain details that no human description names; interpretation remains another requirement. |
+| Experience/creator | Ordinary near-similarity could succeed while a later original-detail request is unsupported. |
+| Standards/preservation | Information retained now and interpretable after provider disappearance are separate issues. |
+| Security | Inferred detail cannot certify evidentiary integrity. |
+| Marketing | A faithful-work promise cannot be supported by confidence or attractive output alone. |
+| Business | Unnamed details can have future option value, but retaining every detail also has costs. |
+| Legal | Missing from a checklist does not mean intentionally relinquished; no new legal conclusion follows. |
+
+**Coordinator challenge:** Most reviews call the case a fidelity failure. The creator reviewer correctly limits that conclusion: the founder permits near-identical realization, not unlimited recovery of all future details. It would be equally wrong to impose universal losslessness or to excuse every omission after seeing the result. The logical failure concerns the requested distinction after all evidence for it has been discarded.
+
+**Disposition:** Retain bounded, creation-specific fidelity without requiring human annotation or readable state. Reject recovery by inference as evidence of historical preservation. This does not select an encoding or revive image compression as the project's purpose. Next: the same distinction problem in nonvisual revision state, where even identical final text can conceal different moments.

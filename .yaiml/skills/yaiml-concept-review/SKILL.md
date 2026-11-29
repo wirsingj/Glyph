@@ -2,7 +2,7 @@
 name: yaiml-concept-review
 description: Review a project's founding concept, intentions, possibilities and validation through coordinated specialist perspectives; use for concept audits rather than implementation audits.
 metadata:
-  yaiml-revision: "0.3.86d4d1a6a77cdedc"
+  yaiml-revision: "0.6.5363d8d615f702e3"
 ---
 # Concept review
 
@@ -27,6 +27,8 @@ After initial reviews, route substantive objections and user corrections to the 
 Separate conceptual coherence, technical feasibility, novelty, usefulness, interoperability, demand, and commercial viability. Compare against strong existing practices with comparable information and effort. Do not use a weak caption or toy baseline to validate a rich proposed artifact.
 
 Freeze proposed success criteria before judging examples. Include cases that could fail despite polished outputs, cases with no obvious presentation, and cases exposing missing information or unsupported capabilities when relevant. Label thought experiments, paper exercises, empirical trials and research results distinctly. Proposed tests are not passed tests; source results are not project measurements.
+
+For requested repeated rounds, preserve the requested panel and count actual participation. Freeze each case, collect the reviews, challenge their convergence, and synthesize before dispatching the next round. Carry forward a short current account and consequential objections; do not reload every earlier review. A changed criterion starts a new claim, not a retroactive pass. Scope a counterexample to the promise it defeats without silently expanding the user's ambition into a stronger guarantee. Lack of a new finding is legitimate; repeated agreement adds no independent evidence. Preserve compact decision-relevant contribution traces, not transcripts or favorable vote totals.
 
 ## Integrate and stop
 

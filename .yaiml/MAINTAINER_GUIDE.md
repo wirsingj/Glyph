@@ -1,5 +1,5 @@
 ---
-yaiml-revision: "0.4.ef00f218c669b493"
+yaiml-revision: "0.6.5363d8d615f702e3"
 role: maintainer-guide
 purpose: Own local maintenance procedures and setup evidence.
 not-here: Detailed history or duplicated project brief.
@@ -23,6 +23,6 @@ Thirteen acquired methods retain upstream bodies and stamps. The catalog has a s
 
 ## Verified capability and limits
 
-Local destinations, discovery, native metadata pairs, revision records and preservation checks passed; milestone pushes were verified. The host exposed the original thirteen skills; the preservation-review agent subsequently received the fourteenth concept-review entry in host metadata. Its route passes structural validation. Interactive menu activation and separate normal project-session startup remain unobserved.
+Local destinations, discovery, native metadata pairs, revision records and preservation checks passed; milestone pushes were verified. The current coordinator host metadata exposes all fourteen skills, including concept-review, and that canonical method is being used for the requested repeated review. Its route passes structural validation. Interactive menu activation and independently launched project-session startup remain unobserved.
 
 The local concept-review skill also passed a bounded read-only fallback exercise. This did not exercise all dependencies or native registration. The ten-perspective audit and peer corrections are recorded in [the report](../docs/CONCEPT_AUDIT.md); agreement is not empirical validation. Application tests do not apply without implementation. Detailed execution evidence stays in retained records rather than accumulating here.
