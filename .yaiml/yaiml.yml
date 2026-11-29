@@ -7,6 +7,7 @@ yaiml:
     changes: changes.md
   supporting:
     project_brief: ../README.md
+    concept_audit: ../docs/CONCEPT_AUDIT.md
     operating_guide: YAIML_GUIDE.md
     versioning: VERSIONING.md
     change_records: CHANGE_RECORDS.md

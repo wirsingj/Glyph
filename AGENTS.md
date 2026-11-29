@@ -1,4 +1,4 @@
-<!-- yaiml-revision: 0.2.ab137bafb81ddd5f -->
+<!-- yaiml-revision: 0.3.86d4d1a6a77cdedc -->
 # Glyph project instructions
 
 Read [README.md](README.md) for the approved current brief. Glyph is a thought-concept for capturing an AI response's concept-state and letting a local agent faithfully realize or continue it. Any provider or medium is in scope. The old image-format/compression direction is superseded. Glyph is independent of YAIML; YAIML is used only for project memory and methods.
@@ -8,6 +8,8 @@ Keep work conceptual. Do not implement a format, runtime, codec, schema or proto
 ## YAIML context and skills
 
 Read and follow `.yaiml/YAIML_GUIDE.md` for ordinary work, using `.yaiml/yaiml.yml` to locate project memory. Reuse current context; select specialized methods from host metadata or `.yaiml/skills/INDEX.md` only when needed. Preserve user arguments and project authority.
+
+For reviews of the project concept, intentions, possibilities or validation, use `.yaiml/skills/yaiml-concept-review/SKILL.md`; ordinary language selects it without special command syntax. Match delegation to the actual request and existing scope.
 
 Before finishing, maintain material understanding and revision/change records as the guide directs, including confirmed conversational decisions. Respect read-only scope and no-op work.
 

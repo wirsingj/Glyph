@@ -1,4 +1,4 @@
-<!-- yaiml-revision: 0.50.741e4ad5c7f6f656 -->
+<!-- yaiml-revision: 0.3.86d4d1a6a77cdedc -->
 # YAIML Skills
 
 Use this catalog to select a relevant method, then read and follow its `SKILL.md` and needed references. Ordinary work follows [Using YAIML](../YAIML_GUIDE.md) directly. Open this catalog when selecting a named/specialized workflow; host metadata may already provide that selection. Read selected bodies only; reuse current context.
@@ -24,3 +24,11 @@ The following table is the reusable YAIML distribution. Adopters may keep their 
 | `yaiml-work-priorities` | Compatibility name for yaiml-to-do; complete the requested number of project priorities. | [yaiml-work-priorities](yaiml-work-priorities/SKILL.md) |
 
 `yaiml-work-priorities` is a compatibility alias for `yaiml-to-do`. Project-created skills use distinctive `yaiml-` names and are listed with their real paths and descriptions. Preserve local entries during refresh; expose a method as ready only when required resources are present. Source revisions, local ownership/adaptations and activation gaps belong in the current Maintainer Guide. No upstream poll or backlog run is triggered by reading this catalog.
+
+## Glyph project-owned methods
+
+| Skill | Trigger and purpose | Method |
+| --- | --- | --- |
+| `yaiml-concept-review` | Review founding concepts, intentions, possibilities and validation through coordinated perspectives; preserve ambition and distinguish evidence from proposals. | [yaiml-concept-review](yaiml-concept-review/SKILL.md) |
+
+This section is a Glyph-local addition; the reusable distribution above retains its upstream methods.
