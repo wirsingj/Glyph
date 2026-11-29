@@ -1,6 +1,6 @@
 # Glyph — current project brief
 
-Status: thought-concept. Updated November 28, 2026.
+Status: thought-concept. Updated November 29, 2026.
 
 Glyph is the internal development name. A public name has not been selected.
 
@@ -21,6 +21,10 @@ The founding premise is that medium-specific files need not remain the primary u
 “Concept-state” is our working term for the creation at a particular moment: what it contains, how its parts relate, and what makes it that particular response. A capture might represent an instant or a bounded period of activity.
 
 The ambition is to capture something between the AI’s processing and its flattened output. The “middle neural net layer” analogy expresses that ambition, without claiming that literal neural activations are the right—or portable—representation.
+
+The concept includes unfinished, ambiguous, contradictory or nonverbal states. It need not reduce them to a clean list of facts or decisions. Nor does capturing relevant working state necessarily require capturing the whole producing agent.
+
+A native concept-state could also be created as the original work, with its media realized afterward. That is different from reconstructing a plausible state from an existing output: a useful reconstruction cannot by itself establish what the earlier AI actually preserved or decided.
 
 A Glyph might capture:
 
@@ -51,6 +55,8 @@ If the creation is a cat surfing large waves, the recipient should see a recogni
 Exactly what must remain consistent will depend on the creation. It might include composition, wording, relationships, timing, appearance, or behavior. Any variation on ordinary opening should remain within the captured creation’s constraints.
 
 Defining that fidelity is a central research question. Pixel identity alone would not describe every kind of concept-state, but vague thematic similarity would not be sufficient either.
+
+No human should have to enumerate every meaningful detail. Unnamed features may belong to the particular work. A capture can have bounded fidelity, but an agent cannot reliably recover original distinctions after all evidence for them has been discarded. Plausible invention must remain distinguishable from preservation.
 
 ## Continuing the moment
 

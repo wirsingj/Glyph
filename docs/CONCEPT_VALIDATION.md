@@ -1,7 +1,7 @@
-<!-- yaiml-revision: 0.7.204c268cb927ef5f -->
+<!-- yaiml-revision: 0.8.b56596e53645acdb -->
 # Ten-round concept validation
 
-Status: rounds 01–03 of 10 completed. Conceptual exercises, not implementation or empirical validation. This extends the [initial audit](CONCEPT_AUDIT.md); [existing work and naming](LANDSCAPE.md) owns the external comparison.
+Status: rounds 01–04 of 10 completed. Conceptual exercises, not implementation or empirical validation. This extends the [initial audit](CONCEPT_AUDIT.md); [existing work and naming](LANDSCAPE.md) owns the external comparison.
 
 The user requested ten sequential rounds, with all ten original specialist agents in each. The coordinator freezes a case, collects individual reviews, challenges the synthesis, and carries the changed question into the next round. Specialists may recruit up to two children each; four concurrent host slots require scheduling. Reviewers are AI perspectives, not credentialed human experts or independent empirical corroboration. No votes or aggregate scores establish truth.
 
@@ -71,3 +71,24 @@ Each section retains the actual contribution of every perspective, the strongest
 **Coordinator challenge:** Honest origin attribution is necessary for historical claims, but it is not a reason to demote constructed native state into an inferior substitute. Such a definition could be the original creation. Conversely, usefulness alone cannot make a reconstruction historical. The business objection survives: preserving history is not automatically worth its acquisition and verification cost.
 
 **Disposition:** Keep all three origin routes open with claims proportional to their evidence. No whole-agent capture, introspective explanation or universal accepted/rejected vocabulary is required. Failure: silently treating B's rejected C as already accepted, or inventing a resolution of D on opening. Next test removes the final media entirely and challenges whether the emerging distinctions accidentally require crisp, human-readable decisions.
+
+## 04 — An agent-only unresolved concept
+
+**Frozen case:** AI agents develop scheduling rules P and Q without producing media. Priority is unresolved and assumptions conflict. An internal tendency favors P, but P has not been adopted. A receiver asked to compare consequences returns a clean P policy and says it merely opened the concept. Separately consider requested continuation.
+
+| Reviewer | Consequential contribution |
+| --- | --- |
+| Philosopher | Unresolved tension can constitute identity; our own status vocabulary could flatten it. |
+| Honest advocate | Conditional comparison, dependency analysis and discriminating inquiries are useful without media. |
+| Computer scientist | Agreement sufficient for an operation need not require a universal ontology. |
+| AI engineer | Dispositions may matter to the captured moment without becoming adopted policy; their scope matters. |
+| Experience/creator | Judge changes to premises and choices, not ceremonial operation labels. |
+| Standards/preservation | Preserving contradiction need not require refusing all interpretation. |
+| Security | Permission to compare or investigate does not silently authorize deployment. |
+| Marketing | Retained options are a possible benefit, not proof that uncertainty itself attracts demand. |
+| Business | Delaying a decision has costs; timely, attributable resolution can be valuable continuation. |
+| Legal | Agent-only content is a coherent research subject without asserting personhood or legal authorship. |
+
+**Coordinator challenge:** The previous distinction vocabulary was in danger of becoming an imposed ontology. Retain the actual relationships or dispositions relevant to the work; do not require every state to fit accepted/rejected boxes. Conversely, keeping opaque bytes or refusing every task is not demonstrated useful preservation. The business and technical critiques jointly reject equating immobility with fidelity.
+
+**Disposition:** Opening cannot pass off selection of P as an inherited decision. Useful analysis may add findings while preserving the captured reference. Continuation can resolve uncertainty; not every state change is a branch. This sharpens the brief without selecting a representation. Next: dynamic creations whose normal realization already includes change, where an overly rigid “opening changes nothing” rule would defeat the concept.
