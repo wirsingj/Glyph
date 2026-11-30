@@ -1,0 +1,83 @@
+[
+  {
+    "op": "TITLE",
+    "args": [
+      "A Small Agreement"
+    ]
+  },
+  {
+    "op": "ENTITY",
+    "args": [
+      "mira",
+      "character",
+      "Mira, a tall elf puppet in a copper coat, initially on the left."
+    ]
+  },
+  {
+    "op": "ENTITY",
+    "args": [
+      "oren",
+      "character",
+      "Oren, a shorter dwarf puppet in an ochre coat, initially on the right."
+    ]
+  },
+  {
+    "op": "ENTITY",
+    "args": [
+      "stage",
+      "dynamic_definition",
+      "A silent simple paper-theatre stage with both figures fully visible."
+    ]
+  },
+  {
+    "op": "ATTRIBUTE",
+    "args": [
+      "stage",
+      "video_stage",
+      "Use glyph-stage-plan-1. Exactly 6 seconds, 640x360, 20 fps. Map Mira to actor a with kind elf, copper coat #B86B43, start_x -2 and facing right. Map Oren to actor b with kind dwarf, ochre coat #C99B38, start_x 2 and facing left. Neither wears a ring. Fixed camera, no optional wall, herbs or lanterns. During 0-2 seconds a walks to -0.65 and b walks to 0.65. Both face inward for the complete scene. During 2-6 seconds hold their inner hands continuously through the cut. No other events are required."
+    ]
+  },
+  {
+    "op": "RELATION",
+    "args": [
+      "mira",
+      "approaches and then holds the inner hand of",
+      "oren"
+    ]
+  },
+  {
+    "op": "REQUIRE",
+    "args": [
+      "scene",
+      "Show actual walking toward each other during the first two seconds, not only camera movement or a static poster."
+    ]
+  },
+  {
+    "op": "REQUIRE",
+    "args": [
+      "scene",
+      "From second two through the final visible frame, keep the two inner hands joined and both faces directed toward one another."
+    ]
+  },
+  {
+    "op": "REQUIRE",
+    "args": [
+      "scene",
+      "Keep both named figures visible; no third actor, kiss, forehead contact, spark, departure or spoken dialogue."
+    ]
+  },
+  {
+    "op": "ALLOW",
+    "args": [
+      "scene",
+      "Fine surface texture and background colors may vary within a simple paper-theatre treatment; identity colors, sequence and contact remain."
+    ]
+  },
+  {
+    "op": "REALIZE",
+    "args": [
+      "video",
+      "glyph-stage-plan-1; A silent six-second native dynamic definition called A Small Agreement; follow the explicit video_stage timing and relations."
+    ]
+  }
+]

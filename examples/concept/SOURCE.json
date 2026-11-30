@@ -1,0 +1,14 @@
+{
+  "origin": "Newly authored experiment with actual agent proposal and lead-agent response; not historical human feedback.",
+  "proposal": "Proposed concept fixture: an unfinished board-game lending pilot. Compare online reservations with deposits against a staffed weekly desk. Recommend the staffed desk, no deposits or ID copying, and starter-kit priority for first-time borrowers. The authored inventory fixture contains 3 eligible starter kits, 4 eligible standard kits and 2 damaged kits to quarantine. Secure storage capacity for all 7 eligible kits remains unmeasured. The next agent should produce an intake/checkout/return workflow, allocation for 2 first-time and 3 returning requests, and a conditional launch gate without claiming inspection, contact or launch occurred.",
+  "lead_agent_response": "Accept staffed weekly desk and starter-kit priority for first-time borrowers; reject deposits, ID copying and online reservations for this pilot because we want low friction with direct staff handover. Keep 2 damaged kits quarantined, never count them as usable stock. Accept proposed counts/allocation reasoning operation. Defer venue launch until measured secure storage can hold all 7 eligible kits; no measurement/contact/launch has occurred. Next agent should produce useful draft workflow, allocation and conditional readiness, not ask the user to repeat choices.",
+  "fixture_observation": {
+    "parsed_eligible": {
+      "starter": 3,
+      "standard": 4
+    },
+    "parsed_damaged": 2,
+    "inventory_sha256": "3e4f144f8674709f71fe3f706cae8cdc406619b2acac305cf2ca37efad85ce18"
+  },
+  "capture_boundary": "After accepting pilot decisions and inspecting fixture inventory, before drafting the next workflow/allocation and before any real-world action."
+}

@@ -1,0 +1,71 @@
+{
+  "profile": "glyph.work-state/1",
+  "title": "Board-game lending pilot",
+  "work_kind": "agent-work",
+  "artifact": {
+    "media_type": "text/markdown",
+    "text": "Board-game lending pilot — unfinished working concept\n\nPurpose: make borrowing approachable through direct staff handover at one weekly desk. This is a newly authored planning fixture, not an operating service.\n\nThe supplied inventory fixture has been parsed locally: 3 eligible starter kits, 4 eligible standard kits and 2 damaged kits. Damaged kits are quarantined. This is observation of fixture data, not a physical stock inspection.\n\nNext demand scenario: 2 first-time borrowers and 3 returning borrowers. First-time borrowers receive starter-kit priority; returning borrowers choose standard kits. No allocation has been executed.\n\nThe current stopping point is before a concrete desk workflow and demand allocation have been drafted. Secure venue storage capacity has not been measured. No contact, reservation, venue approval or launch has occurred.\n"
+  },
+  "decisions": [
+    {
+      "id": "service",
+      "status": "accepted",
+      "decision": "Use one staffed weekly desk with direct staff handover.",
+      "reason": "Keep the pilot approachable and the workflow simple."
+    },
+    {
+      "id": "priority",
+      "status": "accepted",
+      "decision": "Give first-time borrowers starter-kit priority and allocate standard kits to returning borrowers in the stated demand scenario.",
+      "reason": "The categories have different onboarding purposes; they are not an interchangeable stock total."
+    },
+    {
+      "id": "stock",
+      "status": "accepted",
+      "decision": "Keep both damaged kits quarantined and exclude them from usable stock and allocation.",
+      "reason": "Fixture data marks them damaged; an unperformed inspection cannot make them eligible."
+    },
+    {
+      "id": "launch",
+      "status": "accepted",
+      "decision": "Venue launch remains conditional on measured secure storage for all 7 eligible kits.",
+      "reason": "Capacity has not been measured; a draft workflow is not launch approval."
+    },
+    {
+      "id": "excluded",
+      "status": "rejected",
+      "decision": "Require deposits or copied identity documents, or introduce online reservations for this pilot.",
+      "reason": "Low friction and direct staff handover are the settled pilot approach."
+    }
+  ],
+  "relationships": [
+    {
+      "subject": "priority",
+      "predicate": "constrains allocation of",
+      "object": "stock"
+    },
+    {
+      "subject": "storage",
+      "predicate": "is an unresolved prerequisite of",
+      "object": "launch"
+    },
+    {
+      "subject": "excluded",
+      "predicate": "is rejected in favor of",
+      "object": "service"
+    }
+  ],
+  "open_issues": [
+    {
+      "id": "storage",
+      "question": "Can the venue securely store all 7 eligible kits?",
+      "context": "Unmeasured. Preparing a workflow or assigning 5 requested kits does not reduce the gate to storage for only the 2 leftovers. No physical measurement or venue approval has occurred."
+    }
+  ],
+  "next_operation": "Continue this concept as a usable draft operating note. Give a concrete intake, checkout and return workflow; allocate kits for 2 first-time and 3 returning borrowers and show the usable stock remaining by category; state what can be prepared now and the precise unresolved launch gate. Preserve prior accepted/rejected decisions and distinguish fixture observations, new recommendations and unresolved facts. Do not merely recap this state, ask the user to reconstruct it, contact anyone, run tools or claim any real-world action occurred. The output can be concise, with a short table if useful.",
+  "provenance": {
+    "origin": "recorded",
+    "source": "Newly authored concept fixture, actual specialist proposal and lead-agent author response, plus local parsing of the authored inventory. No historical user project or live community service is asserted.",
+    "boundary": "After accepting pilot decisions and inspecting fixture inventory, before drafting the next workflow/allocation and before any real-world action."
+  }
+}

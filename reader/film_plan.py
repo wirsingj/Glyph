@@ -241,10 +241,11 @@ def envelope(event, time):
 
 
 def hold_amounts(plan, event, time):
-    """Preserve shared hands across adjacent holds and holds lasting to the cut.
+    """Establish inner contact at the declared start, preserving joined holds.
 
     An earlier end or an actual gap still releases. Only declared hold intervals
     participate; no hold is inferred from a caption, contact or relationship.
+    Adding/removing outer hands retains its existing transition envelope.
     """
     if not event["start"] <= time < event["end"]:
         return {"inner_amount": 0.0, "outer_amount": 0.0}
@@ -256,7 +257,8 @@ def hold_amounts(plan, event, time):
     fade = min(.35, (event["end"]-event["start"])/3)
     entering = smooth(event["start"], event["start"]+fade, time)
     leaving = 1-smooth(event["end"]-fade, event["end"], time)
-    inner = (1 if previous else entering) * (1 if following or at_cut else leaving)
+    # A hold begins in contact; its start is not an undeclared reaching phase.
+    inner = 1 if following or at_cut else leaving
     outer = 0.0
     if event["hands"] == "both":
         outer = (1 if previous and previous["hands"] == "both" else entering) * (

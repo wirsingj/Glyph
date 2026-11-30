@@ -487,11 +487,15 @@ class ReaderApp:
         atomic_write(directory / "artifact.glf", raw)
         atomic_write(directory / "request.txt", request.encode("utf-8"))
         now = time.time()
-        jobs[identifier] = {"id": identifier, "creation_id": current, "agent_id": selected, "kind": kind,
-                            "status": "queued", "error": None, "created_at": now, "updated_at": now, "session": self.session, "view": self.view}
-        self.save()
+        job = {"id": identifier, "creation_id": current, "agent_id": selected, "kind": kind,
+               "status": "queued", "error": None, "created_at": now, "updated_at": now, "session": self.session, "view": self.view}
+        candidate = dict(self.data, jobs={**jobs, identifier: job})
+        # A failed state write must not leave work claimable after the caller
+        # received an error. Unindexed request files remain recovery evidence.
+        self.save(candidate)
+        self.data = candidate
         self.open_outcome = None
-        return jobs[identifier]
+        return job
 
     def preference(self, body):
         self.fields(body, ("agent_id",))
@@ -665,6 +669,14 @@ class ReaderApp:
             raise ReaderError("Stored Glyph creation failed integrity verification.", 409)
         return raw
 
+    def agent_handoff(self, identifier, kind):
+        """Derive a non-generating handoff from an explicit creation and form.
+
+        Never use the currently selected creation as a fallback. Old links keep
+        referring to the same bytes when another file or form is opened.
+        """
+        return realization_request(decode(self.artifact(identifier)), kind=kind).encode("utf-8")
+
 
 class ReaderServer(ThreadingHTTPServer):
     # Join bounded-time handlers before releasing the single-owner store lock.
@@ -751,6 +763,17 @@ class Handler(BaseHTTPRequestHandler):
                 with self.server.app.lock:
                     raw = self.server.app.artifact(match.group(1))
                 self.send_bytes(200, raw, "application/octet-stream", {"Content-Disposition": 'attachment; filename="creation.glf"'})
+            elif path.startswith("/request/"):
+                match = re.fullmatch(r"/request/([a-f0-9]{64})/(image|text|video|conversation)\.txt", path)
+                if match is None:
+                    raise ReaderError("Choose a stored Glyph and its declared form for an agent handoff.", 404)
+                identifier, kind = match.groups()
+                with self.server.app.lock:
+                    raw = self.server.app.agent_handoff(identifier, kind)
+                self.send_bytes(200, raw, "text/plain; charset=utf-8", {
+                    "Content-Disposition": 'attachment; filename="glyph-handoff.txt"',
+                    "X-Glyph-Creation": identifier, "X-Glyph-Form": kind,
+                })
             elif path.startswith("/media/"):
                 identifier = path[len("/media/"):]
                 if not re.fullmatch(r"(?:[a-f0-9]{32}|preview-[a-f0-9]{64})", identifier):

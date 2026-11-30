@@ -1,5 +1,5 @@
 ---
-yaiml-revision: "0.32.36e7cb263708afa4"
+yaiml-revision: "0.34.e455e9f141664f16"
 role: maintainer-guide
 purpose: Own local maintenance procedures and setup evidence.
 not-here: Detailed history or duplicated project brief.
@@ -23,12 +23,12 @@ The [project audit](../docs/AUDIT.md) owns engineering/delivery/concept findings
 
 ## Guidance and local ownership
 
-YAIML — Yet Another AI Markup Language, by Jeff Wirsing: https://github.com/wirsingj/YAIML. Official `refs/tags/latest` resolved to `b9b53e8b3725d25da64dfd4c51e209f9ffb7bfd7`; applied guidance is 0.6.0 experimental. Only reusable reference resources and the root license were acquired. [YAIML_NOTICE.md](YAIML_NOTICE.md) covers copied material, not Glyph's project license.
+YAIML — Yet Another AI Markup Language, by Jeff Wirsing: https://github.com/wirsingj/YAIML. The completed refresh resolved official `refs/tags/latest` to `d71ad549d08186e5bd6604bfb527f74a06bb0620`; applied guidance is 0.6.0 experimental. [YAIML_NOTICE.md](YAIML_NOTICE.md) covers copied material, not Glyph's project license.
 
-Thirteen acquired methods retain upstream bodies and stamps. Glyph owns `yaiml-concept-review` and `yaiml-glyph-realize`; fifteen native routes point to canonical methods. The realization method arose from repeated actual file/agent transfers; detailed commands remain in the reader guide. Templates are writing aids, not project facts. No upstream project memory/history was imported. Local history starts at a prospective baseline; earlier iterations remain unknown.
+Sixteen acquired methods retain upstream bodies and stamps, including do-it, loop and package. Glyph owns `yaiml-concept-review` and `yaiml-glyph-realize`; eighteen native routes point to canonical methods. Packaging now reuses the acquired method instead of adding a duplicate skill. Detailed commands remain in the reader guide. No upstream project memory/history was imported. Local history starts at a prospective baseline; earlier iterations remain unknown.
 
 ## Verified capability and limits
 
-Local destinations, discovery, native metadata pairs, revision records and preservation checks passed; earlier milestone pushes were verified. Host metadata now exposes all fifteen skills, including the added realization route. This establishes current-host availability, not menu activation or independently launched project-session startup. Concept-review passed validation and was used for ten review rounds. The realization skill and route pass structural checks; a fresh recipient used the method for one text realization.
+Local routes, revision records and preservation checks passed; earlier milestone pushes were verified. Current host metadata exposes eighteen methods and project instructions. The user reports that `$` opened the skill picker; this is user-observed behavior, not our UI inspection or proof of other hosts. Concept-review ran ten rounds; a fresh recipient used realization for text. This task used package and Git methods. The [opener assessment](../docs/OPENER_VALIDATION.md) owns relocated launch, fresh jobs and headless UI evidence; native picker and clean-machine checks remain unrun.
 
 The review records 100 original-panel contributions, two child research reviews and peer corrections. These establish participation and conceptual analysis, not independent human expertise, transfer performance or demand. Check documentation links, current-state consistency, exact revision receipts, changed paths and retained history after material edits. Run meaningful importer/interpreter and artifact tests as implementation arrives; documentation checks do not establish semantic fidelity. Detailed verification remains in change records rather than accumulating here.

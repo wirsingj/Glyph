@@ -10,6 +10,7 @@ const ui = Object.fromEntries([
   "working-note", "working-label", "image-caption", "save-glyph",
   "history-section", "history-items", "connection-state", "drop-overlay", "announcer",
   "form-control", "form-select",
+  "captured-state", "captured-state-text", "save-handoff",
 ].map((id) => [id, $(id)]));
 
 let state = null;
@@ -24,6 +25,8 @@ let dragDepth = 0;
 let pollTimer = null;
 let resultLoadId = 0;
 let polling = false;
+let handoffKey = "";
+let handoffLoadId = 0;
 
 const busyStatuses = new Set(["queued", "pending", "running", "claimed"]);
 const noFreshOpeningStatuses = new Set(["no_capable_agent", "unsupported", "blocked"]);
@@ -52,6 +55,39 @@ function updateGlyphDownload() {
     && !/^(con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$)/i.test(filename);
   link.href = `/glyph/${creation.id}.glf`;
   link.download = safeName ? filename : "creation.glf";
+}
+
+async function updateHandoff() {
+  const creation = state?.creation;
+  const valid = typeof creation?.id === "string" && /^[a-f0-9]{64}$/.test(creation.id)
+    && ["image", "text", "video", "conversation"].includes(creation.kind);
+  const key = valid ? `${creation.id}/${creation.kind}` : "";
+  ui["captured-state"].hidden = !valid;
+  if (key === handoffKey) return;
+  handoffKey = key;
+  const loadId = ++handoffLoadId;
+  ui["captured-state-text"].textContent = "";
+  ui["save-handoff"].removeAttribute("href");
+  if (!valid) return;
+  // Each URL is bound to the original file and selected form, never "current".
+  const url = `/request/${key}.txt`;
+  ui["save-handoff"].href = url;
+  ui["captured-state"].open = !capableAgents().length;
+  ui["captured-state-text"].textContent = "Reading the captured state…";
+  try {
+    const response = await fetch(url, {cache: "no-store"});
+    if (!response.ok) {
+      const problem = await response.json();
+      throw new Error(problem.error || "This profile cannot be translated by this reader.");
+    }
+    const text = await response.text();
+    if (loadId === handoffLoadId && key === handoffKey) ui["captured-state-text"].textContent = text;
+  } catch (error) {
+    if (loadId === handoffLoadId && key === handoffKey) {
+      ui["captured-state-text"].textContent = error.message;
+      ui["save-handoff"].removeAttribute("href");
+    }
+  }
 }
 
 function announce(message) {
@@ -182,7 +218,7 @@ function updateStatus(canRealize) {
     if (noFreshOpening.status === "no_capable_agent") {
       detail = canRealize
         ? `No capable agent was available when the file opened. One is connected now; choose ${state.result ? "Realize again" : "Realize this"} to make a fresh realization.`
-        : "No capable agent was available when the file opened. Connect one to make a fresh realization.";
+        : "Your file is open. View its captured state or save an agent handoff below. A fresh realization needs a capable agent; the local Codex route requires an installed, signed-in CLI.";
     } else if (noFreshOpening.status === "unsupported") {
       detail = "This reader has no renderer for this kind of creation. No fresh realization was made.";
     } else {
@@ -208,7 +244,7 @@ function updateStatus(canRealize) {
     detail = "The creation is open, but this reader cannot make a fresh realization of this kind yet.";
   } else if (!canRealize) {
     title = "Waiting for a capable agent";
-    detail = "The reader has opened the file. A connected agent is needed to bring a new realization into form.";
+    detail = "Your file is open. View its captured state or save an agent handoff. A fresh realization needs a capable agent; the local Codex route requires an installed, signed-in CLI.";
   } else {
     title = state.result ? "Ready for another realization" : "Ready to realize this creation";
     detail = state.creation.kind === "image" && state.result
@@ -254,7 +290,7 @@ async function showResult(result, historical = false) {
   if (!url) {
     ui["empty-title"].textContent = state?.creation ? "The creation is here." : "A file is the beginning.";
     ui["empty-detail"].textContent = noFreshOpening
-      ? "No fresh realization was made for this opening. A capable renderer is needed."
+      ? "The captured state is available above. A capable agent is needed for a fresh realization."
       : state?.creation ? "Choose a capable agent and realize it for the first time." : "Open a creation to see what it can become.";
     ui["empty-open"].hidden = Boolean(state?.creation);
   }
@@ -346,6 +382,7 @@ function applyState(next) {
   ui.filename.textContent = state.creation?.filename || "Drop a .glf anywhere on this page.";
   document.title = state.creation ? `${state.creation.title} — Glyph` : "Glyph — Reader";
   updateGlyphDownload();
+  updateHandoff();
   updateForms();
   const available = updateAgents();
   updateStatus(available);

@@ -49,6 +49,11 @@ select:disabled { color: var(--muted); opacity: 1; }
 .status-block[data-tone="working"] .status-title { color: var(--accent); }
 .error-message { border-left: 2px solid var(--accent); padding-left: 12px; font-size: 13px; line-height: 1.6; color: #842714; margin-top: 18px; overflow-wrap: anywhere; }
 .view { min-width: 0; }
+.captured-state { border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 14px 0; margin-bottom: 24px; }
+.captured-state summary { cursor: pointer; font-size: 13px; font-weight: 600; }
+.captured-state p { color: var(--muted); font-size: 12px; line-height: 1.65; margin: 12px 0; }
+.captured-state a { color: var(--ink); white-space: nowrap; }
+.captured-state pre { margin: 0; padding: 18px; max-height: 420px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--white); font: 13px/1.65 Consolas, monospace; }
 .view-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; min-height: 29px; margin-bottom: 12px; }
 .view-heading h2 { margin: 0; font-size: 12px; font-weight: 600; }
 .view-heading > span { color: var(--muted); font-size: 11px; text-align: right; }

@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-29",
+  "purpose": "Two declared builds, one fresh job per kind per build; no reliability or superiority estimate.",
+  "plan_sha256": "372cb3b0a3f6191b91d2a8189ff4127350994e0410245d6efac28f738606612c",
+  "rounds": [
+    {
+      "build": "fresh",
+      "package_manifest_sha256": "9a427a07e0034a7caff7913cc70c3f74d51f337aa6edd813a8bb96c9b024cbec",
+      "results": [
+        {
+          "kind": "image",
+          "source": "examples/surfing-cat/surfing-cat.glf",
+          "source_bytes": 2520,
+          "source_sha256": "f9ad2d905fa5cf35afc9a69177abc2b2a950964c1e9ac8b34d10e86a6191ea8a",
+          "request_sha256": "d7115a807fb61386d873e8ee0167a5c1b4134b1403058a5097f9690cf603f4f0",
+          "opening_exit_code": 0,
+          "opening_status": "completed",
+          "opening_elapsed_seconds": 48.568,
+          "job_id": "9fdecc559beb9f5aff7dda2f184751c1",
+          "job_status": "completed",
+          "thread_id": "01a22a1f-fc2c-7a60-a504-a0a51d906401",
+          "result_sha256": "3b0e76c0ebca537ddddfce91584cdeb8aee74edf3bb598e0cb22ef7f5e1453ea",
+          "result_bytes": 2597567,
+          "source_unchanged": true
+        },
+        {
+          "kind": "video",
+          "source": "examples/video-opener/small-agreement.glf",
+          "source_bytes": 1660,
+          "source_sha256": "1d6e7ae57d32e7b71b59a7bfc9da454ef04b84d1af151476de72c4c932b23164",
+          "request_sha256": "1b5764f604ea74c14bc83e7a3fb18c8603a5d7c5fea989e63ecc2add23684fa3",
+          "opening_exit_code": 0,
+          "opening_status": "completed",
+          "opening_elapsed_seconds": 23.301,
+          "job_id": "d45816f2e66b9223b51e589fb80c24ea",
+          "job_status": "completed",
+          "thread_id": "01a22a20-a222-7250-93f0-1afa7495ab8c",
+          "result_sha256": "2aec450c843579cd9ad36490d936484d1cd5e2d390b88b6aac6e222cee1b4a3d",
+          "result_bytes": 116394,
+          "source_unchanged": true
+        },
+        {
+          "kind": "text",
+          "source": "examples/story/tomorrows-train.glf",
+          "source_bytes": 1676,
+          "source_sha256": "778610fe80ddd70047deddd5f8a1f94c2196d29bd6ac5deaedd05983d4411fce",
+          "request_sha256": "6ad6f7992214c01a259a2daf78f9ecef2be16aae1587356711d77bc0837a1322",
+          "opening_exit_code": 0,
+          "opening_status": "completed",
+          "opening_elapsed_seconds": 13.169,
+          "job_id": "ff4ba11dd09a93d8adbb586a50623608",
+          "job_status": "completed",
+          "thread_id": "01a22a20-fd1b-7ff1-9ebf-77b3a6525954",
+          "result_sha256": "f13cbea5d60ed24a24915208844e624ffde2946c25ea0e12fc4589e7200f1e6a",
+          "result_bytes": 901,
+          "source_unchanged": true
+        },
+        {
+          "kind": "concept",
+          "source": "examples/concept/lending-pilot.glf",
+          "source_bytes": 4311,
+          "source_sha256": "4a7c0d309a88a9d4f025f56b39ba86fe6abb5012187270100899f90f813d7a2c",
+          "request_sha256": "6be8885ba47c547c4ccb05919a5e4eb965c6ddcf0defa6a3f20262d7bbb63d2e",
+          "opening_exit_code": 1,
+          "opening_status": "failed",
+          "opening_elapsed_seconds": 0.226,
+          "job_id": "39e0779e8f503e25b044844f0277f197",
+          "job_status": "completed",
+          "thread_id": "01a22a21-3090-7b83-9508-751a129ff2ee",
+          "result_sha256": "482f4a56f58a6d860012d32507ff2399022556e8f5590cbe26eac70d4e596743",
+          "result_bytes": 3122,
+          "source_unchanged": true
+        }
+      ]
+    },
+    {
+      "build": "final",
+      "package_manifest_sha256": "913680ac238a5afae3b58ba80df16edef06ca2923a7671b709af8d60c698e1e0",
+      "results": [
+        {
+          "kind": "image",
+          "source": "examples/surfing-cat/surfing-cat.glf",
+          "source_bytes": 2520,
+          "source_sha256": "f9ad2d905fa5cf35afc9a69177abc2b2a950964c1e9ac8b34d10e86a6191ea8a",
+          "request_sha256": "d7115a807fb61386d873e8ee0167a5c1b4134b1403058a5097f9690cf603f4f0",
+          "opening_exit_code": 0,
+          "opening_status": "completed",
+          "opening_elapsed_seconds": 47.719,
+          "job_id": "04d960af6e00cf7ea8f68df1afdffc1d",
+          "job_status": "completed",
+          "thread_id": "01a22a27-6485-7810-9774-6122765f0041",
+          "result_sha256": "7f7e8eef0176c0169980a0ec0094fb99a9b80bc8c3ec258e79fc494dcf8324f6",
+          "result_bytes": 2842889,
+          "source_unchanged": true,
+          "served_bytes_match": true
+        },
+        {
+          "kind": "video",
+          "source": "examples/video-opener/small-agreement.glf",
+          "source_bytes": 1660,
+          "source_sha256": "1d6e7ae57d32e7b71b59a7bfc9da454ef04b84d1af151476de72c4c932b23164",
+          "request_sha256": "1b5764f604ea74c14bc83e7a3fb18c8603a5d7c5fea989e63ecc2add23684fa3",
+          "opening_exit_code": 0,
+          "opening_status": "completed",
+          "opening_elapsed_seconds": 22.855,
+          "job_id": "f9f2b09a7afa8899681bc2d6e8ce97e1",
+          "job_status": "completed",
+          "thread_id": "01a22a28-16e9-7ca0-bb73-af523ebc783b",
+          "result_sha256": "5e809779cdf92a84cb5c13e8a6a5533798e5a0622f33f0b4466c9ab99310c869",
+          "result_bytes": 150466,
+          "source_unchanged": true,
+          "served_bytes_match": true
+        },
+        {
+          "kind": "text",
+          "source": "examples/story/tomorrows-train.glf",
+          "source_bytes": 1676,
+          "source_sha256": "778610fe80ddd70047deddd5f8a1f94c2196d29bd6ac5deaedd05983d4411fce",
+          "request_sha256": "6ad6f7992214c01a259a2daf78f9ecef2be16aae1587356711d77bc0837a1322",
+          "opening_exit_code": 0,
+          "opening_status": "completed",
+          "opening_elapsed_seconds": 14.44,
+          "job_id": "3827fa5c0419e63b153a16642ccf50e8",
+          "job_status": "completed",
+          "thread_id": "01a22a28-7051-7dd0-aa16-c5b4f42f0fce",
+          "result_sha256": "38cf7c80e21490c6ab1f3925f701178bd7a01c8e67860f155c96844eb287d3cd",
+          "result_bytes": 916,
+          "source_unchanged": true,
+          "served_bytes_match": true
+        },
+        {
+          "kind": "concept",
+          "source": "examples/concept/lending-pilot.glf",
+          "source_bytes": 4311,
+          "source_sha256": "4a7c0d309a88a9d4f025f56b39ba86fe6abb5012187270100899f90f813d7a2c",
+          "request_sha256": "6be8885ba47c547c4ccb05919a5e4eb965c6ddcf0defa6a3f20262d7bbb63d2e",
+          "opening_exit_code": 0,
+          "opening_status": "completed",
+          "opening_elapsed_seconds": 22.061,
+          "job_id": "876fe99c040a00498bf59c4b2bf51d37",
+          "job_status": "completed",
+          "thread_id": "01a22a28-a826-7902-a71f-9803454a88a9",
+          "result_sha256": "8f47a6f1a80ca9116db6134be898e0c5d5275b66ebfc9c42b6e419d9d9ef088a",
+          "result_bytes": 3260,
+          "source_unchanged": true,
+          "served_bytes_match": true
+        }
+      ]
+    }
+  ]
+}

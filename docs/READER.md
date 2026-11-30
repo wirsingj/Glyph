@@ -1,13 +1,31 @@
-<!-- yaiml-revision: 0.32.36e7cb263708afa4 -->
+<!-- yaiml-revision: 0.34.e455e9f141664f16 -->
 # Opening a Glyph
 
 **The file you create, save and share is `.glf`.** The reader interprets its captured thought-state and asks a capable agent to bring it into form. Generated images, prose and video are realizations and assessment evidence. Agents can also use captured state without producing media; this reader's adapters do not define Glyph's scope.
 
-## On this Windows checkout
+## Portable Windows opener
+
+The experimental Windows x64 package includes `Glyph.exe`, its Python runtime and the reader. Extract the whole ZIP, then open `Glyph.exe` and choose a `.glf`, or drag a file onto it. These routes need neither installed Python nor a file association. Direct double-clicking a `.glf` still needs Windows **Open with → Glyph.exe** once. Keep the whole folder together at a stable location. The package is unsigned and targets Windows 10/11 x64 with .NET Framework 4.x; it is not a public release.
+
+Opening a valid file and realizing it are separate capabilities. **View captured state** and **Save agent handoff** work without a connected agent and do not generate anything. The latter exports the exact selected-form request, bound to the creation hash; **Save Glyph** preserves the original file. Fresh realization currently uses the recipient's installed, signed-in Codex CLI; bounded video also requires compatible Blender. No model, account, credentials, Codex or Blender is bundled.
+
+The portable launcher stores history under `%LOCALAPPDATA%/Glyph/portable/<PACKAGE.json SHA256>/reader`. Moving the same package preserves that identity; a changed package starts separate history, avoiding accidental attachment to an older reader. It does not migrate checkout history or change the registry. Explicit `--state-dir` remains available for isolated work. Upgrade/migration and clean-machine acceptance remain open.
+
+The [four-kind opening assessment](OPENER_VALIDATION.md) records actual delivery, fidelity and remaining setup limits. Build a fresh package from the checkout with:
+
+```powershell
+python scripts/build_windows_package.py --runtime-zip python-3.15.2-embed-amd64.zip --output .glyph-demos/Glyph-Windows-x64 --archive .glyph-demos/Glyph-Windows-x64.zip --sample examples/surfing-cat/surfing-cat.glf --sample examples/video-opener/small-agreement.glf --sample examples/story/tomorrows-train.glf --sample examples/concept/lending-pilot.glf
+```
+
+Output paths must be new. Supply the already downloaded [official embeddable CPython archive](https://www.python.org/ftp/python/3.15.2/python-3.15.2-embed-amd64.zip) through `--runtime-zip`. The builder verifies its pinned hash, records exact input/staged hashes in `PACKAGE.json`, includes its license and excludes development stores and credentials.
+
+For non-generating inspection use `Glyph.exe --check creation.glf --report new-check.json`. `--export-request new-request.txt --no-browser` derives a handoff without a reader or worker. Operational `--no-browser --wait 900 --report new-opening.json` observes the exact opening's job without retrying; a completed receipt is delivery evidence, not a fidelity judgment. `--no-worker` suppresses worker startup but does not disable an already connected agent. Use a new isolated store when testing absence of agents. HTTP failures preserve bounded diagnostics and warn that acceptance may be partial; inspect history before another deliberate opening.
+
+## Existing checkout installation
 
 The current-user opener is installed. Opening the [surfing cat](../examples/surfing-cat/surfing-cat.glf) or [Tomorrow's Train](../examples/story/tomorrows-train.glf) requests a fresh realization, starting or reusing the local Codex worker when needed. The previous result stays visible while generation runs. **Save Glyph** downloads the creation's unchanged `.glf`; it does not recapture the displayed result or claim lossless stabilization.
 
-The reader is a local Python application with a browser view. It binds only to `127.0.0.1`, keeps its runtime store in `%LOCALAPPDATA%/Glyph/reader`, and needs Python 3.10+. The checkout must remain at its installed path. Reinstall after moving it:
+The checkout reader is a local Python application with a browser view. It binds only to `127.0.0.1`, keeps its runtime store in `%LOCALAPPDATA%/Glyph/reader`, and needs Python 3.10+. This earlier association still depends on its installed checkout path and can address an older running reader; portable-package checks do not upgrade that service. Reinstall after moving the checkout:
 
 ```powershell
 python scripts/install_windows_reader.py install
@@ -66,4 +84,4 @@ The [cat experiment](../examples/surfing-cat/RESULTS.md) records clean-recipient
 
 The later [shared-state experiment](HARNESS.md) completed actual text and video jobs through the local worker, including native structured planning, background Blender rendering, unchanged `.glf` downloads and served-result byte checks. A first animation's relational failures remain recorded; improved receiving semantics corrected them without recapturing the creation. This verifies that bounded media route. The later [writing comparison](WRITING_COMPARISON.md) separately tests actual fresh-agent continuation from the [work-state profile](WORK_STATE.md). Its normal reader-store/worker path passed an isolated delivery test; no live reader restart or new screen inspection was performed.
 
-The UI uses an original editorial composition informed by [Story](https://html5up.net/uploads/demos/story/) and [Multiverse](https://html5up.net/uploads/demos/multiverse/); no template code or assets were copied. Earlier image and text flows were inspected in the in-app browser. Firefox inspection stopped because Computer Use could not enforce URL policy for that browser. Later save/form/video changes have source, JavaScript and HTTP verification, not renewed visual inspection. The user objected to screen control; subsequent checks use files and command-line tools.
+The UI uses an original editorial composition informed by [Story](https://html5up.net/uploads/demos/story/) and [Multiverse](https://html5up.net/uploads/demos/multiverse/); no template code or assets were copied. Earlier image/text flows were inspected in the in-app browser; Firefox inspection stopped at its URL-policy limit. The portable no-agent view and expanded captured-state controls were subsequently rendered and visually inspected with a fresh headless Chrome profile, including literal hostile-markup display and no horizontal overflow. This did not manipulate the user's screen or test the native file picker. Other historical form/video UI claims retain their original source/HTTP scope.

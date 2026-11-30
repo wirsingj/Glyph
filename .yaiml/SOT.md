@@ -1,5 +1,5 @@
 ---
-yaiml-revision: "0.32.36e7cb263708afa4"
+yaiml-revision: "0.34.e455e9f141664f16"
 role: state
 purpose: Own approved direction and current priorities.
 not-here: Detailed history or duplicated project brief.
@@ -23,9 +23,9 @@ YAIML supplies durable shared project understanding; Glyph explores the broader 
 
 The [concept review](../docs/CONCEPT_VALIDATION.md) and [landscape](../docs/LANDSCAPE.md) sharpen the objective without proving general capture, independent fidelity, interoperability, format necessity, superiority or demand. Agreement is not empirical validation.
 
-The [retention model](../docs/RETENTION_AND_FIDELITY.md) separates capture coverage and interpretation evidence. The [harness](../docs/HARNESS.md) supports several forms over one binary state. The [reader](../docs/READER.md) preserves bytes and requests fresh image, text and bounded animation jobs. The [Fiona comparison](../docs/FIONA_COMPARISON.md) completed two file openings, two equally informed text baselines and two changed-state controls. Main relationships survived; particularity drift and interpretation limits remain. Review qualifications are preserved; no semantic encoding advantage was established.
+The [retention model](../docs/RETENTION_AND_FIDELITY.md) separates capture coverage and interpretation evidence. The [harness](../docs/HARNESS.md) supports several forms over one binary state. A [portable Windows opener](../docs/READER.md) bundles its runtime and exposes captured-state inspection without an agent. The [four-kind assessment](../docs/OPENER_VALIDATION.md) owns opening and fidelity results. Fresh realization still requires a capable agent; association alone supplies neither reader nor intelligence.
 
-The [writing comparison](../docs/WRITING_COMPARISON.md) preserved opposed editorial decisions in four fresh file continuations; four full-transcript baselines matched them. Both draft-only outputs missed the complete states. Generic [work-state saving](../docs/WORK_STATE.md) now exists; automatic capture and broader agent tasks remain open. Optional Glyph Stable remains proposed and unproved.
+The [Fiona comparison](../docs/FIONA_COMPARISON.md) retained main relationships with particularity drift. The [writing comparison](../docs/WRITING_COMPARISON.md) preserved opposed decisions in four file continuations; four informed transcripts matched them, while both draft-only outputs missed complete states. Neither established semantic encoding advantage. Generic [work-state saving](../docs/WORK_STATE.md) exists; automatic capture remains open. Optional Glyph Stable is unproved.
 
 Work is on `glyph/concept-state-milestone`.
 
@@ -35,7 +35,7 @@ The [project audit](../docs/AUDIT.md) identifies reader defects and recipient-us
 
 ## Next priorities
 
-- Capture a real unfinished agent task and support parent-linked branch-and-save; [reviewed writing](../docs/WRITING_COMPARISON.md) provides the first bounded continuation evidence.
+- Extend the authored agent-work fixture to real unfinished work with a strong transcript comparison; support parent-linked branch-and-save.
 - Investigate capture omissions and receiving deviations without weakening the original assessment; close consequential reader recovery/queue gaps.
 - Measure faithful continuity and avoided reconstruction against strong workflows; pursue neural diagnostics only when they inform this objective.
 

@@ -1,0 +1,47 @@
+[
+  {
+    "id": "S1",
+    "category": "starter",
+    "condition": "eligible"
+  },
+  {
+    "id": "S2",
+    "category": "starter",
+    "condition": "eligible"
+  },
+  {
+    "id": "S3",
+    "category": "starter",
+    "condition": "eligible"
+  },
+  {
+    "id": "R1",
+    "category": "standard",
+    "condition": "eligible"
+  },
+  {
+    "id": "R2",
+    "category": "standard",
+    "condition": "eligible"
+  },
+  {
+    "id": "R3",
+    "category": "standard",
+    "condition": "eligible"
+  },
+  {
+    "id": "R4",
+    "category": "standard",
+    "condition": "eligible"
+  },
+  {
+    "id": "D1",
+    "category": "standard",
+    "condition": "damaged"
+  },
+  {
+    "id": "D2",
+    "category": "standard",
+    "condition": "damaged"
+  }
+]

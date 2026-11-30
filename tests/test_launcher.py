@@ -3,6 +3,7 @@
 from contextlib import contextmanager
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import importlib.util
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -112,7 +113,7 @@ class LauncherTests(unittest.TestCase):
         with endpoint() as (target, leaked), endpoint(target) as (redirect, calls):
             info = self.connection(redirect)
             self.assertIsNone(launcher.connect())
-            with self.assertRaises(HTTPError):
+            with self.assertRaisesRegex(RuntimeError, "HTTP 302"):
                 launcher.send_artifact(info, Path("creation.glf"), b"private-creation")
             self.assertEqual([call[0] for call in calls], ["GET", "POST"])
             self.assertEqual(leaked, [])
@@ -168,7 +169,7 @@ class LauncherTests(unittest.TestCase):
     def test_connected_agent_is_reused_without_spawning_a_worker(self):
         with patch.object(launcher, "has_capable_agent", return_value=True), \
              patch.object(launcher.subprocess, "Popen") as spawn:
-            for kind in ("image", "text", "video"):
+            for kind in ("image", "text", "video", "conversation"):
                 self.assertTrue(launcher.ensure_local_agent({}, kind))
             spawn.assert_not_called()
 
@@ -182,8 +183,109 @@ class LauncherTests(unittest.TestCase):
 
     def test_unsupported_kinds_do_not_start_a_local_worker(self):
         with patch.object(launcher.subprocess, "Popen") as spawn:
-            self.assertFalse(launcher.ensure_local_agent({}, "conversation"))
+            self.assertFalse(launcher.ensure_local_agent({}, "audio"))
             spawn.assert_not_called()
+
+    def simple_creation(self):
+        path = self.state / "an actual creation.glf"
+        data = encode((Record("TITLE", ("A lamp",)),
+                       Record("ENTITY", ("lamp", "object", "An amber lamp")),
+                       Record("REALIZE", ("image", "Photographic"))))
+        path.write_bytes(data)
+        return path, data
+
+    def opened_state(self, data, status="no_capable_agent", job_id=None):
+        identity = hashlib.sha256(data).hexdigest()
+        return {"creation": {"id": identity, "kind": "image"}, "view_id": "view-a",
+                "open_outcome": {"creation_id": identity, "kind": "image", "status": status,
+                                 "job_id": job_id, "message": "No capable agent"}}
+
+    def test_association_free_headless_open_reports_missing_agent_without_generation(self):
+        path, data = self.simple_creation()
+        report = self.state / "receipt.json"
+        info = {"url": "http://127.0.0.1:8765", "token": "secret"}
+        with patch.object(launcher, "connect", return_value=info), \
+             patch.object(launcher, "send_artifact", return_value=self.opened_state(data)), \
+             patch.object(launcher, "ensure_local_agent") as worker, \
+             patch.object(launcher, "show_reader") as browser:
+            self.assertEqual(launcher.main([str(path), "--no-browser", "--no-worker", "--report", str(report)]), 0)
+        value = json.loads(report.read_bytes())
+        self.assertEqual(value["status"], "no_capable_agent")
+        self.assertFalse(value["browser_requested"])
+        self.assertEqual(value["artifact_sha256"], hashlib.sha256(data).hexdigest())
+        self.assertNotIn("secret", report.read_text())
+        worker.assert_not_called()
+        browser.assert_not_called()
+        self.assertEqual(path.read_bytes(), data)
+
+    def test_existing_receipt_is_not_overwritten_and_prevents_dispatch(self):
+        path, data = self.simple_creation()
+        report = self.state / "receipt.json"
+        report.write_bytes(b"keep evidence")
+        with patch.object(launcher, "connect") as connect:
+            self.assertEqual(launcher.main([str(path), "--no-browser", "--report", str(report)]), 1)
+        connect.assert_not_called()
+        self.assertEqual(report.read_bytes(), b"keep evidence")
+        self.assertEqual(path.read_bytes(), data)
+
+    def test_http_dispatch_failure_retains_bounded_detail_without_retry(self):
+        import io
+        import urllib.error
+        path, data = self.simple_creation()
+        info = {"url": "http://127.0.0.1:8765", "token": "secret"}
+        for body, expected in ((b'{"error":"Storage replacement failed"}', "Storage replacement failed"),
+                               (b'x' * 8193, "HTTP 400"), (b'not-json', "HTTP 400")):
+            with self.subTest(body_bytes=len(body)):
+                failure = urllib.error.HTTPError(info["url"], 400, "Bad Request", {}, io.BytesIO(body))
+                with patch.object(launcher.HTTP, "open", side_effect=failure) as opened:
+                    with self.assertRaisesRegex(RuntimeError, expected) as caught:
+                        launcher.send_artifact(info, path, data)
+                opened.assert_called_once()
+                self.assertIn("partly accepted", str(caught.exception))
+                self.assertIn("No retry", str(caught.exception))
+                self.assertLess(len(str(caught.exception)), 2300)
+
+    def test_export_handoff_is_exact_and_never_starts_reader_or_agent(self):
+        from glyph import decode, realization_request
+        path, data = self.simple_creation()
+        target = self.state / "handoff.txt"
+        with patch.object(launcher, "connect") as connect, \
+             patch.object(launcher, "ensure_local_agent") as worker, \
+             patch.object(launcher, "show_reader") as browser:
+            self.assertEqual(launcher.main([str(path), "--no-browser", "--export-request", str(target)]), 0)
+        self.assertEqual(target.read_bytes(), realization_request(decode(data)).encode())
+        for action in (connect, worker, browser):
+            action.assert_not_called()
+
+    def test_unsupported_form_fails_before_touching_live_reader(self):
+        path, _ = self.simple_creation()
+        with patch.object(launcher, "connect") as connect:
+            self.assertEqual(launcher.main([str(path), "--no-browser", "--as", "video"]), 1)
+        connect.assert_not_called()
+
+    def test_wait_follows_exact_job_and_rejects_changed_selection(self):
+        _, data = self.simple_creation()
+        info = {"url": "http://127.0.0.1:8765", "token": "secret"}
+        state = self.opened_state(data, "requested", "job-a")
+        report = launcher.opening_report(state, info, data, "image")
+        state["history"] = [{"id": "job-a", "status": "completed", "result": {"url": "/media/job-a"}}]
+        with patch.object(launcher, "read_state", return_value=state):
+            self.assertEqual(launcher.wait_for_result(info, report, 1)["status"], "completed")
+        state["view_id"] = "another-opening"
+        with patch.object(launcher, "read_state", return_value=state):
+            with self.assertRaisesRegex(RuntimeError, "selection changed"):
+                launcher.wait_for_result(info, report, 1)
+
+    def test_wait_timeout_preserves_pending_job_without_retry(self):
+        _, data = self.simple_creation()
+        info = {"url": "http://127.0.0.1:8765", "token": "secret"}
+        state = self.opened_state(data, "requested", "job-a")
+        state["history"] = [{"id": "job-a", "status": "claimed"}]
+        report = launcher.opening_report(state, info, data, "image")
+        with patch.object(launcher, "read_state", return_value=state), \
+             patch.object(launcher, "send_artifact") as send:
+            self.assertEqual(launcher.wait_for_result(info, report, 0)["status"], "pending")
+        send.assert_not_called()
 
     def test_process_liveness_is_read_only_and_rejects_invalid_ids(self):
         self.assertTrue(launcher.process_alive(os.getpid()))

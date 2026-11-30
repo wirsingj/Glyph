@@ -1,4 +1,4 @@
-<!-- yaiml-revision: 0.25.96897ccff9eec1e1 -->
+<!-- yaiml-revision: 0.34.e455e9f141664f16 -->
 # Bounded video realization
 
 `glyph-stage-plan-1` is an experimental rendering profile for a small, articulated two-puppet stage. A receiving agent translates the selected Glyph request into a validated data plan; trusted local code renders that plan. The creation remains `.glf`. The resulting MP4 is one realization, not a replacement file or proof that every video concept can be reconstructed.
@@ -23,6 +23,8 @@ The plan explicitly supplies two actors named by data, with IDs `a` and `b`; eac
 The optional timeline supports `move`, `face`, `hold`, `caption`, `lean`, `forehead`, `kiss`, `spark` and `spark_between_rings`. Each event declares its interval and relevant actors or parameters, ordered by start time. Facing overrides direction only during its interval. The ring-relative spark tracks the actual posed ring centers; the absolute spark uses coordinates. Both ring-bearing actors must be declared for the former. Adjacent same-pair holds preserve shared hands, and a hold lasting to the film cut stays joined through the last frame; actual gaps still release. No dialogue, contact, spark, departure, return or story sequence is inserted automatically. An empty timeline with a fixed camera is static.
 
 Validation rejects unknown/missing fields, invalid cast references, duplicate JSON keys, nonfinite or out-of-range numbers, conflicting event intervals, excessive text and external references or executable-shaped payloads. Sparks must include an actual sampled frame strictly inside their interval; positive duration alone can render no glint. This is not a guarantee of perceptual visibility. Plans are limited to 64 KiB, 64 events and eight camera keyframes. Film duration is 2–30 seconds at 12–30 integer fps and must span whole frames; even dimensions range from 320×180 to 1280×720. Plan data cannot choose code, plugins, asset URLs or filesystem paths.
+
+The [four-kind opener test](OPENER_VALIDATION.md) exposed delayed inner-hand contact at a correctly declared start. The adapter now establishes inner contact on the first active frame, including a hold starting between frame times. This currently snaps into contact rather than anticipating it; outer-hand entry and nonterminal release retain their easing. A terminal hold stays joined through the cut. This correction does not rewrite the earlier failed film or establish unrestricted contact semantics.
 
 ## Trusted execution
 

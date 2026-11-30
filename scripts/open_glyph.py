@@ -1,6 +1,7 @@
 """Windows/open-with entry point; a user file-open requests a fresh realization."""
 
 from pathlib import Path
+import argparse
 import hashlib
 import json
 import os
@@ -61,8 +62,40 @@ def send_artifact(info, artifact, data, kind=None):
         info["url"].rstrip("/") + "/api/open", data=data, method="POST",
         headers=headers,
     )
-    with HTTP.open(request, timeout=5) as response:
-        response.read(1024 * 1024 + 1)
+    try:
+        with HTTP.open(request, timeout=5) as response:
+            raw = response.read(1024 * 1024 + 1)
+    except urllib.error.HTTPError as exc:
+        # An HTTP error can follow a partially accepted request. Keep bounded
+        # diagnostics and never silently repeat a possibly billable dispatch.
+        detail = ""
+        with exc:
+            body = exc.read(8193)
+        if len(body) <= 8192:
+            try:
+                value = json.loads(body)
+                if isinstance(value, dict) and isinstance(value.get("error"), str):
+                    detail = ": " + value["error"][:2000]
+            except (ValueError, UnicodeError):
+                pass
+        raise RuntimeError(
+            f"The reader returned HTTP {exc.code}{detail}. The opening may have been "
+            "partly accepted; inspect its history before opening again. No retry was sent."
+        ) from exc
+    if len(raw) > 1024 * 1024:
+        raise RuntimeError("The reader returned an oversized opening response.")
+    return json.loads(raw)
+
+
+def read_state(info):
+    with HTTP.open(info["url"].rstrip("/") + "/api/state", timeout=5) as response:
+        raw = response.read(1024 * 1024 + 1)
+    if len(raw) > 1024 * 1024:
+        raise RuntimeError("The reader returned an oversized state response.")
+    value = json.loads(raw)
+    if not isinstance(value, dict) or value.get("token") != info["token"]:
+        raise RuntimeError("The reader session changed while opening the file.")
+    return value
 
 
 def process_alive(pid):
@@ -123,7 +156,7 @@ def ensure_local_agent(info, kind):
     Missing capability still opens the file; the reader explains that no fresh
     realization was made. This helper never opens or controls a window.
     """
-    if kind not in ("image", "text", "video"):
+    if kind not in ("image", "text", "video", "conversation"):
         return False
     try:
         if has_capable_agent(info, kind):
@@ -139,7 +172,7 @@ def ensure_local_agent(info, kind):
             python = Path(sys.executable)
             if os.name == "nt":
                 python = python.with_name("pythonw.exe")
-            command = [str(python), "-I", str(ROOT / "scripts" / "start_worker.py"),
+            command = [str(python), "-I", "-B", str(ROOT / "scripts" / "start_worker.py"),
                        "--state-dir", str(STATE)]
             with (STATE / "codex-worker.log").open("ab") as log:
                 process = subprocess.Popen(command, cwd=ROOT, stdout=log, stderr=log,
@@ -175,17 +208,74 @@ def show_error(message):
         print(message, file=sys.stderr)
 
 
-def main():
+def opening_report(state, info, data, kind):
+    identity = hashlib.sha256(data).hexdigest()
+    creation = state.get("creation") or {}
+    opening = state.get("open_outcome") or {}
+    if (creation.get("id") != identity or creation.get("kind") != kind
+            or opening.get("creation_id") != identity or opening.get("kind") != kind):
+        raise RuntimeError("The reader selection changed; this opening cannot report another creation's result.")
+    return {"schema_version": 1, "artifact_sha256": identity, "kind": kind,
+            "reader_url": info["url"], "view_id": state.get("view_id"),
+            "status": opening.get("status"), "message": opening.get("message"),
+            "job_id": opening.get("job_id"), "browser_requested": False}
+
+
+def wait_for_result(info, report, seconds):
+    """Observe only the job created/reused by this explicit opening; never retry."""
+    deadline = time.monotonic() + seconds
+    while report.get("job_id"):
+        state = read_state(info)
+        creation = state.get("creation") or {}
+        if (creation.get("id") != report["artifact_sha256"] or creation.get("kind") != report["kind"]
+                or state.get("view_id") != report["view_id"]):
+            raise RuntimeError("The reader selection changed while awaiting this opening.")
+        job = next((job for job in state.get("history", []) if job.get("id") == report["job_id"]), None)
+        if job is None:
+            raise RuntimeError("The reader no longer reports this opening's job.")
+        report["job_status"] = job["status"]
+        if job["status"] in ("completed", "failed", "expired"):
+            report.update(status=job["status"], error=job.get("error"), result=job.get("result"))
+            report["message"] = ("A fresh realization completed for this opening." if job["status"] == "completed"
+                                 else "This opening's realization did not complete; no retry was sent.")
+            return report
+        if time.monotonic() >= deadline:
+            report.update(status="pending", message="The wait ended; the existing job was not retried or cancelled.")
+            return report
+        time.sleep(.2)
+    return report
+
+
+def main(argv=None):
+    global STATE
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("file", type=Path)
+    parser.add_argument("--as", dest="kind", choices=("image", "video", "text", "conversation"))
+    parser.add_argument("--state-dir", type=Path)
+    parser.add_argument("--no-browser", action="store_true")
+    parser.add_argument("--no-worker", action="store_true", help="Do not start the local worker; existing agents can still be used.")
+    parser.add_argument("--wait", type=float, default=0, help="Observe this opening's job for up to this many seconds, without retrying.")
+    parser.add_argument("--report", type=Path, help="Exclusively write a structured opening/result receipt.")
+    parser.add_argument("--export-request", type=Path, help="Prepare an exact handoff without starting any reader, agent or browser.")
+    args = parser.parse_args(argv)
+    previous_state = STATE
+    report = {"schema_version": 1, "status": "failed", "browser_requested": False}
+    report_stream = None
     try:
-        if len(sys.argv) != 2 or not sys.argv[1]:
-            raise ValueError("Open a .glf file with Glyph reader, or pass its path to this launcher.")
-        artifact = Path(sys.argv[1]).resolve(strict=True)
+        if not 0 <= args.wait <= 1800:
+            raise ValueError("Wait must be between zero and 1800 seconds.")
+        if args.state_dir is not None:
+            STATE = args.state_dir.resolve()
+        # Reserve the receipt before starting work; never overwrite evidence/input.
+        if args.report is not None:
+            report_stream = args.report.open("x", encoding="utf-8", newline="\n")
+        artifact = args.file.resolve(strict=True)
         if artifact.suffix.lower() != ".glf":
             raise ValueError("Choose a .glf creation.")
         if not artifact.is_file():
             raise ValueError("Choose a regular .glf file.")
         sys.path.insert(0, str(ROOT))
-        from glyph import decode
+        from glyph import decode, available_forms, realization_request
         from glyph.codec import HEADER
         from glyph.inspection import inspect_file, probe_header
         with artifact.open("rb") as stream:
@@ -208,44 +298,63 @@ def main():
             raise ValueError("This creation exceeds the first reader's size limit.")
         # Validate before starting or changing a live reader.
         records = decode(data)
-        kind = next(record.args[0] for record in records if record.op == "REALIZE")
-        info = connect()
-        if info:
-            ensure_local_agent(info, kind)
-            send_artifact(info, artifact, data)
-            show_reader(info["url"], data)
+        forms = available_forms(records)
+        kind = args.kind or next(iter(forms))
+        # Profile and form validation happen before touching a live reader.
+        request = realization_request(records, kind=kind)
+        report.update(artifact_sha256=hashlib.sha256(data).hexdigest(), kind=kind)
+        if args.export_request is not None:
+            with args.export_request.open("x", encoding="utf-8", newline="\n") as target:
+                target.write(request)
+            report.update(status="request_exported", request_sha256=hashlib.sha256(request.encode()).hexdigest())
             return 0
-
-        STATE.mkdir(parents=True, exist_ok=True)
-        python = Path(sys.executable)
-        if os.name == "nt":
-            python = python.with_name("pythonw.exe")
-        command = [str(python), "-I", str(ROOT / "scripts" / "start_reader.py"), str(artifact),
-                   "--state-dir", str(STATE), "--port", "0"]
-        sample = ROOT / "examples" / "surfing-cat"
-        known = sample / "surfing-cat.glf"
-        preview = sample / "realized-01.png"
-        if known.is_file() and preview.is_file() and hashlib.sha256(data).digest() == hashlib.sha256(known.read_bytes()).digest():
-            command += ["--preview", str(preview)]
-        with (STATE / "reader.log").open("ab") as log:
-            process = subprocess.Popen(command, cwd=ROOT, stdout=log, stderr=log,
-                                       creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
-        for _ in range(80):
-            info = connect()
-            if info:
-                ensure_local_agent(info, kind)
-                # Loading cached state starts the server; the user's file-open
-                # action separately requests a fresh realization.
-                send_artifact(info, artifact, data)
-                show_reader(info["url"], data)
-                return 0
-            if process.poll() is not None:
-                raise RuntimeError(f"The reader could not start. Details: {STATE / 'reader.log'}")
-            time.sleep(0.1)
-        raise RuntimeError(f"The reader did not become ready. Details: {STATE / 'reader.log'}")
+        info = connect()
+        if not info:
+            STATE.mkdir(parents=True, exist_ok=True)
+            python = Path(sys.executable)
+            if os.name == "nt":
+                python = python.with_name("pythonw.exe")
+            command = [str(python), "-I", "-B", str(ROOT / "scripts" / "start_reader.py"), str(artifact),
+                       "--state-dir", str(STATE), "--port", "0"]
+            with (STATE / "reader.log").open("ab") as log:
+                process = subprocess.Popen(command, cwd=ROOT, stdout=log, stderr=log,
+                                           creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+            report["started_reader_pid"] = process.pid
+            for _ in range(80):
+                info = connect()
+                if info:
+                    break
+                if process.poll() is not None:
+                    raise RuntimeError(f"The reader could not start. Details: {STATE / 'reader.log'}")
+                time.sleep(0.1)
+            if not info:
+                raise RuntimeError(f"The reader did not become ready. Details: {STATE / 'reader.log'}")
+        if not args.no_worker:
+            ensure_local_agent(info, kind)
+        state = send_artifact(info, artifact, data, kind=args.kind) if args.kind else send_artifact(info, artifact, data)
+        if not args.no_browser:
+            show_reader(info["url"], data)
+        if args.no_browser or args.report is not None or args.wait:
+            report.update(opening_report(state, info, data, kind), browser_requested=not args.no_browser)
+            if report["status"] == "no_capable_agent":
+                local = worker_status()
+                report["agent_detail"] = local.get("error") or "No compatible agent is active. View the captured state or save its handoff; use an installed, signed-in Codex worker or connect another compatible agent. An existing older worker may need an orderly restart."
+            if args.wait:
+                wait_for_result(info, report, args.wait)
+                return 0 if report["status"] == "completed" else 2
+        return 0
     except (OSError, ValueError, RuntimeError, urllib.error.URLError) as exc:
-        show_error(str(exc))
+        report.update(status="failed", error=str(exc))
+        if not args.no_browser:
+            show_error(str(exc))
         return 1
+    finally:
+        if report_stream is not None:
+            json.dump(report, report_stream, ensure_ascii=False, indent=2)
+            report_stream.close()
+        if args.no_browser and sys.stdout is not None:
+            print(json.dumps(report, ensure_ascii=True))
+        STATE = previous_state
 
 
 if __name__ == "__main__":

@@ -22,6 +22,7 @@ yaiml:
     experiment_manifests: ../docs/EXPERIMENT_MANIFESTS.md
     harness: ../docs/HARNESS.md
     reader: ../docs/READER.md
+    opener_validation: ../docs/OPENER_VALIDATION.md
     operating_guide: YAIML_GUIDE.md
     versioning: VERSIONING.md
     change_records: CHANGE_RECORDS.md

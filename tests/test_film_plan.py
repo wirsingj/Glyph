@@ -143,6 +143,41 @@ class FilmPlanTests(unittest.TestCase):
         self.assertLess(releasing["inner_amount"], .1)
         self.assertEqual(sample_plan(plan, 5)["events"], [])
 
+    def test_inner_hold_is_established_at_declared_start_without_preroll(self):
+        # The native opener scene requires contact from t=2, not reaching for
+        # contact after t=2. Check aligned and between-frame onset boundaries.
+        for start in (0, 2, 2.01):
+            plan = empty_stage()
+            plan["events"] = [{"type": "hold", "start": start, "end": 6,
+                               "actors": ["a", "b"], "hands": "inner"}]
+            plan = validate_plan(plan)
+            with self.subTest(start=start):
+                if start:
+                    self.assertEqual(sample_plan(plan, start-.001)["events"], [])
+                self.assertEqual(sample_plan(plan, start)["events"][0]["inner_amount"], 1)
+                for frame in range(math.ceil(start*plan["fps"]), 6*plan["fps"]):
+                    held = sample_plan(plan, frame/plan["fps"])["events"][0]
+                    self.assertEqual(held["inner_amount"], 1)
+                    self.assertEqual(held["outer_amount"], 0)
+                self.assertEqual(sample_plan(plan, 6)["events"], [])
+
+    def test_inner_onset_fix_preserves_outer_entrance_and_early_release(self):
+        plan = empty_stage()
+        plan["events"] = [{"type": "hold", "start": 1, "end": 5,
+                           "actors": ["a", "b"], "hands": "both"}]
+        plan = validate_plan(plan)
+        onset = sample_plan(plan, 1)["events"][0]
+        self.assertEqual(onset["inner_amount"], 1)
+        self.assertEqual(onset["outer_amount"], 0)
+        entering = sample_plan(plan, 1.15)["events"][0]
+        self.assertEqual(entering["inner_amount"], 1)
+        self.assertGreater(entering["outer_amount"], 0)
+        self.assertLess(entering["outer_amount"], 1)
+        released = sample_plan(plan, 4.95)["events"][0]
+        self.assertLess(released["inner_amount"], .1)
+        self.assertLess(released["outer_amount"], .1)
+        self.assertEqual(sample_plan(plan, 5)["events"], [])
+
     def test_sparks_reject_intervals_with_no_positive_scale_rendered_frame(self):
         # Between frames, onset-only, and film-cut cases are different failures.
         for kind in ("spark", "spark_between_rings"):
@@ -212,7 +247,9 @@ class FilmPlanTests(unittest.TestCase):
         plan = validate_plan(plan)
         self.assertLess(sample_plan(plan, 2.45)["events"][0]["inner_amount"], .1)
         self.assertEqual(sample_plan(plan, 2.75)["events"], [])
-        self.assertEqual(sample_plan(plan, 3)["events"][0]["inner_amount"], 0)
+        self.assertEqual(sample_plan(plan, 2.999)["events"], [])
+        # The gap remains empty; renewed contact starts at its own boundary.
+        self.assertEqual(sample_plan(plan, 3)["events"][0]["inner_amount"], 1)
 
     def test_unknown_fields_and_external_or_executable_payloads_rejected(self):
         bad = ["https://example.test/asset", "C:\\temp\\script.py", "../script.py", "/tmp/script.py",
