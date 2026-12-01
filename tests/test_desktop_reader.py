@@ -254,7 +254,9 @@ class DesktopReaderTests(unittest.TestCase):
         self.assertEqual(status, 200)
         self.assertEqual(media, PNG)
         status, response = self.complete("worker", claimed)
-        self.assert_rejected(status, response)
+        self.assertEqual(status, 200, response)
+        self.assertEqual(response["job"]["id"], first["id"])
+        self.assertEqual(response["job"]["status"], "completed")
         second = self.realize()
         self.assertNotEqual(first["id"], second["id"])
         self.assertNotEqual(second["status"], finished["latest_job"]["status"])
@@ -402,6 +404,7 @@ class DesktopReaderTests(unittest.TestCase):
         # Receipts from before receipt pinning remain readable, but must still
         # bind the bytes, identity and completion to the retained job.
         del self.server.app.data["jobs"][job["id"]]["receipt_sha256"]
+        del self.server.app.data["jobs"][job["id"]]["prepared_delivery"]
         self.assertEqual(self.request("GET", "/media/" + job["id"]), (200, PNG))
         for field, value in (("job_id", "0" * 32), ("creation_id", "0" * 64),
                              ("agent_id", "other"), ("kind", "text"),
@@ -813,9 +816,8 @@ class DesktopReaderTests(unittest.TestCase):
         self.register("worker", ["image"])
         self.realize()
         old_claim = self.claim("worker")
-        with self.server.app.lock:
-            self.server.app.data["jobs"][old_claim["id"]]["lease_until"] = 0
-        status, response = self.complete("worker", old_claim)
+        with patch("reader.server.time.time", return_value=old_claim["lease_until"] + 1):
+            status, response = self.complete("worker", old_claim)
         self.assert_rejected(status, response)
         self.assertEqual(self.state()["latest_job"]["status"], "failed")
         self.assertIsNone(self.state()["result"])

@@ -1,5 +1,5 @@
 ---
-yaiml-revision: "0.37.19b1e13f0d26f405"
+yaiml-revision: "0.38.4b41b02abf61fc6a"
 role: architecture
 purpose: Own conceptual boundaries and distinguish them from implementation.
 not-here: Detailed history or duplicated project brief.
@@ -29,4 +29,4 @@ The [validation](../docs/CONCEPT_VALIDATION.md) retains conceptual challenges. R
 
 Literal internals are not the objective. The optional [neural experiment](../docs/NEURAL_STATE_EXPERIMENT.md) uses Qwen3 KV capture/replay in version 128, separate from description records. It validates pinned models, positions and tensor shapes; qualify text competence before new captures. Same-model replay, faithful continuation and cross-model projection require separate evidence. The [projection review](../docs/STATE_PROJECTION.md) retains C2C precedent; no learned bridge exists here. Authored graphs need not be the ceiling. Unsupported neural content is dispensable only if the remaining route supports the promised operation.
 
-The [Windows package](../docs/READER.md) bundles reader/runtime, isolates builds and offers agent-free inspection/handoff. Models/authentication remain external. Dispatch changes publish after persistence; completion recovery remains open. YAIML supplies project understanding, not Glyph's payload.
+The [Windows package](../docs/READER.md) bundles reader/runtime, isolates builds and offers agent-free inspection/handoff. Models/authentication remain external. Dispatch and pinned completion publish after persistence; broader recovery remains open. YAIML supplies project understanding, not Glyph's payload.

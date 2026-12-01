@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-30",
+  "scope": "Bounded queue/text/delivery recovery and relocated local package; no inference in these checks.",
+  "offline": {
+    "tests": 461,
+    "passed": 457,
+    "skipped": 4,
+    "seconds": 88.836,
+    "command": "python scripts/verify_project.py",
+    "portable_archive_freshness": true
+  },
+  "focused_recovery": {
+    "server_cases": 26,
+    "worker_cases": 10,
+    "independent_review_passed": true,
+    "actual_dropped_http_after_commit": true,
+    "concurrent_exact_duplicates": true
+  },
+  "package": {
+    "archive_sha256": "36efa40a7f6fe817b96407056d4351f96ed35df9a3bfc03ce086e6c2bceeada9",
+    "archive_bytes": 13566354,
+    "manifest_sha256": "f1e14749bde78ae4b3b5f9a581b7b09df45628136ccd4896fadeb785f3255a69",
+    "verified_manifest_files": 66,
+    "source_sha256": {
+      "glyph/__init__.py": "123b747314271c425ecd149f5847218e9e892c3a69b3404aedc96c6c915ad334",
+      "glyph/__main__.py": "9ea484ccb95b18bb9bf0056981f64f9e5bcee5aa6b0195d3e4030056fd90d683",
+      "glyph/codec.py": "6edae7b204a53fb39cc303bc23b309c4ba7e3ade2153139ba8c5d664614ac8fe",
+      "glyph/inspection.py": "8dec6cc610b6f2c56ca2ca4248909d638412aad8c36d24dcc57a417e90458d2c",
+      "glyph/interpreter.py": "d460bff2818a398492fd086fd9bd7e8649391226960bad408bc8b3684bcc8284",
+      "glyph/neural_state.py": "b76383f11b01ef21e92409b8300468622dd0d0fc67ba367ad1323cafc2ed4ca8",
+      "glyph/work_state.py": "b249c520abd30bb6d8ae957ca76de1449541b08a00054031da8831a80d230180",
+      "packaging/windows/GlyphLauncher.cs": "c306470af7e52c492ababb52d497bed0911450175791d4f1541a7e9d88c419b4",
+      "packaging/windows/OPEN.txt": "38b840d8cfeb5f59bbb54b8ed92ba9f27cadd68937b50733eb371dd8adb6c265",
+      "packaging/windows/preflight.py": "9308abf32ac75f03052b6353046f1fa5b5ec15bf0da5f7b47c7a3e2fe943438c",
+      "reader/__init__.py": "148d750c9647cb65d23471b5578eeea5f52341b1972b21e61893f83866f732bf",
+      "reader/__main__.py": "540fd0a5992ca535482a9d44b2e268ce3a39bb47a0576f301214afa5ef4494b9",
+      "reader/agent.py": "9950c419daba4d4350b6841665cdcc981c39c620adca0f6a291e8af7e87a3995",
+      "reader/blender_film.py": "88430984e77cd0d84c9360c98ba316b1352284bebac00d38bd9d7cf794d019c5",
+      "reader/codex_worker.py": "6e1f954e8ea18939a0e7cdecc75a7dcf7f4e049d05ca16731abb968532d6a70b",
+      "reader/film_plan.py": "670ebb06c03bc36796c81706e529eadcded666ed0558b7425dbe43b90e6efe78",
+      "reader/server.py": "dd71abfcb3836633439d49f67e2b4c8b60f1d45d4abb518e515d7379ce5a0a63",
+      "reader/state.py": "80f0976b5cf3b5968c1b313a57abb6baaa57d2947b0beef5b9689c2b7dfcdfed",
+      "reader/web/app.js": "079a54edfeedc7f26ade329ffbf64fad2b58a4f2817617d11242d4b6f0a2c42a",
+      "reader/web/index.html": "67999f28c921806a418e70d17f08cd7688a3fdf3fa195546ea5930826ecf4d72",
+      "reader/web/style.css": "44f5757a8d75d2df4f93ee3ba576369a187dd1b4e11d62a7bb77673518c99065",
+      "scripts/build_windows_package.py": "6a94d729c08a8a998e2e1bb335f63c10e111209a2995c1d3b82937dd81973ffa",
+      "scripts/open_glyph.py": "07406ecd035af2e810e984646eb8c886e53be27262ece48a0a82788be7c8c6a6",
+      "scripts/start_reader.py": "9f9fcf7757f82ce7425904f1866d22f7b56a2628124008e3a683fceb9376c85c",
+      "scripts/start_worker.py": "3f3cdb7fa0d4a47e7d801125d97264a380d4ac5dad4fe59a93a0366b7251112a"
+    },
+    "relocated_native_check_export_and_open": true,
+    "no_system_python_on_path": true,
+    "exact_handoff": true,
+    "no_agent_opening_creates_no_jobs": true,
+    "web_assets": {
+      "app.js": "079a54edfeedc7f26ade329ffbf64fad2b58a4f2817617d11242d4b6f0a2c42a",
+      "style.css": "44f5757a8d75d2df4f93ee3ba576369a187dd1b4e11d62a7bb77673518c99065",
+      "index.html": "67999f28c921806a418e70d17f08cd7688a3fdf3fa195546ea5930826ecf4d72"
+    },
+    "source_and_relocated_bundle_unchanged": true
+  },
+  "packaged_delivery_resume": {
+    "python_version": "3.15.2",
+    "initial_delivery_http_status": 503,
+    "passed": true,
+    "retained_result_sha256": "26feee814ed49759030b3a52d0222a9ef08a4a6b9e889e9ec1f523b1128398f3",
+    "receipt_sha256": "36189311bc335689ce57383bee3a5d8f35084d8b523c78e9024b9363eb8ba1cd",
+    "exact_original_receipt_retained": true,
+    "committed_replay_write_free": true,
+    "new_registration_claim_or_realize_calls": 0,
+    "discovery_and_generation_guards_not_triggered": true,
+    "source_and_request_unchanged": true,
+    "module_sha256": {
+      "reader/server.py": "dd71abfcb3836633439d49f67e2b4c8b60f1d45d4abb518e515d7379ce5a0a63",
+      "reader/state.py": "80f0976b5cf3b5968c1b313a57abb6baaa57d2947b0beef5b9689c2b7dfcdfed",
+      "reader/codex_worker.py": "6e1f954e8ea18939a0e7cdecc75a7dcf7f4e049d05ca16731abb968532d6a70b"
+    },
+    "owned_server_stopped": true,
+    "relocated_package_unchanged": true
+  },
+  "limits": [
+    "Synthetic result and fault injection; no model or semantic-fidelity trial in this recovery check.",
+    "Relocated existing Windows environment, not a clean machine or native-picker UI test.",
+    "Web assets are identical to previously rendered continuation checks; no new visual claim.",
+    "Broader persistence/restore, capacity, transport deadlines and independent recipients remain open.",
+    "No user-screen control, file-association change, live-store migration, distribution or release."
+  ]
+}

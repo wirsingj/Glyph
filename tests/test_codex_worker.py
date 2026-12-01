@@ -24,6 +24,20 @@ from reader.server import MAX_TEXT_BYTES, ReaderApp
 
 
 PNG = base64.b64decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+ip1sAAAAASUVORK5CYII=")
+
+
+def completion_ack(job, body):
+    """Truthful synthetic receipt for transport-only worker fixtures."""
+    raw = base64.b64decode(body["result_base64"])
+    receipt = {"job_id": job["id"], "agent_id": body["id"], "creation_id": job["creation_id"],
+               "kind": job["kind"], "sha256": hashlib.sha256(raw).hexdigest(),
+               "bytes": len(raw), "completed_at": time.time()}
+    digest = hashlib.sha256(json.dumps(receipt, sort_keys=True).encode("utf-8")).hexdigest()
+    return {"job": {"id": job["id"], "agent_id": body["id"], "creation_id": job["creation_id"],
+                    "kind": job["kind"], "status": "completed", "error": None,
+                    "updated_at": receipt["completed_at"],
+                    "result": {"job_id": job["id"], "kind": job["kind"], "receipt_sha256": digest}},
+            "receipt": receipt}
 THREAD = "12345678-1234-1234-1234-123456789abc"
 JOB = "1234567890abcdef1234567890abcdef"
 
@@ -382,6 +396,7 @@ class CodexWorkerTests(unittest.TestCase):
             if action == "complete":
                 completions.append(body)
                 worker.stop.set()
+                return completion_ack(job, body)
             return {}
 
         def runner(*args, **kwargs):
@@ -424,7 +439,7 @@ class CodexWorkerTests(unittest.TestCase):
     def test_text_delivery_binds_original_artifact_request_and_result_hashes(self):
         state, job, original = self.make_job("text")
         text = "An amber lantern swung over the water."
-        call = Mock(return_value={})
+        call = Mock(side_effect=lambda state, action, body: completion_ack(job, body) if action == "complete" else {})
         image_runner = Mock()
         worker = Worker(state, self.fake_text_cli(text), generated_root=self.generated,
                         call=call, runner=image_runner)
@@ -615,7 +630,7 @@ class CodexWorkerTests(unittest.TestCase):
         expected_request = realization_request(records, kind="text")
         Path(job["request_path"]).write_text(expected_request, encoding="utf-8", newline="\n")
         image_runner, text_runner = Mock(), Mock(return_value=b"A lantern watched the quiet water.")
-        call = Mock(return_value={})
+        call = Mock(side_effect=lambda state, action, body: completion_ack(job, body) if action == "complete" else {})
         worker = Worker(state, ["unused"], call=call, runner=image_runner, text_runner=text_runner)
         worker.handle_job(job)
         image_runner.assert_not_called()
@@ -666,6 +681,7 @@ class CodexWorkerTests(unittest.TestCase):
             if action == "complete":
                 completions.append(body)
                 worker.stop.set()
+                return completion_ack(job, body)
             return {}
 
         def runner(*args, **kwargs):

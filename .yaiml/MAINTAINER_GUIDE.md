@@ -1,5 +1,5 @@
 ---
-yaiml-revision: "0.36.a24a2c99abe53aab"
+yaiml-revision: "0.38.4b41b02abf61fc6a"
 role: maintainer-guide
 purpose: Own local maintenance procedures and setup evidence.
 not-here: Detailed history or duplicated project brief.
@@ -29,6 +29,6 @@ Sixteen acquired methods retain upstream bodies and stamps, including do-it, loo
 
 ## Verified capability and limits
 
-Local routes, revision records and preservation checks passed; earlier milestone pushes were verified. Current host metadata exposes eighteen methods and project instructions. The user reports that `$` opened the skill picker; this is user-observed behavior, not our UI inspection or proof of other hosts. Concept-review ran ten rounds; a fresh recipient used realization for text. The do-it continuation used package and Git methods. The [opener assessment](../docs/OPENER_VALIDATION.md) owns relocated launch, fresh jobs and headless UI evidence; native picker and clean-machine checks remain unrun.
+Local routes, revision records and preservation checks passed; earlier milestone pushes were verified. Current host metadata exposes eighteen methods and project instructions. The user reports that `$` opened the skill picker; this is user-observed behavior, not our UI inspection or proof of other hosts. Concept-review ran ten rounds; a fresh recipient used realization for text. The do-it continuation used package, Git and skill-creator methods. The [opener assessment](../docs/OPENER_VALIDATION.md) owns relocated launch, fresh jobs and headless UI evidence; native picker and clean-machine checks remain unrun.
 
 The review records 100 original-panel contributions, two child research reviews and peer corrections. These establish participation and conceptual analysis, not independent human expertise, transfer performance or demand. Check documentation links, current-state consistency, exact revision receipts, changed paths and retained history after material edits. Run meaningful importer/interpreter and artifact tests as implementation arrives; documentation checks do not establish semantic fidelity. Use `python scripts/verify_project.py` for offline runtime tests and archive freshness; Node is required. CI and automated memory validation remain open. Detailed checks belong in change records.

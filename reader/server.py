@@ -10,6 +10,7 @@ import base64
 import binascii
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -28,7 +29,8 @@ from glyph import GlyphError, decode, realization_request, available_forms
 from glyph import work_state
 from glyph.codec import MAX_FILE_BYTES, MAX_FIELD_BYTES
 from .state import (AGENT_ID as IDENTIFIER, FORMATS as RESULT_FORMATS, KINDS,
-                    StateValidationError, load_state, validate_store_paths)
+                    StateValidationError, load_state, validate_store_paths, validate_state,
+                    validate_prepared_delivery, delivery_receipt, receipt_bytes)
 
 
 AGENT_TTL = 120
@@ -278,6 +280,7 @@ class ReaderApp:
         self.state_dir.mkdir(parents=True, exist_ok=True)
         validate_store_paths(self.state_dir)
         self.lock = threading.RLock()
+        self._persistence_unavailable = False
         self.token = secrets.token_urlsafe(32)
         self.session = secrets.token_hex(16)
         self.view = secrets.token_hex(16)
@@ -314,13 +317,24 @@ class ReaderApp:
             (self.state_dir / "artifacts").mkdir(exist_ok=True)
             (self.state_dir / "jobs").mkdir(exist_ok=True)
             (self.state_dir / "previews").mkdir(exist_ok=True)
-            # A new server must see new heartbeats; unfinished old leases are not resumed.
-            for agent in self.data["agents"].values():
-                agent["last_seen"] = 0
-            for job in self.data["jobs"].values():
+            # Only an already accepted, pinned and fully materialized delivery
+            # can finish here. No old generation lease or queued action resumes.
+            jobs = dict(self.data["jobs"])
+            for identifier, job in jobs.items():
+                if job["status"] != "completed" and "prepared_delivery" in job:
+                    try:
+                        self.verified_delivery(job, require_pin=True)
+                    except ReaderError:
+                        pass  # Missing/divergent files remain recovery evidence.
+                    else:
+                        jobs[identifier] = self.completed_delivery_job(job)
+                        continue
                 if job["status"] in ("queued", "claimed"):
-                    job.update(status="failed", error="Reader restarted before this job completed.", updated_at=time.time())
-            self.save()
+                    jobs[identifier] = dict(job, status="failed", error="Reader restarted before this job completed.", updated_at=time.time())
+            candidate = dict(self.data, jobs=jobs, agents={
+                identifier: dict(agent, last_seen=0) for identifier, agent in self.data["agents"].items()})
+            self.save(candidate)
+            self.data = candidate
         except Exception:
             self.close()
             raise
@@ -330,10 +344,59 @@ class ReaderApp:
             self._file_lock.close()
 
     def save(self, candidate=None):
+        self.require_persistence()
         atomic_write(self.state_path, json.dumps(self.data if candidate is None else candidate,
                      ensure_ascii=False, sort_keys=True).encode("utf-8"))
 
+    def require_persistence(self):
+        if self._persistence_unavailable:
+            raise ReaderError("Reader persistence is unresolved. Further changes are stopped; reopen only a trustworthy store.", 503)
+
+    def delivery_state(self):
+        """Confirm the durable anchor before writing or acknowledging delivery."""
+        self.require_persistence()
+        try:
+            persisted = load_state(self.state_path, max_creations=MAX_CREATIONS,
+                                   max_jobs=MAX_JOBS, max_agents=MAX_AGENTS)
+            if persisted != self.data:
+                raise ValueError("Disk and live state differ")
+        except (OSError, ValueError) as exc:
+            self._persistence_unavailable = True
+            raise ReaderError("Reader persistence could not be established; further changes are stopped.", 503) from exc
+
+    def persist_delivery(self, candidate, job):
+        """Publish only a confirmed state replacement, including lost write acknowledgements."""
+        self.require_persistence()
+        validate_state(candidate, max_creations=MAX_CREATIONS, max_jobs=MAX_JOBS, max_agents=MAX_AGENTS)
+        previous = self.data
+
+        def read_state():
+            return load_state(self.state_path, max_creations=MAX_CREATIONS,
+                              max_jobs=MAX_JOBS, max_agents=MAX_AGENTS)
+
+        self.delivery_state()
+        try:
+            self.save(candidate)
+        except OSError as exc:
+            try:
+                persisted = read_state()
+            except (OSError, ValueError) as read_error:
+                self._persistence_unavailable = True
+                raise ReaderError("Delivery persistence is unresolved; further changes are stopped.", 503) from read_error
+            if persisted != candidate:
+                if persisted != previous:
+                    self._persistence_unavailable = True
+                raise ReaderError("Delivery persistence was not confirmed. Retain the exact result for delivery recovery.", 503) from exc
+        if job["status"] == "completed":
+            try:
+                self.verified_delivery(job, require_pin=True)
+            except ReaderError:
+                self._persistence_unavailable = True
+                raise
+        self.data = candidate
+
     def expire(self, now=None):
+        self.require_persistence()
         now = time.time() if now is None else now
         jobs = dict(self.data["jobs"])
         changed = False
@@ -350,6 +413,7 @@ class ReaderApp:
             self.data = candidate
 
     def open_artifact(self, raw: bytes, filename: str, kind: str | None = None):
+        self.require_persistence()
         records = decode(raw)
         forms = available_forms(records)
         if kind is not None and (not isinstance(kind, str) or kind not in forms):
@@ -422,6 +486,7 @@ class ReaderApp:
 
     def select_form(self, body):
         """Deliberately open another declared form of the unchanged current artifact."""
+        self.require_persistence()
         self.fields(body, ("kind", *VIEW_FIELDS))
         self.check_view(body)
         if not isinstance(body["kind"], str):
@@ -433,6 +498,7 @@ class ReaderApp:
         self.open_and_realize(raw, self.data["creations"][current]["filename"], body["kind"])
 
     def set_preview(self, preview: Path):
+        self.require_persistence()
         raw = read_bounded(preview, MAX_RESULT_BYTES)
         validate_png(raw)
         current = self.data["current"]
@@ -609,6 +675,7 @@ class ReaderApp:
         return job
 
     def preference(self, body):
+        self.require_persistence()
         self.fields(body, ("agent_id",))
         identifier = body["agent_id"]
         if identifier is not None and (not isinstance(identifier, str) or identifier not in self.data["agents"]):
@@ -617,6 +684,7 @@ class ReaderApp:
         self.save()
 
     def register(self, body):
+        self.require_persistence()
         self.fields(body, ("id", "name", "capabilities"))
         identifier, name, capabilities = body["id"], body["name"], body["capabilities"]
         if not isinstance(identifier, str) or not IDENTIFIER.fullmatch(identifier):
@@ -659,6 +727,7 @@ class ReaderApp:
 
     def offline(self, body):
         """Stop new dispatch to an agent without inventing a job outcome."""
+        self.require_persistence()
         self.fields(body, ("id",))
         identifier = body["id"]
         if not isinstance(identifier, str) or identifier not in self.data["agents"]:
@@ -678,6 +747,8 @@ class ReaderApp:
         token = body.get("lease_token")
         if not isinstance(token, str) or not token.isascii() or not secrets.compare_digest(token, job["lease_token"]):
             raise ReaderError("Invalid job claim token.", 403)
+        if "prepared_delivery" in job:
+            raise ReaderError("This result was already accepted. Recover its exact delivery instead of changing the claim.", 409)
         return job
 
     def renew(self, body):
@@ -695,8 +766,17 @@ class ReaderApp:
         return {"job_id": job["id"], "lease_until": job["lease_until"], "hard_deadline": deadline}
 
     def complete(self, body):
+        self.delivery_state()
         self.fields(body, ("id", "job_id", "result_base64", "lease_token"))
-        job = self.claimed(body)
+        identifier, agent_id, token = body["job_id"], body["id"], body["lease_token"]
+        if not isinstance(identifier, str) or not isinstance(agent_id, str):
+            raise ReaderError("Invalid job or agent identifier.")
+        job = self.data["jobs"].get(identifier)
+        if job is None or job["agent_id"] != agent_id:
+            raise ReaderError("This agent has no delivery on that job.", 409)
+        if (not isinstance(token, str) or not token or not token.isascii()
+                or not secrets.compare_digest(token, job.get("lease_token", ""))):
+            raise ReaderError("Invalid job claim token.", 403)
         if not isinstance(body["result_base64"], str):
             raise ReaderError("Result must be base64 text.")
         try:
@@ -716,56 +796,139 @@ class ReaderApp:
             suffix, mime = ".txt", "text/plain; charset=utf-8"
         else:
             raise ReaderError("No delivery adapter supports this result.", 409)
+
+        # An acknowledgement of committed bytes is independent of lease expiry.
+        # Do not call expire(), save(), or update a heartbeat on this read path.
+        if job["status"] == "completed":
+            retained, _, receipt = self.verified_delivery(job, require_pin=True)
+            if retained != raw:
+                raise ReaderError("This job already has different completed result bytes.", 409)
+            return {"job": self.job_view(job), "receipt": receipt}
+
         directory = self.state_dir / "jobs" / job["id"]
-        atomic_write(directory / ("result" + suffix), raw)
-        receipt = {"job_id": job["id"], "agent_id": job["agent_id"], "creation_id": job["creation_id"],
-                   "kind": job["kind"], "sha256": hashlib.sha256(raw).hexdigest(), "bytes": len(raw), "completed_at": time.time()}
-        receipt_raw = json.dumps(receipt, sort_keys=True).encode("utf-8")
-        atomic_write(directory / "receipt.json", receipt_raw)
-        job.update(status="completed", updated_at=receipt["completed_at"], result_suffix=suffix, result_mime=mime,
-                   receipt_sha256=hashlib.sha256(receipt_raw).hexdigest(), error=None)
-        self.data["agents"][job["agent_id"]]["last_seen"] = time.time()
-        self.save()
+        if "prepared_delivery" not in job:
+            # Preparation is the last point at which an active generation claim
+            # is required. It accepts exactly these bytes, not future work.
+            now = time.time()
+            job = self.claimed(body, now=now)
+            if any((directory / name).exists() or (directory / name).is_symlink()
+                   for name in ("result" + suffix, "receipt.json")):
+                raise ReaderError("Unpinned delivery files already exist; their evidence was preserved.", 409)
+            prepared = {"version": 1, "sha256": hashlib.sha256(raw).hexdigest(), "bytes": len(raw),
+                        "completed_at": now, "claim_token_sha256": hashlib.sha256(token.encode("ascii")).hexdigest()}
+            prepared["receipt_sha256"] = hashlib.sha256(receipt_bytes(delivery_receipt(job, prepared))).hexdigest()
+            job = dict(job, prepared_delivery=prepared)
+            self.persist_delivery(dict(self.data, jobs={**self.data["jobs"], identifier: job}), job)
+        prepared = validate_prepared_delivery(job)
+        if prepared["bytes"] != len(raw) or prepared["sha256"] != hashlib.sha256(raw).hexdigest():
+            raise ReaderError("The supplied bytes differ from this job's accepted delivery.", 409)
+        receipt = delivery_receipt(job, prepared)
+        serialized_receipt = receipt_bytes(receipt)
+
+        # Preflight BOTH existing files before filling either missing file.
+        # A valid-looking sibling must never cause divergent evidence to be erased.
+        missing = []
+        for path, expected in ((directory / ("result" + suffix), raw),
+                               (directory / "receipt.json", serialized_receipt)):
+            try:
+                present = read_bounded(path, len(expected))
+            except FileNotFoundError:
+                if path.is_symlink():
+                    raise ReaderError("Delivery path is redirected; evidence was preserved.", 409)
+                missing.append((path, expected))
+            except (OSError, ReaderError) as exc:
+                raise ReaderError("Existing delivery evidence could not be verified; it was preserved.", 409) from exc
+            else:
+                if present != expected or path.is_symlink():
+                    raise ReaderError("Existing delivery evidence differs; it was preserved.", 409)
+        try:
+            for path, expected in missing:
+                atomic_write(path, expected)
+        except OSError as exc:
+            raise ReaderError("Accepted result delivery is incomplete. Retain these exact bytes for delivery recovery.", 503) from exc
+        self.verified_delivery(job, require_pin=True)
+        job = self.completed_delivery_job(job)
+        # Recovered historical delivery is not a new agent heartbeat/authority.
+        candidate = dict(self.data, jobs={**self.data["jobs"], identifier: job})
+        self.persist_delivery(candidate, job)
         return {"job": self.job_view(job), "receipt": receipt}
 
     def fail(self, body):
+        self.require_persistence()
         self.fields(body, ("id", "job_id", "error", "lease_token"))
         job = self.claimed(body)
         if not isinstance(body["error"], str) or not body["error"].strip() or len(body["error"]) > 2000:
             raise ReaderError("A bounded error explanation is required.")
-        job.update(status="failed", error=body["error"], updated_at=time.time())
-        self.save()
+        job = dict(job, status="failed", error=body["error"], updated_at=time.time())
+        candidate = dict(self.data, jobs={**self.data["jobs"], job["id"]: job})
+        self.save(candidate)
+        self.data = candidate
         return {"job": self.job_view(job)}
+
+    @staticmethod
+    def completed_delivery_job(job):
+        prepared = validate_prepared_delivery(job)
+        suffix, mime = RESULT_FORMATS[job["kind"]]
+        return dict(job, status="completed", updated_at=prepared["completed_at"],
+                    result_suffix=suffix, result_mime=mime,
+                    receipt_sha256=prepared["receipt_sha256"], error=None)
+
+    def verified_delivery(self, job, *, require_pin=False):
+        """One G003 verifier for media, exact acknowledgements and recovery."""
+        try:
+            suffix, mime = RESULT_FORMATS[job["kind"]]
+            prepared = validate_prepared_delivery(job) if "prepared_delivery" in job else None
+            if job["status"] == "completed":
+                if (job["result_suffix"], job["result_mime"]) != (suffix, mime):
+                    raise ValueError("Unexpected result format")
+                pinned, completed_at = job.get("receipt_sha256"), job["updated_at"]
+            elif prepared is not None:
+                pinned, completed_at = prepared["receipt_sha256"], prepared["completed_at"]
+            else:
+                raise ValueError("No accepted delivery")
+            if require_pin and not pinned:
+                raise ValueError("Historical delivery has no pinned receipt")
+            directory = self.state_dir / "jobs" / job["id"]
+            receipt_raw = read_bounded(directory / "receipt.json", 8192)
+            if pinned is not None and pinned != hashlib.sha256(receipt_raw).hexdigest():
+                raise ValueError("Changed delivery receipt")
+
+            def pairs(items):
+                value = {}
+                for key, item in items:
+                    if key in value:
+                        raise ValueError("Duplicate delivery receipt field")
+                    value[key] = item
+                return value
+
+            receipt = json.loads(receipt_raw, object_pairs_hook=pairs)
+            if type(receipt) is not dict or set(receipt) != {"job_id", "agent_id", "creation_id", "kind", "sha256", "bytes", "completed_at"}:
+                raise ValueError("Invalid delivery receipt")
+            expected = {"job_id": job["id"], "agent_id": job["agent_id"], "creation_id": job["creation_id"],
+                        "kind": job["kind"], "completed_at": completed_at}
+            if any(receipt[key] != value for key, value in expected.items()):
+                raise ValueError("Mismatched delivery receipt")
+            if (type(receipt["completed_at"]) not in (int, float)
+                    or not math.isfinite(receipt["completed_at"]) or receipt["completed_at"] < 0
+                    or type(receipt["bytes"]) is not int or not 0 < receipt["bytes"] <= MAX_RESULT_BYTES
+                    or not isinstance(receipt["sha256"], str) or not re.fullmatch(r"[0-9a-f]{64}", receipt["sha256"])):
+                raise ValueError("Invalid delivery size, time or digest")
+            if prepared is not None and receipt != delivery_receipt(job, prepared):
+                raise ValueError("Receipt differs from accepted delivery")
+            data = read_bounded(directory / ("result" + suffix), MAX_RESULT_BYTES)
+            if len(data) != receipt["bytes"] or hashlib.sha256(data).hexdigest() != receipt["sha256"]:
+                raise ValueError("Changed realization bytes")
+            return data, mime, receipt
+        except (OSError, ValueError, KeyError, TypeError, RecursionError, OverflowError) as exc:
+            raise ReaderError("Stored realization failed integrity verification; its delivery evidence was preserved.", 409) from exc
 
     def media(self, identifier):
         job = self.data["jobs"].get(identifier)
         if job and job["status"] == "completed":
-            try:
-                suffix, mime = RESULT_FORMATS[job["kind"]]
-                if job["id"] != identifier or (job["result_suffix"], job["result_mime"]) != (suffix, mime):
-                    raise ValueError("Unexpected result identity or format")
-                directory = self.state_dir / "jobs" / identifier
-                receipt_raw = read_bounded(directory / "receipt.json", 8192)
-                # New deliveries pin their receipt in state. Historical deliveries
-                # predate that field, but still require matching receipt identity,
-                # completion time, byte count and content hash before being served.
-                if "receipt_sha256" in job and job["receipt_sha256"] != hashlib.sha256(receipt_raw).hexdigest():
-                    raise ValueError("Changed delivery receipt")
-                receipt = json.loads(receipt_raw)
-                if not isinstance(receipt, dict) or set(receipt) != {"job_id", "agent_id", "creation_id", "kind", "sha256", "bytes", "completed_at"}:
-                    raise ValueError("Invalid delivery receipt")
-                expected = {"job_id": identifier, "agent_id": job["agent_id"], "creation_id": job["creation_id"],
-                            "kind": job["kind"], "completed_at": job["updated_at"]}
-                if any(receipt[key] != value for key, value in expected.items()):
-                    raise ValueError("Mismatched delivery receipt")
-                if type(receipt["bytes"]) is not int or not 0 < receipt["bytes"] <= MAX_RESULT_BYTES:
-                    raise ValueError("Invalid result size")
-                data = read_bounded(directory / ("result" + suffix), MAX_RESULT_BYTES)
-                if len(data) != receipt["bytes"] or hashlib.sha256(data).hexdigest() != receipt["sha256"]:
-                    raise ValueError("Changed realization bytes")
-                return data, mime
-            except (OSError, ValueError, KeyError, TypeError, RecursionError) as exc:
-                raise ReaderError("Stored realization failed integrity verification; its delivery evidence was preserved.", 409) from exc
+            if job["id"] != identifier:
+                raise ReaderError("Stored realization has a different job identity.", 409)
+            data, mime, _ = self.verified_delivery(job)
+            return data, mime
         for preview in self.data["previews"].values():
             if preview["id"] == identifier:
                 return read_bounded(self.state_dir / "previews" / (identifier + ".png"), MAX_RESULT_BYTES), "image/png"

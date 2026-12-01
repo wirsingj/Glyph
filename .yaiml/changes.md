@@ -1,5 +1,5 @@
 ---
-yaiml-revision: "0.37.19b1e13f0d26f405"
+yaiml-revision: "0.38.4b41b02abf61fc6a"
 role: change-audit
 purpose: Locate retained project changes and exact snapshot incorporation.
 not-here: A second project brief or backlog.
@@ -8,7 +8,7 @@ budget: 250 words excluding future receipt growth.
 update-when: A material iteration is consolidated.
 agent-guidance: Compare retained filenames with incorporated IDs; read pending records before snapshots.
 record-directory: changes/
-consolidated-revision: "0.37.19b1e13f0d26f405"
+consolidated-revision: "0.38.4b41b02abf61fc6a"
 incorporated-records:
   - "0.1.ee94354f9de02aeb"
   - "0.2.ab137bafb81ddd5f"
@@ -47,6 +47,7 @@ incorporated-records:
   - "0.35.337cd95f9d369f07"
   - "0.36.a24a2c99abe53aab"
   - "0.37.19b1e13f0d26f405"
+  - "0.38.4b41b02abf61fc6a"
 ---
 
 # Glyph change audit

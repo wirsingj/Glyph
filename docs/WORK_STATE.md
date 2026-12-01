@@ -1,4 +1,4 @@
-<!-- yaiml-revision: 0.36.a24a2c99abe53aab -->
+<!-- yaiml-revision: 0.38.4b41b02abf61fc6a -->
 # Saving and reopening useful work
 
 The experimental `glyph.work-state/1` profile saves an unfinished text artifact together with accepted and rejected decisions, their reasons, relationships, unresolved questions, the next operation and provenance. `glyph.work-state/2` adds an immediate-parent link and computed change attribution while retaining complete current content. A receiving agent can continue from either file without the original conversation. The [writing comparison](WRITING_COMPARISON.md) owns the first experiment; the [real-work comparison](AGENT_WORK_COMPARISON.md) tests checked engineering work and a fresh child continuation.
@@ -63,3 +63,9 @@ python -m glyph verify-parent child.glf parent.glf
 Children contain their full current state and open independently. `lineage` adds the immediate parent's exact byte SHA256, completed operation and a canonical list of added, updated or removed fields with before/after value hashes. Change attribution covers ordered decisions/issues and complete relationships. The core computes this list rather than trusting supplied attribution; profile records carry it as typed attributes. Older v1 bytes and continuation requests remain unchanged.
 
 Standalone validation checks the child's structure and current-value hashes. `verify_parent(child_bytes, parent_bytes)` additionally checks the exact parent bytes and recomputes the complete difference. Neither check proves authorship, truth or semantic fidelity. The parent is a hash reference, not a path or network fetch; retaining ancestors is still the caller's responsibility. There is no automatic merge, extraction of new decisions or general history browser.
+
+## Future connection points
+
+On 2026-11-30 the user proposed “sockets for parent/child files” as a future direction. The working interpretation is named connection points between Glyphs: a parent might expose a setting, character, unresolved task or other conceptual role, and a child could supply developed state for that role while retaining its own identity. These examples illustrate the proposal; they are not a selected schema.
+
+Existing lineage records where a child came from. Proposed sockets would describe how related files can participate in a larger creation or continuing work. The meaning of a connection, what it shares, how updates propagate and how a receiver judges compatibility remain design questions. No socket representation, runtime connection, automatic propagation or transport is implemented or selected. The proposal informs the existing composition work in G056 rather than starting another implementation task.

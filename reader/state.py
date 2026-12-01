@@ -5,6 +5,7 @@ forms, queue/claim timing and receipt-digest fields. Missing artifact/result fil
 by their bounded read paths; this module validates metadata and path containment.
 """
 
+import hashlib
 import json
 import math
 from pathlib import Path
@@ -79,6 +80,49 @@ def _kinds(value, field):
     _require(len(set(value)) == len(value), field, "duplicate kinds")
 
 
+def delivery_receipt(job, prepared):
+    """The immutable receipt accepted by a prepared delivery, not a new event."""
+    return {"job_id": job["id"], "agent_id": job["agent_id"],
+            "creation_id": job["creation_id"], "kind": job["kind"],
+            "sha256": prepared["sha256"], "bytes": prepared["bytes"],
+            "completed_at": prepared["completed_at"]}
+
+
+def receipt_bytes(receipt):
+    # Preserve the existing delivery encoding: its exact bytes are pinned.
+    return json.dumps(receipt, sort_keys=True).encode("utf-8")
+
+
+def validate_prepared_delivery(job):
+    field = "jobs.entry.prepared_delivery"
+    prepared = job["prepared_delivery"]
+    _fields(prepared, ("version", "sha256", "bytes", "completed_at",
+                       "receipt_sha256", "claim_token_sha256"), field)
+    _require(type(prepared["version"]) is int and prepared["version"] == 1,
+             field, "unsupported preparation version")
+    _require(job["status"] in {"claimed", "failed", "completed"}
+             and {"lease_token", "lease_until", "claimed_at"} <= set(job),
+             field, "preparation requires an original claim")
+    for name in ("sha256", "receipt_sha256", "claim_token_sha256"):
+        _require(_hex(prepared[name], 64), field + "." + name, "invalid digest")
+    maximum = (2 if job["kind"] in {"text", "conversation"} else 32) * 1024 * 1024
+    _require(type(prepared["bytes"]) is int and 0 < prepared["bytes"] <= maximum,
+             field + ".bytes", "invalid result size")
+    _time(prepared["completed_at"], field + ".completed_at")
+    _require(job["claimed_at"] <= prepared["completed_at"]
+             < min(job["lease_until"], job.get("hard_deadline", job["lease_until"])),
+             field, "delivery was not accepted within its original claim")
+    _require(prepared["claim_token_sha256"] == hashlib.sha256(job["lease_token"].encode("ascii")).hexdigest(),
+             field, "preparation belongs to a different claim")
+    _require(prepared["receipt_sha256"] == hashlib.sha256(receipt_bytes(delivery_receipt(job, prepared))).hexdigest(),
+             field, "receipt identity does not match preparation")
+    if job["status"] == "completed":
+        _require(job.get("receipt_sha256") == prepared["receipt_sha256"]
+                 and job["updated_at"] == prepared["completed_at"],
+                 field, "completed metadata differs from preparation")
+    return prepared
+
+
 def validate_state(value, *, max_creations=100, max_jobs=200, max_agents=32):
     """Return validated metadata unchanged; do not normalize unknown data."""
     _require(type(value) is dict, "state", "expected an object")
@@ -120,7 +164,7 @@ def validate_state(value, *, max_creations=100, max_jobs=200, max_agents=32):
         _fields(job, ("id", "creation_id", "agent_id", "kind", "status", "error",
                       "created_at", "updated_at", "session"), field,
                 ("view", "lease_token", "lease_until", "claimed_at", "hard_deadline",
-                 "result_suffix", "result_mime", "receipt_sha256", "queue_deadline"))
+                 "result_suffix", "result_mime", "receipt_sha256", "queue_deadline", "prepared_delivery"))
         _require(job["id"] == key, field + ".id", "ID does not match its key")
         _reference(job["creation_id"], creations, field + ".creation_id")
         _reference(job["agent_id"], agents, field + ".agent_id")
@@ -165,6 +209,8 @@ def validate_state(value, *, max_creations=100, max_jobs=200, max_agents=32):
                 _require(_hex(job["receipt_sha256"], 64), field + ".receipt_sha256", "invalid receipt digest")
         else:
             _require(not result_fields, field, "unfinished job has result metadata")
+        if "prepared_delivery" in job:
+            validate_prepared_delivery(job)
     for key, preview in value["previews"].items():
         field = "previews.entry"
         _reference(key, creations, field)

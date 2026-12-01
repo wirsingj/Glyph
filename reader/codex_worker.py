@@ -7,7 +7,9 @@ shell command, validates and delivers the result. No browser or UI is opened.
 import argparse
 import base64
 import hashlib
+from http.client import HTTPException
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -17,6 +19,7 @@ import subprocess
 import sys
 import threading
 import time
+from urllib.error import HTTPError
 
 from glyph import available_forms, decode, realization_request
 from glyph.codec import MAX_FILE_BYTES
@@ -35,6 +38,9 @@ HEARTBEAT_SECONDS = 20
 MAX_LOG_BYTES = 8 * 1024 * 1024
 THREAD_ID = re.compile(r"[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}\Z")
 JOB_ID = re.compile(r"[0-9a-f]{32}\Z")
+SHA256 = re.compile(r"[0-9a-f]{64}\Z")
+CLAIM_TOKEN = re.compile(r"(?:[0-9a-f]{48}|[A-Za-z0-9_-]{32})\Z")
+MAX_DELIVERY_RECORD_BYTES = 8192
 TRUSTED_RENDERER = Path(__file__).with_name("blender_film.py").resolve()
 TRUSTED_PLAN_MODULE = Path(__file__).with_name("film_plan.py").resolve()
 OUTPUT_SCHEMA = {
@@ -53,6 +59,115 @@ TEXT_OUTPUT_SCHEMA = {
 
 class WorkerError(RuntimeError):
     pass
+
+
+class DeliveryUnconfirmed(WorkerError):
+    """Retained output may have committed; never turn this into generation failure."""
+
+
+def _finite_time(value):
+    try:
+        return type(value) in (int, float) and math.isfinite(value) and value >= 0
+    except OverflowError:
+        return False
+
+
+def _delivery_directory(state_dir, identifier):
+    if type(identifier) is not str or not JOB_ID.fullmatch(identifier):
+        raise WorkerError("Invalid retained delivery job identity.")
+    root = Path(state_dir).resolve()
+    directory = root
+    for name in ("jobs", identifier, "codex"):
+        directory = directory / name
+        if directory.is_symlink() or not directory.is_dir() or directory.resolve() != directory:
+            raise WorkerError("Retained delivery directory must stay inside its original job.")
+    return directory
+
+
+def _private_new(path, raw):
+    """Retain new evidence exclusively; the claim record is owner-only on POSIX."""
+    descriptor = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_BINARY", 0), 0o600)
+    with os.fdopen(descriptor, "wb") as stream:
+        stream.write(raw)
+        stream.flush()
+        os.fsync(stream.fileno())
+
+
+def _delivery_file(path, limit):
+    if path.is_symlink() or not path.is_file() or path.resolve() != path:
+        raise WorkerError("Retained delivery evidence must be a regular local file.")
+    return read_bounded(path, limit)
+
+
+def _validate_delivery_record(record, identifier):
+    fields = {"version", "job_id", "agent_id", "creation_id", "kind", "lease_token",
+              "lease_until", "hard_deadline", "request_sha256", "result_sha256", "bytes", "prepared_at"}
+    if (type(record) is not dict or set(record) != fields
+            or type(record["version"]) is not int or record["version"] != 1
+            or record["job_id"] != identifier or record["agent_id"] != AGENT_ID
+            or record["kind"] not in ("image", "text", "video", "conversation")
+            or type(record["lease_token"]) is not str or not CLAIM_TOKEN.fullmatch(record["lease_token"])
+            or type(record["bytes"]) is not int or not 0 < record["bytes"] <= MAX_RESULT_BYTES
+            or any(type(record[key]) is not str or not SHA256.fullmatch(record[key])
+                   for key in ("creation_id", "request_sha256", "result_sha256"))
+            or any(not _finite_time(record[key]) for key in ("lease_until", "hard_deadline", "prepared_at"))
+            or record["lease_until"] > record["hard_deadline"]):
+        raise WorkerError("Retained delivery identity is invalid.")
+
+
+def _validate_delivery_bytes(raw, kind):
+    if type(raw) is not bytes or not 0 < len(raw) <= MAX_RESULT_BYTES:
+        raise WorkerError("Retained delivery bytes exceed supported bounds.")
+    try:
+        {"image": validate_png, "video": validate_mp4,
+         "text": validate_text_bytes, "conversation": validate_text_bytes}[kind](raw)
+    except (ReaderError, ValueError) as exc:
+        raise WorkerError("Retained delivery does not match its media contract.") from exc
+
+
+def load_delivery(state_dir, identifier):
+    """Read only exact retained output; never infer a replacement or start work."""
+    directory = _delivery_directory(state_dir, identifier)
+    try:
+        record = strict_json(_delivery_file(directory / "delivery-state.json", MAX_DELIVERY_RECORD_BYTES))
+        _validate_delivery_record(record, identifier)
+        raw = _delivery_file(directory / "delivery.bin", MAX_RESULT_BYTES)
+        if len(raw) != record["bytes"] or hashlib.sha256(raw).hexdigest() != record["result_sha256"]:
+            raise WorkerError("Retained delivery bytes do not match their saved identity.")
+        _validate_delivery_bytes(raw, record["kind"])
+        artifact = _delivery_file(directory.parent / "artifact.glf", MAX_FILE_BYTES)
+        request = _delivery_file(directory.parent / "request.txt", 4 * MAX_FILE_BYTES)
+        if (hashlib.sha256(artifact).hexdigest() != record["creation_id"]
+                or hashlib.sha256(request).hexdigest() != record["request_sha256"]
+                or realization_request(decode(artifact), kind=record["kind"]).encode("utf-8") != request):
+            raise WorkerError("Retained delivery no longer matches its original artifact and request.")
+    except (OSError, ValueError, TypeError, KeyError, RecursionError) as exc:
+        raise WorkerError("Retained delivery evidence could not be validated.") from exc
+    return record, raw
+
+
+def _validate_delivery_ack(response, record):
+    if type(response) is not dict or set(response) != {"job", "receipt"}:
+        raise DeliveryUnconfirmed("Reader returned an invalid delivery acknowledgement.")
+    job, receipt = response["job"], response["receipt"]
+    fields = {"job_id", "agent_id", "creation_id", "kind", "sha256", "bytes", "completed_at"}
+    expected = {"job_id": record["job_id"], "agent_id": record["agent_id"],
+                "creation_id": record["creation_id"], "kind": record["kind"],
+                "sha256": record["result_sha256"], "bytes": record["bytes"]}
+    if (type(receipt) is not dict or set(receipt) != fields
+            or any(receipt[key] != value for key, value in expected.items())
+            or type(receipt["bytes"]) is not int or not _finite_time(receipt["completed_at"])
+            or type(job) is not dict or job.get("status") != "completed" or job.get("error") is not None
+            or job.get("id") != record["job_id"]
+            or any(job.get(key) != record[key] for key in ("agent_id", "creation_id", "kind"))
+            or not _finite_time(job.get("updated_at")) or job["updated_at"] != receipt["completed_at"]):
+        raise DeliveryUnconfirmed("Reader acknowledgement does not match the retained delivery.")
+    digest = hashlib.sha256(json.dumps(receipt, sort_keys=True).encode("utf-8")).hexdigest()
+    result = job.get("result")
+    if (type(result) is not dict or result.get("job_id") != record["job_id"]
+            or result.get("kind") != record["kind"] or result.get("receipt_sha256") != digest):
+        raise DeliveryUnconfirmed("Reader acknowledgement lacks the exact delivery receipt pin.")
+    return {"job_id": record["job_id"], "receipt": receipt, "receipt_sha256": digest}
 
 
 class WorkerLock:
@@ -487,6 +602,7 @@ class Worker:
         self.status = {"version": 1, "pid": os.getpid(), "agent_id": AGENT_ID,
                        "status": "starting", "registered": False, "job_id": None, "error": None}
         self.heartbeat_error = None
+        self.pending_delivery = None
 
     def update_status(self, **changes):
         with self.status_lock:
@@ -521,6 +637,10 @@ class Worker:
         if not isinstance(identifier, str) or not JOB_ID.fullmatch(identifier) or kind not in ("image", "text", "video", "conversation"):
             raise WorkerError("Reader supplied an unsupported job.")
         directory = self.state_dir / "jobs" / identifier
+        if any((directory / "codex" / name).exists() or (directory / "codex" / name).is_symlink()
+               for name in ("delivery.bin", "delivery-state.json")):
+            self.pending_delivery = identifier
+            raise DeliveryUnconfirmed("This job has retained delivery evidence; use delivery-only resume.")
         for key, name in (("artifact_path", "artifact.glf"), ("request_path", "request.txt")):
             if Path(job.get(key, "")).resolve() != directory / name:
                 raise WorkerError("Reader job paths do not match its store and identifier.")
@@ -568,6 +688,7 @@ class Worker:
             raise WorkerError("The job request changed during generation.")
         if self.stop.is_set():
             raise WorkerError(self.heartbeat_error or "Worker stopped before result delivery.")
+        _validate_delivery_bytes(raw, kind)
         provenance = {"job_id": identifier, "creation_id": job["creation_id"], "kind": kind,
                       "request_sha256": hashlib.sha256(request.encode("utf-8")).hexdigest(),
                       "result_sha256": hashlib.sha256(raw).hexdigest(), "bytes": len(raw),
@@ -576,9 +697,62 @@ class Worker:
         # independently checked original artifact and exact decoded request.
         (directory / "codex").mkdir(exist_ok=True)
         atomic_write(directory / "codex" / "delivery.json", json.dumps(provenance, indent=2).encode("utf-8"))
-        self.call(self.state_dir, "complete", {"id": AGENT_ID, "job_id": identifier,
-            "lease_token": job["lease_token"], "result_base64": base64.b64encode(raw).decode("ascii")})
-        self.update_status(status="ready", job_id=None, error=None)
+        record = {"version": 1, "agent_id": AGENT_ID, "lease_token": job["lease_token"],
+                  "lease_until": job["lease_until"], "hard_deadline": job["hard_deadline"], **provenance}
+        _validate_delivery_record(record, identifier)
+        self.pending_delivery = identifier
+        retained = _delivery_directory(self.state_dir, identifier)
+        _private_new(retained / "delivery.bin", raw)
+        _private_new(retained / "delivery-state.json", json.dumps(record, sort_keys=True).encode("utf-8"))
+        return self.deliver_retained(identifier)
+
+    def deliver_retained(self, identifier):
+        """At most two exact transmissions; never claim or regenerate work."""
+        _delivery_directory(self.state_dir, identifier)
+        self.pending_delivery = identifier
+        self.update_status(status="delivery-unconfirmed", job_id=identifier, error=None)
+        record, raw = load_delivery(self.state_dir, identifier)
+        body = {"id": record["agent_id"], "job_id": identifier, "lease_token": record["lease_token"],
+                "result_base64": base64.b64encode(raw).decode("ascii")}
+        for attempt in range(2):
+            try:
+                acknowledgement = _validate_delivery_ack(self.call(self.state_dir, "complete", dict(body)), record)
+            except HTTPError as exc:
+                retryable = exc.code in (408, 500, 502, 503, 504)
+                message = f"Delivery was not confirmed (HTTP {exc.code}); exact output is retained."
+                exc.close()
+            except (OSError, ValueError, TypeError, HTTPException, DeliveryUnconfirmed):
+                retryable = True
+                message = "Delivery acknowledgement was unavailable or invalid; exact output is retained."
+            else:
+                retained_record, retained_raw = load_delivery(self.state_dir, identifier)
+                if retained_record != record or retained_raw != raw:
+                    raise DeliveryUnconfirmed("Retained delivery changed during acknowledgement.")
+                path = _delivery_directory(self.state_dir, identifier) / "delivery-ack.json"
+                encoded = json.dumps(acknowledgement, sort_keys=True).encode("utf-8")
+                if path.exists():
+                    if _delivery_file(path, MAX_DELIVERY_RECORD_BYTES) != encoded:
+                        raise DeliveryUnconfirmed("Retained acknowledgement conflicts with the reader response.")
+                else:
+                    _private_new(path, encoded)
+                self.update_status(status="ready", job_id=None, error=None)
+                self.pending_delivery = None
+                return acknowledgement
+            if not retryable or attempt == 1 or self.stop.is_set():
+                self.update_status(status="delivery-unconfirmed", job_id=identifier, error=message)
+                raise DeliveryUnconfirmed(message)
+
+    def resume_delivery(self, identifier):
+        """Explicit delivery-only operation: no registration, next, runner or model."""
+        if type(identifier) is not str or not JOB_ID.fullmatch(identifier):
+            raise WorkerError("Invalid retained delivery job identity.")
+        with WorkerLock(self.state_dir):
+            try:
+                return self.deliver_retained(identifier)
+            except Exception as exc:
+                self.update_status(status="delivery-unconfirmed", registered=False, job_id=identifier,
+                                   error="Retained delivery could not be confirmed; no generation was attempted.")
+                raise WorkerError("Retained delivery could not be confirmed; no generation was attempted.") from exc
 
     def run(self, *, check_auth=True):
         with WorkerLock(self.state_dir):
@@ -607,13 +781,15 @@ class Worker:
             except KeyboardInterrupt:
                 self.stop.set()
             except Exception as exc:
-                error = str(exc)[:1600] or type(exc).__name__
+                error = ("Retained delivery could not be confirmed; use delivery-only resume."
+                         if self.pending_delivery else str(exc)[:1600] or type(exc).__name__)
             finally:
                 self.stop.set()
-                self.update_status(status="error" if error else "offline", registered=False, error=error)
-                if heartbeat_thread is not None:
+                if self.pending_delivery:
+                    error = error or "Delivery was interrupted; exact output is retained for delivery-only resume."
+                if heartbeat_thread is not None and heartbeat_thread.is_alive():
                     heartbeat_thread.join(timeout=35)
-                if active is not None:
+                if active is not None and self.pending_delivery is None:
                     try:
                         self.call(self.state_dir, "fail", {"id": AGENT_ID, "job_id": active["id"],
                             "lease_token": active["lease_token"], "error": error or "Codex worker stopped before completion."})
@@ -623,7 +799,13 @@ class Worker:
                     self.call(self.state_dir, "offline", {"id": AGENT_ID})
                 except Exception:
                     pass  # If the server is unreachable its heartbeat TTL remains authoritative.
-                self.update_status(status="error" if error else "offline", registered=False, job_id=None, error=error)
+                try:
+                    self.update_status(status="delivery-unconfirmed" if self.pending_delivery else "error" if error else "offline",
+                                       registered=False, job_id=self.pending_delivery, error=error)
+                except Exception:
+                    # Status persistence must not bypass stopping the heartbeat
+                    # or erase an uncertain delivery's retained job identity.
+                    error = error or "Worker status could not be saved; retained evidence was preserved."
             return 2 if error else 0
 
 
@@ -632,7 +814,17 @@ def main(argv=None):
     parser.add_argument("--state-dir", type=Path, required=True)
     parser.add_argument("--codex", type=Path, help="Explicit installed Codex executable (otherwise use PATH).")
     parser.add_argument("--blender", type=Path, help="Optional trusted Blender 5.1 executable; otherwise discover locally.")
+    parser.add_argument("--resume-delivery", metavar="JOB_ID",
+                        help="Resend only retained result bytes for this job; do not run a model or claim work.")
     args = parser.parse_args(argv)
+    if args.resume_delivery is not None:
+        try:
+            Worker(args.state_dir, []).resume_delivery(args.resume_delivery)
+            print(f"Delivery confirmed for job {args.resume_delivery}.")
+            return 0
+        except (OSError, ValueError, WorkerError):
+            print("reader.codex_worker: Retained delivery could not be confirmed; no generation was attempted.", file=sys.stderr)
+            return 2
     executable = str(args.codex.resolve()) if args.codex else shutil.which("codex")
     try:
         # Missing CLI still gets a bounded, machine-readable startup failure.
