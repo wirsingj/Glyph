@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-30",
+  "scope": "Sole Windows reader EXE using default copy-bound state under isolated explicit cache, without system Python, agents or generation.",
+  "binary": {
+    "bytes": 13608960,
+    "sha256": "c3e57e500472190bd5475d3a22c702cbd5990597eb0de2ee91edaedcdf21e538",
+    "embedded_archive_sha256": "cd7a50b702203929693aed428887634207ab3b0ccc5c4c82065e44ccb5fe993d",
+    "embedded_archive_bytes": 13576889,
+    "manifest_sha256": "7daff44939282ee90e7ad1121ef230fa56a2675638dcee10b328816072d95612",
+    "verified_manifest_files": 69,
+    "verified_source_inputs": 27,
+    "source_sha256": {
+      "glyph/__init__.py": "123b747314271c425ecd149f5847218e9e892c3a69b3404aedc96c6c915ad334",
+      "glyph/__main__.py": "9ea484ccb95b18bb9bf0056981f64f9e5bcee5aa6b0195d3e4030056fd90d683",
+      "glyph/codec.py": "6edae7b204a53fb39cc303bc23b309c4ba7e3ade2153139ba8c5d664614ac8fe",
+      "glyph/inspection.py": "8dec6cc610b6f2c56ca2ca4248909d638412aad8c36d24dcc57a417e90458d2c",
+      "glyph/interpreter.py": "d460bff2818a398492fd086fd9bd7e8649391226960bad408bc8b3684bcc8284",
+      "glyph/neural_state.py": "b76383f11b01ef21e92409b8300468622dd0d0fc67ba367ad1323cafc2ed4ca8",
+      "glyph/work_state.py": "b249c520abd30bb6d8ae957ca76de1449541b08a00054031da8831a80d230180",
+      "packaging/windows/GlyphLauncher.cs": "c306470af7e52c492ababb52d497bed0911450175791d4f1541a7e9d88c419b4",
+      "packaging/windows/OPEN.txt": "5053d1c79e36815227ba300393d3acbf4b3384c02f861dfe98078a71c3f2359f",
+      "packaging/windows/preflight.py": "9308abf32ac75f03052b6353046f1fa5b5ec15bf0da5f7b47c7a3e2fe943438c",
+      "reader/__init__.py": "148d750c9647cb65d23471b5578eeea5f52341b1972b21e61893f83866f732bf",
+      "reader/__main__.py": "540fd0a5992ca535482a9d44b2e268ce3a39bb47a0576f301214afa5ef4494b9",
+      "reader/agent.py": "a06218d156e9ad33fa1940b668ebc0149d9a0c97c6ea82b63e788e21f0db9b5d",
+      "reader/blender_film.py": "88430984e77cd0d84c9360c98ba316b1352284bebac00d38bd9d7cf794d019c5",
+      "reader/capabilities.py": "a9f65c934278577104792850a319b8d9960b5b41a39d22c2c0d883ad05f83edf",
+      "reader/codex_worker.py": "5b27b203b4b0e25924670da290596cf9df3f45409d1a3437fca381e170c064fc",
+      "reader/film_plan.py": "670ebb06c03bc36796c81706e529eadcded666ed0558b7425dbe43b90e6efe78",
+      "reader/readiness.py": "0383ec938fe11631db34adeff92ef677fbcf3696745f4f3e474373b5f707acdf",
+      "reader/server.py": "b90ea219f308c75d210bb7345151bd9fd2a666151d5f1c9dcaf0393f21ddad24",
+      "reader/state.py": "65ea0acc33eacaeb6a303a32a9a11609b7a5c2e526b4237e9c8c22f206f8a005",
+      "reader/web/app.js": "dd5ccde1714224c98ba045ec5424bfe5a468c559448c1e7aaf44f994507b3ab2",
+      "reader/web/index.html": "aaffe1d49de5f6dfd2b8231ffd14d3178086505260cd7c30193e391aa6de4151",
+      "reader/web/style.css": "55b17633d980e274662a8b6d1860c4392a0b25232437a3ab32a43ea839c3cf52",
+      "scripts/build_windows_package.py": "8e129a190b15ff8e7c15322c64c076258a99b36c9d1efe292ee8e53c483a1348",
+      "scripts/open_glyph.py": "4eb15aadaf94084f82d0081932bbaeed076a0e20471216b51858b289a2d0d2ee",
+      "scripts/start_reader.py": "9f9fcf7757f82ce7425904f1866d22f7b56a2628124008e3a683fceb9376c85c",
+      "scripts/start_worker.py": "3f3cdb7fa0d4a47e7d801125d97264a380d4ac5dad4fe59a93a0366b7251112a"
+    },
+    "singlefile_source_sha256": {
+      "packaging/windows/GlyphBootstrap.cs": "a79bb9233f9f329df75214e35f2b4add42d919af110f83cdf8b381c9d16c56e4",
+      "scripts/build_windows_singlefile.py": "c8bea0bde02693f720ec0c0555dea623884a7ba6f9135099d6ba802823a134ca"
+    },
+    "bootstrap_source_sha256": "a79bb9233f9f329df75214e35f2b4add42d919af110f83cdf8b381c9d16c56e4"
+  },
+  "environment": {
+    "platform": "Existing Windows x64 host, not a clean account or machine",
+    "sole_exe_away_from_package": true,
+    "system32_only_path": true,
+    "python_and_codex_absent_from_path": true,
+    "python_home_path_startup_poisoned": true,
+    "unrelated_cwd": true,
+    "spaces_unicode_paths": true
+  },
+  "cases": {
+    "preflight": true,
+    "exact_request_export": true,
+    "headless_no_agent_open": true,
+    "repeat_and_move_same_default_state": true,
+    "same_validated_cache_reused": true,
+    "corrupt_copy_rejected_and_preserved": true,
+    "fresh_verified_sibling_recovery": true,
+    "repair_uses_new_default_state_and_reader": true,
+    "old_live_reader_store_preserved": true,
+    "corrupt_payload_rejected_before_extraction": true,
+    "parallel_first_runs_share_one_verified_copy": true,
+    "passive_gets_preserve_state": true,
+    "native_calls": 11,
+    "jobs": 0,
+    "results": 0,
+    "workers": 0
+  },
+  "preservation": {
+    "artifact_sha256": "f9ad2d905fa5cf35afc9a69177abc2b2a950964c1e9ac8b34d10e86a6191ea8a",
+    "artifact_bytes": 2520,
+    "request_sha256": "d7115a807fb61386d873e8ee0167a5c1b4134b1403058a5097f9690cf603f4f0",
+    "request_bytes": 3116,
+    "exact_artifact_download": true
+  },
+  "limits": [
+    "Explicit cache directory isolates actual default copy-bound state; default LocalAppData root is source-reviewed only.",
+    "No graphical picker, browser, association, SmartScreen or clean-machine test.",
+    "No account connection, worker, model, Blender, actual image generation or semantic fidelity test.",
+    "Unsigned binary integrity checks are not publisher authentication or protection against a malicious same-user process.",
+    "No user live settings/store, registry, download, public release or outside contact."
+  ],
+  "cleanup": {
+    "owned_readers": 2,
+    "all_exited": true,
+    "independent_scan_survivors": 0
+  },
+  "focused_verification": {
+    "command": "python -m unittest tests.test_windows_singlefile",
+    "tests": 16,
+    "passed": 16,
+    "skipped": 0,
+    "seconds": 2.998,
+    "includes_native_bootstrap_recorder": true,
+    "includes_live_and_dangling_junctions": true
+  },
+  "independent_review": {
+    "result": "No remaining blocker",
+    "source_sha256": {
+      "packaging/windows/GlyphBootstrap.cs": "a79bb9233f9f329df75214e35f2b4add42d919af110f83cdf8b381c9d16c56e4",
+      "scripts/build_windows_singlefile.py": "c8bea0bde02693f720ec0c0555dea623884a7ba6f9135099d6ba802823a134ca"
+    },
+    "tests_sha256": "8bae90aa6538b087995abd44d9aa0f3dc835c21ca335fead6539c1c7d9d76a2f",
+    "resolved_findings": [
+      "Reparse attributes checked before writes",
+      "Windows reserved device names rejected",
+      "Whole package verified before reading declared content",
+      "Missing entrypoint rejected before compilation",
+      "Default state scoped to verified copy to avoid damaged running readers",
+      "Native picker kept outside preparation lock"
+    ]
+  },
+  "offline_verification": {
+    "command": "python scripts/verify_project.py",
+    "tests": 536,
+    "passed": 532,
+    "skipped": 4,
+    "seconds": 93.969,
+    "portable_reader_freshness": "passed"
+  }
+}

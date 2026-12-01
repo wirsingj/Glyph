@@ -1,5 +1,5 @@
 ---
-yaiml-revision: "0.41.a1de24a93c24b26a"
+yaiml-revision: "0.42.dbb1d759ef12f240"
 role: state
 purpose: Own approved direction and current priorities.
 not-here: Detailed history or duplicated project brief.
@@ -23,7 +23,7 @@ YAIML supplies durable shared project understanding; Glyph explores the broader 
 
 The [concept review](../docs/CONCEPT_VALIDATION.md) and [landscape](../docs/LANDSCAPE.md) sharpen the objective without proving general capture, independent fidelity, interoperability, format necessity, superiority or demand. Agreement is not empirical validation.
 
-The [retention model](../docs/RETENTION_AND_FIDELITY.md) separates capture coverage and interpretation evidence. The [harness](../docs/HARNESS.md) supports several forms over one binary state. A [portable Windows opener](../docs/READER.md) bundles its runtime, exposes captured-state inspection without an agent, and offers typed connection readiness/recheck. The [four-kind assessment](../docs/OPENER_VALIDATION.md) owns opening and fidelity results. Fresh realization still requires a capable agent; onboarding remains unfinished.
+The [retention model](../docs/RETENTION_AND_FIDELITY.md) separates capture coverage and interpretation evidence. The [harness](../docs/HARNESS.md) supports several forms over one binary state. A [single-file Windows reader](../docs/READER.md) bundles its runtime, verifies private cached copies, exposes agent-free inspection and offers typed connection readiness/recheck. The [four-kind assessment](../docs/OPENER_VALIDATION.md) owns opening and fidelity results. Fresh realization still requires a capable agent; onboarding remains unfinished.
 
 The [Fiona comparison](../docs/FIONA_COMPARISON.md) retained main relationships with particularity drift. The [writing comparison](../docs/WRITING_COMPARISON.md) preserved opposed decisions in four file continuations; four informed transcripts matched them, while both draft-only outputs missed complete states. Neither established semantic encoding advantage. [Real engineering work](../docs/AGENT_WORK_COMPARISON.md) now continues through a saved file, checked code and a parent-linked child producing passing tests. Text controls also succeed. Automatic capture and Glyph Stable remain unproved.
 
