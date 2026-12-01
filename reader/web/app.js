@@ -14,6 +14,7 @@ const ui = Object.fromEntries([
   "text-load-controls", "text-load-status", "retry-text-load",
   "save-continuation", "continuation-form", "continuation-mode", "continuation-next",
   "continuation-download", "continuation-cancel",
+  "receiver-controls", "check-receiver",
 ].map((id) => [id, $(id)]));
 
 let state = null;
@@ -217,10 +218,11 @@ async function parseResponse(response) {
   return body;
 }
 
-async function action(path, body, headers = {}) {
+async function action(path, body, headers = {}, signal) {
   if (!state?.token) throw new Error("The reader is not connected yet. Please try again in a moment.");
   const response = await fetch(path, {
     method: "POST",
+    signal,
     headers: {"X-Glyph-Token": state.token, ...headers},
     body,
     cache: "no-store",
@@ -304,8 +306,40 @@ function updateAgents() {
     ? "Open a creation to find an agent that can realize it."
     : !supportedKind() ? `This reader does not yet have a ${kindName(state.creation.kind)} rendering adapter.`
     : chosen ? `${chosen.name} can make a fresh ${kindName(state.creation.kind)} from this file.`
-    : `Connect an agent that can create this ${kindName(state.creation.kind)}. Existing realizations remain available.`;
+    : "Your captured state and earlier realizations remain available while the connection is unavailable.";
   return Boolean(chosen);
+}
+
+function receiverPresentation() {
+  const receiver = state?.receiver;
+  const retained = " You can still view the captured state and save the original file.";
+  if (receiver?.checking) return ["Checking your connection", "Checking whether a receiving agent is ready. No realization is requested by this check."];
+  if (receiver?.code === "ready" && state?.creation?.kind === "video") {
+    return receiver.video_code === "checking"
+      ? ["Checking video support", "Text and images are ready. This connection is still checking whether it can make this video."]
+      : ["Video support is unavailable", "This connection cannot currently make a fresh video." + retained];
+  }
+  const messages = {
+    software_missing: ["Receiving software is missing", "This reader could not find its Codex connection. Agent setup is not yet included in this prototype." + retained],
+    sign_in_required: ["Your agent needs a sign-in", "The Codex connection needs you to sign in. Sign-in is not yet available inside this reader; once connected, choose Check again." + retained],
+    check_timed_out: ["The connection check took too long", "Your file is safe. Choose Check again to check readiness without requesting another realization."],
+    software_incompatible: ["The receiving software could not run", "This reader could not use the installed Codex connection. It may need to be repaired or updated." + retained],
+    startup_failed: ["The connection could not start", "Choose Check again to retry the connection. This will not request a realization." + retained],
+    offline: ["Your agent is disconnected", "Choose Check again to reconnect before making a fresh realization." + retained],
+    delivery_unconfirmed: ["A previous result needs recovery", "An earlier result is retained, but delivery was not confirmed. This connection will not create a replacement automatically." + retained],
+    work_pending: ["Earlier work is still pending", "Checking again cannot restart or duplicate that work. The connection can be checked after the earlier request finishes or expires." + retained],
+  };
+  return Object.prototype.hasOwnProperty.call(messages, receiver?.code)
+    ? messages[receiver.code]
+    : ["No receiving agent is connected", "Choose Check again to look for a ready connection." + retained];
+}
+
+function updateReceiverControls(canRealize) {
+  const receiver = state?.receiver;
+  const visible = Boolean(state?.creation && supportedKind() && !canRealize && !busyJob() && receiver);
+  ui["receiver-controls"].hidden = !visible;
+  ui["check-receiver"].disabled = !visible || receiver?.can_check !== true || requestPending || connectionLost;
+  ui["check-receiver"].textContent = receiver?.checking ? "Checking…" : "Check again";
 }
 
 function updateStatus(canRealize) {
@@ -323,9 +357,12 @@ function updateStatus(canRealize) {
   } else if (noFreshOpening) {
     title = "No fresh realization for this opening";
     if (noFreshOpening.status === "no_capable_agent") {
-      detail = canRealize
-        ? `No capable agent was available when the file opened. One is connected now; choose ${state.result ? "Realize again" : "Realize this"} to make a fresh realization.`
-        : "Your file is open. View its captured state or save an agent handoff below. A fresh realization needs a capable agent; the local Codex route requires an installed, signed-in CLI.";
+      if (canRealize) {
+        detail = `No capable agent was available when the file opened. One is connected now; choose ${state.result ? "Realize again" : "Realize this"} to make a fresh realization.`;
+      } else {
+        [title, detail] = receiverPresentation();
+        detail += " No fresh realization was made for this opening.";
+      }
     } else if (noFreshOpening.status === "unsupported") {
       detail = "This reader has no renderer for this kind of creation. No fresh realization was made.";
     } else {
@@ -350,8 +387,7 @@ function updateStatus(canRealize) {
     title = "This kind needs another renderer";
     detail = "The creation is open, but this reader cannot make a fresh realization of this kind yet.";
   } else if (!canRealize) {
-    title = "Waiting for a capable agent";
-    detail = "Your file is open. View its captured state or save an agent handoff. A fresh realization needs a capable agent; the local Codex route requires an installed, signed-in CLI.";
+    [title, detail] = receiverPresentation();
   } else {
     title = state.result ? "Ready for another realization" : "Ready to realize this creation";
     detail = state.creation.kind === "image" && state.result
@@ -370,7 +406,28 @@ function updateStatus(canRealize) {
   ui["realize-label"].textContent = busy ? job.status === "queued" ? "Requested…" : "Realizing…" : state.result ? "Realize again" : "Realize this";
   ui["connection-state"].textContent = connectionLost ? "Reader disconnected" : canRealize ? "Reader connected · agent available" : "Reader connected · waiting for agent";
   updateBranchControls();
+  updateReceiverControls(canRealize);
   announce(title);
+}
+
+async function checkReceiver() {
+  if (requestPending || ui["check-receiver"].disabled || !beginMutation()) return;
+  setError("");
+  const controller = new AbortController();
+  const timeout = window.setTimeout(() => controller.abort(), 10000);
+  try {
+    const next = await action("/api/receiver/check", JSON.stringify(viewContext()),
+      {"Content-Type": "application/json"}, controller.signal);
+    finishMutation(next);
+    announce(`${ui["status-title"].textContent}. ${ui["status-detail"].textContent}`);
+  } catch (error) {
+    setError(error?.name === "AbortError"
+      ? "The connection check did not finish. You can check again; no realization was requested."
+      : error.message);
+    finishMutation();
+  } finally {
+    window.clearTimeout(timeout);
+  }
 }
 
 async function showResult(result, historical = false) {
@@ -602,6 +659,8 @@ ui["agent-select"].addEventListener("change", async () => {
     finishMutation();
   }
 });
+ui["check-receiver"].addEventListener("click", checkReceiver);
+
 document.addEventListener("dragenter", (event) => {
   if (!event.dataTransfer?.types.includes("Files")) return;
   event.preventDefault();

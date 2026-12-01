@@ -17,6 +17,7 @@ import webbrowser
 ROOT = Path(__file__).resolve().parents[1]
 STATE = Path(os.environ.get("LOCALAPPDATA", str(Path.home()))) / "Glyph" / "reader"
 MAX_GLF_BYTES = 1024 * 1024 + 41
+AGENT_STARTUP_SECONDS = 20.0
 
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -127,9 +128,8 @@ def process_alive(pid):
 
 def worker_status():
     try:
-        with (STATE / "codex-worker.json").open("rb") as stream:
-            raw = stream.read(8193)
-        status = json.loads(raw) if len(raw) <= 8192 else {}
+        from reader.readiness import read_status_bytes
+        status = json.loads(read_status_bytes(STATE / "codex-worker.json"))
         return status if isinstance(status, dict) else {}
     except (OSError, ValueError):
         return {}
@@ -158,6 +158,7 @@ def ensure_local_agent(info, kind):
     """
     if kind not in ("image", "text", "video", "conversation"):
         return False
+    deadline = time.monotonic() + AGENT_STARTUP_SECONDS
     try:
         if has_capable_agent(info, kind):
             return True
@@ -177,14 +178,14 @@ def ensure_local_agent(info, kind):
             with (STATE / "codex-worker.log").open("ab") as log:
                 process = subprocess.Popen(command, cwd=ROOT, stdout=log, stderr=log,
                                            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
-        for _ in range(100):
+        while time.monotonic() < deadline:
             if has_capable_agent(info, kind):
                 return True
             if process is not None and process.poll() is not None:
                 # Another opener may already own the worker lock. Check once
                 # more, then let the reader report missing capability honestly.
                 return has_capable_agent(info, kind)
-            time.sleep(.1)
+            time.sleep(min(.1, max(0, deadline - time.monotonic())))
     except (OSError, ValueError, KeyError, TypeError, AttributeError, urllib.error.URLError):
         pass
     return False
@@ -336,8 +337,8 @@ def main(argv=None):
         if args.no_browser or args.report is not None or args.wait:
             report.update(opening_report(state, info, data, kind), browser_requested=not args.no_browser)
             if report["status"] == "no_capable_agent":
-                local = worker_status()
-                report["agent_detail"] = local.get("error") or "No compatible agent is active. View the captured state or save its handoff; use an installed, signed-in Codex worker or connect another compatible agent. An existing older worker may need an orderly restart."
+                report["receiver"] = state.get("receiver")
+                report["agent_detail"] = "No fresh realization was made. The reader shows connection readiness and offers Check again; captured state and the original file remain available."
             if args.wait:
                 wait_for_result(info, report, args.wait)
                 return 0 if report["status"] == "completed" else 2

@@ -28,6 +28,7 @@ from .agent import invoke
 from .server import (MAX_RESULT_BYTES, MAX_TEXT_BYTES, ReaderError, atomic_write,
                      read_bounded, validate_mp4, validate_png, validate_text as validate_text_bytes)
 from .film_plan import MAX_PLAN_BYTES, SCHEMA_ID, loads_plan, plan_json_schema, validate_plan
+from .readiness import session_fingerprint
 
 
 AGENT_ID = "codex-local"
@@ -59,6 +60,14 @@ TEXT_OUTPUT_SCHEMA = {
 
 class WorkerError(RuntimeError):
     pass
+
+
+class StartupError(WorkerError):
+    """A fixed readiness code with a private diagnostic for existing consumers."""
+
+    def __init__(self, code, message):
+        super().__init__(message)
+        self.code = code
 
 
 class DeliveryUnconfirmed(WorkerError):
@@ -335,7 +344,7 @@ def strict_json(raw):
     return json.loads(raw, object_pairs_hook=pairs, parse_constant=constant)
 
 
-def find_blender(explicit=None):
+def find_blender(explicit=None, *, stop_event=None):
     """Probe the installed trusted runtime without rendering or saving settings."""
     candidates = [Path(explicit)] if explicit else []
     if not explicit:
@@ -356,12 +365,16 @@ def find_blender(explicit=None):
              "s.render.ffmpeg.audio_codec='NONE'; "
              "print('GLYPH_VIDEO_RUNTIME '+json.dumps({'version':bpy.app.version_string,'ready':True}))")
     for candidate in dict.fromkeys(candidates):
+        if stop_event is not None and stop_event.is_set():
+            return None
         if not candidate.is_file():
             continue
         try:
             result = subprocess.run([str(candidate.resolve()), "--background", "--factory-startup",
                 "--python-exit-code", "1", "--python-expr", probe], capture_output=True, timeout=20,
                 creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+            if stop_event is not None and stop_event.is_set():
+                return None
             if result.returncode or len(result.stdout) > 65536 or len(result.stderr) > 65536:
                 continue
             for line in result.stdout.decode("utf-8", errors="replace").splitlines():
@@ -599,24 +612,98 @@ class Worker:
         self.poll_seconds, self.heartbeat_seconds = poll_seconds, heartbeat_seconds
         self.stop = threading.Event()
         self.status_lock = threading.RLock()
+        self.capability_lock = threading.RLock()
+        self.video_probe_done = threading.Event()
+        self.video_probe_result = None
+        self.video_probe_published = False
+        self.work_in_flight = False
         self.status = {"version": 1, "pid": os.getpid(), "agent_id": AGENT_ID,
-                       "status": "starting", "registered": False, "job_id": None, "error": None}
+                       "status": "starting", "registered": False, "job_id": None, "error": None,
+                       "reader_session": None,
+                       "readiness": {"code": "checking_sign_in", "video": "not_checked"}}
         self.heartbeat_error = None
         self.pending_delivery = None
 
     def update_status(self, **changes):
         with self.status_lock:
             self.status.update(changes, updated_at=time.time())
-            atomic_write(self.state_dir / "codex-worker.json", json.dumps(self.status).encode("utf-8"))
+            raw = json.dumps(self.status).encode("utf-8")
+            # Ordinary Windows readers can briefly deny replacement while the
+            # old status file is open. Retry only that bounded local write; a
+            # persistent error still reaches existing worker cleanup/recovery.
+            delays = (.01, .03, .06)
+            for attempt in range(len(delays) + 1):
+                try:
+                    atomic_write(self.state_dir / "codex-worker.json", raw)
+                    return
+                except PermissionError as exc:
+                    if (os.name != "nt" or getattr(exc, "winerror", None) not in (5, 32, 33)
+                            or attempt == len(delays)):
+                        raise
+                    time.sleep(delays[attempt])
 
     def register(self):
-        capabilities = ["image", "text", "conversation"] + (["video"] if self.blender_command else [])
-        self.call(self.state_dir, "register", {"id": AGENT_ID, "name": AGENT_NAME, "capabilities": capabilities})
+        with self.capability_lock:
+            self.bind_reader_session()
+            capabilities = ["image", "text", "conversation"] + (["video"] if self.blender_command else [])
+            self.call(self.state_dir, "register", {"id": AGENT_ID, "name": AGENT_NAME, "capabilities": capabilities})
+
+    def bind_reader_session(self):
+        try:
+            connection = strict_json(read_bounded(self.state_dir / "connection.json", 8192))
+            identity = session_fingerprint(connection["token"])
+        except (OSError, ValueError, KeyError, TypeError, RecursionError):
+            # Injected bridge calls in offline tests can lack a connection file;
+            # a real reader must never interpret this as current-session ready.
+            identity = None
+        with self.status_lock:
+            previous = self.status["reader_session"]
+            if previous is not None and previous != identity and self.work_in_flight:
+                self.stop.set()
+                raise StartupError("startup_failed", "The reader session changed during active work; the worker stopped.")
+            self.status["reader_session"] = identity
+
+    def check_sign_in(self):
+        try:
+            if not self.command_prefix:
+                raise FileNotFoundError("No receiving software configured.")
+            auth = subprocess.run(self.command_prefix + ["login", "status"], capture_output=True,
+                timeout=15, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+        except FileNotFoundError as exc:
+            raise StartupError("software_missing", "The Codex receiving software is not installed or could not be found.") from exc
+        except subprocess.TimeoutExpired as exc:
+            raise StartupError("check_timed_out", "The receiving software did not finish its sign-in check in time.") from exc
+        except (OSError, ValueError) as exc:
+            raise StartupError("software_incompatible", "The receiving software could not run on this computer.") from exc
+        if auth.returncode == 1:
+            raise StartupError("sign_in_required", "Codex is not signed in. Sign in before making a fresh realization.")
+        if auth.returncode:
+            raise StartupError("software_incompatible", "The receiving software did not support the sign-in check.")
+
+    def probe_optional_video(self, explicit):
+        try:
+            self.video_probe_result = find_blender(explicit, stop_event=self.stop)
+        except Exception:
+            # Optional video must not take down already usable image/text work.
+            self.video_probe_result = None
+        finally:
+            self.video_probe_done.set()
+
+    def publish_optional_video(self):
+        with self.capability_lock:
+            if self.stop.is_set() or not self.video_probe_done.is_set() or self.video_probe_published:
+                return False
+            self.blender_command = self.video_probe_result
+            self.register()
+            self.update_status(readiness={"code": "ready", "video": "ready" if self.blender_command else "unavailable"})
+            self.video_probe_published = True
+            return True
 
     def heartbeat(self):
         while not self.stop.wait(self.heartbeat_seconds):
             try:
-                self.register()
+                if not self.publish_optional_video():
+                    self.register()
                 with self.lease_lock:
                     job = self.active_video_job
                     if job is not None:
@@ -756,24 +843,36 @@ class Worker:
 
     def run(self, *, check_auth=True):
         with WorkerLock(self.state_dir):
+            self.bind_reader_session()
             self.update_status()
-            active, heartbeat_thread, error = None, None, None
+            active, heartbeat_thread, video_thread, error = None, None, None, None
+            readiness_code = "offline"
             try:
                 if check_auth:
-                    auth = subprocess.run(self.command_prefix + ["login", "status"], capture_output=True,
-                        timeout=15, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
-                    if auth.returncode:
-                        raise WorkerError("Codex is not signed in. Sign in separately before using this worker.")
-                    self.blender_command = find_blender(self.blender_command[0] if self.blender_command else None)
+                    self.check_sign_in()
+                    explicit_blender = self.blender_command[0] if self.blender_command else None
+                    self.blender_command = None
                 self.register()
-                self.update_status(status="ready", registered=True)
+                self.update_status(status="ready", registered=True,
+                                   readiness={"code": "ready", "video": "checking" if check_auth else
+                                              "ready" if self.blender_command else "not_checked"})
                 heartbeat_thread = threading.Thread(target=self.heartbeat, daemon=True)
                 heartbeat_thread.start()
+                if check_auth:
+                    video_thread = threading.Thread(target=self.probe_optional_video, args=(explicit_blender,), daemon=True)
+                    video_thread.start()
                 while not self.stop.is_set():
+                    self.publish_optional_video()
+                    with self.status_lock:
+                        self.work_in_flight = True
                     active = self.call(self.state_dir, "next", {"id": AGENT_ID}).get("job")
+                    if self.stop.is_set():
+                        break
                     if active is not None:
                         self.handle_job(active)
                         active = None
+                    with self.status_lock:
+                        self.work_in_flight = False
                     self.update_status()
                     self.stop.wait(self.poll_seconds)
                 if self.heartbeat_error:
@@ -781,6 +880,7 @@ class Worker:
             except KeyboardInterrupt:
                 self.stop.set()
             except Exception as exc:
+                readiness_code = exc.code if isinstance(exc, StartupError) else "startup_failed"
                 error = ("Retained delivery could not be confirmed; use delivery-only resume."
                          if self.pending_delivery else str(exc)[:1600] or type(exc).__name__)
             finally:
@@ -789,6 +889,10 @@ class Worker:
                     error = error or "Delivery was interrupted; exact output is retained for delivery-only resume."
                 if heartbeat_thread is not None and heartbeat_thread.is_alive():
                     heartbeat_thread.join(timeout=35)
+                if video_thread is not None and video_thread.is_alive():
+                    # Each fixed probe is limited to 20 seconds and checks stop
+                    # before another candidate. It never publishes on its own.
+                    video_thread.join(timeout=25)
                 if active is not None and self.pending_delivery is None:
                     try:
                         self.call(self.state_dir, "fail", {"id": AGENT_ID, "job_id": active["id"],
@@ -801,7 +905,9 @@ class Worker:
                     pass  # If the server is unreachable its heartbeat TTL remains authoritative.
                 try:
                     self.update_status(status="delivery-unconfirmed" if self.pending_delivery else "error" if error else "offline",
-                                       registered=False, job_id=self.pending_delivery, error=error)
+                                       registered=False, job_id=self.pending_delivery, error=error,
+                                       readiness={"code": "delivery_unconfirmed" if self.pending_delivery else readiness_code,
+                                                  "video": self.status["readiness"]["video"]})
                 except Exception:
                     # Status persistence must not bypass stopping the heartbeat
                     # or erase an uncertain delivery's retained job identity.

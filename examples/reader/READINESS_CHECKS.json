@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-30",
+  "scope": "Relocated Windows native opener and explicit missing-receiver recovery without inference.",
+  "package": {
+    "archive_sha256": "bcfd157d44b2ee3f8881a06011d84a6fd10b44d729d1efa0de2e4012bbf40596",
+    "archive_bytes": 13572168,
+    "manifest_sha256": "455f3b5112641036858ebf30e9fae77937459f473f2ce39ce9c54a47bf073fd1",
+    "verified_manifest_files": 67,
+    "verified_source_inputs": 26,
+    "source_sha256": {
+      "glyph/__init__.py": "123b747314271c425ecd149f5847218e9e892c3a69b3404aedc96c6c915ad334",
+      "glyph/__main__.py": "9ea484ccb95b18bb9bf0056981f64f9e5bcee5aa6b0195d3e4030056fd90d683",
+      "glyph/codec.py": "6edae7b204a53fb39cc303bc23b309c4ba7e3ade2153139ba8c5d664614ac8fe",
+      "glyph/inspection.py": "8dec6cc610b6f2c56ca2ca4248909d638412aad8c36d24dcc57a417e90458d2c",
+      "glyph/interpreter.py": "d460bff2818a398492fd086fd9bd7e8649391226960bad408bc8b3684bcc8284",
+      "glyph/neural_state.py": "b76383f11b01ef21e92409b8300468622dd0d0fc67ba367ad1323cafc2ed4ca8",
+      "glyph/work_state.py": "b249c520abd30bb6d8ae957ca76de1449541b08a00054031da8831a80d230180",
+      "packaging/windows/GlyphLauncher.cs": "c306470af7e52c492ababb52d497bed0911450175791d4f1541a7e9d88c419b4",
+      "packaging/windows/OPEN.txt": "5053d1c79e36815227ba300393d3acbf4b3384c02f861dfe98078a71c3f2359f",
+      "packaging/windows/preflight.py": "9308abf32ac75f03052b6353046f1fa5b5ec15bf0da5f7b47c7a3e2fe943438c",
+      "reader/__init__.py": "148d750c9647cb65d23471b5578eeea5f52341b1972b21e61893f83866f732bf",
+      "reader/__main__.py": "540fd0a5992ca535482a9d44b2e268ce3a39bb47a0576f301214afa5ef4494b9",
+      "reader/agent.py": "9950c419daba4d4350b6841665cdcc981c39c620adca0f6a291e8af7e87a3995",
+      "reader/blender_film.py": "88430984e77cd0d84c9360c98ba316b1352284bebac00d38bd9d7cf794d019c5",
+      "reader/codex_worker.py": "962644575e8c127e5dca96f9390e10973f78fbc9648722f472a412a79c2173bf",
+      "reader/film_plan.py": "670ebb06c03bc36796c81706e529eadcded666ed0558b7425dbe43b90e6efe78",
+      "reader/readiness.py": "0383ec938fe11631db34adeff92ef677fbcf3696745f4f3e474373b5f707acdf",
+      "reader/server.py": "40a85276fde8a5d35eb4fce86eb0e557b996062d8c469b7770f81a00813b928b",
+      "reader/state.py": "80f0976b5cf3b5968c1b313a57abb6baaa57d2947b0beef5b9689c2b7dfcdfed",
+      "reader/web/app.js": "b29079709cccebe4a7c57cc1e3ad071622d34169f156ae1b84bf97d6c52b3801",
+      "reader/web/index.html": "aaffe1d49de5f6dfd2b8231ffd14d3178086505260cd7c30193e391aa6de4151",
+      "reader/web/style.css": "219bd95ef11eb70d5eb9b2093a8d420f0e304bddeaaaf89fead5923aaaef7118",
+      "scripts/build_windows_package.py": "ae91cacdb5cb5bb564f7e6c302e3c71b71588a2b3c32eab4bbe22a1fc1d7a8cf",
+      "scripts/open_glyph.py": "ae73afd43cbc84c12ace8295a9a03c6b701ead36a716674157bc8c5171ce5f7a",
+      "scripts/start_reader.py": "9f9fcf7757f82ce7425904f1866d22f7b56a2628124008e3a683fceb9376c85c",
+      "scripts/start_worker.py": "3f3cdb7fa0d4a47e7d801125d97264a380d4ac5dad4fe59a93a0366b7251112a"
+    },
+    "runtime": {
+      "license": "runtime/LICENSE.txt",
+      "release": "https://www.python.org/downloads/release/python-3152/",
+      "sha256": "d012f3aa29cf07436dae8aea1fec0fd195c2612a0b059b1f915ae0afb9ad1f62",
+      "url": "https://www.python.org/ftp/python/3.15.2/python-3.15.2-embed-amd64.zip",
+      "version": "3.15.2"
+    },
+    "samples": [
+      {
+        "filename": "text-load-continued.glf",
+        "bytes": 56958,
+        "sha256": "aea90ff9658221594e5b5be947de45f89ed07dff0bdf549166044d02c88f989f"
+      },
+      {
+        "filename": "text-load-work.glf",
+        "bytes": 41131,
+        "sha256": "6fdc8e1b1fa838b5ebe18f246dc198323471a2bcc24db701d6479cd0fab5c132"
+      },
+      {
+        "filename": "the-sluice-closed.glf",
+        "bytes": 4693,
+        "sha256": "41dea3c36ad00b386d8f206a2ac0139cd3ed22c1c459e485bc690ff5f85e6e4c"
+      }
+    ]
+  },
+  "environment": {
+    "platform": "Existing Windows x64 host; not a clean machine/account",
+    "extracted_then_moved": true,
+    "unrelated_working_directory": true,
+    "system32_only_path": true,
+    "system_python_and_codex_absent": true,
+    "python_home_path_startup_poisoned": true
+  },
+  "actual_native_checks": {
+    "sample_preflights": 3,
+    "supported_file_opened_without_worker": true,
+    "creation_sha256": "aea90ff9658221594e5b5be947de45f89ed07dff0bdf549166044d02c88f989f",
+    "exact_request_sha256": "9d6f9c6b612ef83eaa6808b0d3faa23483c92b8b122de92d6fad55e2ac3d7728",
+    "exact_request_bytes": 58066,
+    "browser_requested": false
+  },
+  "recovery": {
+    "unauthenticated_check_rejected": true,
+    "check_requests": 3,
+    "immediate_duplicate_coalesced": true,
+    "distinct_bundled_worker_attempts": 2,
+    "both_outcomes": "software_missing",
+    "ready_never_claimed": true,
+    "passive_polls_created_no_attempt": true,
+    "file_view_history_request_unchanged": true,
+    "job_count": 0,
+    "result_count": 0,
+    "registered_agent_count": 0
+  },
+  "limits": [
+    "Missing software only; no actual account sign-in, model call, Blender probe or fresh realization.",
+    "No native picker, graphical dialog, clean-machine, association or other-OS check.",
+    "No live user store, public release, deployment or recipient contact.",
+    "Readiness is not capability or fidelity qualification."
+  ],
+  "cleanup": {
+    "owned_reader_processes": 1,
+    "owned_worker_processes": 2,
+    "all_exited": true
+  },
+  "offline": {
+    "command": "python scripts/verify_project.py",
+    "tests": 494,
+    "passed": 490,
+    "skipped": 4,
+    "seconds": 82.695,
+    "portable_archive_freshness": true,
+    "initial_sweep": {
+      "tests": 493,
+      "failures": 1,
+      "cause": "New readiness module omitted from future image-experiment dependency inventory; corrected and rechecked. Historical experimental evidence unchanged."
+    }
+  },
+  "ui": {
+    "scope": "Real frozen web assets, synthetic local HTTP readiness, isolated headless Chrome; no real receiving agent.",
+    "behavior_cases": 9,
+    "existing_text_cases": 22,
+    "widths": [
+      1440,
+      390
+    ],
+    "horizontal_overflow": false,
+    "keyboard_enter_single_check": true,
+    "visible_focus_px": 3,
+    "pending_work_disables_check": true,
+    "generation_requests": 0,
+    "javascript_errors": 0,
+    "owned_browser_processes_remaining": 0,
+    "source_sha256": {
+      "index.html": "aaffe1d49de5f6dfd2b8231ffd14d3178086505260cd7c30193e391aa6de4151",
+      "app.js": "b29079709cccebe4a7c57cc1e3ad071622d34169f156ae1b84bf97d6c52b3801",
+      "style.css": "219bd95ef11eb70d5eb9b2093a8d420f0e304bddeaaaf89fead5923aaaef7118"
+    },
+    "visually_inspected": true
+  },
+  "independent_review": {
+    "blocking_findings": 0,
+    "limits": "Readiness and routing declarations do not establish capability or fidelity qualification; installation/sign-in remain open."
+  }
+}

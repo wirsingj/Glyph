@@ -56,6 +56,8 @@ select:disabled { color: var(--muted); opacity: 1; }
 .status-title { margin: 0 0 7px; font-size: 13px; font-weight: 600; line-height: 1.5; }
 .status-detail { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.65; }
 .status-block[data-tone="working"] .status-title { color: var(--accent); }
+#check-receiver { margin-top: 12px; }
+.receiver-note { margin: 8px 0 0; font-size: 11px; line-height: 1.6; color: var(--muted); }
 .error-message { border-left: 2px solid var(--accent); padding-left: 12px; font-size: 13px; line-height: 1.6; color: #842714; margin-top: 18px; overflow-wrap: anywhere; }
 .view { min-width: 0; }
 .captured-state { border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 14px 0; margin-bottom: 24px; }

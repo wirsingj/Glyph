@@ -514,7 +514,10 @@ class CodexWorkerTests(unittest.TestCase):
 
             worker = Worker(state, self.fake_text_cli(expected_text), generated_root=self.generated,
                             call=call, runner=image_runner)
+            (state / "connection.json").write_text(json.dumps({"token": app.token}), encoding="utf-8")
             worker.register()
+            worker.update_status(status="ready", registered=True,
+                                 readiness={"code": "ready", "video": "not_checked"})
             previous = None
             for _ in range(2):
                 app.open_and_realize(original, "writing.glf")
@@ -569,7 +572,10 @@ class CodexWorkerTests(unittest.TestCase):
             image_runner = Mock()
             worker = Worker(state, self.fake_text_cli(expected_text), generated_root=self.generated,
                             call=call, runner=image_runner)
+            (state / "connection.json").write_text(json.dumps({"token": app.token}), encoding="utf-8")
             worker.register()
+            worker.update_status(status="ready", registered=True,
+                                 readiness={"code": "ready", "video": "not_checked"})
             app.open_and_realize(child, "continued.glf")
             job = app.agent_next({"id": "codex-local"})["job"]
             self.assertEqual(Path(job["request_path"]).read_bytes(), expected_request.encode("utf-8"))

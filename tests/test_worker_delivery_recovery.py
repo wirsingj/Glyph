@@ -318,6 +318,12 @@ class WorkerDeliveryRecoveryTests(unittest.TestCase):
             app = server.app
             invoke(state, "register", {"id": codex_worker.AGENT_ID, "name": "Test worker",
                                         "capabilities": ["text"]})
+            # This in-process synthetic receiver really owns the live test PID
+            # and is registered to this session; do not bypass readiness gating.
+            readiness = Worker(state, ["unused-for-synthetic-test"])
+            readiness.bind_reader_session()
+            readiness.update_status(status="ready", registered=True,
+                                    readiness={"code": "ready", "video": "not_checked"})
             raw = encode((Record("TITLE", ("HTTP recovery fixture",)),
                           Record("ENTITY", ("idea", "concept", "Keep the uncertain ending.")),
                           Record("REALIZE", ("text", "Continue faithfully."))))

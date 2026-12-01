@@ -17,6 +17,7 @@ import re
 import secrets
 import socket
 import struct
+import subprocess
 import sys
 import threading
 import time
@@ -31,6 +32,7 @@ from glyph.codec import MAX_FILE_BYTES, MAX_FIELD_BYTES
 from .state import (AGENT_ID as IDENTIFIER, FORMATS as RESULT_FORMATS, KINDS,
                     StateValidationError, load_state, validate_store_paths, validate_state,
                     validate_prepared_delivery, delivery_receipt, receipt_bytes)
+from .readiness import project_readiness, read_status_bytes, session_fingerprint
 
 
 AGENT_TTL = 120
@@ -52,6 +54,38 @@ DELIVERY_KINDS = {"image", "text", "video", "conversation"}
 WEB_ROOT = Path(__file__).resolve().parent / "web"
 VIEW_FIELDS = ("expected_creation_id", "expected_kind", "expected_view")
 MAX_BRANCH_OPERATION_BYTES = 4096
+LOCAL_RECEIVER_ID = "codex-local"
+RECEIVER_RECHECK_SECONDS = 3
+RECEIVER_STATUS_SECONDS = 45
+RECEIVER_CHECK_SECONDS = 30
+
+
+def local_process_alive(pid):
+    """Bounded native probe; never invoke a shell or inspect process arguments."""
+    if type(pid) is not int or not 0 < pid <= 2147483647:
+        return False
+    if os.name == "nt":
+        import ctypes
+        kernel = ctypes.WinDLL("kernel32", use_last_error=True)
+        kernel.OpenProcess.argtypes = [ctypes.c_uint32, ctypes.c_int, ctypes.c_uint32]
+        kernel.OpenProcess.restype = ctypes.c_void_p
+        kernel.GetExitCodeProcess.argtypes = [ctypes.c_void_p, ctypes.POINTER(ctypes.c_uint32)]
+        kernel.CloseHandle.argtypes = [ctypes.c_void_p]
+        handle = kernel.OpenProcess(0x1000, False, pid)
+        if not handle:
+            return False
+        try:
+            code = ctypes.c_uint32()
+            return bool(kernel.GetExitCodeProcess(handle, ctypes.byref(code))) and code.value == 259
+        finally:
+            kernel.CloseHandle(handle)
+    try:
+        os.kill(pid, 0)
+        return True
+    except PermissionError:
+        return True
+    except (OSError, OverflowError):
+        return False
 
 
 class ReaderError(ValueError):
@@ -287,6 +321,10 @@ class ReaderApp:
         # The current open action belongs to this server session, not saved intent
         # to dispatch again after a restart or a passive browser refresh.
         self.open_outcome = None
+        self._receiver_process = None
+        self._receiver_check_at = float("-inf")
+        self._receiver_check_wall = 0
+        self._receiver_failure = None
         self.url = ""
         self._file_lock = (self.state_dir / "reader.lock").open("a+b")
         try:
@@ -520,6 +558,107 @@ class ReaderApp:
     def job_view(self, job):
         return {key: job.get(key) for key in ("id", "creation_id", "agent_id", "kind", "status", "error", "created_at", "updated_at")} | {"result": self.result_view(job)}
 
+    def local_receiver_status(self):
+        """Read bounded local evidence, never return its private fields to a client."""
+        path = self.state_dir / "codex-worker.json"
+        try:
+            if path.is_symlink() or path.resolve() != path:
+                return {}
+            value = json.loads(read_status_bytes(path, 8192))
+            return value if type(value) is dict else {}
+        except (OSError, ValueError, UnicodeError, RecursionError):
+            return {}
+
+    def receiver_evidence(self):
+        raw = self.local_receiver_status()
+        updated = raw.get("updated_at")
+        try:
+            timed = type(updated) in (int, float) and math.isfinite(updated) and 0 <= updated <= time.time()
+        except OverflowError:
+            timed = False
+        fresh = timed and 0 <= time.time() - updated < RECEIVER_STATUS_SECONDS
+        current = raw.get("reader_session") == session_fingerprint(self.token)
+        valid = raw.get("agent_id") == LOCAL_RECEIVER_ID and type(raw.get("version")) is int and raw["version"] == 1
+        projected = project_readiness(raw.get("readiness")) if current and timed and valid else None
+        # A terminal status from days ago must not pin an unrelated recycled PID.
+        live = bool(fresh and valid and local_process_alive(raw.get("pid")))
+        ready = (projected is not None and projected["code"] == "ready" and fresh and live
+                 and raw.get("registered") is True and raw.get("status") in ("ready", "busy"))
+        return raw, projected, fresh, live, ready
+
+    def receiver_state(self, agents, evidence=None):
+        raw, projected, fresh, live, ready = evidence or self.receiver_evidence()
+        process_exit = self._receiver_process.poll() if self._receiver_process is not None else None
+        owned_live = self._receiver_process is not None and process_exit is None
+        pending = any(job["agent_id"] == LOCAL_RECEIVER_ID and job["status"] in ("queued", "claimed")
+                      for job in self.data["jobs"].values())
+        available = any(agent["online"] and self.current_kind in agent["capabilities"] for agent in agents)
+        registered_local = any(agent["id"] == LOCAL_RECEIVER_ID and agent["online"] for agent in agents)
+        video = projected["video"] if projected is not None else "not_checked"
+        code = projected["code"] if projected is not None else "unknown"
+        if code == "ready" and not (ready and registered_local):
+            code = "offline"
+        if code == "checking_sign_in" and not (fresh and live):
+            code = "check_timed_out" if live else "offline"
+        # A recently spawned worker may not have written its first status yet.
+        # Its old failure must not obscure the new check, but a current result
+        # takes precedence as soon as it is published.
+        new_status = projected is not None and raw["updated_at"] >= self._receiver_check_wall
+        if owned_live and not new_status:
+            code = ("checking_sign_in" if time.monotonic() - self._receiver_check_at < RECEIVER_CHECK_SECONDS
+                    else "check_timed_out")
+        elif self._receiver_failure is not None and not new_status:
+            code = self._receiver_failure
+        elif self._receiver_process is not None and process_exit is not None and not new_status:
+            code = "startup_failed"
+        if owned_live and code == "checking_sign_in" and time.monotonic() - self._receiver_check_at >= RECEIVER_CHECK_SECONDS:
+            code = "check_timed_out"
+        # Retained delivery is not an invitation to restart generation. Keep
+        # even a prior-session delivery record visible until explicit recovery.
+        retained_delivery = (raw.get("status") == "delivery-unconfirmed" and type(raw.get("job_id")) is str
+                             and re.fullmatch(r"[a-f0-9]{32}", raw["job_id"]) is not None)
+        if retained_delivery:
+            code = "delivery_unconfirmed"
+        elif pending and not available:
+            code = "work_pending"
+        checking = code == "checking_sign_in"
+        can_check = (self.data["current"] is not None and self.current_kind in DELIVERY_KINDS
+                     and not available and not pending and not live and not owned_live
+                     and not retained_delivery and time.monotonic() - self._receiver_check_at >= RECEIVER_RECHECK_SECONDS)
+        return {"code": code, "can_check": bool(can_check), "checking": checking,
+                "agent_available": available, "video_code": video}
+
+    def check_receiver(self, body):
+        """Deliberate readiness only: no open, realization, retry or queued work."""
+        with self.lock:
+            self.require_persistence()
+            self.fields(body, VIEW_FIELDS)
+            self.check_view(body)
+            current = self.state()
+            if not current["receiver"]["can_check"]:
+                return
+            self._receiver_check_at = time.monotonic()
+            self._receiver_check_wall = time.time()
+            self._receiver_failure = None
+            root = Path(__file__).resolve().parents[1]
+            python = Path(sys.executable)
+            if os.name == "nt":
+                python = python.with_name("pythonw.exe")
+            command = [str(python), "-I", "-B", str(root / "scripts" / "start_worker.py"),
+                       "--state-dir", str(self.state_dir)]
+            try:
+                if not python.is_file() or not (root / "scripts" / "start_worker.py").is_file():
+                    raise OSError("Local receiver files are unavailable")
+                log_path = self.state_dir / "codex-worker.log"
+                if log_path.is_symlink() or log_path.resolve() != log_path:
+                    raise OSError("Worker log is redirected")
+                with log_path.open("ab") as log:
+                    self._receiver_process = subprocess.Popen(command, cwd=root, stdout=log, stderr=log,
+                        creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+            except (OSError, ValueError):
+                self._receiver_process = None
+                self._receiver_failure = "startup_failed"
+
     def state(self):
         self.expire()
         current = self.data["current"]
@@ -535,6 +674,10 @@ class ReaderApp:
                       "existing": True, "cached": True, "created_at": preview["created_at"]}
         agents = [{"id": a["id"], "name": a["name"], "capabilities": a["capabilities"],
                    "online": time.time() - a["last_seen"] < AGENT_TTL} for a in self.data["agents"].values()]
+        receiver_evidence = self.receiver_evidence()
+        for agent in agents:
+            if agent["id"] == LOCAL_RECEIVER_ID:
+                agent["online"] = agent["online"] and receiver_evidence[4]
         open_outcome = dict(self.open_outcome) if self.open_outcome is not None else None
         if open_outcome is not None:
             job = self.data["jobs"].get(open_outcome["job_id"])
@@ -545,7 +688,7 @@ class ReaderApp:
         return {"token": self.token, "view_id": self.view, "supported_kinds": sorted(DELIVERY_KINDS), "creation": creation, "agents": agents,
                 "preferred_agent": self.data["preferred_agent"], "latest_job": self.job_view(jobs[0]) if jobs else None,
                 "result": result, "history": [self.job_view(j) for j in jobs[:50]], "open_outcome": open_outcome,
-                "branch_context": self.branch_context()}
+                "branch_context": self.branch_context(), "receiver": self.receiver_state(agents, receiver_evidence)}
 
     def branch_context(self):
         """Expose supported capture controls without extending persisted state."""
@@ -1111,6 +1254,9 @@ class Handler(BaseHTTPRequestHandler):
                         response, status = app.state(), 200
                     elif path == "/api/branch":
                         binary_response = app.branch(body)
+                    elif path == "/api/receiver/check":
+                        app.check_receiver(body)
+                        response, status = app.state(), 202
                     else:
                         actions = {"/api/agent/register": app.register, "/api/agent/next": app.agent_next,
                                    "/api/agent/offline": app.offline,
