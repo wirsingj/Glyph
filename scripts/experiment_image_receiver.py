@@ -34,7 +34,7 @@ DISABLED = ["shell_tool", "plugins", "apps", "hooks", "browser_use", "browser_us
             "computer_use", "memories", "multi_agent", "multi_agent_v2", "view_image", "skill_search"]
 ENABLED = ["image_generation", "skip_host_skill_discovery", "omit_skill_descriptions"]
 DEPENDENCIES = ["scripts/experiment_image_receiver.py", "reader/codex_worker.py", "reader/server.py",
-                "reader/state.py", "reader/readiness.py", "reader/agent.py", "reader/film_plan.py", "reader/__init__.py",
+                "reader/state.py", "reader/readiness.py", "reader/capabilities.py", "reader/agent.py", "reader/film_plan.py", "reader/__init__.py",
                 "glyph/__init__.py", "glyph/codec.py", "glyph/interpreter.py", "glyph/work_state.py"]
 ENVIRONMENT = {"SYSTEMROOT", "WINDIR", "COMSPEC", "PATH", "PATHEXT", "USERPROFILE", "HOMEDRIVE",
                "HOMEPATH", "APPDATA", "LOCALAPPDATA", "TEMP", "TMP", "PROGRAMFILES", "PROGRAMFILES(X86)",

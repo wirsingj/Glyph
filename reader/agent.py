@@ -44,6 +44,8 @@ def main(argv=None):
     register.add_argument("--id", required=True)
     register.add_argument("--name", required=True)
     register.add_argument("--capabilities", nargs="+", required=True)
+    register.add_argument("--profile", action="append", metavar="KIND=PROFILE",
+                          help="Declare an exact supported profile; repeat for every advertised kind/profile.")
     next_job = commands.add_parser("next")
     next_job.add_argument("--id", required=True)
     complete = commands.add_parser("complete")
@@ -61,6 +63,16 @@ def main(argv=None):
     try:
         if args.command == "register":
             body.update(name=args.name, capabilities=args.capabilities)
+            if args.profile is not None:
+                profiles = {}
+                for declaration in args.profile:
+                    kind, separator, profile = declaration.partition("=")
+                    if not separator or kind not in args.capabilities or not profile:
+                        raise ValueError("Each profile must use an advertised KIND=PROFILE.")
+                    profiles.setdefault(kind, []).append(profile)
+                if set(profiles) != set(args.capabilities):
+                    raise ValueError("Declare at least one profile for every advertised kind.")
+                body["profiles"] = profiles
         elif args.command in ("complete", "fail"):
             body["job_id"] = args.job
             if args.lease_token:

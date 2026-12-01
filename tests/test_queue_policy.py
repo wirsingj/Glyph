@@ -33,8 +33,10 @@ class QueuePolicyTests(unittest.TestCase):
         self.clock.return_value = self.started + elapsed
 
     def register(self, agent="worker", capabilities=None):
+        capabilities = capabilities or ["video", "text", "conversation"]
         self.app.register({"id": agent, "name": agent,
-                           "capabilities": capabilities or ["video", "text", "conversation"]})
+                           "capabilities": capabilities,
+                           "profiles": {kind: ["description"] for kind in capabilities}})
 
     def queue(self, kind="text", agent="worker"):
         self.serial += 1

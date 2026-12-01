@@ -162,7 +162,7 @@ class LauncherTests(unittest.TestCase):
                     error.assert_not_called()
                     self.assertEqual(spawn.call_count, 0 if already_running else 1)
                 order.send.assert_called_once_with(info, creation, raw)
-                order.ensure.assert_called_once_with(info, "image")
+                order.ensure.assert_called_once_with(info, "image", profile="description")
                 order.show.assert_called_once_with(info["url"], raw)
                 self.assertEqual([call[0] for call in order.mock_calls], ["ensure", "send", "show"])
 

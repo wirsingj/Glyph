@@ -29,6 +29,7 @@ from .server import (MAX_RESULT_BYTES, MAX_TEXT_BYTES, ReaderError, atomic_write
                      read_bounded, validate_mp4, validate_png, validate_text as validate_text_bytes)
 from .film_plan import MAX_PLAN_BYTES, SCHEMA_ID, loads_plan, plan_json_schema, validate_plan
 from .readiness import session_fingerprint
+from .capabilities import required_profile, supports_profile
 
 
 AGENT_ID = "codex-local"
@@ -642,11 +643,20 @@ class Worker:
                         raise
                     time.sleep(delays[attempt])
 
+    def supported_profiles(self):
+        """Declare adapter scope, independently of authentication or fidelity."""
+        profiles = {"image": ["description"], "text": ["description"],
+                    "conversation": ["glyph.work-state/1", "glyph.work-state/2"]}
+        if self.blender_command:
+            profiles["video"] = [SCHEMA_ID]
+        return profiles
+
     def register(self):
         with self.capability_lock:
             self.bind_reader_session()
-            capabilities = ["image", "text", "conversation"] + (["video"] if self.blender_command else [])
-            self.call(self.state_dir, "register", {"id": AGENT_ID, "name": AGENT_NAME, "capabilities": capabilities})
+            profiles = self.supported_profiles()
+            self.call(self.state_dir, "register", {"id": AGENT_ID, "name": AGENT_NAME,
+                "capabilities": list(profiles), "profiles": profiles})
 
     def bind_reader_session(self):
         try:
@@ -747,6 +757,17 @@ class Worker:
                 raise WorkerError("The required trusted Blender 5.1 video runtime is unavailable.")
             if not available_forms(records)[kind].startswith(SCHEMA_ID + "; "):
                 raise WorkerError("This video worker requires the explicit glyph-stage-plan-1; style prefix.")
+        # Recheck locally even after negotiated dispatch: retained jobs may be
+        # older than negotiation, and caller metadata cannot confer support.
+        try:
+            profile = required_profile(records, kind)
+        except ValueError as exc:
+            raise WorkerError("The job's creation profile is unsupported or invalid.") from exc
+        profiles = self.supported_profiles()
+        if not supports_profile({"capabilities": list(profiles), "profiles": profiles}, kind, profile):
+            raise WorkerError("This receiver does not support the job's creation profile.")
+        if "required_profile" in job and job["required_profile"] != profile:
+            raise WorkerError("The job profile does not match its captured creation.")
         request = realization_request(records, kind=kind)
         if read_bounded(directory / "request.txt", 4 * MAX_FILE_BYTES) != request.encode("utf-8"):
             raise WorkerError("Reader request does not match the job's Glyph artifact.")

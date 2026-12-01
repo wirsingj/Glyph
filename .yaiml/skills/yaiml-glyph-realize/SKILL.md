@@ -2,7 +2,7 @@
 name: yaiml-glyph-realize
 description: Open or realize a Glyph thought-state file, or service a bounded set of local reader jobs, while preserving the original creation and actual generation evidence.
 metadata:
-  yaiml-revision: "0.38.4b41b02abf61fc6a"
+  yaiml-revision: "0.41.a1de24a93c24b26a"
 ---
 
 # Realize a Glyph file
@@ -17,7 +17,7 @@ When saving that continuation is requested, create a parent-linked child from th
 
 For several declared forms, select the requested kind explicitly or use the declared default. Derive its request from the same imported state; do not silently recapture a preceding realization. In a cross-form comparison, preserve the same artifact hash and distinguish shared obligations from form-specific presentation. Record what the receiving adapter supplies: built-in scene knowledge cannot be credited to the file.
 
-Use an available capable agent or the configured local worker. For a bridge job, register only capabilities actually available, claim the job, and retain its ID/token. Completion, failure and renewal require that exact claim token. Bind deliberate reader actions to the creation, form and view being acted on; refresh a stale view instead of redirecting the action to another creation. Keep availability heartbeats during long generation; a heartbeat does not extend the claim deadline. Return the actual generated file through `complete`, or a clear failure through `fail`. Do not claim a second job merely to send a heartbeat. Stop after the requested work; a chat agent must not imply it remains a permanent worker.
+Use an available compatible agent or the configured local worker. For a bridge job, register only form/profile combinations actually supported; a media-kind declaration alone does not establish support for every saved structure. Use the reader guide's exact profile contract, claim the job, and retain its ID/token. Completion, failure and renewal require that exact claim token. Bind deliberate reader actions to the creation, form and view being acted on; refresh a stale view instead of redirecting the action to another creation. Keep availability heartbeats during long generation; a heartbeat does not extend the claim deadline. Return the actual generated file through `complete`, or a clear failure through `fail`. Do not claim a second job merely to send a heartbeat. Stop after the requested work; a chat agent must not imply it remains a permanent worker.
 
 Long jobs may explicitly renew an unexpired claim through the documented authenticated route, within its fixed ceiling. Keep planning data separate from trusted execution; an agent-produced plan is not permission to execute generated code.
 

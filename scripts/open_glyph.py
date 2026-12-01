@@ -135,7 +135,8 @@ def worker_status():
         return {}
 
 
-def has_capable_agent(info, kind):
+def has_capable_agent(info, kind, profile=None):
+    from reader.capabilities import supports_profile
     with HTTP.open(info["url"].rstrip("/") + "/api/state", timeout=2) as response:
         raw = response.read(1024 * 1024 + 1)
     if len(raw) > 1024 * 1024:
@@ -146,11 +147,12 @@ def has_capable_agent(info, kind):
         and process_alive(local.get("pid"))
     return state.get("token") == info["token"] and any(
         agent.get("online") and kind in agent.get("capabilities", [])
+        and (supports_profile(agent, kind, profile) if profile is not None else agent.get("compatible") is not False)
         and (agent.get("id") != "codex-local" or local_ready)
         for agent in state.get("agents", []))
 
 
-def ensure_local_agent(info, kind):
+def ensure_local_agent(info, kind, profile=None):
     """Reuse a capable agent or start this checkout's bounded local adapter.
 
     Missing capability still opens the file; the reader explains that no fresh
@@ -160,7 +162,7 @@ def ensure_local_agent(info, kind):
         return False
     deadline = time.monotonic() + AGENT_STARTUP_SECONDS
     try:
-        if has_capable_agent(info, kind):
+        if has_capable_agent(info, kind, profile):
             return True
         status = worker_status()
         updated = status.get("updated_at")
@@ -179,12 +181,12 @@ def ensure_local_agent(info, kind):
                 process = subprocess.Popen(command, cwd=ROOT, stdout=log, stderr=log,
                                            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
         while time.monotonic() < deadline:
-            if has_capable_agent(info, kind):
+            if has_capable_agent(info, kind, profile):
                 return True
             if process is not None and process.poll() is not None:
                 # Another opener may already own the worker lock. Check once
                 # more, then let the reader report missing capability honestly.
-                return has_capable_agent(info, kind)
+                return has_capable_agent(info, kind, profile)
             time.sleep(min(.1, max(0, deadline - time.monotonic())))
     except (OSError, ValueError, KeyError, TypeError, AttributeError, urllib.error.URLError):
         pass
@@ -279,6 +281,7 @@ def main(argv=None):
         from glyph import decode, available_forms, realization_request
         from glyph.codec import HEADER
         from glyph.inspection import inspect_file, probe_header
+        from reader.capabilities import required_profile
         with artifact.open("rb") as stream:
             profile = probe_header(stream.read(HEADER.size))
             if profile.kind == "neural":
@@ -300,6 +303,7 @@ def main(argv=None):
         records = decode(data)
         forms = available_forms(records)
         kind = args.kind or next(iter(forms))
+        profile = required_profile(records, kind)
         # Profile and form validation happen before touching a live reader.
         request = realization_request(records, kind=kind)
         report.update(artifact_sha256=hashlib.sha256(data).hexdigest(), kind=kind)
@@ -330,7 +334,7 @@ def main(argv=None):
             if not info:
                 raise RuntimeError(f"The reader did not become ready. Details: {STATE / 'reader.log'}")
         if not args.no_worker:
-            ensure_local_agent(info, kind)
+            ensure_local_agent(info, kind, profile=profile)
         state = send_artifact(info, artifact, data, kind=args.kind) if args.kind else send_artifact(info, artifact, data)
         if not args.no_browser:
             show_reader(info["url"], data)

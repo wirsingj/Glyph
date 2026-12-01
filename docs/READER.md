@@ -1,19 +1,19 @@
-<!-- yaiml-revision: 0.40.0bfcd5119a006a7f -->
+<!-- yaiml-revision: 0.41.a1de24a93c24b26a -->
 # Opening a Glyph
 
 **The file you create, save and share is `.glf`.** The reader interprets its captured thought-state and asks a capable agent to bring it into form. Generated images, prose and video are realizations and assessment evidence. Agents can also use captured state without producing media; this reader's adapters do not define Glyph's scope.
 
 ## Recipient experience
 
-Adoption is judged by ordinary file use. These are product acceptance criteria, not claims that the prototype already meets them:
+Adoption is judged by mindless copy/paste/open. **Zero setup is ideal:** reuse the device's existing compatible agent and authorized access. The fallback ceiling is one normal reader installation and, only if necessary, one AI account connection. These are acceptance criteria, not claims that the prototype already meets them:
 
-- Receive a `.glf`, open it through the OS, and get the appropriate supported realization or continuation. The sender should not need to supply a repository, a prompt reconstruction or a technical walkthrough.
+- Copy or receive the `.glf` itself, open it through the OS, and get the appropriate supported realization or continuation. No repository, sidecar, prompt reconstruction, technical walkthrough or per-file setup may be required.
 - No recipient-installed Python, PATH editing, terminal commands or developer environment. Necessary runtimes and routing belong to the receiving software; a one-time reader installation must use an ordinary application flow.
-- With compatible capability available, opening works without manual agent registration or worker startup. Any necessary account, resource or permission choice has an understandable in-app path. Choosing a provider is meaningful only when it changes the recipient's experience or authority.
+- With compatible capability available, opening chooses the route without manual agent registration, worker startup or routine provider selection. Necessary account, resource or permission choices have an understandable in-app path. Recovery controls must not become the normal opening workflow.
 - Missing support gives a specific, truthful outcome and a usable next step while preserving the file. Captured-state inspection or a prior rendering must not be presented as a completed fresh realization. Diagnostics for developers can remain available separately.
 - Verify these steps in a clean supported environment and measure setup, waiting, recovery and repeated-use effort. A developer-machine pass is insufficient. The eventual any-OS ambition requires platform-specific evidence; current packaged support is Windows only.
 
-The package already bundles its runtime. [Recorded relocated checks](../examples/reader/RECOVERY_CHECKS.json) passed with system Python absent from PATH. The [recipient-opening checks](../examples/reader/RECIPIENT_OPENING_CHECKS.json) separately verify the simplified package instructions and native unsupported-profile response without developer commands; no fresh generation was rerun. That resolves one dependency, not the complete adoption test. Manual agent setup, Windows association choice, initial-opening progress and clean-machine verification remain gaps tracked in [G011, G024, G043–G044 and G047](BACKLOG.md). Manual handoff is a diagnostic/compatibility fallback, not the finished opening workflow.
+The package already bundles its runtime. [Recorded relocated checks](../examples/reader/RECOVERY_CHECKS.json) passed with system Python absent from PATH. The [recipient-opening checks](../examples/reader/RECIPIENT_OPENING_CHECKS.json) separately verify simplified instructions and native unsupported-profile response; no fresh generation was rerun. Manual agent setup, Windows association choice, initial-opening progress and clean-machine verification remain gaps in [G011, G024, G043–G044 and G047](BACKLOG.md). Requiring a separate Blender installation exceeds the setup ceiling: receiving software must absorb or route that dependency before claiming recipient readiness. Manual handoff is a fallback, not the finished workflow.
 
 ## Portable Windows opener
 
@@ -36,6 +36,20 @@ Output paths must be new. Supply the already downloaded [official embeddable CPy
 For non-generating inspection use `Glyph.exe --check creation.glf --report new-check.json`. `--export-request new-request.txt --no-browser` derives a handoff without a reader or worker. Operational `--no-browser --wait 900 --report new-opening.json` observes the exact opening's job without retrying; a completed receipt is delivery evidence, not a fidelity judgment. `--no-worker` suppresses worker startup but does not disable an already connected agent. Use a new isolated store when testing absence of agents. HTTP failures preserve bounded diagnostics and warn that acceptance may be partial; inspect history before another deliberate opening.
 
 Settled text/conversation read failures offer **Retry loading**, which reads the same completed result without generating again. History selection survives; late responses cannot replace another selected result. Never-settling requests and broader image/video recovery remain open. The [continuation assessment](AGENT_WORK_COMPARISON.md) owns the fresh child, headless UI and relocated package evidence.
+
+## File compatibility and automatic routing
+
+The reader now matches the selected file/form to declared receiver profiles before queueing. It uses a compatible preferred agent or another compatible available agent without changing the file or requested form. The native launcher evaluates the incoming file, independently of the previous selection. Unsupported video does not disable a supported text/image form of the same file. The [compatibility evidence](../examples/reader/COMPATIBILITY_CHECKS.json) separates actual native routing and synthetic UI checks from generation or fidelity.
+
+This is a bounded bridge contract, not the universal Glyph encoding. A registration may provide `profiles`, mapping every advertised kind to a unique bounded list of supported identifiers:
+
+| Profile | Forms and meaning |
+| --- | --- |
+| `description` | Generic description for an explicitly advertised form. The local worker supplies image/text; other agents must explicitly declare generic video/conversation support. |
+| `glyph.work-state/1`, `glyph.work-state/2` | Fully validated conversation continuation, including parent-linked children for version 2. |
+| `glyph-stage-plan-1` | The existing bounded stage-video adapter and exact declared style prefix. |
+
+Legacy registrations lacking profiles retain image/text descriptive eligibility only. Omitted profiles on later registration cannot widen explicit scopes. Malformed/future reserved work-state or stage profiles are not downgraded to generic description. Queued jobs pin a requirement derived from their exact artifact; claim and queue-extension checks repeat that match. A later capability downgrade blocks new claims while preserving valid active delivery and historical receipts. These are declarations and structural checks, not independent model qualification or semantic fidelity proof.
 
 ## Connection readiness and recovery
 
@@ -90,7 +104,7 @@ The worker is also available directly with `python -m reader.codex_worker --stat
 Agents use the local bridge explicitly:
 
 ```powershell
-python -m reader.agent --state-dir "$env:LOCALAPPDATA/Glyph/reader" register --id codex-session --name "Codex in this chat" --capabilities image text conversation
+python -m reader.agent --state-dir "$env:LOCALAPPDATA/Glyph/reader" register --id codex-session --name "Codex in this chat" --capabilities image text conversation --profile image=description --profile text=description --profile conversation=glyph.work-state/1 --profile conversation=glyph.work-state/2
 python -m reader.agent --state-dir "$env:LOCALAPPDATA/Glyph/reader" next --id codex-session
 ```
 

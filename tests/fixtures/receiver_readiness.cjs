@@ -12,7 +12,7 @@ const deferred = () => {
 };
 async function settle() { for (let i = 0; i < 40; ++i) await Promise.resolve(); }
 
-function harness(source) {
+function harness(source, {postRoutes = ["/api/receiver/check"]} = {}) {
   const elements = new Map(), polls = [], posts = [], timers = new Map();
   let timer = 0;
   function element(id) {
@@ -23,6 +23,11 @@ function harness(source) {
       classList: {add() {}, remove() {}, toggle() {}},
       addEventListener(name, fn) { listeners.set(name, fn); },
       click() { if (!node.disabled) listeners.get("click")?.({target: node, preventDefault() {}}); },
+      change(value) {
+        if (node.disabled || node.children.some(option => option.value === value && option.disabled)) return;
+        node.value = value;
+        listeners.get("change")?.({target: node, preventDefault() {}});
+      },
       setAttribute(name, value) { node[name] = String(value); },
       removeAttribute(name) { delete node[name]; },
       getAttribute(name) { return node[name] ?? null; },
@@ -52,10 +57,10 @@ function harness(source) {
       calls.push(call); allCalls.push(call);
       const pending = deferred();
       if (call.url === "/api/state" && call.method === "GET") polls.push(pending);
-      else if (call.url === "/api/receiver/check" && call.method === "POST") {
+      else if (postRoutes.includes(call.url) && call.method === "POST") {
         const item = {...pending, call, signal: options.signal};
         posts.push(item);
-        options.signal.addEventListener("abort", () => pending.reject(new DOMException("Aborted", "AbortError")));
+        options.signal?.addEventListener("abort", () => pending.reject(new DOMException("Aborted", "AbortError")));
       } else if (call.url.startsWith("/request/") && call.method === "GET") {
         pending.resolve({ok: true, text: async () => "Retained original state"});
       } else if (call.url.startsWith("/media/") && call.method === "GET") {
@@ -98,8 +103,32 @@ const ready = () => snapshot("ready", {
 
 async function test(name, body) { await body(); passed.push(name); }
 
-(async () => {
+module.exports = {harness, snapshot, settle};
+
+if (require.main === module) (async () => {
   const source = fs.readFileSync(process.argv[2], "utf8");
+  await test("legacy states without receiver remain readable without a false connection failure", async () => {
+    const h = harness(source), legacy = snapshot();
+    delete legacy.receiver;
+    await h.initial(legacy);
+    for (const next of [legacy, {...legacy, receiver: null}]) {
+      await h.poll(next);
+      assert.equal(h.get("status-title").textContent, "No receiving agent is connected");
+      assert.equal(h.get("connection-state").textContent, "Reader connected · waiting for agent");
+      assert.equal(h.get("filename").textContent, "thought.glf");
+      assert.equal(h.get("captured-state").hidden, false);
+      assert.equal(h.get("captured-state-text").textContent, "Retained original state");
+      assert.equal(h.get("receiver-controls").hidden, true);
+      assert.equal(h.get("check-receiver").disabled, true);
+      assert.equal(h.get("realize").disabled, true);
+      assert.equal(h.get("error-message").textContent, "");
+    }
+    const connected = ready(); delete connected.receiver;
+    await h.poll(connected);
+    assert.equal(h.get("realize").disabled, false);
+    assert.equal(h.get("receiver-controls").hidden, true);
+    assert.equal(h.posts.length, 0); h.audit();
+  });
   await test("distinct bounded readiness reasons and passive reads", async () => {
     const h = harness(source);
     await h.initial(snapshot());

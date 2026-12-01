@@ -11,6 +11,8 @@ import math
 from pathlib import Path
 import re
 
+from .capabilities import PROFILES_BY_KIND, normalize_profiles
+
 
 MAX_STATE_BYTES = 16 * 1024 * 1024
 KINDS = {"image", "text", "video", "conversation"}
@@ -152,10 +154,15 @@ def validate_state(value, *, max_creations=100, max_jobs=200, max_agents=32):
     for key, agent in agents.items():
         field = "agents.entry"
         _require(type(key) is str and AGENT_ID.fullmatch(key) is not None, field, "invalid agent ID")
-        _fields(agent, ("id", "name", "capabilities", "last_seen"), field)
+        _fields(agent, ("id", "name", "capabilities", "last_seen"), field, ("profiles",))
         _require(agent["id"] == key, field + ".id", "ID does not match its key")
         _require(_text(agent["name"], 120), field + ".name", "invalid bounded name")
         _kinds(agent["capabilities"], field + ".capabilities")
+        if "profiles" in agent:
+            try:
+                normalize_profiles(agent["capabilities"], agent["profiles"])
+            except ValueError:
+                _require(False, field + ".profiles", "invalid bounded profile declaration")
         _time(agent["last_seen"], field + ".last_seen")
     _reference(value["preferred_agent"], agents, "preferred_agent", nullable=True)
     for key, job in jobs.items():
@@ -164,13 +171,16 @@ def validate_state(value, *, max_creations=100, max_jobs=200, max_agents=32):
         _fields(job, ("id", "creation_id", "agent_id", "kind", "status", "error",
                       "created_at", "updated_at", "session"), field,
                 ("view", "lease_token", "lease_until", "claimed_at", "hard_deadline",
-                 "result_suffix", "result_mime", "receipt_sha256", "queue_deadline", "prepared_delivery"))
+                 "result_suffix", "result_mime", "receipt_sha256", "queue_deadline", "prepared_delivery", "required_profile"))
         _require(job["id"] == key, field + ".id", "ID does not match its key")
         _reference(job["creation_id"], creations, field + ".creation_id")
         _reference(job["agent_id"], agents, field + ".agent_id")
         creation = creations[job["creation_id"]]
         _require(type(job["kind"]) is str and job["kind"] in creation.get("forms", [creation["kind"]]),
                  field + ".kind", "kind is not declared by the creation")
+        if "required_profile" in job:
+            _require(type(job["required_profile"]) is str and job["required_profile"] in PROFILES_BY_KIND[job["kind"]],
+                     field + ".required_profile", "unsupported required profile")
         _require(type(job["status"]) is str and job["status"] in {"queued", "claimed", "completed", "failed"},
                  field + ".status", "unknown job status")
         for name in ("created_at", "updated_at"):

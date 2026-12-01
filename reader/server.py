@@ -33,6 +33,8 @@ from .state import (AGENT_ID as IDENTIFIER, FORMATS as RESULT_FORMATS, KINDS,
                     StateValidationError, load_state, validate_store_paths, validate_state,
                     validate_prepared_delivery, delivery_receipt, receipt_bytes)
 from .readiness import project_readiness, read_status_bytes, session_fingerprint
+from .capabilities import (compatibility_reason, effective_profiles, normalize_profiles,
+                           required_profile, supports_profile)
 
 
 AGENT_TTL = 120
@@ -99,12 +101,12 @@ def _queue_deadline(job):
                job["created_at"] + MAX_QUEUE_WAIT_SECONDS)
 
 
-def _queue_progress(jobs, agent, now):
+def _queue_progress(jobs, agent, now, compatible):
     """Return candidate waiting jobs after accepted claim/renew work, not heartbeat."""
     candidate = dict(jobs)
     for identifier, job in jobs.items():
         if (job["status"] != "queued" or job["agent_id"] != agent["id"]
-                or job["kind"] not in agent["capabilities"] or _queue_deadline(job) <= now):
+                or not compatible(job, agent) or _queue_deadline(job) <= now):
             continue
         deadline = min(now + QUEUE_IDLE_SECONDS, job["created_at"] + MAX_QUEUE_WAIT_SECONDS)
         if deadline > _queue_deadline(job):
@@ -457,6 +459,9 @@ class ReaderApp:
         if kind is not None and (not isinstance(kind, str) or kind not in forms):
             raise ReaderError("Requested form is not declared by this Glyph.")
         default_kind = next(iter(forms))
+        # Recognized profiles must validate before any saved state or queue
+        # mutation. An unsupported future state is never generic description.
+        required_profile(records, default_kind if kind is None else kind)
         if not filename or len(filename) > 255 or any(c in filename for c in "/\\\x00\r\n") or filename in (".", ".."):
             raise ReaderError("Upload filename must be a simple filename.")
         identifier = hashlib.sha256(raw).hexdigest()
@@ -503,6 +508,9 @@ class ReaderApp:
                         if job["creation_id"] == current and job["kind"] == kind
                         and job["status"] in ("queued", "claimed")), None)
         if pending is not None:
+            if not self.job_compatible(pending, self.data["agents"][pending["agent_id"]]):
+                outcome("blocked", "The earlier request needs matching receiver support; no new realization was requested.", pending)
+                return
             # This same-artifact request now serves the latest open as well.
             # Its original ID and status remain visible; no extra job is invented.
             pending["view"] = self.view
@@ -510,7 +518,7 @@ class ReaderApp:
             outcome("coalesced", "This opening is using the existing unfinished realization request.", pending)
             return
         eligible = [agent for agent in self.state()["agents"]
-                    if agent["online"] and kind in agent["capabilities"]]
+                    if agent["online"] and agent["compatible"]]
         if not eligible:
             outcome("no_capable_agent",
                     f"No fresh realization was made: connect an active agent that supports {kind}.")
@@ -592,7 +600,8 @@ class ReaderApp:
         owned_live = self._receiver_process is not None and process_exit is None
         pending = any(job["agent_id"] == LOCAL_RECEIVER_ID and job["status"] in ("queued", "claimed")
                       for job in self.data["jobs"].values())
-        available = any(agent["online"] and self.current_kind in agent["capabilities"] for agent in agents)
+        available = any(agent["online"] and agent["compatible"] for agent in agents)
+        mismatched = not available and any(agent["online"] and self.current_kind in agent["capabilities"] for agent in agents)
         registered_local = any(agent["id"] == LOCAL_RECEIVER_ID and agent["online"] for agent in agents)
         video = projected["video"] if projected is not None else "not_checked"
         code = projected["code"] if projected is not None else "unknown"
@@ -621,6 +630,8 @@ class ReaderApp:
             code = "delivery_unconfirmed"
         elif pending and not available:
             code = "work_pending"
+        elif mismatched and code in ("unknown", "offline", "ready"):
+            code = "profile_mismatch"
         checking = code == "checking_sign_in"
         can_check = (self.data["current"] is not None and self.current_kind in DELIVERY_KINDS
                      and not available and not pending and not live and not owned_live
@@ -672,7 +683,16 @@ class ReaderApp:
             preview = self.data["previews"][current]
             result = {"url": "/media/" + preview["id"], "kind": "image", "label": "Existing realization",
                       "existing": True, "cached": True, "created_at": preview["created_at"]}
+        profile = None
+        if current is not None:
+            try:
+                profile = required_profile(decode(self.artifact(current)), self.current_kind)
+            except (GlyphError, ReaderError, OSError, ValueError):
+                pass  # Damaged/unsupported saved content never becomes eligible.
         agents = [{"id": a["id"], "name": a["name"], "capabilities": a["capabilities"],
+                   "profiles": effective_profiles(a),
+                   "compatible": supports_profile(a, self.current_kind, profile),
+                   "compatibility_reason": compatibility_reason(a, self.current_kind, profile),
                    "online": time.time() - a["last_seen"] < AGENT_TTL} for a in self.data["agents"].values()]
         receiver_evidence = self.receiver_evidence()
         for agent in agents:
@@ -684,7 +704,7 @@ class ReaderApp:
             open_outcome["job_status"] = job["status"] if job is not None else None
         stored = self.data["creations"].get(current)
         creation = None if stored is None else dict(stored, kind=self.current_kind,
-            default_kind=stored["kind"], forms=list(stored.get("forms", [stored["kind"]])))
+            default_kind=stored["kind"], forms=list(stored.get("forms", [stored["kind"]])), required_profile=profile)
         return {"token": self.token, "view_id": self.view, "supported_kinds": sorted(DELIVERY_KINDS), "creation": creation, "agents": agents,
                 "preferred_agent": self.data["preferred_agent"], "latest_job": self.job_view(jobs[0]) if jobs else None,
                 "result": result, "history": [self.job_view(j) for j in jobs[:50]], "open_outcome": open_outcome,
@@ -784,7 +804,7 @@ class ReaderApp:
         if kind not in DELIVERY_KINDS:
             raise ReaderError("No delivery adapter supports this creation kind.", 409)
         agents = self.state()["agents"]
-        eligible = [a for a in agents if a["online"] and kind in a["capabilities"]]
+        eligible = [a for a in agents if a["online"] and a["compatible"]]
         selected = body.get("agent_id")
         if selected is not None and not isinstance(selected, str):
             raise ReaderError("Agent ID must be a string.")
@@ -799,7 +819,11 @@ class ReaderApp:
         if any(j["creation_id"] == current and j["kind"] == kind and j["status"] in ("queued", "claimed") for j in jobs.values()):
             raise ReaderError("This form already has an unfinished realization.", 409)
         raw = self.artifact(current)
-        request = realization_request(decode(raw), kind=kind)
+        records = decode(raw)
+        profile = required_profile(records, kind)
+        if not supports_profile(self.data["agents"][selected], kind, profile):
+            raise ReaderError("The selected receiver no longer supports this creation's profile.", 409)
+        request = realization_request(records, kind=kind)
         identifier = secrets.token_hex(16)
         directory = self.state_dir / "jobs" / identifier
         directory.mkdir()
@@ -807,6 +831,7 @@ class ReaderApp:
         atomic_write(directory / "request.txt", request.encode("utf-8"))
         now = time.time()
         job = {"id": identifier, "creation_id": current, "agent_id": selected, "kind": kind,
+               "required_profile": profile,
                "status": "queued", "error": None, "created_at": now, "updated_at": now,
                "queue_deadline": now + QUEUE_IDLE_SECONDS, "session": self.session, "view": self.view}
         candidate = dict(self.data, jobs={**jobs, identifier: job})
@@ -828,7 +853,7 @@ class ReaderApp:
 
     def register(self, body):
         self.require_persistence()
-        self.fields(body, ("id", "name", "capabilities"))
+        self.fields(body, ("id", "name", "capabilities"), ("profiles",))
         identifier, name, capabilities = body["id"], body["name"], body["capabilities"]
         if not isinstance(identifier, str) or not IDENTIFIER.fullmatch(identifier):
             raise ReaderError("Invalid agent ID.")
@@ -838,9 +863,45 @@ class ReaderApp:
             raise ReaderError("Unsupported agent capabilities.")
         if identifier not in self.data["agents"] and len(self.data["agents"]) >= MAX_AGENTS:
             raise ReaderError("Agent capacity reached.", 409)
-        self.data["agents"][identifier] = {"id": identifier, "name": name, "capabilities": sorted(set(capabilities)), "last_seen": time.time()}
-        self.save()
+        capabilities = sorted(set(capabilities))
+        previous = self.data["agents"].get(identifier)
+        try:
+            if "profiles" in body:
+                profiles = normalize_profiles(capabilities, body["profiles"])
+            elif previous is not None and "profiles" in previous:
+                # Heartbeats from older callers can narrow the advertised kinds
+                # but cannot silently widen an existing explicit profile scope.
+                profiles = normalize_profiles(capabilities, {
+                    kind: previous["profiles"].get(kind, []) for kind in capabilities})
+            else:
+                profiles = effective_profiles({"capabilities": capabilities})
+        except ValueError as exc:
+            raise ReaderError("Invalid receiver profile declaration.") from exc
+        agent = {"id": identifier, "name": name, "capabilities": capabilities,
+                 "profiles": profiles, "last_seen": time.time()}
+        candidate = dict(self.data, agents={**self.data["agents"], identifier: agent})
+        self.save(candidate)
+        self.data = candidate
         return {"registered": identifier, "heartbeat_ttl": AGENT_TTL}
+
+    def job_profile(self, job):
+        """Re-derive a queued operation from its own pinned original bytes."""
+        path = self.state_dir / "jobs" / job["id"] / "artifact.glf"
+        if path.is_symlink() or path.resolve() != path:
+            raise ReaderError("Queued creation evidence is unavailable.", 409)
+        raw = read_bounded(path, MAX_FILE_BYTES)
+        if hashlib.sha256(raw).hexdigest() != job["creation_id"]:
+            raise ReaderError("Queued creation failed integrity verification.", 409)
+        profile = required_profile(decode(raw), job["kind"])
+        if "required_profile" in job and job["required_profile"] != profile:
+            raise ReaderError("Queued creation profile no longer matches its saved operation.", 409)
+        return profile
+
+    def job_compatible(self, job, agent):
+        try:
+            return supports_profile(agent, job["kind"], self.job_profile(job))
+        except (GlyphError, ReaderError, OSError, ValueError):
+            return False
 
     def agent_next(self, body):
         self.fields(body, ("id",))
@@ -851,16 +912,19 @@ class ReaderApp:
         self.expire(now)
         agent = dict(self.data["agents"][identifier], last_seen=now)
         jobs = self.data["jobs"]
-        job = next((j for j in self.data["jobs"].values() if j["agent_id"] == identifier and j["status"] == "queued" and j["kind"] in agent["capabilities"]), None)
+        job = next((j for j in self.data["jobs"].values() if j["agent_id"] == identifier
+                    and j["status"] == "queued" and self.job_compatible(j, agent)), None)
         response = None
         if job is not None:
+            profile = self.job_profile(job)
             lifetime = VIDEO_JOB_SECONDS if job["kind"] == "video" else LEASE_SECONDS
-            job = dict(job, status="claimed", updated_at=now, claimed_at=now,
+            job = dict(job, status="claimed", required_profile=profile, updated_at=now, claimed_at=now,
                        lease_until=now + LEASE_SECONDS, hard_deadline=now + lifetime,
                        lease_token=secrets.token_hex(24))
-            jobs = _queue_progress({**jobs, job["id"]: job}, agent, now)
+            jobs = _queue_progress({**jobs, job["id"]: job}, agent, now, self.job_compatible)
             directory = self.state_dir / "jobs" / job["id"]
             response = {"id": job["id"], "creation_id": job["creation_id"], "kind": job["kind"], "request_path": str(directory / "request.txt"),
+                        "required_profile": profile,
                         "artifact_path": str(directory / "artifact.glf"), "lease_token": job["lease_token"],
                         "lease_until": job["lease_until"], "hard_deadline": job["hard_deadline"]}
         candidate = dict(self.data, jobs=jobs, agents={**self.data["agents"], identifier: agent})
@@ -902,7 +966,7 @@ class ReaderApp:
         deadline = job.get("hard_deadline", job["lease_until"])
         job = dict(job, lease_until=min(now + LEASE_SECONDS, deadline), updated_at=now)
         jobs = _queue_progress({**self.data["jobs"], job["id"]: job},
-                               self.data["agents"][job["agent_id"]], now)
+                               self.data["agents"][job["agent_id"]], now, self.job_compatible)
         candidate = dict(self.data, jobs=jobs)
         self.save(candidate)
         self.data = candidate

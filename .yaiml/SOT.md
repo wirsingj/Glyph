@@ -1,5 +1,5 @@
 ---
-yaiml-revision: "0.40.0bfcd5119a006a7f"
+yaiml-revision: "0.41.a1de24a93c24b26a"
 role: state
 purpose: Own approved direction and current priorities.
 not-here: Detailed history or duplicated project brief.
@@ -15,7 +15,7 @@ agent-guidance: Read changes.md receipt and pending records before relying on th
 
 [The brief](../README.md) owns the concept: preserve useful developed state beyond transient model context—the artifact, meaning, decisions, relationships and where it stands—so another agent can use, realize or continue it with less repeated explanation. Any provider, medium or concept is in scope; no human participant or media realization is required. Files are the product, not executables. Public naming is deferred.
 
-Adoption and usability lead: save a file, open it, and it works, eventually on any OS. Recipients must not manage Python, PATH or terminal commands. The receiving software owns setup and routing. Universal support, capture and the final format remain unproved; neural capture is optional, advertising peripheral.
+Adoption requires mindless copy/paste/open, ideally with zero setup, eventually on any OS. The fallback ceiling is one reader installation and one AI account connection. Receiving software owns runtimes and routing; no per-file setup or manual agent management. Universal support/capture and the final format remain unproved; neural capture is optional, advertising peripheral.
 
 YAIML supplies durable shared project understanding; Glyph explores the broader preservation idea. Natural direction carries standing authority to review, delegate usefully, build, check, maintain and iterate within scope, without repeated briefs or approval ceremonies. Select methods proportionately; no full audit is required every turn. The [maintainer guide](MAINTAINER_GUIDE.md) owns limits.
 

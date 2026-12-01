@@ -15,6 +15,18 @@ class LauncherReadinessTests(unittest.TestCase):
     simple_creation = fixtures.LauncherTests.simple_creation
     opened_state = fixtures.LauncherTests.opened_state
 
+    def test_incoming_file_profile_takes_precedence_over_previous_view_compatibility(self):
+        info = {"url": "http://127.0.0.1:8765", "token": "test-token"}
+        for previous_match, profiles, expected in (
+                (True, ["description"], False),
+                (False, ["glyph-stage-plan-1"], True)):
+            payload = json.dumps({"token": info["token"], "agents": [{"id": "another-agent",
+                "online": True, "capabilities": ["video"], "profiles": {"video": profiles},
+                "compatible": previous_match}]}).encode()
+            with self.subTest(previous_match=previous_match), patch.object(launcher.HTTP, "open") as opened:
+                opened.return_value.__enter__.return_value.read.return_value = payload
+                self.assertEqual(launcher.has_capable_agent(info, "video", "glyph-stage-plan-1"), expected)
+
     def test_slow_valid_startup_within_auth_budget_is_accepted(self):
         clock = [0.0]
         def sleep(seconds):

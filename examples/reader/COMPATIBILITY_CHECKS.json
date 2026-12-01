@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-30",
+  "scope": "Relocated native profile routing with declared synthetic receivers; no claims, models or media generation.",
+  "package": {
+    "archive_sha256": "9922a1b17f27d26b597f2f7764faa9b62a50f69678f5526dcb800f150ebee38d",
+    "archive_bytes": 13575381,
+    "manifest_sha256": "5e77d8fac88d99438a80802c6b98e23812b6b6c0916c8df2ae3862b3019245ce",
+    "verified_manifest_files": 68,
+    "verified_source_inputs": 27,
+    "source_sha256": {
+      "glyph/__init__.py": "123b747314271c425ecd149f5847218e9e892c3a69b3404aedc96c6c915ad334",
+      "glyph/__main__.py": "9ea484ccb95b18bb9bf0056981f64f9e5bcee5aa6b0195d3e4030056fd90d683",
+      "glyph/codec.py": "6edae7b204a53fb39cc303bc23b309c4ba7e3ade2153139ba8c5d664614ac8fe",
+      "glyph/inspection.py": "8dec6cc610b6f2c56ca2ca4248909d638412aad8c36d24dcc57a417e90458d2c",
+      "glyph/interpreter.py": "d460bff2818a398492fd086fd9bd7e8649391226960bad408bc8b3684bcc8284",
+      "glyph/neural_state.py": "b76383f11b01ef21e92409b8300468622dd0d0fc67ba367ad1323cafc2ed4ca8",
+      "glyph/work_state.py": "b249c520abd30bb6d8ae957ca76de1449541b08a00054031da8831a80d230180",
+      "packaging/windows/GlyphLauncher.cs": "c306470af7e52c492ababb52d497bed0911450175791d4f1541a7e9d88c419b4",
+      "packaging/windows/OPEN.txt": "5053d1c79e36815227ba300393d3acbf4b3384c02f861dfe98078a71c3f2359f",
+      "packaging/windows/preflight.py": "9308abf32ac75f03052b6353046f1fa5b5ec15bf0da5f7b47c7a3e2fe943438c",
+      "reader/__init__.py": "148d750c9647cb65d23471b5578eeea5f52341b1972b21e61893f83866f732bf",
+      "reader/__main__.py": "540fd0a5992ca535482a9d44b2e268ce3a39bb47a0576f301214afa5ef4494b9",
+      "reader/agent.py": "a06218d156e9ad33fa1940b668ebc0149d9a0c97c6ea82b63e788e21f0db9b5d",
+      "reader/blender_film.py": "88430984e77cd0d84c9360c98ba316b1352284bebac00d38bd9d7cf794d019c5",
+      "reader/capabilities.py": "a9f65c934278577104792850a319b8d9960b5b41a39d22c2c0d883ad05f83edf",
+      "reader/codex_worker.py": "5b27b203b4b0e25924670da290596cf9df3f45409d1a3437fca381e170c064fc",
+      "reader/film_plan.py": "670ebb06c03bc36796c81706e529eadcded666ed0558b7425dbe43b90e6efe78",
+      "reader/readiness.py": "0383ec938fe11631db34adeff92ef677fbcf3696745f4f3e474373b5f707acdf",
+      "reader/server.py": "b90ea219f308c75d210bb7345151bd9fd2a666151d5f1c9dcaf0393f21ddad24",
+      "reader/state.py": "65ea0acc33eacaeb6a303a32a9a11609b7a5c2e526b4237e9c8c22f206f8a005",
+      "reader/web/app.js": "dd5ccde1714224c98ba045ec5424bfe5a468c559448c1e7aaf44f994507b3ab2",
+      "reader/web/index.html": "aaffe1d49de5f6dfd2b8231ffd14d3178086505260cd7c30193e391aa6de4151",
+      "reader/web/style.css": "55b17633d980e274662a8b6d1860c4392a0b25232437a3ab32a43ea839c3cf52",
+      "scripts/build_windows_package.py": "8e129a190b15ff8e7c15322c64c076258a99b36c9d1efe292ee8e53c483a1348",
+      "scripts/open_glyph.py": "4eb15aadaf94084f82d0081932bbaeed076a0e20471216b51858b289a2d0d2ee",
+      "scripts/start_reader.py": "9f9fcf7757f82ce7425904f1866d22f7b56a2628124008e3a683fceb9376c85c",
+      "scripts/start_worker.py": "3f3cdb7fa0d4a47e7d801125d97264a380d4ac5dad4fe59a93a0366b7251112a"
+    },
+    "runtime": {
+      "license": "runtime/LICENSE.txt",
+      "release": "https://www.python.org/downloads/release/python-3152/",
+      "sha256": "d012f3aa29cf07436dae8aea1fec0fd195c2612a0b059b1f915ae0afb9ad1f62",
+      "url": "https://www.python.org/ftp/python/3.15.2/python-3.15.2-embed-amd64.zip",
+      "version": "3.15.2"
+    },
+    "samples": [
+      {
+        "filename": "text-load-continued.glf",
+        "bytes": 56958,
+        "sha256": "aea90ff9658221594e5b5be947de45f89ed07dff0bdf549166044d02c88f989f"
+      },
+      {
+        "filename": "text-load-work.glf",
+        "bytes": 41131,
+        "sha256": "6fdc8e1b1fa838b5ebe18f246dc198323471a2bcc24db701d6479cd0fab5c132"
+      },
+      {
+        "filename": "the-sluice-closed.glf",
+        "bytes": 4693,
+        "sha256": "41dea3c36ad00b386d8f206a2ac0139cd3ed22c1c459e485bc690ff5f85e6e4c"
+      }
+    ]
+  },
+  "environment": {
+    "platform": "Existing Windows x64 host; not a clean account or machine",
+    "extracted_then_moved": true,
+    "unrelated_working_directory": true,
+    "system32_only_path": true,
+    "system_python_and_codex_absent": true,
+    "python_home_path_startup_poisoned": true
+  },
+  "preservation": {
+    "saved_work_sha256": "aea90ff9658221594e5b5be947de45f89ed07dff0bdf549166044d02c88f989f",
+    "request_sha256": "9d6f9c6b612ef83eaa6808b0d3faa23483c92b8b122de92d6fad55e2ac3d7728",
+    "request_bytes": 58066,
+    "stored_and_input_files_unchanged": true,
+    "exact_selected_form_requests": true
+  },
+  "routing": {
+    "generic_video_refused_before_queue": true,
+    "same_file_text_eligible": true,
+    "supported_stage_video_eligible": true,
+    "incoming_profile_used_before_opening": true,
+    "previous_view_external_agent_incompatible": true,
+    "native_incoming_open_reused_external_agent": true,
+    "local_worker_status_or_log_created": false,
+    "passive_poll_preserved_state": true,
+    "queued_synthetic_jobs": [
+      {
+        "kind": "video",
+        "required_profile": "glyph-stage-plan-1",
+        "status": "queued",
+        "agent_id": "synthetic-stage",
+        "request_sha256": "9ecc6095efa8d4fb08dc95f96989aa55e191d400a475b8388bdfe4beea482a23"
+      },
+      {
+        "kind": "text",
+        "required_profile": "description",
+        "status": "queued",
+        "agent_id": "synthetic-stage",
+        "request_sha256": "801307fb4acd42d7d47e487d8e61592bf702501e066e2e292db81f16b7c41e21"
+      },
+      {
+        "kind": "video",
+        "required_profile": "description",
+        "status": "queued",
+        "agent_id": "synthetic-generic",
+        "request_sha256": "5338e60e6b417014874676026cb24e4adb3155fbd2961ee7b7a4d5e6804a1a94"
+      }
+    ],
+    "claim_count": 0,
+    "result_count": 0
+  },
+  "limits": [
+    "Receivers are explicit synthetic declarations and never claim or realize work.",
+    "No account, authentication probe, Blender or model was invoked.",
+    "Headless UI used a synthetic backend; no native picker, association, clean-machine or other-OS check.",
+    "No live user store, release, deployment or outside contact.",
+    "Declared compatibility does not establish qualification, fidelity or the one-install/one-account experience."
+  ],
+  "cleanup": {
+    "owned_reader_processes": 1,
+    "owned_worker_processes": 0,
+    "all_exited": true
+  },
+  "offline_verification": {
+    "command": "python scripts/verify_project.py",
+    "tests": 520,
+    "passed": 516,
+    "skipped": 4,
+    "seconds": 85.512,
+    "portable_reader_freshness": "passed",
+    "initial_run": {
+      "tests": 520,
+      "failures": 4,
+      "errors": 19,
+      "skipped": 4,
+      "seconds": 95.141,
+      "resolution": "Explicit advanced profiles added to synthetic receivers; unsupported new imports asserted separately from retained legacy data; missing receiver object handled by optional chaining in the UI. Original frozen text-recovery fixture unchanged."
+    }
+  },
+  "ui_verification": {
+    "scope": "Frozen actual assets, synthetic compatibility-only HTTP fixture, isolated headless Chrome. Form response only changes mock availability; no real reader, queue, worker, account, model or live store.",
+    "source_sha256": {
+      "index.html": "aaffe1d49de5f6dfd2b8231ffd14d3178086505260cd7c30193e391aa6de4151",
+      "app.js": "dd5ccde1714224c98ba045ec5424bfe5a468c559448c1e7aaf44f994507b3ab2",
+      "style.css": "55b17633d980e274662a8b6d1860c4392a0b25232437a3ab32a43ea839c3cf52"
+    },
+    "compatibility_cases": 8,
+    "readiness_cases": 10,
+    "unchanged_text_recovery_cases": 22,
+    "focused_wrappers": 3,
+    "focused_seconds": 0.275,
+    "widths": [
+      1440,
+      390
+    ],
+    "keyboard_form_selection": true,
+    "form_posts": 1,
+    "receiver_check_posts": 1,
+    "realization_posts": 0,
+    "javascript_errors": 0,
+    "overflow": false,
+    "owned_browser_processes_remaining": 0,
+    "legacy_missing_receiver_negative_control": "Fails pre-fix asset; passes final asset",
+    "earlier_attempts_preserved": true
+  }
+}

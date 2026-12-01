@@ -37,7 +37,9 @@ class ReaderBranchTests(unittest.TestCase):
         self.app = self.server.app
         self.thread = threading.Thread(target=self.server.serve_forever, kwargs={"poll_interval": .01}, daemon=True)
         self.thread.start()
-        self.app.register({"id": "fixture", "name": "No-model fixture receiver", "capabilities": ["conversation", "text"]})
+        self.app.register({"id": "fixture", "name": "No-model fixture receiver", "capabilities": ["conversation", "text"],
+                           "profiles": {"conversation": ["description", "glyph.work-state/1", "glyph.work-state/2"],
+                                        "text": ["description"]}})
         self.parent = encode_state(work_state())
         self.app.open_artifact(self.parent, "source.glf")
 

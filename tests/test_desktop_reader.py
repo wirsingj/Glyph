@@ -136,8 +136,11 @@ class DesktopReaderTests(unittest.TestCase):
         return state
 
     def register(self, identity, capabilities):
+        # These synthetic receivers explicitly accept this fixture's generic
+        # description profile; media-kind declarations alone do not prove that.
         status, response = self.request("POST", "/api/agent/register", {
-            "id": identity, "name": identity, "capabilities": capabilities})
+            "id": identity, "name": identity, "capabilities": capabilities,
+            "profiles": {kind: ["description"] for kind in capabilities}})
         self.assertTrue(200 <= status < 300, response)
 
     def realize(self, identity=None):
@@ -755,7 +758,9 @@ class DesktopReaderTests(unittest.TestCase):
         status, response = self.request("POST", "/api/realize", {"agent_id": "worker"})
         self.assertEqual(status, 409, response)
         after = self.state()
-        self.assertEqual(after["creation"], original)
+        self.assertEqual(after["creation"], {**original, "required_profile": None})
+        self.assertFalse(after["agents"][0]["compatible"])
+        self.assertEqual(after["agents"][0]["compatibility_reason"], "creation_unavailable")
         self.assertIsNone(after["latest_job"])
         self.assertIsNone(after["result"])
         self.assertEqual(list((self.base / "state" / "jobs").iterdir()), [])

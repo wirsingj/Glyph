@@ -79,7 +79,8 @@ const currentOpening = () => state?.open_outcome?.creation_id === state?.creatio
 const openingWithoutFresh = () => noFreshOpeningStatuses.has(currentOpening()?.status) ? currentOpening() : null;
 const kindName = (kind) => ({image: "image", text: "text", conversation: "conversation", video: "video"}[kind] || "creation");
 const supportedKind = () => (state?.supported_kinds || ["image", "text", "conversation"]).includes(state?.creation?.kind);
-const capableAgents = () => supportedKind() ? (state?.agents || []).filter((agent) => agent.online && agent.capabilities?.includes(state?.creation?.kind)) : [];
+const supportsCreation = (agent) => agent.compatible !== false && agent.capabilities?.includes(state?.creation?.kind);
+const capableAgents = () => supportedKind() ? (state?.agents || []).filter((agent) => agent.online && supportsCreation(agent)) : [];
 const mediaURL = (result) => typeof result?.url === "string" && /^\/media\/[A-Za-z0-9_-]+$/.test(result.url) ? result.url : null;
 
 function updateGlyphDownload() {
@@ -282,7 +283,7 @@ function updateAgents() {
     : available[0]?.id || "";
   const options = (state.agents || []).map((agent) => ({
     id: agent.id,
-    name: `${agent.name}${!agent.online ? " — disconnected" : !agent.capabilities?.includes(state.creation?.kind) ? " — unavailable for this creation" : ""}`,
+    name: `${agent.name}${!agent.online ? " — disconnected" : !agent.capabilities?.includes(state.creation?.kind) ? " — unavailable for this form" : agent.compatible === false ? " — incompatible with this creation" : ""}`,
     disabled: !available.some((item) => item.id === agent.id),
   }));
   const signature = JSON.stringify(options);
@@ -305,7 +306,7 @@ function updateAgents() {
   ui["agent-note"].textContent = !state.creation
     ? "Open a creation to find an agent that can realize it."
     : !supportedKind() ? `This reader does not yet have a ${kindName(state.creation.kind)} rendering adapter.`
-    : chosen ? `${chosen.name} can make a fresh ${kindName(state.creation.kind)} from this file.`
+    : chosen ? `${chosen.name} is available to work from this file.`
     : "Your captured state and earlier realizations remain available while the connection is unavailable.";
   return Boolean(chosen);
 }
@@ -328,6 +329,8 @@ function receiverPresentation() {
     offline: ["Your agent is disconnected", "Choose Check again to reconnect before making a fresh realization." + retained],
     delivery_unconfirmed: ["A previous result needs recovery", "An earlier result is retained, but delivery was not confirmed. This connection will not create a replacement automatically." + retained],
     work_pending: ["Earlier work is still pending", "Checking again cannot restart or duplicate that work. The connection can be checked after the earlier request finishes or expires." + retained],
+    profile_mismatch: ["This creation needs a compatible connection", "The connected agent does not support the format used by this creation."
+      + (receiver?.can_check ? " Choose Check again to look for another local connection." : " Another compatible connection is needed.") + retained],
   };
   return Object.prototype.hasOwnProperty.call(messages, receiver?.code)
     ? messages[receiver.code]
@@ -336,7 +339,8 @@ function receiverPresentation() {
 
 function updateReceiverControls(canRealize) {
   const receiver = state?.receiver;
-  const visible = Boolean(state?.creation && supportedKind() && !canRealize && !busyJob() && receiver);
+  const visible = Boolean(state?.creation && supportedKind() && !canRealize && !busyJob() && receiver
+    && (receiver.code !== "profile_mismatch" || receiver.can_check));
   ui["receiver-controls"].hidden = !visible;
   ui["check-receiver"].disabled = !visible || receiver?.can_check !== true || requestPending || connectionLost;
   ui["check-receiver"].textContent = receiver?.checking ? "Checking…" : "Check again";

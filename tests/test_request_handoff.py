@@ -11,7 +11,7 @@ import tempfile
 import threading
 import unittest
 
-from glyph import Record, decode, encode, realization_request
+from glyph import GlyphError, Record, decode, encode, realization_request
 from glyph.work_state import encode_state
 from reader.server import create_server
 
@@ -149,12 +149,26 @@ class RequestHandoffTests(unittest.TestCase):
         raw = encode((Record("TITLE", ("Future state",)),
                       Record("ENTITY", ("work_state", "glyph.work-state/999", "Future state")),
                       Record("REALIZE", ("conversation", "Continue"))))
-        identifier = self.open(raw)
+        current = self.open(artifact("text", title="Current supported creation"))
+        before_import = self.snapshot()
+        with self.assertRaisesRegex(GlyphError, "unsupported work-state profile"):
+            self.open(raw)
+        self.assertEqual(self.snapshot(), before_import)
+        # Older readers could retain this valid envelope before profile-aware
+        # import existed. Its handoff route must still refuse lossy translation.
+        identifier = hashlib.sha256(raw).hexdigest()
+        with self.app.lock:
+            (self.app.state_dir / "artifacts" / (identifier + ".glf")).write_bytes(raw)
+            self.app.data["creations"][identifier] = {
+                "id": identifier, "title": "Future state", "kind": "conversation",
+                "forms": ["conversation"], "filename": "future.glf"}
+            self.app.save()
         before = self.snapshot()
         status, _, body = self.get(f"/request/{identifier}/conversation.txt")
         self.assertEqual(status, 400, body)
         self.assertIn("unsupported work-state profile", json.loads(body)["error"])
         self.assertEqual(self.snapshot(), before)
+        self.assertEqual(self.app.data["current"], current)
 
     def test_cross_site_reads_cannot_export_captured_context(self):
         identifier = self.open(artifact("image"))

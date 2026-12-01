@@ -29,7 +29,8 @@ class DispatchPersistenceTests(unittest.TestCase):
         self.thread = threading.Thread(target=self.server.serve_forever,
                                        kwargs={"poll_interval": .01}, daemon=True)
         self.thread.start()
-        self.app.register({"id": "fixture", "name": "Test-only receiver", "capabilities": ["conversation"]})
+        self.app.register({"id": "fixture", "name": "Test-only receiver", "capabilities": ["conversation"],
+                           "profiles": {"conversation": ["description"]}})
 
     def tearDown(self):
         self.server.shutdown()

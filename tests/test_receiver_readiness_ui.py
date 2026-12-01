@@ -17,5 +17,5 @@ class ReceiverReadinessUITests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         report = json.loads(result.stdout)
         self.assertEqual(report["status"], "passed")
-        self.assertGreaterEqual(len(report["cases"]), 9)
+        self.assertGreaterEqual(len(report["cases"]), 10)
         self.assertEqual(report["generation_or_model_requests"], 0)

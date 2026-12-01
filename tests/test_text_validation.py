@@ -28,7 +28,8 @@ class TextDeliveryValidationTests(unittest.TestCase):
                                        kwargs={"poll_interval": .01}, daemon=True)
         self.thread.start()
         invoke(self.store, "register", {"id": "fixture", "name": "Fixture writer",
-                                        "capabilities": ["text", "conversation"]})
+                                        "capabilities": ["text", "conversation"],
+                                        "profiles": {"text": ["description"], "conversation": ["description"]}})
         self.serial = 0
 
     def tearDown(self):

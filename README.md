@@ -1,4 +1,4 @@
-<!-- yaiml-revision: 0.39.4652c104a8ff1d6c -->
+<!-- yaiml-revision: 0.41.a1de24a93c24b26a -->
 # Glyph — current project brief
 
 Status: research with a working experimental harness, authorized November 29, 2026. **Glyph is the internal development name; a public name has not been selected.** The founding concept below replaces the earlier image-format and lossless-compression direction. The [harness](docs/HARNESS.md) has realized image and story creations from binary `.glf` files and [reopened reviewed writing](docs/WRITING_COMPARISON.md) in fresh agents. The [local reader](docs/READER.md) opens them and connects to an actively participating capable agent.
@@ -38,7 +38,7 @@ A native concept-state could itself be the original work, with media produced af
 
 **You double-click the file. Your local agent opens it appropriately for what it is.** The recipient should not have to rebuild the original prompt or explain the creation back to the agent. The experimental reader implements Windows opening, connected-agent selection and fresh realization through a local Codex worker. One captured state can declare several forms; selecting one preserves the same file. Current adapters are bounded experiments, not the limits of Glyph or universal provider discovery.
 
-The user-facing goal remains **save a file, open it, and it works**. Adoption and usability are the immediate product priorities. A recipient should never need to answer whether Python is on PATH, run terminal commands or understand our development environment. Runtime setup, compatible-agent routing and interpretation are the receiving software's responsibility. The ambition is ordinary file opening on any OS; the current Windows reader is a bridge toward that experience, not evidence of universal OS support. The [recipient acceptance criteria](docs/READER.md#recipient-experience) separate that target from today's gaps.
+The user-facing goal is **mindless copy, paste, open—like any other file**. Adoption depends on removing interaction friction. Ideally there is zero setup: the receiving system reuses its existing agent and authorized access and chooses the appropriate route. The fallback ceiling is one normal reader installation and, only if needed, one AI account connection. After that, opening must not require per-file setup, prompt reconstruction, sidecars or manual agent management. Python, PATH, renderers, worker processes and routing are the receiving software's responsibility. The ambition is ordinary file opening on any OS; the current Windows prototype still falls short. The [recipient acceptance criteria](docs/READER.md#recipient-experience) separate that target from actual support.
 
 Neural probes investigate what can survive; their manual setup and model-specific caches are laboratory tools, not the proposed product workflow or final format.
 

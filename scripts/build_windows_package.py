@@ -26,7 +26,7 @@ APP_FILES = (
     "glyph/__init__.py", "glyph/__main__.py", "glyph/codec.py", "glyph/inspection.py",
     "glyph/interpreter.py", "glyph/neural_state.py", "glyph/work_state.py",
     "reader/__init__.py", "reader/__main__.py", "reader/agent.py", "reader/server.py",
-    "reader/state.py", "reader/readiness.py", "reader/codex_worker.py", "reader/film_plan.py", "reader/blender_film.py",
+    "reader/state.py", "reader/readiness.py", "reader/capabilities.py", "reader/codex_worker.py", "reader/film_plan.py", "reader/blender_film.py",
     "reader/web/index.html", "reader/web/app.js", "reader/web/style.css",
     "scripts/open_glyph.py", "scripts/start_reader.py", "scripts/start_worker.py",
 )
