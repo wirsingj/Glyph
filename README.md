@@ -1,3 +1,4 @@
+<!-- yaiml-revision: 0.39.4652c104a8ff1d6c -->
 # Glyph — current project brief
 
 Status: research with a working experimental harness, authorized November 29, 2026. **Glyph is the internal development name; a public name has not been selected.** The founding concept below replaces the earlier image-format and lossless-compression direction. The [harness](docs/HARNESS.md) has realized image and story creations from binary `.glf` files and [reopened reviewed writing](docs/WRITING_COMPARISON.md) in fresh agents. The [local reader](docs/READER.md) opens them and connects to an actively participating capable agent.
@@ -37,7 +38,9 @@ A native concept-state could itself be the original work, with media produced af
 
 **You double-click the file. Your local agent opens it appropriately for what it is.** The recipient should not have to rebuild the original prompt or explain the creation back to the agent. The experimental reader implements Windows opening, connected-agent selection and fresh realization through a local Codex worker. One captured state can declare several forms; selecting one preserves the same file. Current adapters are bounded experiments, not the limits of Glyph or universal provider discovery.
 
-The user-facing goal remains **save a file, open it, and it works**. Model selection, compatibility and interpretation belong behind that experience. Neural probes investigate what can survive; their manual setup and model-specific caches are laboratory tools, not the proposed product workflow or final format.
+The user-facing goal remains **save a file, open it, and it works**. Adoption and usability are the immediate product priorities. A recipient should never need to answer whether Python is on PATH, run terminal commands or understand our development environment. Runtime setup, compatible-agent routing and interpretation are the receiving software's responsibility. The ambition is ordinary file opening on any OS; the current Windows reader is a bridge toward that experience, not evidence of universal OS support. The [recipient acceptance criteria](docs/READER.md#recipient-experience) separate that target from today's gaps.
+
+Neural probes investigate what can survive; their manual setup and model-specific caches are laboratory tools, not the proposed product workflow or final format.
 
 Opening an ordinary `.glf` asks an agent to interpret its captured thought-state and produce a fresh, faithful realization or continuation. The user proposes an optional **Glyph Stable** form for faithful, repeatable opening of a chosen realization. Its extension should be short and easy to type; `.gls` is a working candidate with [existing uses](docs/LANDSCAPE.md), not an adopted format. Losslessness is a preservation requirement to establish, separate from whether an opening varies. A previous realization may help while a new one is pending or unavailable, but displaying it alone does not fulfill the ordinary opening experience.
 

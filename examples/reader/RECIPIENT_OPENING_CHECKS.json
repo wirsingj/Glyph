@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-30",
+  "scope": "Recipient instructions and unsupported-profile guidance; bounded non-generating relocated native checks.",
+  "package": {
+    "archive_sha256": "4869a31c82c0578cb6e8c7413699a7fb67f69b7f69066e5d2009f678797bd54d",
+    "archive_bytes": 13566117,
+    "manifest_sha256": "7b782b8ca96c9e8400405fb4ea06f88a6c5e6188111cb9d47f4948ef41757315",
+    "verified_manifest_files": 66,
+    "verified_source_inputs": 25,
+    "source_sha256": {
+      "glyph/__init__.py": "123b747314271c425ecd149f5847218e9e892c3a69b3404aedc96c6c915ad334",
+      "glyph/__main__.py": "9ea484ccb95b18bb9bf0056981f64f9e5bcee5aa6b0195d3e4030056fd90d683",
+      "glyph/codec.py": "6edae7b204a53fb39cc303bc23b309c4ba7e3ade2153139ba8c5d664614ac8fe",
+      "glyph/inspection.py": "8dec6cc610b6f2c56ca2ca4248909d638412aad8c36d24dcc57a417e90458d2c",
+      "glyph/interpreter.py": "d460bff2818a398492fd086fd9bd7e8649391226960bad408bc8b3684bcc8284",
+      "glyph/neural_state.py": "b76383f11b01ef21e92409b8300468622dd0d0fc67ba367ad1323cafc2ed4ca8",
+      "glyph/work_state.py": "b249c520abd30bb6d8ae957ca76de1449541b08a00054031da8831a80d230180",
+      "packaging/windows/GlyphLauncher.cs": "c306470af7e52c492ababb52d497bed0911450175791d4f1541a7e9d88c419b4",
+      "packaging/windows/OPEN.txt": "5053d1c79e36815227ba300393d3acbf4b3384c02f861dfe98078a71c3f2359f",
+      "packaging/windows/preflight.py": "9308abf32ac75f03052b6353046f1fa5b5ec15bf0da5f7b47c7a3e2fe943438c",
+      "reader/__init__.py": "148d750c9647cb65d23471b5578eeea5f52341b1972b21e61893f83866f732bf",
+      "reader/__main__.py": "540fd0a5992ca535482a9d44b2e268ce3a39bb47a0576f301214afa5ef4494b9",
+      "reader/agent.py": "9950c419daba4d4350b6841665cdcc981c39c620adca0f6a291e8af7e87a3995",
+      "reader/blender_film.py": "88430984e77cd0d84c9360c98ba316b1352284bebac00d38bd9d7cf794d019c5",
+      "reader/codex_worker.py": "6e1f954e8ea18939a0e7cdecc75a7dcf7f4e049d05ca16731abb968532d6a70b",
+      "reader/film_plan.py": "670ebb06c03bc36796c81706e529eadcded666ed0558b7425dbe43b90e6efe78",
+      "reader/server.py": "dd71abfcb3836633439d49f67e2b4c8b60f1d45d4abb518e515d7379ce5a0a63",
+      "reader/state.py": "80f0976b5cf3b5968c1b313a57abb6baaa57d2947b0beef5b9689c2b7dfcdfed",
+      "reader/web/app.js": "079a54edfeedc7f26ade329ffbf64fad2b58a4f2817617d11242d4b6f0a2c42a",
+      "reader/web/index.html": "67999f28c921806a418e70d17f08cd7688a3fdf3fa195546ea5930826ecf4d72",
+      "reader/web/style.css": "44f5757a8d75d2df4f93ee3ba576369a187dd1b4e11d62a7bb77673518c99065",
+      "scripts/build_windows_package.py": "6a94d729c08a8a998e2e1bb335f63c10e111209a2995c1d3b82937dd81973ffa",
+      "scripts/open_glyph.py": "9f23e922cd3c1d2fc28291698f9b15428f9cb70a9af48e6dd421ff8304ac6699",
+      "scripts/start_reader.py": "9f9fcf7757f82ce7425904f1866d22f7b56a2628124008e3a683fceb9376c85c",
+      "scripts/start_worker.py": "3f3cdb7fa0d4a47e7d801125d97264a380d4ac5dad4fe59a93a0366b7251112a"
+    },
+    "runtime": {
+      "license": "runtime/LICENSE.txt",
+      "release": "https://www.python.org/downloads/release/python-3152/",
+      "sha256": "d012f3aa29cf07436dae8aea1fec0fd195c2612a0b059b1f915ae0afb9ad1f62",
+      "url": "https://www.python.org/ftp/python/3.15.2/python-3.15.2-embed-amd64.zip",
+      "version": "3.15.2"
+    },
+    "extracted_bytes": 26908242,
+    "source_and_original_and_relocated_bundles_unchanged": true
+  },
+  "focused_tests": {
+    "command": "python -m unittest tests.test_launcher tests.test_windows_package",
+    "tests": 32,
+    "passed": 32,
+    "skipped": 0,
+    "seconds": 2.544
+  },
+  "environment": {
+    "platform": "Existing Windows x64 environment, not a clean VM/account",
+    "path_restricted_to_windows_system32": true,
+    "system_python_and_codex_absent_from_path": true,
+    "python_home_path_startup_poisoned": true,
+    "cwd_outside_checkout_and_package": true,
+    "archive_extracted_then_package_folder_moved": true
+  },
+  "sample_checks": [
+    {
+      "filename": "text-load-continued.glf",
+      "bytes": 56958,
+      "sha256": "aea90ff9658221594e5b5be947de45f89ed07dff0bdf549166044d02c88f989f"
+    },
+    {
+      "filename": "text-load-work.glf",
+      "bytes": 41131,
+      "sha256": "6fdc8e1b1fa838b5ebe18f246dc198323471a2bcc24db701d6479cd0fab5c132"
+    },
+    {
+      "filename": "the-sluice-closed.glf",
+      "bytes": 4693,
+      "sha256": "41dea3c36ad00b386d8f206a2ac0139cd3ed22c1c459e485bc690ff5f85e6e4c"
+    }
+  ],
+  "native_neural_opening": {
+    "actual_entrypoint": "Glyph.exe input.glf --no-browser --state-dir ISOLATED --report NEW_REPORT",
+    "valid_envelope_bytes": 1048687,
+    "valid_envelope_sha256": "e89b91460cbde9e30fddd80d1e2387affda8ae6e2d55a7864f9c321c5dc4ba6d",
+    "valid_envelope_supported_receiver_guidance": "This is a valid experimental neural-state Glyph. It needs a compatible neural receiver, which this version of Glyph does not include. Open it with a reader that supports this experimental profile. Your file is unchanged; no model or worker was started.",
+    "corrupt_envelope_sha256": "3a8a34b0867fa79a9bb4fbe2e65d7e46bbf1c0713886d8ad5abb38fd59627276",
+    "corrupt_envelope_error": "payload integrity check failed (not an authenticity check)",
+    "both_return_nonzero_without_dispatch": true,
+    "inputs_unchanged": true,
+    "isolated_store_never_created": true,
+    "browser_requested": false,
+    "remaining_owned_processes": 0
+  },
+  "limits": [
+    "Synthetic valid neural envelope; payload is test data, not a usable captured model state.",
+    "No model, worker or reader service was started by native checks; no fresh realization or fidelity claim.",
+    "Native file picker and graphical dialogs were not exercised; no UI appearance claim.",
+    "No clean machine, other OS, live user store, association, registry, public release or recipient delivery test.",
+    "Missing agent setup, signing, upgrade/history migration and broader opening usability remain unresolved."
+  ]
+}

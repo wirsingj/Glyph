@@ -1,5 +1,5 @@
 ---
-yaiml-revision: "0.38.4b41b02abf61fc6a"
+yaiml-revision: "0.39.4652c104a8ff1d6c"
 role: state
 purpose: Own approved direction and current priorities.
 not-here: Detailed history or duplicated project brief.
@@ -15,7 +15,7 @@ agent-guidance: Read changes.md receipt and pending records before relying on th
 
 [The brief](../README.md) owns the concept: preserve useful developed state beyond transient model context—the artifact, meaning, decisions, relationships and where it stands—so another agent can use, realize or continue it with less repeated explanation. Any provider, medium or concept is in scope; no human participant or media realization is required. Files are the product, not executables. Public naming is deferred.
 
-The product goal is save a file, open it, and it works. Literal model internals are not the goal; neural capture remains optional research. The image-compression direction is superseded. Universal capture and the final format remain open; advertising is peripheral.
+Adoption and usability lead: save a file, open it, and it works, eventually on any OS. Recipients must not manage Python, PATH or terminal commands. The receiving software owns setup and routing. Universal support, capture and the final format remain unproved; neural capture is optional, advertising peripheral.
 
 YAIML supplies durable shared project understanding; Glyph explores the broader preservation idea. Natural direction carries standing authority to review, delegate usefully, build, check, maintain and iterate within scope, without repeated briefs or approval ceremonies. Select methods proportionately; no full audit is required every turn. The [maintainer guide](MAINTAINER_GUIDE.md) owns limits.
 
@@ -33,8 +33,8 @@ The [project audit](../docs/AUDIT.md) identifies reader defects and recipient-us
 
 ## Next priorities
 
-- Extend the verified bounded continuation loop; close remaining persistence/capacity and clean-recipient gaps.
-- Extend settled text-load recovery to outstanding browser faults; preserve original assessments when investigating capture/receiver drift.
-- Measure faithful continuity and avoided reconstruction against strong workflows; pursue neural diagnostics only when they inform this objective.
+- Meet [recipient acceptance](../docs/READER.md#recipient-experience): actionable readiness, ordinary opening and clean-environment verification before broader distribution.
+- Close persistence/capacity and browser-recovery gaps affecting that experience; extend the verified continuation loop.
+- Measure faithful continuity and total recipient effort against strong workflows; retain original assessments when investigating drift.
 
 The user wants the AI to carry continuity and verification, earning trust through useful work and inspectable evidence.

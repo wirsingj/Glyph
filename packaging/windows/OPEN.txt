@@ -4,40 +4,30 @@ GLYPH — PORTABLE WINDOWS OPENER
 2. Open Glyph.exe, then choose a .glf file.
    You can also drag a .glf file onto Glyph.exe.
 
-No Python installation or file-type association is needed for these routes.
-Keep Glyph.exe, runtime and app together. The folder can be moved as a unit.
+Everything needed to open and inspect supported files is in this folder.
+You do not need a terminal or a programming environment.
+Keep the whole extracted folder together; it can be moved as a unit.
 This experimental package targets Windows 10/11 x64 with .NET Framework 4.x.
 It is unsigned; ordinary Windows download/trust prompts may appear.
 
 The file remains the Glyph. A new image, text, bounded video or continuation
 requires a capable receiving agent. The current automatic adapter uses the
-recipient's own installed and signed-in Codex CLI. Bounded video additionally
-needs a compatible Blender installation. Accounts, credentials, models,
-Codex and Blender are not included in this package.
+recipient's own installed and signed-in Codex command-line app. Bounded video
+additionally needs a compatible Blender installation. This prototype does
+not yet set these up for you. Accounts, credentials, models, Codex and
+Blender are not included in this package.
 
 Without a capable agent, the reader still opens the creation and reports
-that no fresh realization was made. A valid opener cannot create an absent
-model or transfer somebody else's account. Follow the reader's available
-handoff and capability instructions.
+that no fresh realization was made. Choose View captured state to inspect
+what the file retains. Save Glyph keeps the original file available.
 
 No association or registry setting is changed by opening this package.
 For subsequent direct .glf double-clicks, Windows Open with can select
 Glyph.exe after the package is placed at a stable location.
 
-The app stores reader data under the current user's local application data:
-  Glyph\portable\<package-manifest SHA-256>\reader
-Each packaged build gets separate state and history so opening this package
-does not attach to an older checkout or another packaged reader. Moving the
-whole folder preserves its identity and history; a new build starts fresh.
-An explicit --state-dir overrides this separation for controlled workflows.
+History is saved locally for this packaged version. Moving its whole folder
+preserves that history; a different build currently starts separate history.
 Generation results remain separate from the unchanged original .glf.
-
-Developer/non-generating package check:
-  Glyph.exe --check creation.glf --report new-report.json
-
-For isolated operational checks, the launcher also forwards the opener's
---no-browser, --state-dir, --as, --no-worker, --wait and --report options.
-Reports must use new paths; existing evidence is not overwritten.
 
 This is a local experimental package, not a signed public release.
 Runtime licensing is in runtime/LICENSE.txt; package provenance and exact

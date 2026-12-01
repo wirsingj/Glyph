@@ -1,7 +1,19 @@
-<!-- yaiml-revision: 0.38.4b41b02abf61fc6a -->
+<!-- yaiml-revision: 0.39.4652c104a8ff1d6c -->
 # Opening a Glyph
 
 **The file you create, save and share is `.glf`.** The reader interprets its captured thought-state and asks a capable agent to bring it into form. Generated images, prose and video are realizations and assessment evidence. Agents can also use captured state without producing media; this reader's adapters do not define Glyph's scope.
+
+## Recipient experience
+
+Adoption is judged by ordinary file use. These are product acceptance criteria, not claims that the prototype already meets them:
+
+- Receive a `.glf`, open it through the OS, and get the appropriate supported realization or continuation. The sender should not need to supply a repository, a prompt reconstruction or a technical walkthrough.
+- No recipient-installed Python, PATH editing, terminal commands or developer environment. Necessary runtimes and routing belong to the receiving software; a one-time reader installation must use an ordinary application flow.
+- With compatible capability available, opening works without manual agent registration or worker startup. Any necessary account, resource or permission choice has an understandable in-app path. Choosing a provider is meaningful only when it changes the recipient's experience or authority.
+- Missing support gives a specific, truthful outcome and a usable next step while preserving the file. Captured-state inspection or a prior rendering must not be presented as a completed fresh realization. Diagnostics for developers can remain available separately.
+- Verify these steps in a clean supported environment and measure setup, waiting, recovery and repeated-use effort. A developer-machine pass is insufficient. The eventual any-OS ambition requires platform-specific evidence; current packaged support is Windows only.
+
+The package already bundles its runtime. [Recorded relocated checks](../examples/reader/RECOVERY_CHECKS.json) passed with system Python absent from PATH. The [recipient-opening checks](../examples/reader/RECIPIENT_OPENING_CHECKS.json) separately verify the simplified package instructions and native unsupported-profile response without developer commands; no fresh generation was rerun. That resolves one dependency, not the complete adoption test. Manual agent setup, Windows association choice, startup guidance and clean-machine verification remain gaps tracked in [G011, G024, G043–G044 and G047](BACKLOG.md). Manual handoff is a diagnostic/compatibility fallback, not the finished opening workflow.
 
 ## Portable Windows opener
 
@@ -13,7 +25,7 @@ Completed supported writing or agent-work results also offer **Save this continu
 
 The portable launcher stores history under `%LOCALAPPDATA%/Glyph/portable/<PACKAGE.json SHA256>/reader`. Moving the same package preserves that identity; a changed package starts separate history, avoiding accidental attachment to an older reader. It does not migrate checkout history or change the registry. Explicit `--state-dir` remains available for isolated work. Upgrade/migration and clean-machine acceptance remain open.
 
-The [four-kind opening assessment](OPENER_VALIDATION.md) records actual delivery, fidelity and remaining setup limits. Build a fresh package from the checkout with:
+The [four-kind opening assessment](OPENER_VALIDATION.md) records actual delivery, fidelity and remaining setup limits. Package building and the commands below are developer procedures, not recipient setup. Build a fresh package from the checkout with:
 
 ```powershell
 python scripts/build_windows_package.py --runtime-zip python-3.15.2-embed-amd64.zip --output .glyph-demos/Glyph-Windows-x64 --archive .glyph-demos/Glyph-Windows-x64.zip --sample examples/surfing-cat/surfing-cat.glf --sample examples/video-opener/small-agreement.glf --sample examples/story/tomorrows-train.glf --sample examples/concept/lending-pilot.glf

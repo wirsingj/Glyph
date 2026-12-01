@@ -288,10 +288,9 @@ def main(argv=None):
                 if checked.header.kind != "neural":
                     raise ValueError("The Glyph changed while opening; open it again.")
                 raise ValueError(
-                    "This is a valid experimental neural-state Glyph. The desktop reader "
-                    "does not execute this profile; it needs the explicit compatible neural "
-                    "receiver. Use scripts/doctor.py for opening requirements. "
-                    "No model or worker was started.")
+                    "This is a valid experimental neural-state Glyph. It needs a compatible neural receiver, "
+                    "which this version of Glyph does not include. Open it with a reader that supports "
+                    "this experimental profile. Your file is unchanged; no model or worker was started.")
             stream.seek(0)
             data = stream.read(MAX_GLF_BYTES + 1)
         if len(data) > MAX_GLF_BYTES:

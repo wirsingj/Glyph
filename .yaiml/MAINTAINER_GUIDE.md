@@ -1,5 +1,5 @@
 ---
-yaiml-revision: "0.38.4b41b02abf61fc6a"
+yaiml-revision: "0.39.4652c104a8ff1d6c"
 role: maintainer-guide
 purpose: Own local maintenance procedures and setup evidence.
 not-here: Detailed history or duplicated project brief.
@@ -19,7 +19,7 @@ Production authority covers media/state harnesses and optional [neural experimen
 
 The [reader guide](../docs/READER.md) owns current-user Windows setup, runtime storage and active-agent requirements. Use file edits and command-line checks for ongoing work; the user objected to screen control. Do not reopen or manipulate their windows to finish these checks.
 
-The [project audit](../docs/AUDIT.md) owns engineering/delivery/concept findings. Use the [single backlog](../docs/BACKLOG.md) for actions and acceptance, with a short SoT summary. Re-rank by useful-state continuity and avoided reconstruction; neural internals are not a required destination. Prior audit lists are history. Record partial fixes honestly; unit checks cannot close unexecuted experiments. Keep private inputs and failures local; ignored files still need verified backup. Public authored writing fixtures preserve exact bytes via path-scoped Git attributes. Use [work-state capture](../docs/WORK_STATE.md) from actual decisions; preserve source newlines, historical stopping points and the current operation separately.
+The [project audit](../docs/AUDIT.md) owns engineering/delivery/concept findings. Use the [single backlog](../docs/BACKLOG.md) for actions and acceptance, with a short SoT summary. Prioritize ordinary recipient opening, useful-state continuity and avoided reconstruction; developer setup cannot satisfy recipient acceptance. Neural internals are optional. Prior audit lists are history. Record partial fixes honestly; unit checks cannot close unexecuted experiments. Keep private inputs and failures local; ignored files still need verified backup. Public authored writing fixtures preserve exact bytes via path-scoped Git attributes. Use [work-state capture](../docs/WORK_STATE.md) from actual decisions; preserve source newlines, historical stopping points and the current operation separately.
 
 ## Guidance and local ownership
 
