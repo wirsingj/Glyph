@@ -1,7 +1,7 @@
 """Validate persisted reader metadata without repairing or dispatching work.
 
 Version 1 includes original records without an opening view and later optional
-forms, claim timing and receipt-digest fields. Missing artifact/result files are handled
+forms, queue/claim timing and receipt-digest fields. Missing artifact/result files are handled
 by their bounded read paths; this module validates metadata and path containment.
 """
 
@@ -120,7 +120,7 @@ def validate_state(value, *, max_creations=100, max_jobs=200, max_agents=32):
         _fields(job, ("id", "creation_id", "agent_id", "kind", "status", "error",
                       "created_at", "updated_at", "session"), field,
                 ("view", "lease_token", "lease_until", "claimed_at", "hard_deadline",
-                 "result_suffix", "result_mime", "receipt_sha256"))
+                 "result_suffix", "result_mime", "receipt_sha256", "queue_deadline"))
         _require(job["id"] == key, field + ".id", "ID does not match its key")
         _reference(job["creation_id"], creations, field + ".creation_id")
         _reference(job["agent_id"], agents, field + ".agent_id")
@@ -131,6 +131,10 @@ def validate_state(value, *, max_creations=100, max_jobs=200, max_agents=32):
                  field + ".status", "unknown job status")
         for name in ("created_at", "updated_at"):
             _time(job[name], field + "." + name)
+        if "queue_deadline" in job:
+            _time(job["queue_deadline"], field + ".queue_deadline")
+            _require(job["queue_deadline"] >= job["created_at"], field,
+                     "queue deadline precedes creation")
         # Historical completions without a view remain cached under result_view;
         # never synthesize an opening identity or relabel them as fresh output.
         for name in ("session",) + (("view",) if "view" in job else ()):

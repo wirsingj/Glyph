@@ -22,7 +22,8 @@ from glyph import available_forms, decode, realization_request
 from glyph.codec import MAX_FILE_BYTES
 from glyph.work_state import state_from_records
 from .agent import invoke
-from .server import MAX_RESULT_BYTES, MAX_TEXT_BYTES, atomic_write, read_bounded, validate_mp4, validate_png
+from .server import (MAX_RESULT_BYTES, MAX_TEXT_BYTES, ReaderError, atomic_write,
+                     read_bounded, validate_mp4, validate_png, validate_text as validate_text_bytes)
 from .film_plan import MAX_PLAN_BYTES, SCHEMA_ID, loads_plan, plan_json_schema, validate_plan
 
 
@@ -122,14 +123,16 @@ def build_text_prompt(request):
 
 
 def validate_text(text):
-    if not isinstance(text, str) or not text.strip() or "\x00" in text:
+    if not isinstance(text, str):
         raise WorkerError("Text result must be nonempty text without binary NUL data.")
     try:
         raw = text.encode("utf-8", errors="strict")
     except UnicodeError as exc:
         raise WorkerError("Text result must be valid UTF-8.") from exc
-    if len(raw) > MAX_TEXT_BYTES:
-        raise WorkerError("Text result exceeds the supported UTF-8 byte limit.")
+    try:
+        validate_text_bytes(raw)
+    except ReaderError as exc:
+        raise WorkerError(str(exc)) from exc
     return raw
 
 

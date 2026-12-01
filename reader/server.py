@@ -38,6 +38,11 @@ MAX_RESULT_BYTES = 32 * 1024 * 1024
 MAX_TEXT_BYTES = 2 * 1024 * 1024
 MAX_JSON_BYTES = (MAX_RESULT_BYTES * 4 // 3) + 8192
 MAX_PENDING = 16
+# Queue inactivity is separate from a claimed job's lease. Accepted work on the
+# assigned worker can move it forward, but never beyond this original-enqueue
+# horizon: one maximum-duration video per bounded queue slot plus pickup time.
+QUEUE_IDLE_SECONDS = 300
+MAX_QUEUE_WAIT_SECONDS = MAX_PENDING * VIDEO_JOB_SECONDS + QUEUE_IDLE_SECONDS
 MAX_JOBS = 200
 MAX_CREATIONS = 100
 MAX_AGENTS = 32
@@ -51,6 +56,24 @@ class ReaderError(ValueError):
     def __init__(self, message: str, status: int = 400):
         super().__init__(message)
         self.status = status
+
+
+def _queue_deadline(job):
+    return min(job.get("queue_deadline", job["created_at"] + QUEUE_IDLE_SECONDS),
+               job["created_at"] + MAX_QUEUE_WAIT_SECONDS)
+
+
+def _queue_progress(jobs, agent, now):
+    """Return candidate waiting jobs after accepted claim/renew work, not heartbeat."""
+    candidate = dict(jobs)
+    for identifier, job in jobs.items():
+        if (job["status"] != "queued" or job["agent_id"] != agent["id"]
+                or job["kind"] not in agent["capabilities"] or _queue_deadline(job) <= now):
+            continue
+        deadline = min(now + QUEUE_IDLE_SECONDS, job["created_at"] + MAX_QUEUE_WAIT_SECONDS)
+        if deadline > _queue_deadline(job):
+            candidate[identifier] = dict(job, queue_deadline=deadline, updated_at=now)
+    return candidate
 
 
 def atomic_write(path: Path, data: bytes) -> None:
@@ -71,6 +94,18 @@ def read_bounded(path: Path, limit: int) -> bytes:
     if len(data) > limit:
         raise ReaderError("File exceeds the supported size limit.", 413)
     return data
+
+
+def validate_text(raw: bytes) -> None:
+    """Validate bounded UTF-8 text without normalizing its exact delivered bytes."""
+    if len(raw) > MAX_TEXT_BYTES:
+        raise ReaderError("Text result exceeds the supported UTF-8 byte limit.", 413)
+    try:
+        text = raw.decode("utf-8", errors="strict")
+    except UnicodeError as exc:
+        raise ReaderError("Text result must be valid UTF-8.") from exc
+    if not text.strip() or "\x00" in text:
+        raise ReaderError("Text result must be nonempty text without binary NUL data.")
 
 
 def validate_png(data: bytes) -> None:
@@ -298,17 +333,21 @@ class ReaderApp:
         atomic_write(self.state_path, json.dumps(self.data if candidate is None else candidate,
                      ensure_ascii=False, sort_keys=True).encode("utf-8"))
 
-    def expire(self):
-        now, changed = time.time(), False
+    def expire(self, now=None):
+        now = time.time() if now is None else now
+        jobs = dict(self.data["jobs"])
+        changed = False
         for job in self.data["jobs"].values():
-            if job["status"] == "queued" and job["created_at"] + LEASE_SECONDS <= now:
-                job.update(status="failed", error="Agent did not claim this realization before the queue deadline expired.", updated_at=now)
+            if job["status"] == "queued" and _queue_deadline(job) <= now:
+                jobs[job["id"]] = dict(job, status="failed", error="Agent did not claim this realization before the queue deadline expired.", updated_at=now)
                 changed = True
             elif job["status"] == "claimed" and min(job.get("lease_until", 0), job.get("hard_deadline", job.get("lease_until", 0))) <= now:
-                job.update(status="failed", error="Agent claim expired before completion.", updated_at=now)
+                jobs[job["id"]] = dict(job, status="failed", error="Agent claim expired before completion.", updated_at=now)
                 changed = True
         if changed:
-            self.save()
+            candidate = dict(self.data, jobs=jobs)
+            self.save(candidate)
+            self.data = candidate
 
     def open_artifact(self, raw: bytes, filename: str, kind: str | None = None):
         records = decode(raw)
@@ -559,7 +598,8 @@ class ReaderApp:
         atomic_write(directory / "request.txt", request.encode("utf-8"))
         now = time.time()
         job = {"id": identifier, "creation_id": current, "agent_id": selected, "kind": kind,
-               "status": "queued", "error": None, "created_at": now, "updated_at": now, "session": self.session, "view": self.view}
+               "status": "queued", "error": None, "created_at": now, "updated_at": now,
+               "queue_deadline": now + QUEUE_IDLE_SECONDS, "session": self.session, "view": self.view}
         candidate = dict(self.data, jobs={**jobs, identifier: job})
         # A failed state write must not leave work claimable after the caller
         # received an error. Unindexed request files remain recovery evidence.
@@ -596,22 +636,25 @@ class ReaderApp:
         identifier = body["id"]
         if not isinstance(identifier, str) or identifier not in self.data["agents"]:
             raise ReaderError("Register this agent first.", 409)
-        self.expire()
-        agent = self.data["agents"][identifier]
-        agent["last_seen"] = time.time()
+        now = time.time()
+        self.expire(now)
+        agent = dict(self.data["agents"][identifier], last_seen=now)
+        jobs = self.data["jobs"]
         job = next((j for j in self.data["jobs"].values() if j["agent_id"] == identifier and j["status"] == "queued" and j["kind"] in agent["capabilities"]), None)
         response = None
         if job is not None:
-            now = time.time()
             lifetime = VIDEO_JOB_SECONDS if job["kind"] == "video" else LEASE_SECONDS
-            job.update(status="claimed", updated_at=now, claimed_at=now,
+            job = dict(job, status="claimed", updated_at=now, claimed_at=now,
                        lease_until=now + LEASE_SECONDS, hard_deadline=now + lifetime,
                        lease_token=secrets.token_hex(24))
+            jobs = _queue_progress({**jobs, job["id"]: job}, agent, now)
             directory = self.state_dir / "jobs" / job["id"]
             response = {"id": job["id"], "creation_id": job["creation_id"], "kind": job["kind"], "request_path": str(directory / "request.txt"),
                         "artifact_path": str(directory / "artifact.glf"), "lease_token": job["lease_token"],
                         "lease_until": job["lease_until"], "hard_deadline": job["hard_deadline"]}
-        self.save()
+        candidate = dict(self.data, jobs=jobs, agents={**self.data["agents"], identifier: agent})
+        self.save(candidate)
+        self.data = candidate
         return {"job": response}
 
     def offline(self, body):
@@ -624,8 +667,8 @@ class ReaderApp:
         self.save()
         return {"offline": identifier}
 
-    def claimed(self, body):
-        self.expire()
+    def claimed(self, body, *, now=None):
+        self.expire(now)
         identifier, agent_id = body.get("job_id"), body.get("id")
         if not isinstance(identifier, str) or not isinstance(agent_id, str):
             raise ReaderError("Invalid job or agent identifier.")
@@ -640,11 +683,15 @@ class ReaderApp:
     def renew(self, body):
         """Extend an active owner's claim only within its original hard deadline."""
         self.fields(body, ("id", "job_id", "lease_token"))
-        job = self.claimed(body)
         now = time.time()
+        job = self.claimed(body, now=now)
         deadline = job.get("hard_deadline", job["lease_until"])
-        job.update(lease_until=min(now + LEASE_SECONDS, deadline), updated_at=now)
-        self.save()
+        job = dict(job, lease_until=min(now + LEASE_SECONDS, deadline), updated_at=now)
+        jobs = _queue_progress({**self.data["jobs"], job["id"]: job},
+                               self.data["agents"][job["agent_id"]], now)
+        candidate = dict(self.data, jobs=jobs)
+        self.save(candidate)
+        self.data = candidate
         return {"job_id": job["id"], "lease_until": job["lease_until"], "hard_deadline": deadline}
 
     def complete(self, body):
@@ -665,11 +712,7 @@ class ReaderApp:
             validate_mp4(raw)
             suffix, mime = ".mp4", "video/mp4"
         elif job["kind"] in ("text", "conversation"):
-            if len(raw) > MAX_TEXT_BYTES:
-                raise ReaderError("Text result exceeds size limit.", 413)
-            raw.decode("utf-8", errors="strict")
-            if b"\x00" in raw:
-                raise ReaderError("Text result contains binary NUL data.")
+            validate_text(raw)
             suffix, mime = ".txt", "text/plain; charset=utf-8"
         else:
             raise ReaderError("No delivery adapter supports this result.", 409)

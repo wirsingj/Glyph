@@ -68,6 +68,7 @@ class ReaderBranchTests(unittest.TestCase):
             self.assertEqual(claim["id"], job["id"])
             self.app.complete({"id": "fixture", "job_id": job["id"], "lease_token": claim["lease_token"],
                                "result_base64": base64.b64encode(text.encode("utf-8")).decode()})
+            job = self.app.data["jobs"][job["id"]]
         return job, text
 
     def body(self, job, **changes):

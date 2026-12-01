@@ -1,5 +1,5 @@
 ---
-yaiml-revision: "0.36.a24a2c99abe53aab"
+yaiml-revision: "0.37.19b1e13f0d26f405"
 role: state
 purpose: Own approved direction and current priorities.
 not-here: Detailed history or duplicated project brief.
@@ -33,7 +33,7 @@ The [project audit](../docs/AUDIT.md) identifies reader defects and recipient-us
 
 ## Next priorities
 
-- Extend the verified bounded continuation loop; close completion/queue recovery and clean-recipient gaps.
+- Extend the verified bounded continuation loop; close completion/capacity recovery and clean-recipient gaps.
 - Extend settled text-load recovery to outstanding browser faults; preserve original assessments when investigating capture/receiver drift.
 - Measure faithful continuity and avoided reconstruction against strong workflows; pursue neural diagnostics only when they inform this objective.
 
