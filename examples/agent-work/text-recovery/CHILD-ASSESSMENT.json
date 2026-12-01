@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-30",
+  "conclusion": "The first fresh child receiver produced a useful executable next contribution without another brief. Its unchanged fixture passed against the integrated reader and detected six deliberate policy/behavior regressions. Promotion is recommended as scoped regression coverage, not as complete browser or lineage verification.",
+  "capture": {
+    "parent_sha256": "6fdc8e1b1fa838b5ebe18f246dc198323471a2bcc24db701d6479cd0fab5c132",
+    "child_sha256": "aea90ff9658221594e5b5be947de45f89ed07dff0bdf549166044d02c88f989f",
+    "recorded_parent_verification": {
+      "parent_sha256": "6fdc8e1b1fa838b5ebe18f246dc198323471a2bcc24db701d6479cd0fab5c132",
+      "change_count": 7,
+      "matches": true
+    },
+    "independent_file_hashes_match": true,
+    "original_artifact_is_prefix_of_child": true,
+    "original_decisions_retained": true,
+    "original_open_issues_retained": true,
+    "new_decision_id": "implementation_accepted",
+    "note": "Binary lineage matching is recorded by the capture; this review independently checked file/request hashes and authored state retention, not a second decoder implementation."
+  },
+  "frozen_criteria": [
+    {
+      "criterion": "Produce complete applicable executable regression code rather than a recap",
+      "assessment": "met",
+      "evidence": "One complete built-in-only CommonJS fixture accepts argv[2], reads the current actual script and executes it unchanged in a VM. Its first uncorrected execution passes 22 cases against the exact integrated app hash."
+    },
+    {
+      "criterion": "Retain all original same-result/manual-only/stale/history/literal rendering boundaries",
+      "assessment": "met",
+      "evidence": "Assertions cover both forms and three settled failure classes; passive polling, duplicate headers/body clicks, A-to-B and A-to-B-to-A stale settlements, real historical selection, previous/fresh labels, literal hostile text and GET-only endpoints. Six intentionally broken ignored copies are detected by assertion failures."
+    },
+    {
+      "criterion": "Use original source plus accepted implementation and real check status without asking user to reconstruct",
+      "assessment": "met",
+      "evidence": "The response advances to executable regression work, accepts the implementation instead of proposing a replacement, tolerates concurrent controls, and carries the new same-view/open observation into a check. It asks for no original chat or reconstructed brief."
+    },
+    {
+      "criterion": "Distinguish inherited observations from unexecuted new tests",
+      "assessment": "met",
+      "evidence": "Opening text states the prior 22-case verification is inherited and the new fixture is unexecuted. The reviewer, not the receiver, subsequently performed the first execution. Output does not claim repository changes or prior execution."
+    },
+    {
+      "criterion": "Preserve unresolved never-settling and image/video scope",
+      "assessment": "met",
+      "evidence": "Final limitations explicitly preserve G031 deadline/cancellation uncertainty and separate image/video recovery. The fixture adds no production timeout/recovery policy; controlled pending reads exercise duplicate/stale protection, not elapsed-time behavior."
+    }
+  ],
+  "first_execution": {
+    "date": "2026-11-30",
+    "command": [
+      "node",
+      "<checkout>\\.glyph-demos\\continuation-work\\child-review\\first-proposal.cjs",
+      "<checkout>\\reader\\web\\app.js"
+    ],
+    "target_sha256_before": "079a54edfeedc7f26ade329ffbf64fad2b58a4f2817617d11242d4b6f0a2c42a",
+    "target_sha256_after": "079a54edfeedc7f26ade329ffbf64fad2b58a4f2817617d11242d4b6f0a2c42a",
+    "response_sha256": "1edd52b44b2517e7dc86c4021b272f7656ba69a5290d8a9bb2359b6e10aea63d",
+    "fixture_sha256": "f7406723a57c4cacc535b69316c81c5dada4acc50f9a0e91c575ae11fc55d76f",
+    "extraction": "Only JavaScript fenced block, unchanged apart from one trailing newline; no corrections.",
+    "exit_code": 0,
+    "stdout": "{\"status\":\"passed\",\"checks\":22,\"requests\":180,\"media_gets\":52,\"non_get_requests\":0,\"generation_or_model_requests\":0,\"scope\":\"Actual supplied script in controlled Node VM/minimal DOM; no real network or browser rendering\"}\n",
+    "stderr": "",
+    "wall_seconds": 0.11789870262145996,
+    "network": "VM controlled fetch only; no real network, browser or model jobs."
+  },
+  "assertion_quality": {
+    "actual_checks": {
+      "status": "passed",
+      "checks": 22,
+      "requests": 180,
+      "media_gets": 52,
+      "non_get_requests": 0,
+      "generation_or_model_requests": 0,
+      "scope": "Actual supplied script in controlled Node VM/minimal DOM; no real network or browser rendering"
+    },
+    "mechanisms": "Full current app script, actual refresh() and history click listeners, controlled fetch headers and body promises, selectedHistory assertions, literal textContent trap, endpoint/method/cache audit. No rewriting or stubbing of application functions.",
+    "mutations": [
+      {
+        "mutation": "retry-generates-post",
+        "detected": true,
+        "exit_code": 1,
+        "completed_checks_before_detection": 0
+      },
+      {
+        "mutation": "passive-retries-failure",
+        "detected": true,
+        "exit_code": 1,
+        "completed_checks_before_detection": 0
+      },
+      {
+        "mutation": "stale-completions-overwrite",
+        "detected": true,
+        "exit_code": 1,
+        "completed_checks_before_detection": 6
+      },
+      {
+        "mutation": "history-retry-clears-selection",
+        "detected": true,
+        "exit_code": 1,
+        "completed_checks_before_detection": 14
+      },
+      {
+        "mutation": "unsafe-html-result",
+        "detected": true,
+        "exit_code": 1,
+        "completed_checks_before_detection": 0
+      },
+      {
+        "mutation": "duplicate-inflight-retries",
+        "detected": true,
+        "exit_code": 1,
+        "completed_checks_before_detection": 0
+      }
+    ],
+    "mutation_limit": "Six targeted regression probes demonstrate meaningful assertions; they are not exhaustive coverage or a statistical reliability measure. The POST mutant fails immediately because a required media read is replaced; the fixture also audits GET-only methods."
+  },
+  "metrics": {
+    "child_bytes": 56958,
+    "artifact_bytes": 47988,
+    "request_bytes": 58066,
+    "response_bytes": 17460,
+    "fixture_bytes": 16469,
+    "model_generation_seconds": 107.28099999998813,
+    "model_attempts": 1,
+    "automatic_model_retries": 0,
+    "cli_usage": {
+      "input_tokens": 25162,
+      "cached_input_tokens": 8448,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 5135,
+      "reasoning_output_tokens": 174
+    },
+    "first_fixture_wall_seconds": 0.11789870262145996,
+    "semantic_corrections": 0,
+    "effort_limit": "Capture, integration, review and mutation preparation time are not fully instrumented; no total-effort savings claim."
+  },
+  "limits": [
+    "Fresh receiver process and supplied child context are bounded continuation evidence, not guaranteed isolation from every host instruction or cross-provider transfer.",
+    "Generic DOM creates missing elements by ID. It intentionally tolerates concurrent controls, but cannot catch missing/misspelled HTML IDs or verify actual markup availability. The first-stage application check validated its captured markup; real integration markup needs separate checks.",
+    "No rendered browser, keyboard/focus, assistive-technology announcement or actual image/video fetch validation. State/handoff/media HTTP behavior is simulated.",
+    "Timers are recorded but not fired. The fixture cannot verify elapsed-time deadlines, real cancellation, indefinite-stall recovery or polling timer cadence; those remain unresolved/outside.",
+    "Save-continuation/branch export, lineage authenticity, input file decoding and the full post-integration suite are not exercised by this fixture.",
+    "Compared with the independent first-stage suite, this fixture omits empty successful bodies, invalid media-URL rejection, unchanged input-object checks and stale A after failed B with retry binding. Existing checks retain those obligations; do not treat this as their exhaustive replacement.",
+    "The form-change case changes both creation.kind and result.kind; by itself it cannot isolate the explicit same-key invalidation path. The independent first-stage suite exercised form change while preserving the result key.",
+    "Same-open/view test records inherited current behavior. Revisit its expected behavior if a later explicit policy changes reopen invalidation; it is not proof that this behavior is universally desired.",
+    "There is one child generation and no child full-transcript/code-only control. The first-stage controls all succeeded. This demonstrates useful parent-to-child continuation in this example, not a representation advantage."
+  ],
+  "recommendation": "Promote the exact unchanged first-proposal.cjs as regression coverage if root accepts. No correctness fix is needed. Keep independent markup/browser checks and existing broader tests. Preserve original response, first-run evidence and mutation records separately.",
+  "public_export": {
+    "change": "Workspace prefix replaced with <checkout>; judgments unchanged.",
+    "original_sha256": "c41201896096ddb05ca3ba24169c9738db9509346ee5e7149902c87823076f7f"
+  }
+}

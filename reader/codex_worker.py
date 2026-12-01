@@ -20,7 +20,7 @@ import time
 
 from glyph import available_forms, decode, realization_request
 from glyph.codec import MAX_FILE_BYTES
-from glyph.work_state import PROFILE as WORK_STATE_PROFILE, state_from_records
+from glyph.work_state import state_from_records
 from .agent import invoke
 from .server import MAX_RESULT_BYTES, MAX_TEXT_BYTES, atomic_write, read_bounded, validate_mp4, validate_png
 from .film_plan import MAX_PLAN_BYTES, SCHEMA_ID, loads_plan, plan_json_schema, validate_plan
@@ -531,7 +531,7 @@ class Worker:
             try:
                 state_from_records(records)
             except ValueError as exc:
-                raise WorkerError(f"This conversation worker requires a validated {WORK_STATE_PROFILE} creation: {exc}") from exc
+                raise WorkerError(f"This conversation worker requires a validated supported glyph.work-state creation: {exc}") from exc
         if kind == "video":
             if not self.blender_command:
                 raise WorkerError("The required trusted Blender 5.1 video runtime is unavailable.")

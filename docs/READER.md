@@ -1,4 +1,4 @@
-<!-- yaiml-revision: 0.34.e455e9f141664f16 -->
+<!-- yaiml-revision: 0.36.a24a2c99abe53aab -->
 # Opening a Glyph
 
 **The file you create, save and share is `.glf`.** The reader interprets its captured thought-state and asks a capable agent to bring it into form. Generated images, prose and video are realizations and assessment evidence. Agents can also use captured state without producing media; this reader's adapters do not define Glyph's scope.
@@ -8,6 +8,8 @@
 The experimental Windows x64 package includes `Glyph.exe`, its Python runtime and the reader. Extract the whole ZIP, then open `Glyph.exe` and choose a `.glf`, or drag a file onto it. These routes need neither installed Python nor a file association. Direct double-clicking a `.glf` still needs Windows **Open with → Glyph.exe** once. Keep the whole folder together at a stable location. The package is unsigned and targets Windows 10/11 x64 with .NET Framework 4.x; it is not a public release.
 
 Opening a valid file and realizing it are separate capabilities. **View captured state** and **Save agent handoff** work without a connected agent and do not generate anything. The latter exports the exact selected-form request, bound to the creation hash; **Save Glyph** preserves the original file. Fresh realization currently uses the recipient's installed, signed-in Codex CLI; bounded video also requires compatible Blender. No model, account, credentials, Codex or Blender is bundled.
+
+Completed supported writing or agent-work results also offer **Save this continuation**. Choose a complete replacement or append the contribution to its context, state what should happen next, and download a new parent-linked `.glf`. This preserves inherited decisions and questions without automatically accepting generated prose as new decisions. The [work-state guide](WORK_STATE.md#save-the-continuation) owns limits, lineage and the agent-authoring API. The original remains available through **Save Glyph**.
 
 The portable launcher stores history under `%LOCALAPPDATA%/Glyph/portable/<PACKAGE.json SHA256>/reader`. Moving the same package preserves that identity; a changed package starts separate history, avoiding accidental attachment to an older reader. It does not migrate checkout history or change the registry. Explicit `--state-dir` remains available for isolated work. Upgrade/migration and clean-machine acceptance remain open.
 
@@ -20,6 +22,8 @@ python scripts/build_windows_package.py --runtime-zip python-3.15.2-embed-amd64.
 Output paths must be new. Supply the already downloaded [official embeddable CPython archive](https://www.python.org/ftp/python/3.15.2/python-3.15.2-embed-amd64.zip) through `--runtime-zip`. The builder verifies its pinned hash, records exact input/staged hashes in `PACKAGE.json`, includes its license and excludes development stores and credentials.
 
 For non-generating inspection use `Glyph.exe --check creation.glf --report new-check.json`. `--export-request new-request.txt --no-browser` derives a handoff without a reader or worker. Operational `--no-browser --wait 900 --report new-opening.json` observes the exact opening's job without retrying; a completed receipt is delivery evidence, not a fidelity judgment. `--no-worker` suppresses worker startup but does not disable an already connected agent. Use a new isolated store when testing absence of agents. HTTP failures preserve bounded diagnostics and warn that acceptance may be partial; inspect history before another deliberate opening.
+
+Settled text/conversation read failures offer **Retry loading**, which reads the same completed result without generating again. History selection survives; late responses cannot replace another selected result. Never-settling requests and broader image/video recovery remain open. The [continuation assessment](AGENT_WORK_COMPARISON.md) owns the fresh child, headless UI and relocated package evidence.
 
 ## Existing checkout installation
 
@@ -76,7 +80,7 @@ Served results must match their receipt identity, completion time, size and cont
 
 Startup validates the stored schema, references, timestamps and managed paths before dispatch. Invalid or unsupported state makes `python -m reader` exit 2 with a structured JSON diagnostic on stderr; original state and connection data are preserved. Restore a validated backup or inspect a copy before explicit repair. No automatic migration, deletion or repair is attempted. Failed file-opening writes retain the previous selected creation/view; an unindexed artifact may remain for recovery. Transactional recovery across all job/result/receipt writes is still tracked in G006 of the [backlog](BACKLOG.md).
 
-Delivery accepts PNG, UTF-8 text/conversation and bounded self-contained H.264 MP4. Video responses support single byte ranges for playback seeking. Container checks do not prove decodability or fidelity. Automatic video generation currently requires the explicit two-puppet stage profile; the Codex worker also supports the bounded `glyph.work-state/1` conversation profile via its text generator. Generic conversation graphs and arbitrary video still need other capabilities. [Fiona's future demo](../examples/fiona/BRIEF.md) remains a separate `.glf` case.
+Delivery accepts PNG, UTF-8 text/conversation and bounded self-contained H.264 MP4. Video responses support single byte ranges for playback seeking. Container checks do not prove decodability or fidelity. Automatic video generation currently requires the explicit two-puppet stage profile; the Codex worker also supports bounded `glyph.work-state/1` and `/2` conversation profiles via its text generator. Generic conversation graphs and arbitrary video still need other capabilities. [Fiona's future demo](../examples/fiona/BRIEF.md) remains a separate `.glf` case.
 
 ## Observed checks and remaining boundary
 

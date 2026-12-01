@@ -1,0 +1,25 @@
+{
+  "source_sha256": "e7bfe618c59d864f5119245e2647634feab3476be01268cc1c545f87bf8c1bf2",
+  "node": "v22.22.3",
+  "behavior": "A failed text GET leaves renderedResultKey set; redisplaying the same result makes no new GET and remains blank.",
+  "first": {
+    "text": "",
+    "error": "simulated transient read failure",
+    "renderedResultKey": "/media/resultA|text|false",
+    "requests": 1
+  },
+  "second": {
+    "text": "",
+    "error": "simulated transient read failure",
+    "renderedResultKey": "/media/resultA|text|false",
+    "requests": 1
+  },
+  "calls": [
+    {
+      "url": "/media/resultA",
+      "method": "GET"
+    }
+  ],
+  "generation_requests": 0,
+  "scope": "Actual app.js under minimal DOM; no browser layout, network, server, worker or model."
+}

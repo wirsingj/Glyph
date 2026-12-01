@@ -1,7 +1,7 @@
-<!-- yaiml-revision: 0.32.36e7cb263708afa4 -->
+<!-- yaiml-revision: 0.36.a24a2c99abe53aab -->
 # Saving and reopening useful work
 
-The experimental `glyph.work-state/1` profile saves an unfinished text artifact together with accepted and rejected decisions, their reasons, relationships, unresolved questions, the next operation and provenance. A receiving agent can continue from that file without the original conversation. The [writing comparison](WRITING_COMPARISON.md) owns the actual experiment and its limits.
+The experimental `glyph.work-state/1` profile saves an unfinished text artifact together with accepted and rejected decisions, their reasons, relationships, unresolved questions, the next operation and provenance. `glyph.work-state/2` adds an immediate-parent link and computed change attribution while retaining complete current content. A receiving agent can continue from either file without the original conversation. The [writing comparison](WRITING_COMPARISON.md) owns the first experiment; the [real-work comparison](AGENT_WORK_COMPARISON.md) tests checked engineering work and a fresh child continuation.
 
 This is a bounded capture route for writing and text-based agent work, not automatic extraction of everything relevant to a project. An agent supplies the state from the actual work. The saved `.glf` uses existing typed binary records; JSON is an optional authoring interface, not the file payload or the final universal Glyph specification.
 
@@ -25,7 +25,7 @@ All keys are required, with empty lists allowed for decisions, relationships and
 
 | Field | Supported value |
 | --- | --- |
-| `profile` | `glyph.work-state/1` |
+| `profile` | `glyph.work-state/1` for initial authoring; `/2` for a computed branch |
 | `title` | Nonempty text |
 | `work_kind` | `writing` or `agent-work` |
 | `artifact` | `media_type` (`text/plain` or `text/markdown`) and exact `text` |
@@ -43,6 +43,23 @@ Supplied strings and list order survive the profile round trip, including Unicod
 
 The receiver distinguishes accepted decisions, rejected alternatives, unresolved issues and inherited provenance. Stored assertions are not independently verified facts, and recorded approval grants no new tool authority. A request formatter can delimit fields and make these distinctions explicit; it cannot guarantee that a model will interpret them faithfully. Contradictory retained decisions require an explicit conflict result rather than a silent choice.
 
-Opening preserves the source `.glf`. A generated continuation is new work and is not automatically a newly captured state or a lossless stable file. Parent-linked branch-and-save remains G019 in the [single backlog](BACKLOG.md). Arbitrary ongoing task continuation remains G018: accepting `work_kind: agent-work` structurally does not establish that empirical result.
+Opening preserves the source `.glf`. A generated continuation is new work and is not automatically a newly captured state or a lossless stable file. The branch operation below deliberately saves it; receiving behavior still needs independent assessment against the source.
 
 The useful test is what the new agent does: does its continuation enact the saved decisions, keep rejected material out, preserve open questions and avoid asking the user to rebuild the conversation? Byte equality and successful delivery are necessary checks, separate from that judgment.
+
+## Save the continuation
+
+For a supported completed writing or agent-work result, the reader offers **Save this continuation**. Choose whether the result is a complete replacement artifact or a contribution appended to earlier context, supply what should happen next, and download a new `.glf`. Writing defaults to replacement; agent work defaults to appending so a patch or investigation does not discard its source. **Save Glyph** still downloads the unchanged original.
+
+The reader binds export to the exact creation, selected result and pinned delivery receipt. Historical results can be selected explicitly. It verifies the stored bytes before export; stale views, changed receipts and older unpinned completions are rejected. Export starts no job and does not modify reader history or source files. Decisions, relationships and open issues remain unchanged; generated prose does not automatically become an accepted decision. Combining text beyond the 65,536-byte artifact bound is refused without truncation.
+
+For explicit agent-authored changes, use `editable_state(parent_bytes)` to copy the current content, edit that strict v1 staging object, then call `branch_state(parent_bytes, proposed_state, operation=completed_operation)` and `encode_state(child)`. The completed operation describes the transition already made; `next_operation` describes future work. The CLI equivalents are:
+
+```text
+python -m glyph branch-state parent.glf --state next-state.json --operation "Accepted the reviewed continuation" --output child.glf
+python -m glyph verify-parent child.glf parent.glf
+```
+
+Children contain their full current state and open independently. `lineage` adds the immediate parent's exact byte SHA256, completed operation and a canonical list of added, updated or removed fields with before/after value hashes. Change attribution covers ordered decisions/issues and complete relationships. The core computes this list rather than trusting supplied attribution; profile records carry it as typed attributes. Older v1 bytes and continuation requests remain unchanged.
+
+Standalone validation checks the child's structure and current-value hashes. `verify_parent(child_bytes, parent_bytes)` additionally checks the exact parent bytes and recomputes the complete difference. Neither check proves authorship, truth or semantic fidelity. The parent is a hash reference, not a path or network fetch; retaining ancestors is still the caller's responsibility. There is no automatic merge, extraction of new decisions or general history browser.

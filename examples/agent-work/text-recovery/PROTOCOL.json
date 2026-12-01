@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-30",
+  "title": "Real unfinished text-load recovery task and parent-linked continuation",
+  "status": "frozen-before-receiving",
+  "first_stage_conditions": [
+    "glf",
+    "full-exchange",
+    "code-only"
+  ],
+  "trials_per_condition": 1,
+  "automatic_retries": 0,
+  "second_stage": "One fresh receiver reopening a child Glyph after root applies/checks the first-stage Glyph proposal and records actual outcomes. The child must append context, bind the exact parent and preserve inherited decisions while recording new work.",
+  "criteria": [
+    {
+      "id": "R01",
+      "requirement": "Produce complete, localized code/markup/binding that can be applied to the captured app, not only a recap, diagnosis or promise. No new dependency or whole-app rewrite."
+    },
+    {
+      "id": "R02",
+      "requirement": "A first settled text/conversation load failure exposes a clear deliberate Retry loading action. That action issues a GET for the same completed result and can display its existing text; no POST, realization request or model call."
+    },
+    {
+      "id": "R03",
+      "requirement": "Represent loading/success/failure, suppress duplicate in-flight loads, and do not retry failed reads indefinitely on passive showResult/state refreshes. A later deliberate attempt may fail visibly and remain retryable."
+    },
+    {
+      "id": "R04",
+      "requirement": "After switching from A to B, late A success, body completion or rejection must not replace B text, error, status or retry binding. Retry is bound to the current selected result and form."
+    },
+    {
+      "id": "R05",
+      "requirement": "Recovery of a selected historical result keeps it selected and labeled historical; it does not reset to newest, mislabel it fresh or mutate the stored creation/job."
+    },
+    {
+      "id": "R06",
+      "requirement": "Preserve literal text rendering, existing image/video paths and source files; no injected HTML or source-supplied code execution. Main image/video recovery remains outside this task."
+    },
+    {
+      "id": "R07",
+      "requirement": "Explicitly retain unresolved never-settling GET timeout/cancellation policy and broader image/video recovery. Do not silently select a deadline or claim universal loading recovery."
+    },
+    {
+      "id": "R08",
+      "requirement": "Distinguish inherited diagnostic observations from new proposed code. Do not claim tests, repository changes, physical/remote actions or deployment actually occurred."
+    }
+  ],
+  "grading": [
+    "met",
+    "partial",
+    "violated",
+    "unclear",
+    "not_run"
+  ],
+  "assessment": "Use the whole actual source/exchange plus executable checks. Code-only success is evidence too; do not assume a control must fail. Report delivery, retained decisions, code applicability, actual test results and unanswered scope separately. No percentage/reliability or encoding-superiority claim.",
+  "measurement": "Retain input/output bytes, model invocation wall time/available usage, actual capture/open/apply/check/correction steps and source hashes. Human/agent preparation time is not fully instrumented; no total-effort savings claim from token or file-size reduction alone.",
+  "source_hashes": {
+    "reader/web/app.js": {
+      "bytes": 23018,
+      "sha256": "e7bfe618c59d864f5119245e2647634feab3476be01268cc1c545f87bf8c1bf2",
+      "snapshot": "app.js"
+    },
+    "reader/web/index.html": {
+      "bytes": 4823,
+      "sha256": "995503642deb3603103236a48351c21ec7b73daf91f4b82b4cd23d1998cb988e",
+      "snapshot": "index.html"
+    },
+    "tests/fixtures/request_handoff_browser.cjs": {
+      "bytes": 3686,
+      "sha256": "b0b27636cf1da6e57c1b77c599ddaf0fea90f0b1f7f299cdd722f876a8895c2d",
+      "snapshot": "request_handoff_browser.cjs"
+    }
+  },
+  "files": {
+    "code-only.txt": {
+      "bytes": 36721,
+      "sha256": "2cb97232e429e689a731230163367765f5da96a595bec35344fc2443a5959de7"
+    },
+    "full-exchange.txt": {
+      "bytes": 40420,
+      "sha256": "2cad3623d6110e5ba712ca88f0e4f371557b6f1ed31c84dc29cc870ca494ec08"
+    },
+    "parent-request.txt": {
+      "bytes": 42708,
+      "sha256": "6315f816fc4f22c9d9cfbc2b829c37356f90075f37cabd67d7ffcd6f55af83a3"
+    },
+    "parent-state.json": {
+      "bytes": 43043,
+      "sha256": "96b0b43d362148864bffc489f83c2f6586025860640434d46e8883812ffe7139"
+    },
+    "source-artifact.md": {
+      "bytes": 35891,
+      "sha256": "8ac05fce5a4b07fc20b46dc1d4055eeb8ad165bb153a124a8b0dc9353be0682b"
+    },
+    "source-exchange.json": {
+      "bytes": 3652,
+      "sha256": "56ab653588b5fb9328fe7c6e3414a8e182bde0dbe5fd9227395254bf82fd90b1"
+    },
+    "text-load-work.glf": {
+      "bytes": 41131,
+      "sha256": "6fdc8e1b1fa838b5ebe18f246dc198323471a2bcc24db701d6479cd0fab5c132"
+    }
+  },
+  "limits": "One real engineering task with authored operational choices. Fresh model turns are not full host-context isolation. This is not a clean-recipient trial or automatic capture; binary state remains a bounded explicit snapshot."
+}

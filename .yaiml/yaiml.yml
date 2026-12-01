@@ -18,6 +18,7 @@ yaiml:
     real_world_cases: ../docs/REAL_WORLD_CASES.md
     work_state: ../docs/WORK_STATE.md
     writing_comparison: ../docs/WRITING_COMPARISON.md
+    agent_work_comparison: ../docs/AGENT_WORK_COMPARISON.md
     fiona_comparison: ../docs/FIONA_COMPARISON.md
     experiment_manifests: ../docs/EXPERIMENT_MANIFESTS.md
     harness: ../docs/HARNESS.md

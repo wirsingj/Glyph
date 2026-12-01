@@ -56,6 +56,10 @@
           <span class="image-hint" aria-hidden="true">Click to realize again <span>↗</span></span>
         </button>
         <article id="realization-text" class="story" tabindex="0" hidden></article>
+        <div id="text-load-controls" hidden>
+          <p id="text-load-status" role="status" aria-live="polite" aria-atomic="true"></p>
+          <button id="retry-text-load" class="text-button" type="button" hidden disabled>Retry loading</button>
+        </div>
         <video id="realization-video" controls loop playsinline preload="metadata" hidden></video>
         <div class="empty-stage" id="empty-stage">
           <span class="file-extension" aria-hidden="true">.glf</span>
@@ -67,8 +71,26 @@
       </div>
       <div class="view-caption">
         <p id="image-caption">The captured creation stays the reference. Each realization can be different.</p>
-        <a id="save-glyph" href="#" download hidden>Save Glyph <span aria-hidden="true">↓</span></a>
+        <div class="save-actions">
+          <a id="save-glyph" href="#" download hidden>Save Glyph <span aria-hidden="true">↓</span></a>
+          <button id="save-continuation" class="text-button" type="button" hidden>Save this continuation <span aria-hidden="true">↓</span></button>
+        </div>
       </div>
+      <form id="continuation-form" class="continuation-form" hidden>
+        <h3>Keep this work moving</h3>
+        <p>Save a new Glyph linked to the original, retaining its decisions and open questions.</p>
+        <label for="continuation-mode">What to keep</label>
+        <select id="continuation-mode">
+          <option value="append">Earlier context and this new contribution</option>
+          <option value="replace">This result as the complete new version</option>
+        </select>
+        <label for="continuation-next">What should happen next?</label>
+        <textarea id="continuation-next" rows="3" maxlength="4096" required></textarea>
+        <div class="continuation-actions">
+          <button id="continuation-download" class="text-button" type="submit">Download continuation .glf <span aria-hidden="true">↓</span></button>
+          <button id="continuation-cancel" class="text-button" type="button">Cancel</button>
+        </div>
+      </form>
       <section class="history" id="history-section" aria-label="Earlier realizations" hidden>
         <h3>Earlier realizations</h3>
         <div id="history-items" class="history-items"></div>

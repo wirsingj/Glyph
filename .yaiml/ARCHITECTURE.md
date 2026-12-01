@@ -1,5 +1,5 @@
 ---
-yaiml-revision: "0.34.e455e9f141664f16"
+yaiml-revision: "0.36.a24a2c99abe53aab"
 role: architecture
 purpose: Own conceptual boundaries and distinguish them from implementation.
 not-here: Detailed history or duplicated project brief.
@@ -13,9 +13,9 @@ agent-guidance: Read changes.md receipt and pending records before relying on th
 
 Glyph's subject is useful developed state: a creation, its meaning, decisions, relationships and current standing beyond transient model context. The file supports faithful use and continuation with less reconstruction. A medium, generic memory store or literal neural snapshot does not define the whole product.
 
-The [harness](../docs/HARNESS.md) uses bounded binary records: v1 has one form; v2 several over shared state. The [work-state profile](../docs/WORK_STATE.md) captures exact text, decisions, reasons, relationships, open issues and an operation. The [reader](../docs/READER.md) routes supported files to image/text, bounded work continuation or [animation](../docs/VIDEO_ADAPTER.md); trusted Blender code renders validated data. Opening preserves source bytes. Compatibility belongs behind save/open. Delivery and fidelity remain separate; universal capture and lossless stable files are unproved.
+The [harness](../docs/HARNESS.md) uses bounded binary records: v1 has one form; v2 several over shared state. The [work-state profile](../docs/WORK_STATE.md) captures text, decisions, reasons, relationships, open issues and an operation; self-contained children add exact parent identity and computed change attribution. The [reader](../docs/READER.md) routes supported files to image/text, bounded work continuation or [animation](../docs/VIDEO_ADAPTER.md); trusted Blender code renders validated data. Opening preserves source bytes. Compatibility belongs behind save/open. Delivery and fidelity remain separate; universal capture and lossless stable files are unproved.
 
-The captured creation is the reference for fidelity. Direct agent use can precede or replace media realization. A definition, particular instance or bounded process may be captured; ambiguity, nonverbal relations and permitted dynamics can belong to its identity.
+The captured creation is the fidelity reference. Direct agent use may replace media realization. Definitions, instances or processes can retain ambiguity, nonverbal relations and permitted dynamics.
 
 Controlled realization should retain creation-specific constraints within receiving authority and resources. Interpretive support, rights and permission to act are separate. Preserving a source assertion does not certify its truth; new critique and correction remain distinguishable from the reference.
 

@@ -1,5 +1,5 @@
 ---
-yaiml-revision: "0.34.e455e9f141664f16"
+yaiml-revision: "0.36.a24a2c99abe53aab"
 role: state
 purpose: Own approved direction and current priorities.
 not-here: Detailed history or duplicated project brief.
@@ -25,18 +25,16 @@ The [concept review](../docs/CONCEPT_VALIDATION.md) and [landscape](../docs/LAND
 
 The [retention model](../docs/RETENTION_AND_FIDELITY.md) separates capture coverage and interpretation evidence. The [harness](../docs/HARNESS.md) supports several forms over one binary state. A [portable Windows opener](../docs/READER.md) bundles its runtime and exposes captured-state inspection without an agent. The [four-kind assessment](../docs/OPENER_VALIDATION.md) owns opening and fidelity results. Fresh realization still requires a capable agent; association alone supplies neither reader nor intelligence.
 
-The [Fiona comparison](../docs/FIONA_COMPARISON.md) retained main relationships with particularity drift. The [writing comparison](../docs/WRITING_COMPARISON.md) preserved opposed decisions in four file continuations; four informed transcripts matched them, while both draft-only outputs missed complete states. Neither established semantic encoding advantage. Generic [work-state saving](../docs/WORK_STATE.md) exists; automatic capture remains open. Optional Glyph Stable is unproved.
+The [Fiona comparison](../docs/FIONA_COMPARISON.md) retained main relationships with particularity drift. The [writing comparison](../docs/WRITING_COMPARISON.md) preserved opposed decisions in four file continuations; four informed transcripts matched them, while both draft-only outputs missed complete states. Neither established semantic encoding advantage. [Real engineering work](../docs/AGENT_WORK_COMPARISON.md) now continues through a saved file, checked code and a parent-linked child producing passing tests. Text controls also succeed. Automatic capture and Glyph Stable remain unproved.
 
-Work is on `glyph/concept-state-milestone`.
-
-The [stronger neural trial](../docs/NEURAL_STATE_EXPERIMENT.md) qualified Qwen3-8B on text, then recovered six states across three opposed pairs from full `.glf` caches. All 18 replays matched live tokens/first logits. Suffixes expressed both courier states but completed no task. Earlier failures remain retained; no cross-model bridge ran.
+The optional [neural trial](../docs/NEURAL_STATE_EXPERIMENT.md) qualified Qwen3-8B, recovered six full states and matched 18 live replays. Suffixes retained courier decisions without task completion. Failures remain retained; no cross-model bridge ran.
 
 The [project audit](../docs/AUDIT.md) identifies reader defects and recipient-use gaps. The [single backlog](../docs/BACKLOG.md) owns actions, dependencies and completion evidence; historical reviews are not competing queues.
 
 ## Next priorities
 
-- Extend the authored agent-work fixture to real unfinished work with a strong transcript comparison; support parent-linked branch-and-save.
-- Investigate capture omissions and receiving deviations without weakening the original assessment; close consequential reader recovery/queue gaps.
+- Extend the verified bounded continuation loop; close completion/queue recovery and clean-recipient gaps.
+- Extend settled text-load recovery to outstanding browser faults; preserve original assessments when investigating capture/receiver drift.
 - Measure faithful continuity and avoided reconstruction against strong workflows; pursue neural diagnostics only when they inform this objective.
 
 The user wants the AI to carry continuity and verification, earning trust through useful work and inspectable evidence.

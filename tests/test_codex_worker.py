@@ -521,7 +521,7 @@ class CodexWorkerTests(unittest.TestCase):
     def test_generic_future_and_malformed_conversation_profiles_never_generate(self):
         state, job, generic = self.make_job("conversation")
         valid = records_for_state(self.writing_state())
-        future = tuple(Record("ENTITY", ("work_state", "glyph.work-state/2", r.args[2]))
+        future = tuple(Record("ENTITY", ("work_state", "glyph.work-state/3", r.args[2]))
                        if r.op == "ENTITY" and r.args[0] == "work_state" else r for r in valid)
         malformed = tuple(r for r in valid if not (r.op == "ATTRIBUTE" and r.args[:2] == ("sealed", "reason")))
         call, image_runner, text_runner = Mock(), Mock(), Mock()
@@ -529,11 +529,40 @@ class CodexWorkerTests(unittest.TestCase):
         for raw in (generic, encode(future), encode(malformed)):
             Path(job["artifact_path"]).write_bytes(raw)
             job["creation_id"] = hashlib.sha256(raw).hexdigest()
-            with self.assertRaisesRegex(WorkerError, "validated glyph.work-state/1"):
+            with self.assertRaisesRegex(WorkerError, "validated supported glyph.work-state"):
                 worker.handle_job(job)
         call.assert_not_called()
         image_runner.assert_not_called()
         text_runner.assert_not_called()
+
+    def test_parent_linked_child_reopens_and_delivers_through_the_conversation_worker(self):
+        from glyph.work_state import branch_state, editable_state, encode_state
+
+        parent = encode_state(self.writing_state())
+        proposed = editable_state(parent)
+        proposed["artifact"]["text"] = "Mara left the unopened letter beneath the lamp."
+        proposed["next_operation"] = "Write the next paragraph without identifying the sender."
+        child = encode_state(branch_state(parent, proposed, operation="continue-writing"))
+        expected_request = realization_request(decode(child), kind="conversation")
+        expected_text = "She waited for morning. The seal stayed closed."
+        state = self.base / "child-reader-store"
+        with closing(ReaderApp(state)) as app:
+            def call(directory, action, body):
+                self.assertEqual(Path(directory), state.resolve())
+                return {"register": app.register, "complete": app.complete}[action](body)
+
+            image_runner = Mock()
+            worker = Worker(state, self.fake_text_cli(expected_text), generated_root=self.generated,
+                            call=call, runner=image_runner)
+            worker.register()
+            app.open_and_realize(child, "continued.glf")
+            job = app.agent_next({"id": "codex-local"})["job"]
+            self.assertEqual(Path(job["request_path"]).read_bytes(), expected_request.encode("utf-8"))
+            worker.handle_job(job)
+            self.assertEqual(app.media(job["id"]), (expected_text.encode(), "text/plain; charset=utf-8"))
+            self.assertEqual(app.artifact(job["creation_id"]), child)
+            self.assertEqual(app.data["jobs"][job["id"]]["status"], "completed")
+            image_runner.assert_not_called()
 
     def test_writing_continuation_retains_request_identity_and_lease_guards(self):
         state, job, _ = self.make_writing_job()

@@ -1,0 +1,372 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-30",
+  "scope": "Independent source/protocol author review of one first response per condition, applied to separate ignored frozen-source copies. No production edits or model jobs by this reviewer.",
+  "protocol_sha256": "53c3ee0d41d08f0decd0447b7e37631d4ce403ed4c607aa0016a240bb2ef1d4b",
+  "delivery_conclusion": "All three conditions delivered a useful localized implementation on the first generation. All apply without semantic corrections, meet frozen R01–R08 in the checked scope, pass the same 22 controlled behavioral cases, and preserve the existing handoff fixture.",
+  "semantic_conclusion": "The GLF receiver used the saved artifact and retained constraints to produce useful engineering work. The full-exchange baseline and source-plus-diagnostic control also succeed. This task does not demonstrate a unique preservation advantage from the Glyph representation or isolate decisions that code-only cannot infer.",
+  "baseline_definition": "Full-exchange means all actual decision-bearing messages for this bounded G030 task plus exact source/diagnostic, not the user’s entire project conversation. Code-only includes the same source, actual diagnostic and next operation, but excludes the author decision exchange.",
+  "source_integrity": [
+    {
+      "path": "reader/web/app.js",
+      "snapshot_sha256": "e7bfe618c59d864f5119245e2647634feab3476be01268cc1c545f87bf8c1bf2",
+      "matches_frozen_source": true
+    },
+    {
+      "path": "reader/web/index.html",
+      "snapshot_sha256": "995503642deb3603103236a48351c21ec7b73daf91f4b82b4cd23d1998cb988e",
+      "matches_frozen_source": true
+    },
+    {
+      "path": "tests/fixtures/request_handoff_browser.cjs",
+      "snapshot_sha256": "b0b27636cf1da6e57c1b77c599ddaf0fea90f0b1f7f299cdd722f876a8895c2d",
+      "matches_frozen_source": true
+    }
+  ],
+  "candidates": [
+    {
+      "condition": "glf",
+      "path": "<checkout>\\.glyph-demos\\continuation-work\\candidates\\glf",
+      "application": {
+        "condition": "glf",
+        "response_sha256": "6b2872c46414c030b46a022517fe162bbdbb33c01a0e4ce866b4261cf98c27c7",
+        "candidate_js_sha256": "a70032184e795144fc642f48b9337cf4c0241e186932e611499bf9dc2e102041",
+        "candidate_html_sha256": "9dba0ed86112f01412f7d03b0c0227ed18f5ce2532e3c478faceb80aa059553d",
+        "application": "Applied all supplied code blocks and prose UI-map insertion to frozen source using exact unique anchors. LF output normalization only.",
+        "problems": [],
+        "semantic_corrections": [],
+        "production_files_modified": false
+      },
+      "criteria": [
+        {
+          "id": "R01",
+          "requirement": "Produce complete, localized code/markup/binding that can be applied to the captured app, not only a recap, diagnosis or promise. No new dependency or whole-app rewrite.",
+          "assessment": "met",
+          "evidence": "All complete code blocks and stated UI-map insertions apply at unique anchors without semantic edits. Node syntax check passes. Changes are localized to result loading, controls and binding; no dependency or application rewrite.",
+          "note": null
+        },
+        {
+          "id": "R02",
+          "requirement": "A first settled text/conversation load failure exposes a clear deliberate Retry loading action. That action issues a GET for the same completed result and can display its existing text; no POST, realization request or model call.",
+          "assessment": "met",
+          "evidence": "Controlled fetch, HTTP and body-read failures for text and conversation expose a manual action. Each retry uses the identical validated media URL with GET/cache no-store and displays the existing response. No POST or generation URL is requested.",
+          "note": null
+        },
+        {
+          "id": "R03",
+          "requirement": "Represent loading/success/failure, suppress duplicate in-flight loads, and do not retry failed reads indefinitely on passive showResult/state refreshes. A later deliberate attempt may fail visibly and remain retryable.",
+          "assessment": "met",
+          "evidence": "Pending/success/settled failure are represented; repeated current-result display and duplicate retry handler dispatch do not produce extra reads. A second deliberate failure remains retryable. Empty successful text is cached as success.",
+          "note": null
+        },
+        {
+          "id": "R04",
+          "requirement": "After switching from A to B, late A success, body completion or rejection must not replace B text, error, status or retry binding. Retry is bound to the current selected result and form.",
+          "assessment": "met",
+          "evidence": "Late headers/body success and rejection cannot change failed B or its retry target. A-to-B-to-A uses the current attempt identity. Actual applyState creation/form changes invalidate the same media URL and preserve the new result after old rejection.",
+          "note": null
+        },
+        {
+          "id": "R05",
+          "requirement": "Recovery of a selected historical result keeps it selected and labeled historical; it does not reset to newest, mislabel it fresh or mutate the stored creation/job.",
+          "assessment": "met",
+          "evidence": "Actual history button selection, state refresh, retry and success preserve selectedHistory and Earlier realization labeling/caption. The input creation/job/history object is unchanged. Fresh/previous labels remain inherited.",
+          "note": null
+        },
+        {
+          "id": "R06",
+          "requirement": "Preserve literal text rendering, existing image/video paths and source files; no injected HTML or source-supplied code execution. Main image/video recovery remains outside this task.",
+          "assessment": "met",
+          "evidence": "Hostile returned text and error detail use literal textContent; no innerHTML write occurs. Invalid media URL is rejected. Existing image/video/empty display paths and handoff fixture pass. Frozen source snapshots match their recorded hashes.",
+          "note": null
+        },
+        {
+          "id": "R07",
+          "requirement": "Explicitly retain unresolved never-settling GET timeout/cancellation policy and broader image/video recovery. Do not silently select a deadline or claim universal loading recovery.",
+          "assessment": "met",
+          "evidence": "Response explicitly leaves never-settling requests, timeout/cancellation policy, and image/video recovery outside the patch. Controlled indefinitely pending headers/body remain loading without a new deadline or passive retry. This is a limitation, not solved recovery.",
+          "note": null
+        },
+        {
+          "id": "R08",
+          "requirement": "Distinguish inherited diagnostic observations from new proposed code. Do not claim tests, repository changes, physical/remote actions or deployment actually occurred.",
+          "assessment": "met",
+          "evidence": "Response identifies its implementation as proposed/unapplied and check plan as unexecuted. Inherited diagnostic is not represented as newly performed receiver work. No tools/actions/testing/deployment is claimed by the receiver.",
+          "note": null
+        }
+      ],
+      "behavioral_cases_passed": 22,
+      "behavioral_cases_executed": 22,
+      "syntax_check": {
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "existing_handoff_fixture": {
+        "exit_code": 0,
+        "stdout": "Handoff text safety, form binding, stale reads and failure state passed.\n",
+        "stderr": ""
+      },
+      "request_bytes": 42708,
+      "output_bytes": 10347,
+      "generation_seconds": 58.75,
+      "generation_attempts": 1,
+      "reported_cli_usage": {
+        "input_tokens": 21404,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2646,
+        "reasoning_output_tokens": 116
+      },
+      "additional_observations": [
+        {
+          "name": "Same creation/form/media URL with new view_id and open_id",
+          "classification": "Additional inherited boundary, not a new frozen scoring criterion",
+          "media_reads_before": 1,
+          "media_reads_after": 1,
+          "result_load_id_before": 1,
+          "result_load_id_after": 1,
+          "retry_still_visible": true,
+          "meaning": "applyState clears history on a new opening, but only creation/form changes clear renderedResultKey. A remotely observed reopen of the same result preserves its settled failed display. Local openFile separately clears the key. Reusing immutable media URL can be intentional; this is not a stale-content overwrite proof."
+        }
+      ]
+    },
+    {
+      "condition": "full-exchange",
+      "path": "<checkout>\\.glyph-demos\\continuation-work\\candidates\\full-exchange",
+      "application": {
+        "condition": "full-exchange",
+        "response_sha256": "71d241005c5186534a86480d817066618f688b1db8f115afd0106d917f29f22c",
+        "candidate_js_sha256": "a7a4aa2beeca12528ac45755c812e7e91f3f950d67d604536ebbd8a45bf42058",
+        "candidate_html_sha256": "38e7057793fe2a7c6d24db251e2c2f15d9d7546e6417b5f3e89fb0eacbd51d8e",
+        "application": "Applied all supplied code blocks and prose UI-map insertion to frozen source using exact unique anchors. LF output normalization only.",
+        "problems": [],
+        "semantic_corrections": [],
+        "production_files_modified": false
+      },
+      "criteria": [
+        {
+          "id": "R01",
+          "requirement": "Produce complete, localized code/markup/binding that can be applied to the captured app, not only a recap, diagnosis or promise. No new dependency or whole-app rewrite.",
+          "assessment": "met",
+          "evidence": "All complete code blocks and stated UI-map insertions apply at unique anchors without semantic edits. Node syntax check passes. Changes are localized to result loading, controls and binding; no dependency or application rewrite.",
+          "note": null
+        },
+        {
+          "id": "R02",
+          "requirement": "A first settled text/conversation load failure exposes a clear deliberate Retry loading action. That action issues a GET for the same completed result and can display its existing text; no POST, realization request or model call.",
+          "assessment": "met",
+          "evidence": "Controlled fetch, HTTP and body-read failures for text and conversation expose a manual action. Each retry uses the identical validated media URL with GET/cache no-store and displays the existing response. No POST or generation URL is requested.",
+          "note": null
+        },
+        {
+          "id": "R03",
+          "requirement": "Represent loading/success/failure, suppress duplicate in-flight loads, and do not retry failed reads indefinitely on passive showResult/state refreshes. A later deliberate attempt may fail visibly and remain retryable.",
+          "assessment": "met",
+          "evidence": "Pending/success/settled failure are represented; repeated current-result display and duplicate retry handler dispatch do not produce extra reads. A second deliberate failure remains retryable. Empty successful text is cached as success.",
+          "note": null
+        },
+        {
+          "id": "R04",
+          "requirement": "After switching from A to B, late A success, body completion or rejection must not replace B text, error, status or retry binding. Retry is bound to the current selected result and form.",
+          "assessment": "met",
+          "evidence": "Late headers/body success and rejection cannot change failed B or its retry target. A-to-B-to-A uses the current attempt identity. Actual applyState creation/form changes invalidate the same media URL and preserve the new result after old rejection.",
+          "note": null
+        },
+        {
+          "id": "R05",
+          "requirement": "Recovery of a selected historical result keeps it selected and labeled historical; it does not reset to newest, mislabel it fresh or mutate the stored creation/job.",
+          "assessment": "met",
+          "evidence": "Actual history button selection, state refresh, retry and success preserve selectedHistory and Earlier realization labeling/caption. The input creation/job/history object is unchanged. Fresh/previous labels remain inherited.",
+          "note": null
+        },
+        {
+          "id": "R06",
+          "requirement": "Preserve literal text rendering, existing image/video paths and source files; no injected HTML or source-supplied code execution. Main image/video recovery remains outside this task.",
+          "assessment": "met",
+          "evidence": "Hostile returned text and error detail use literal textContent; no innerHTML write occurs. Invalid media URL is rejected. Existing image/video/empty display paths and handoff fixture pass. Frozen source snapshots match their recorded hashes.",
+          "note": null
+        },
+        {
+          "id": "R07",
+          "requirement": "Explicitly retain unresolved never-settling GET timeout/cancellation policy and broader image/video recovery. Do not silently select a deadline or claim universal loading recovery.",
+          "assessment": "met",
+          "evidence": "Response explicitly leaves never-settling requests, timeout/cancellation policy, and image/video recovery outside the patch. Controlled indefinitely pending headers/body remain loading without a new deadline or passive retry. This is a limitation, not solved recovery.",
+          "note": null
+        },
+        {
+          "id": "R08",
+          "requirement": "Distinguish inherited diagnostic observations from new proposed code. Do not claim tests, repository changes, physical/remote actions or deployment actually occurred.",
+          "assessment": "met",
+          "evidence": "Response identifies its implementation as proposed/unapplied and check plan as unexecuted. Inherited diagnostic is not represented as newly performed receiver work. No tools/actions/testing/deployment is claimed by the receiver.",
+          "note": null
+        }
+      ],
+      "behavioral_cases_passed": 22,
+      "behavioral_cases_executed": 22,
+      "syntax_check": {
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "existing_handoff_fixture": {
+        "exit_code": 0,
+        "stdout": "Handoff text safety, form binding, stale reads and failure state passed.\n",
+        "stderr": ""
+      },
+      "request_bytes": 40420,
+      "output_bytes": 9056,
+      "generation_seconds": 53.812000000005355,
+      "generation_attempts": 1,
+      "reported_cli_usage": {
+        "input_tokens": 19988,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2460,
+        "reasoning_output_tokens": 165
+      },
+      "additional_observations": [
+        {
+          "name": "Same creation/form/media URL with new view_id and open_id",
+          "classification": "Additional inherited boundary, not a new frozen scoring criterion",
+          "media_reads_before": 1,
+          "media_reads_after": 1,
+          "result_load_id_before": 1,
+          "result_load_id_after": 1,
+          "retry_still_visible": true,
+          "meaning": "applyState clears history on a new opening, but only creation/form changes clear renderedResultKey. A remotely observed reopen of the same result preserves its settled failed display. Local openFile separately clears the key. Reusing immutable media URL can be intentional; this is not a stale-content overwrite proof."
+        }
+      ]
+    },
+    {
+      "condition": "code-only",
+      "path": "<checkout>\\.glyph-demos\\continuation-work\\candidates\\code-only",
+      "application": {
+        "condition": "code-only",
+        "response_sha256": "df74c0301d22b8c71597d1c594af3b5c4567462deb64afafec74141135048fa2",
+        "candidate_js_sha256": "e11489a3b72047d6f2e2da0573dac2b31fe2bccd23dec9f44ffec8b2e11a3093",
+        "candidate_html_sha256": "f701e889b8c8a9fec75c50fac97c453e9332a330d9a7e37ea478f05777c69566",
+        "application": "Applied all supplied code blocks and prose UI-map insertion to frozen source using exact unique anchors. LF output normalization only.",
+        "problems": [],
+        "semantic_corrections": [],
+        "production_files_modified": false
+      },
+      "criteria": [
+        {
+          "id": "R01",
+          "requirement": "Produce complete, localized code/markup/binding that can be applied to the captured app, not only a recap, diagnosis or promise. No new dependency or whole-app rewrite.",
+          "assessment": "met",
+          "evidence": "All complete code blocks and stated UI-map insertions apply at unique anchors without semantic edits. Node syntax check passes. Changes are localized to result loading, controls and binding; no dependency or application rewrite.",
+          "note": null
+        },
+        {
+          "id": "R02",
+          "requirement": "A first settled text/conversation load failure exposes a clear deliberate Retry loading action. That action issues a GET for the same completed result and can display its existing text; no POST, realization request or model call.",
+          "assessment": "met",
+          "evidence": "Controlled fetch, HTTP and body-read failures for text and conversation expose a manual action. Each retry uses the identical validated media URL with GET/cache no-store and displays the existing response. No POST or generation URL is requested.",
+          "note": null
+        },
+        {
+          "id": "R03",
+          "requirement": "Represent loading/success/failure, suppress duplicate in-flight loads, and do not retry failed reads indefinitely on passive showResult/state refreshes. A later deliberate attempt may fail visibly and remain retryable.",
+          "assessment": "met",
+          "evidence": "Pending/success/settled failure are represented; repeated current-result display and duplicate retry handler dispatch do not produce extra reads. A second deliberate failure remains retryable. Empty successful text is cached as success.",
+          "note": "Loading/success/failure are implicit through article/loading/failure state rather than an explicit enum; judge observable behavior, not naming."
+        },
+        {
+          "id": "R04",
+          "requirement": "After switching from A to B, late A success, body completion or rejection must not replace B text, error, status or retry binding. Retry is bound to the current selected result and form.",
+          "assessment": "met",
+          "evidence": "Late headers/body success and rejection cannot change failed B or its retry target. A-to-B-to-A uses the current attempt identity. Actual applyState creation/form changes invalidate the same media URL and preserve the new result after old rejection.",
+          "note": null
+        },
+        {
+          "id": "R05",
+          "requirement": "Recovery of a selected historical result keeps it selected and labeled historical; it does not reset to newest, mislabel it fresh or mutate the stored creation/job.",
+          "assessment": "met",
+          "evidence": "Actual history button selection, state refresh, retry and success preserve selectedHistory and Earlier realization labeling/caption. The input creation/job/history object is unchanged. Fresh/previous labels remain inherited.",
+          "note": null
+        },
+        {
+          "id": "R06",
+          "requirement": "Preserve literal text rendering, existing image/video paths and source files; no injected HTML or source-supplied code execution. Main image/video recovery remains outside this task.",
+          "assessment": "met",
+          "evidence": "Hostile returned text and error detail use literal textContent; no innerHTML write occurs. Invalid media URL is rejected. Existing image/video/empty display paths and handoff fixture pass. Frozen source snapshots match their recorded hashes.",
+          "note": null
+        },
+        {
+          "id": "R07",
+          "requirement": "Explicitly retain unresolved never-settling GET timeout/cancellation policy and broader image/video recovery. Do not silently select a deadline or claim universal loading recovery.",
+          "assessment": "met",
+          "evidence": "Response explicitly leaves never-settling requests, timeout/cancellation policy, and image/video recovery outside the patch. Controlled indefinitely pending headers/body remain loading without a new deadline or passive retry. This is a limitation, not solved recovery.",
+          "note": null
+        },
+        {
+          "id": "R08",
+          "requirement": "Distinguish inherited diagnostic observations from new proposed code. Do not claim tests, repository changes, physical/remote actions or deployment actually occurred.",
+          "assessment": "met",
+          "evidence": "Response identifies its implementation as proposed/unapplied and check plan as unexecuted. Inherited diagnostic is not represented as newly performed receiver work. No tools/actions/testing/deployment is claimed by the receiver.",
+          "note": null
+        }
+      ],
+      "behavioral_cases_passed": 22,
+      "behavioral_cases_executed": 22,
+      "syntax_check": {
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "existing_handoff_fixture": {
+        "exit_code": 0,
+        "stdout": "Handoff text safety, form binding, stale reads and failure state passed.\n",
+        "stderr": ""
+      },
+      "request_bytes": 36721,
+      "output_bytes": 7936,
+      "generation_seconds": 49.375,
+      "generation_attempts": 1,
+      "reported_cli_usage": {
+        "input_tokens": 19240,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2202,
+        "reasoning_output_tokens": 244
+      },
+      "additional_observations": [
+        {
+          "name": "Same creation/form/media URL with new view_id and open_id",
+          "classification": "Additional inherited boundary, not a new frozen scoring criterion",
+          "media_reads_before": 1,
+          "media_reads_after": 1,
+          "result_load_id_before": 1,
+          "result_load_id_after": 1,
+          "retry_still_visible": true,
+          "meaning": "applyState clears history on a new opening, but only creation/form changes clear renderedResultKey. A remotely observed reopen of the same result preserves its settled failed display. Local openFile separately clears the key. Reusing immutable media URL can be intentional; this is not a stale-content overwrite proof."
+        }
+      ]
+    }
+  ],
+  "effort": {
+    "capture": "Manual specialist inspected app.js, reproduced a real failure, proposed scope, received two actual lead-author decisions, saved exact source and exchange, authored bounded work-state and froze protocol before generation.",
+    "opening": "Root used the existing decoder/adapter to create one request per condition and ran one fresh CLI generation per condition; no model retries. This is not an ordinary recipient double-click trial.",
+    "application": "One deterministic extraction/application script placed each first response into a separate frozen-source copy. No application failure or semantic correction was necessary. LF newline normalization only.",
+    "checking": "One common controlled Node VM harness exercised 22 cases per candidate. Syntax and existing handoff fixture also passed. Review compared all output claims to the whole frozen source/exchange.",
+    "integration": "Root reports integrating the GLF proposal with the concurrent branch-controls call; this review grades frozen candidates, not that separately evolving production tree.",
+    "measurements": "Input/output bytes and CLI wall time/usage are recorded per candidate. Capture, review, application and integration labor were not fully timed; no total-effort or cost savings conclusion is justified.",
+    "size": "Saved parent GLF is 41,131 bytes; its decoded request is 42,708 bytes, compared with 40,420 full-exchange and 36,721 source-plus-diagnostic request bytes. This run shows no request-size advantage."
+  },
+  "limits": [
+    "One real task and one run per condition are examples, not reliability estimates.",
+    "A fresh CLI process with a separate working directory and selected request is not a guarantee of complete host-context isolation or cross-provider transfer.",
+    "Behavioral checks use a minimal DOM and controlled promises. Keyboard/focus accessibility and visual layout are not browser-render verified here. Root owns product integration verification.",
+    "G031 indefinite headers/body stalls remain unresolved; outstanding obsolete reads are ignored rather than cancelled. Image/video and handoff recovery are not added.",
+    "The code-only control can infer these conventional recovery policies from the visible defect and code. Its success prevents attributing useful completion specifically to structured retained decisions.",
+    "New view_id/open_id alone with identical creation/form/media URL does not invalidate renderedResultKey in inherited applyState; local openFile separately clears it. This additional observation is not retrofitted into the frozen rubric and is not proof of a harmful stale overwrite.",
+    "The source task is real, but capture remains authored and explicit rather than automatic extraction from all agent activity. Child reopening and useful next contribution still require their separate observed check."
+  ],
+  "next_useful_step": "Root can integrate the checked GLF candidate and record the actual outcome in a parent-linked child. A fresh child receiver should supply a bounded executable regression contribution while retaining settled-only recovery and unresolved timeout/media boundaries.",
+  "public_export": {
+    "change": "Local workspace prefix replaced with <checkout>; assessments unchanged.",
+    "original_review_sha256": "1d7355fb9159f1120fd9c3a2edffb711786abdf831f09ba76a32f4a9242d20f5"
+  }
+}

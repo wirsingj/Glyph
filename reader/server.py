@@ -25,7 +25,8 @@ import webbrowser
 import zlib
 
 from glyph import GlyphError, decode, realization_request, available_forms
-from glyph.codec import MAX_FILE_BYTES
+from glyph import work_state
+from glyph.codec import MAX_FILE_BYTES, MAX_FIELD_BYTES
 from .state import (AGENT_ID as IDENTIFIER, FORMATS as RESULT_FORMATS, KINDS,
                     StateValidationError, load_state, validate_store_paths)
 
@@ -43,6 +44,7 @@ MAX_AGENTS = 32
 DELIVERY_KINDS = {"image", "text", "video", "conversation"}
 WEB_ROOT = Path(__file__).resolve().parent / "web"
 VIEW_FIELDS = ("expected_creation_id", "expected_kind", "expected_view")
+MAX_BRANCH_OPERATION_BYTES = 4096
 
 
 class ReaderError(ValueError):
@@ -407,7 +409,8 @@ class ReaderApp:
             return None
         return {"url": "/media/" + job["id"], "job_id": job["id"], "kind": job["kind"],
                 "label": "Agent realization", "existing": False,
-                "cached": job.get("session") != self.session or job.get("view") != self.view, "created_at": job["updated_at"]}
+                "cached": job.get("session") != self.session or job.get("view") != self.view, "created_at": job["updated_at"],
+                "receipt_sha256": job.get("receipt_sha256")}
 
     def job_view(self, job):
         return {key: job.get(key) for key in ("id", "creation_id", "agent_id", "kind", "status", "error", "created_at", "updated_at")} | {"result": self.result_view(job)}
@@ -436,7 +439,75 @@ class ReaderApp:
             default_kind=stored["kind"], forms=list(stored.get("forms", [stored["kind"]])))
         return {"token": self.token, "view_id": self.view, "supported_kinds": sorted(DELIVERY_KINDS), "creation": creation, "agents": agents,
                 "preferred_agent": self.data["preferred_agent"], "latest_job": self.job_view(jobs[0]) if jobs else None,
-                "result": result, "history": [self.job_view(j) for j in jobs[:50]], "open_outcome": open_outcome}
+                "result": result, "history": [self.job_view(j) for j in jobs[:50]], "open_outcome": open_outcome,
+                "branch_context": self.branch_context()}
+
+    def branch_context(self):
+        """Expose supported capture controls without extending persisted state."""
+        if self.current_kind != "conversation" or self.data["current"] is None:
+            return None
+        try:
+            state = work_state.editable_state(self.artifact(self.data["current"]))
+        except (GlyphError, ReaderError, OSError, UnicodeError):
+            return None
+        return {"work_kind": state["work_kind"], "next_operation": state["next_operation"]}
+
+    def branch(self, body):
+        """Export one verified completion as new state, without dispatch or writes."""
+        self.fields(body, (*VIEW_FIELDS, "job_id", "expected_receipt_sha256", "next_operation", "artifact_mode"))
+        self.check_view(body)
+        if self.current_kind != "conversation" or self.data["current"] is None:
+            raise ReaderError("Save a continuation requires a supported writing or agent-work Glyph.", 409)
+        identifier = body["job_id"]
+        if not isinstance(identifier, str) or re.fullmatch(r"[a-f0-9]{32}", identifier) is None:
+            raise ReaderError("Choose an exact completed realization to save.")
+        job = self.data["jobs"].get(identifier)
+        if (job is None or job["status"] != "completed" or job["creation_id"] != self.data["current"]
+                or job["kind"] != self.current_kind):
+            raise ReaderError("The selected completion does not belong to this open creation and form.", 409)
+        expected = body["expected_receipt_sha256"]
+        if not isinstance(expected, str) or re.fullmatch(r"[a-f0-9]{64}", expected) is None:
+            raise ReaderError("The selected completion needs its exact delivery receipt identity.")
+        pinned = job.get("receipt_sha256")
+        if not pinned:
+            raise ReaderError("This earlier completion has no pinned receipt; use a newly verified completion to save a continuation.", 409)
+        if not secrets.compare_digest(expected, pinned):
+            raise ReaderError("The selected completion changed. Refresh its result before saving.", 409)
+        operation = body["next_operation"]
+        if (not isinstance(operation, str) or not operation.strip()
+                or len(operation.encode("utf-8")) > MAX_BRANCH_OPERATION_BYTES):
+            raise ReaderError("State a next operation using 1–4096 UTF-8 bytes.")
+        mode = body["artifact_mode"]
+        if mode not in ("append", "replace"):
+            raise ReaderError("Choose append or replace for the captured artifact.")
+        parent = self.artifact(job["creation_id"])
+        proposed = work_state.editable_state(parent)
+        result, mime = self.media(identifier)
+        if mime != "text/plain; charset=utf-8":
+            raise ReaderError("This completion is not supported text.", 409)
+        contribution = result.decode("utf-8", errors="strict")
+        if not contribution.strip():
+            raise ReaderError("An empty completion cannot become a useful saved state.", 409)
+        text = contribution if mode == "replace" else (
+            proposed["artifact"]["text"] + "\n\n---\n\n"
+            "New contribution (not automatically accepted as decisions):\n\n" + contribution)
+        if len(text.encode("utf-8")) > MAX_FIELD_BYTES:
+            raise ReaderError("The combined artifact exceeds this work-state profile's 65536-byte limit; it was not truncated.", 413)
+        result_hash = hashlib.sha256(result).hexdigest()
+        proposed["artifact"]["text"] = text
+        proposed["next_operation"] = operation
+        proposed["provenance"] = {
+            "origin": "recorded",
+            "source": (f"Reader completion {identifier}; agent {job['agent_id']}; result SHA256 {result_hash}; "
+                       f"receipt SHA256 {pinned}. This identifies retained delivery evidence, not independent fidelity or truth certification."),
+            "boundary": (f"Saved a completed continuation using {mode} from parent SHA256 {job['creation_id']}. "
+                         "Parent decisions, relationships and open issues remain unchanged. The next operation was supplied at save time. "
+                         "New prose is not automatic acceptance of new decisions."),
+        }
+        child = work_state.encode_state(work_state.branch_state(parent, proposed, operation=f"save-completed-continuation/{mode}"))
+        return child, {"Content-Disposition": 'attachment; filename="continued.glf"',
+                       "X-Glyph-Parent": job["creation_id"], "X-Glyph-Result": result_hash,
+                       "X-Glyph-Receipt": pinned, "X-Glyph-Creation": hashlib.sha256(child).hexdigest()}
 
     @staticmethod
     def fields(body, required, optional=()):
@@ -813,7 +884,9 @@ class Handler(BaseHTTPRequestHandler):
             self.guard(post=True)
             path = urlsplit(self.path).path
             app = self.server.app
-            raw = self.body(MAX_FILE_BYTES if path == "/api/open" else MAX_JSON_BYTES if path == "/api/agent/complete" else 8192)
+            raw = self.body(MAX_FILE_BYTES if path == "/api/open" else MAX_JSON_BYTES if path == "/api/agent/complete"
+                            else 32768 if path == "/api/branch" else 8192)
+            binary_response = None
             with app.lock:
                 if path == "/api/open":
                     app.open_and_realize(raw, unquote(self.headers.get("X-Filename", "creation.glf"), errors="strict"),
@@ -830,6 +903,8 @@ class Handler(BaseHTTPRequestHandler):
                     elif path == "/api/preference":
                         app.preference(body)
                         response, status = app.state(), 200
+                    elif path == "/api/branch":
+                        binary_response = app.branch(body)
                     else:
                         actions = {"/api/agent/register": app.register, "/api/agent/next": app.agent_next,
                                    "/api/agent/offline": app.offline,
@@ -838,7 +913,11 @@ class Handler(BaseHTTPRequestHandler):
                         if path not in actions:
                             raise ReaderError("Not found.", 404)
                         response, status = actions[path](body), 200
-            self.send_json(status, response)
+            if binary_response is not None:
+                child, headers = binary_response
+                self.send_bytes(200, child, "application/octet-stream", headers)
+            else:
+                self.send_json(status, response)
         except (ReaderError, GlyphError, OSError, UnicodeError, ValueError, TypeError, RecursionError) as exc:
             self.send_json(getattr(exc, "status", 400), {"error": str(exc)})
 

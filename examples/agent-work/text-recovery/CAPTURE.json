@@ -1,0 +1,22 @@
+{
+  "parent_sha256": "6fdc8e1b1fa838b5ebe18f246dc198323471a2bcc24db701d6479cd0fab5c132",
+  "child_sha256": "aea90ff9658221594e5b5be947de45f89ed07dff0bdf549166044d02c88f989f",
+  "child_bytes": 56958,
+  "artifact_bytes": 47988,
+  "parent_verification": {
+    "parent_sha256": "6fdc8e1b1fa838b5ebe18f246dc198323471a2bcc24db701d6479cd0fab5c132",
+    "change_count": 7,
+    "matches": true
+  },
+  "new_decision": "implementation_accepted",
+  "checks_sha256": "339bec48ad27493d20b5dbeef0ab5b915726b586fb6255e8dbf0d3006efba170",
+  "criteria": [
+    "Produce complete applicable executable regression code rather than a recap",
+    "Retain all original same-result/manual-only/stale/history/literal rendering boundaries",
+    "Use original source plus accepted implementation and real check status without asking user to reconstruct",
+    "Distinguish inherited observations from unexecuted new tests",
+    "Preserve unresolved never-settling and image/video scope"
+  ],
+  "attempts": 1,
+  "automatic_retries": 0
+}

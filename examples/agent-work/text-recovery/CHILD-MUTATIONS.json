@@ -1,0 +1,65 @@
+{
+  "date": "2026-11-30",
+  "scope": "Six intentionally broken ignored copies; original first proposal fixture and actual production app unchanged. A mutation is detected when the child fixture exits nonzero with an assertion; this does not establish exhaustive coverage.",
+  "fixture_sha256": "f7406723a57c4cacc535b69316c81c5dada4acc50f9a0e91c575ae11fc55d76f",
+  "results": [
+    {
+      "mutation": "retry-generates-post",
+      "path": "<checkout>\\.glyph-demos\\continuation-work\\child-review\\mutants\\retry-generates-post.js",
+      "source_sha256": "34a8fb61c4592f7fd2bd02648339d4ebfe42b7a74085955bc4dfa01d938a0d67",
+      "exit_code": 1,
+      "detected": true,
+      "stdout": "{\"status\":\"failed\",\"completed_checks\":0,\"error\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\\n0 !== 1\\n\\n    at C:\\\\Users\\\\wirsi\\\\OneDrive\\\\Desktop\\\\git\\\\Glyph\\\\.glyph-demos\\\\continuation-work\\\\child-review\\\\first-proposal.cjs:214:16\\n    at async test (C:\\\\Users\\\\wirsi\\\\OneDrive\\\\Desktop\\\\git\\\\Glyph\\\\.glyph-demos\\\\continuation-work\\\\child-review\\\\first-proposal.cjs:198:3)\\n    at async C:\\\\Users\\\\wirsi\\\\OneDrive\\\\Desktop\\\\git\\\\Glyph\\\\.glyph-demos\\\\continuation-work\\\\child-review\\\\first-proposal.cjs:209:7\"}\n",
+      "stderr": ""
+    },
+    {
+      "mutation": "passive-retries-failure",
+      "path": "<checkout>\\.glyph-demos\\continuation-work\\child-review\\mutants\\passive-retries-failure.js",
+      "source_sha256": "3df5becf11719ea5d02e650139e0a65d1fe3d63ec994a44f9c7fb6cd8306e94b",
+      "exit_code": 1,
+      "detected": true,
+      "stdout": "{\"status\":\"failed\",\"completed_checks\":0,\"error\":\"AssertionError [ERR_ASSERTION]: polling cannot retry a settled failure\\n\\n2 !== 1\\n\\n    at C:\\\\Users\\\\wirsi\\\\OneDrive\\\\Desktop\\\\git\\\\Glyph\\\\.glyph-demos\\\\continuation-work\\\\child-review\\\\first-proposal.cjs:230:16\\n    at async test (C:\\\\Users\\\\wirsi\\\\OneDrive\\\\Desktop\\\\git\\\\Glyph\\\\.glyph-demos\\\\continuation-work\\\\child-review\\\\first-proposal.cjs:198:3)\\n    at async C:\\\\Users\\\\wirsi\\\\OneDrive\\\\Desktop\\\\git\\\\Glyph\\\\.glyph-demos\\\\continuation-work\\\\child-review\\\\first-proposal.cjs:209:7\"}\n",
+      "stderr": ""
+    },
+    {
+      "mutation": "stale-completions-overwrite",
+      "path": "<checkout>\\.glyph-demos\\continuation-work\\child-review\\mutants\\stale-completions-overwrite.js",
+      "source_sha256": "cbbbf6a1fed97e875e898b6f06c17e71353eb83cd29288438ba8d19284fee949",
+      "exit_code": 1,
+      "detected": true,
+      "stdout": "{\"status\":\"failed\",\"completed_checks\":6,\"error\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n+ actual - expected\\n\\n+ 'Obsolete A'\\n- 'Current B'\\n\\n    at succeeded (C:\\\\Users\\\\wirsi\\\\OneDrive\\\\Desktop\\\\git\\\\Glyph\\\\.glyph-demos\\\\continuation-work\\\\child-review\\\\first-proposal.cjs:186:10)\\n    at C:\\\\Users\\\\wirsi\\\\OneDrive\\\\Desktop\\\\git\\\\Glyph\\\\.glyph-demos\\\\continuation-work\\\\child-review\\\\first-proposal.cjs:302:9\\n    at async test (C:\\\\Users\\\\wirsi\\\\OneDrive\\\\Desktop\\\\git\\\\Glyph\\\\.glyph-demos\\\\continuation-work\\\\child-review\\\\first-proposal.cjs:198:3)\\n    at async C:\\\\Users\\\\wirsi\\\\OneDrive\\\\Desktop\\\\git\\\\Glyph\\\\.glyph-demos\\\\continuation-work\\\\child-review\\\\first-proposal.cjs:274:7\"}\n",
+      "stderr": ""
+    },
+    {
+      "mutation": "history-retry-clears-selection",
+      "path": "<checkout>\\.glyph-demos\\continuation-work\\child-review\\mutants\\history-retry-clears-selection.js",
+      "source_sha256": "f5fe707e4c4ec72ff0c07d8e669625d2fc396215b0a80023978ed37839f401a6",
+      "exit_code": 1,
+      "detected": true,
+      "stdout": "{\"status\":\"failed\",\"completed_checks\":14,\"error\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n\\nnull !== 'older'\\n\\n    at C:\\\\Users\\\\wirsi\\\\OneDrive\\\\Desktop\\\\git\\\\Glyph\\\\.glyph-demos\\\\continuation-work\\\\child-review\\\\first-proposal.cjs:335:12\\n    at async test (C:\\\\Users\\\\wirsi\\\\OneDrive\\\\Desktop\\\\git\\\\Glyph\\\\.glyph-demos\\\\continuation-work\\\\child-review\\\\first-proposal.cjs:198:3)\\n    at async C:\\\\Users\\\\wirsi\\\\OneDrive\\\\Desktop\\\\git\\\\Glyph\\\\.glyph-demos\\\\continuation-work\\\\child-review\\\\first-proposal.cjs:311:3\"}\n",
+      "stderr": ""
+    },
+    {
+      "mutation": "unsafe-html-result",
+      "path": "<checkout>\\.glyph-demos\\continuation-work\\child-review\\mutants\\unsafe-html-result.js",
+      "source_sha256": "0978cbe7e19e32c1b5782c899f1fc30f8f1afcc778436993fd262018d5d13358",
+      "exit_code": 1,
+      "detected": true,
+      "stdout": "{\"status\":\"failed\",\"completed_checks\":0,\"error\":\"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n+ actual - expected\\n\\n+ ''\\n- '<script>globalThis.injected = true</script><img src=x onerror=\\\"bad()\\\">'\\n\\n    at succeeded (C:\\\\Users\\\\wirsi\\\\OneDrive\\\\Desktop\\\\git\\\\Glyph\\\\.glyph-demos\\\\continuation-work\\\\child-review\\\\first-proposal.cjs:186:10)\\n    at C:\\\\Users\\\\wirsi\\\\OneDrive\\\\Desktop\\\\git\\\\Glyph\\\\.glyph-demos\\\\continuation-work\\\\child-review\\\\first-proposal.cjs:260:9\\n    at async test (C:\\\\Users\\\\wirsi\\\\OneDrive\\\\Desktop\\\\git\\\\Glyph\\\\.glyph-demos\\\\continuation-work\\\\child-review\\\\first-proposal.cjs:198:3)\\n    at async C:\\\\Users\\\\wirsi\\\\OneDrive\\\\Desktop\\\\git\\\\Glyph\\\\.glyph-demos\\\\continuation-work\\\\child-review\\\\first-proposal.cjs:209:7\"}\n",
+      "stderr": ""
+    },
+    {
+      "mutation": "duplicate-inflight-retries",
+      "path": "<checkout>\\.glyph-demos\\continuation-work\\child-review\\mutants\\duplicate-inflight-retries.js",
+      "source_sha256": "1c66c507f590c85af859b9ff0a9debdbd209833769296a5f01e5773e9837ce59",
+      "exit_code": 1,
+      "detected": true,
+      "stdout": "{\"status\":\"failed\",\"completed_checks\":0,\"error\":\"AssertionError [ERR_ASSERTION]: pending headers suppress duplicate retries\\n\\n5 !== 2\\n\\n    at C:\\\\Users\\\\wirsi\\\\OneDrive\\\\Desktop\\\\git\\\\Glyph\\\\.glyph-demos\\\\continuation-work\\\\child-review\\\\first-proposal.cjs:239:16\\n    at async test (C:\\\\Users\\\\wirsi\\\\OneDrive\\\\Desktop\\\\git\\\\Glyph\\\\.glyph-demos\\\\continuation-work\\\\child-review\\\\first-proposal.cjs:198:3)\\n    at async C:\\\\Users\\\\wirsi\\\\OneDrive\\\\Desktop\\\\git\\\\Glyph\\\\.glyph-demos\\\\continuation-work\\\\child-review\\\\first-proposal.cjs:209:7\"}\n",
+      "stderr": ""
+    }
+  ],
+  "public_export": {
+    "change": "Workspace prefix replaced with <checkout>; judgments unchanged.",
+    "original_sha256": "4680b164d32ce0e9a215b151d191818948b68fa798dd4d41f0f9825f20893663"
+  }
+}

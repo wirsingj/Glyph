@@ -11,6 +11,9 @@ const ui = Object.fromEntries([
   "history-section", "history-items", "connection-state", "drop-overlay", "announcer",
   "form-control", "form-select",
   "captured-state", "captured-state-text", "save-handoff",
+  "text-load-controls", "text-load-status", "retry-text-load",
+  "save-continuation", "continuation-form", "continuation-mode", "continuation-next",
+  "continuation-download", "continuation-cancel",
 ].map((id) => [id, $(id)]));
 
 let state = null;
@@ -27,6 +30,46 @@ let resultLoadId = 0;
 let polling = false;
 let handoffKey = "";
 let handoffLoadId = 0;
+let displayedTextLoad = null;
+
+function updateTextLoadControls() {
+  const load = displayedTextLoad;
+  ui["text-load-controls"].hidden = !load;
+  ui["retry-text-load"].hidden = load?.phase !== "failed";
+  ui["retry-text-load"].disabled = load?.phase !== "failed";
+  ui["text-load-status"].textContent = !load ? ""
+    : load.phase === "loading" ? "Opening the completed text realization…"
+    : load.phase === "success" ? "Text realization loaded."
+    : `${load.error} Retry loading reads the same completed realization.`;
+}
+
+async function loadDisplayedText(load) {
+  if (displayedTextLoad !== load || load.phase === "loading"
+      || load.loadId !== resultLoadId) return;
+
+  load.phase = "loading";
+  load.error = "";
+  ui["realization-text"].textContent = "Opening the text…";
+  updateTextLoadControls();
+
+  try {
+    const response = await fetch(load.url, {cache: "no-store"});
+    if (!response.ok) throw new Error("This text realization could not be opened.");
+    const text = await response.text();
+    if (displayedTextLoad !== load || load.loadId !== resultLoadId) return;
+    load.phase = "success";
+    ui["realization-text"].textContent = text;
+    updateTextLoadControls();
+  } catch (error) {
+    if (displayedTextLoad !== load || load.loadId !== resultLoadId) return;
+    load.phase = "failed";
+    load.error = typeof error?.message === "string" && error.message
+      ? error.message : "This text realization could not be opened.";
+    ui["realization-text"].textContent = "";
+    updateTextLoadControls();
+  }
+}
+let branchFormKey = "";
 
 const busyStatuses = new Set(["queued", "pending", "running", "claimed"]);
 const noFreshOpeningStatuses = new Set(["no_capable_agent", "unsupported", "blocked"]);
@@ -55,6 +98,70 @@ function updateGlyphDownload() {
     && !/^(con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$)/i.test(filename);
   link.href = `/glyph/${creation.id}.glf`;
   link.download = safeName ? filename : "creation.glf";
+}
+
+function selectedBranchResult() {
+  const result = selectedHistory
+    ? state?.history?.find((job) => job.id === selectedHistory)?.result : state?.result;
+  return state?.branch_context && state?.creation?.kind === "conversation"
+    && result?.kind === "conversation" && /^[a-f0-9]{32}$/.test(result.job_id || "")
+    && /^[a-f0-9]{64}$/.test(result.receipt_sha256 || "") ? result : null;
+}
+
+function updateBranchControls() {
+  const result = selectedBranchResult();
+  const key = result ? `${state.creation.id}/${state.view_id}/${result.job_id}` : "";
+  if (key !== branchFormKey) {
+    branchFormKey = key;
+    ui["continuation-form"].hidden = true;
+    ui["continuation-mode"].value = state?.branch_context?.work_kind === "writing" ? "replace" : "append";
+    ui["continuation-next"].value = "Continue from this version, preserving the retained decisions and unresolved questions.";
+  }
+  ui["save-continuation"].hidden = !result;
+  const disabled = !result || requestPending || connectionLost;
+  for (const id of ["save-continuation", "continuation-download", "continuation-mode", "continuation-next", "continuation-cancel"]) {
+    ui[id].disabled = disabled;
+  }
+}
+
+async function exportContinuation(event) {
+  event.preventDefault();
+  const result = selectedBranchResult();
+  const operation = ui["continuation-next"].value.trim();
+  if (!result || requestPending || connectionLost) return;
+  if (!operation) { setError("Describe what should happen next before saving."); return; }
+  const context = viewContext();
+  const request = {job_id: result.job_id, expected_receipt_sha256: result.receipt_sha256,
+    next_operation: operation, artifact_mode: ui["continuation-mode"].value, ...context};
+  const token = state.token;
+  if (!beginMutation()) return;
+  setError("");
+  try {
+    const response = await fetch("/api/branch", {method: "POST", cache: "no-store",
+      headers: {"Content-Type": "application/json", "X-Glyph-Token": token}, body: JSON.stringify(request)});
+    if (!response.ok) await parseResponse(response);
+    if (response.headers.get("X-Glyph-Parent") !== context.expected_creation_id
+        || response.headers.get("X-Glyph-Receipt") !== result.receipt_sha256) {
+      throw new Error("The continuation did not match the selected creation and result.");
+    }
+    const blob = await response.blob();
+    if (state?.creation?.id !== context.expected_creation_id || state?.view_id !== context.expected_view
+        || state?.creation?.kind !== context.expected_kind) {
+      throw new Error("The open creation changed. Select its continuation before saving again.");
+    }
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "continuation.glf";
+    link.click();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    ui["continuation-form"].hidden = true;
+    announce("Saved a new continuation Glyph. The original stays unchanged.");
+  } catch (error) {
+    setError(error.message);
+  } finally {
+    finishMutation();
+  }
 }
 
 async function updateHandoff() {
@@ -262,10 +369,12 @@ function updateStatus(canRealize) {
   ui["image-action"].disabled = disabled;
   ui["realize-label"].textContent = busy ? job.status === "queued" ? "Requested…" : "Realizing…" : state.result ? "Realize again" : "Realize this";
   ui["connection-state"].textContent = connectionLost ? "Reader disconnected" : canRealize ? "Reader connected · agent available" : "Reader connected · waiting for agent";
+  updateBranchControls();
   announce(title);
 }
 
 async function showResult(result, historical = false) {
+  updateBranchControls();
   const url = mediaURL(result);
   const key = url ? `${url}|${result.kind}|${historical}` : "empty";
   const belongsToLatest = state?.latest_job?.status === "completed"
@@ -274,7 +383,7 @@ async function showResult(result, historical = false) {
   const fresh = Boolean(result && !historical && !result.existing && !result.cached && belongsToLatest && !noFreshOpening);
   ui["realization-label"].textContent = historical ? "Earlier realization" : fresh ? "Fresh agent realization" : result ? "Previous realization" : "Not realized yet";
   ui["image-caption"].textContent = historical
-    ? "An earlier realization. Creating again still uses the captured file, not this image."
+    ? "An earlier realization. Creating again still uses the captured file, not this result."
     : result && noFreshOpening
       ? "You’re viewing a previous realization. No fresh realization was made for this opening."
     : result && busyJob()
@@ -294,17 +403,23 @@ async function showResult(result, historical = false) {
       : state?.creation ? "Choose a capable agent and realize it for the first time." : "Open a creation to see what it can become.";
     ui["empty-open"].hidden = Boolean(state?.creation);
   }
+
+  // Keep loading, successful and failed displays cached. Only the explicit
+  // retry binding below retries a settled failure in the current display.
   if (key === renderedResultKey) return;
   ui["realization-video"].pause();
   ui["realization-video"].removeAttribute("src");
   ui["realization-video"].load();
   renderedResultKey = key;
   const loadId = ++resultLoadId;
+  displayedTextLoad = null;
+  updateTextLoadControls();
   ui["image-action"].hidden = true;
   ui["realization-text"].hidden = true;
   ui["realization-video"].hidden = true;
   ui["empty-stage"].hidden = Boolean(url);
   if (!url) return;
+
   if (result.kind === "image") {
     ui["realization-image"].alt = `Realization of ${state.creation?.title || "this Glyph"}`;
     ui["realization-image"].src = url;
@@ -313,19 +428,10 @@ async function showResult(result, historical = false) {
     ui["realization-video"].src = url;
     ui["realization-video"].hidden = false;
   } else if (result.kind === "text" || result.kind === "conversation") {
-    ui["realization-text"].textContent = "Opening the text…";
     ui["realization-text"].hidden = false;
-    try {
-      const response = await fetch(url, {cache: "no-store"});
-      if (!response.ok) throw new Error("This text realization could not be opened.");
-      const text = await response.text();
-      if (loadId === resultLoadId) ui["realization-text"].textContent = text;
-    } catch (error) {
-      if (loadId === resultLoadId) {
-        ui["realization-text"].textContent = "";
-        setError(error.message);
-      }
-    }
+    const load = {url, loadId, phase: "idle", error: ""};
+    displayedTextLoad = load;
+    await loadDisplayedText(load);
   } else {
     ui["empty-stage"].hidden = false;
     ui["empty-title"].textContent = "This realization needs another viewer.";
@@ -453,9 +559,21 @@ async function openFile(file) {
 }
 
 ui["open-file"].addEventListener("click", () => ui["file-input"].click());
+ui["save-continuation"].addEventListener("click", () => {
+  if (ui["save-continuation"].disabled || !selectedBranchResult()) return;
+  ui["continuation-form"].hidden = false;
+  ui["continuation-next"].focus();
+});
+ui["continuation-cancel"].addEventListener("click", () => { ui["continuation-form"].hidden = true; });
+ui["continuation-form"].addEventListener("submit", exportContinuation);
 ui["empty-open"].addEventListener("click", () => ui["file-input"].click());
 ui["file-input"].addEventListener("change", () => openFile(ui["file-input"].files[0]));
 ui.realize.addEventListener("click", realize);
+ui["retry-text-load"].addEventListener("click", () => {
+  const load = displayedTextLoad;
+  if (!load || load.phase !== "failed") return;
+  void loadDisplayedText(load);
+});
 ui["image-action"].addEventListener("click", realize);
 ui["realization-image"].addEventListener("error", () => setError("This image realization could not be loaded. The captured file is still open."));
 ui["form-select"].addEventListener("change", async () => {

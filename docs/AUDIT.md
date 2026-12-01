@@ -1,4 +1,4 @@
-<!-- yaiml-revision: 0.32.36e7cb263708afa4 -->
+<!-- yaiml-revision: 0.36.a24a2c99abe53aab -->
 # Glyph project audit
 
 Audited 2026-11-29, starting at `ec0ee5f` on `glyph/concept-state-milestone`. The user requested engineering, project-management and concept review, a substantial to-do list, and execution. Three specialist subagents reviewed in parallel and exchanged challenges; the coordinating agent reviewed integration, core format boundaries, neural evidence and documentation. These are model-assisted perspectives, not independent human professional certification. The [backlog](BACKLOG.md) is the sole detailed owner of active work and completion status; this report owns the audit conclusions.
@@ -68,6 +68,6 @@ The existing [landscape](LANDSCAPE.md) retains naming collisions and broader pri
 
 ## Verification and limits
 
-Fixes use temporary-store regression checks, HTTP integration tests, CLI checks and source review. They do not control the user's screen, change file associations, launch paid generation or rerun models. Full-suite results and exact changed paths are retained in the YAIML milestone record; the [harness guide](HARNESS.md) summarizes current verification. No fresh visual inspection is claimed for the browser action changes.
+Fixes use temporary-store regression checks, HTTP integration tests, CLI checks and source review. They do not control the user's screen, change file associations, launch paid generation or rerun models. Full-suite results and exact changed paths are retained in the YAIML milestone record; the [harness guide](HARNESS.md) summarizes current verification. That initial repair did not include fresh visual inspection. Later [continuation work](AGENT_WORK_COMPARISON.md) separately checked rendered save/retry controls, actual child downloads and independent reopening.
 
 There is no universal capture proof, independent semantic certifier, cross-provider bridge or released recipient application here. The audit improves the path to testing those propositions without converting optimism into evidence or treating present limitations as a reason to abandon the idea.

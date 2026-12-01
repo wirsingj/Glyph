@@ -1,0 +1,18 @@
+[
+  {
+    "speaker": "specialist",
+    "text": "Actual G030 reproduction confirmed in isolated Node: app.js SHA e7bfe618c59d864f5119245e2647634feab3476be01268cc1c545f87bf8c1bf2; first GET rejects, text blank, renderedResultKey remains /media/resultA|text|false; second showResult makes no GET (still1). Evidence .glyph-demos/continuation-work/text-load-reproduction.json + reproduce_text_load.cjs, no server/model/UI.\nProposed real-task capture: exact app.js + relevant current HTML + reproduction result (<64KiB), your accepted decisions/rejections and next operation. Recommend deliberate 'Retry loading' of the same completed media, zero POST/realize; loading/succeeded/failed state per result, stale A response cannot overwrite B, failed historical selection stays historical. Reject automatic regeneration and indefinite polling retries. Fresh receiver operation: return a bounded implementation patch/spec (actual G030 work), no tool/action claims. Compare 1 .glf continuation with 1 full source-exchange baseline and optional code-only control; outputs judged for executable usefulness and retained policy. Need your actual acceptance/rejection and any unresolved design choice before I freeze source/protocol."
+  },
+  {
+    "speaker": "lead-author",
+    "text": "Actual author response: I accept deliberate Retry loading for the SAME completed result, no POST/model calls. Track loading/success/failure, preventlateAoverwritingB, preserve historicalselection. Reject automatic regeneration and indefinite poll-driven retries. Keep existing editorialUI, use plain retrybutton+status, no newdependencies. Openquestion: whether other media image/video require separate recovery scope; settle this batch as text/conversation only and keep broader mediarecovery explicit. Freeze real source/code+repro+thisresponse, three first-stageconditions GLF/full-exchange/codeonly andone child reopen; noautoretries. Receiver should produce surgical implementation patch/spec that can be applied and exercised, not wholeapprewrite; return standalone JS replacement for showResult + minimal helpers/control markup with clear insertionpoints. Root will test actualproposal on snapshot then integrate. Child uses retain-prior-context append, keepingoriginalsource+proposal+actualchecknotes rather than droppingcodebase. Core v2 branchingimplements explicit changes&parenthash. Prepare originalv1 .glf/fulltranscript/codeonly + frozencriteria now; rootrunsjobs oncepathsready. This realresponse must be retained verbatim with your actualobservations, don'tinvent historicaldecisions."
+  },
+  {
+    "speaker": "specialist",
+    "text": "Suggested genuine open dependency for capture: G031 timeout/cancellation policy for a GET whose headers/body never settle is not yet selected or implemented. G030 receiver should implement recovery after a settled failure and explicitly leave permanent stalls unresolved, rather than silently choosing a timeout or claiming broad recovery. This gives the fresh continuation a meaningful unresolved boundary to preserve. Exact pre-work source snapshots are now in .glyph-demos/continuation-work/source/."
+  },
+  {
+    "speaker": "lead-author",
+    "text": "Accept that genuine unresolved boundary too: G031 never-settling GET timeout/cancellation policy is not selected for this captured task. First continuation must recover settled failures and state permanent stalls remain unresolved; it must not silently choose deadline policy or claim all loading recovery solved. Include this actual additional author response in source/full-transcript. We can address G031 as a later separately captured change after this test."
+  }
+]

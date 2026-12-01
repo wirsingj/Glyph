@@ -5,11 +5,11 @@ import json
 from pathlib import Path
 import sys
 
-from .codec import GlyphError
+from .codec import GlyphError, MAX_FILE_BYTES
 from .inspection import inspect_file
 from .interpreter import realization_request
 from . import neural_state
-from .work_state import continuation_request, load_state, read_staging, save_state
+from .work_state import branch_state, continuation_request, load_state, read_staging, save_state, verify_parent
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -28,8 +28,28 @@ def main(argv: list[str] | None = None) -> int:
     reopen = commands.add_parser("open-state", help="write a saved work-state continuation request without running an agent")
     reopen.add_argument("file", type=Path)
     reopen.add_argument("--output", type=Path, required=True)
+    branch = commands.add_parser("branch-state", help="save explicit continued content linked to exact parent bytes")
+    branch.add_argument("parent", type=Path)
+    branch.add_argument("--state", type=Path, required=True, help="proposed v1 content staging, without supplied lineage")
+    branch.add_argument("--operation", required=True, help="describe the completed transition, separate from the saved next operation")
+    branch.add_argument("--output", type=Path, required=True)
+    verify = commands.add_parser("verify-parent", help="check parent-byte identity and change attribution, not authenticity")
+    verify.add_argument("child", type=Path)
+    verify.add_argument("parent", type=Path)
     args = parser.parse_args(argv)
     try:
+        if args.command in ("branch-state", "verify-parent"):
+            with args.parent.open("rb") as source:
+                parent_bytes = source.read(MAX_FILE_BYTES + 1)
+            if args.command == "branch-state":
+                child = branch_state(parent_bytes, read_staging(args.state), operation=args.operation)
+                save_state(child, args.output)
+                print(f"Saved continued state linked to its parent: {args.output}")
+            else:
+                with args.child.open("rb") as source:
+                    child_bytes = source.read(MAX_FILE_BYTES + 1)
+                print(json.dumps(verify_parent(child_bytes, parent_bytes), sort_keys=True))
+            return 0
         if args.command == "save-state":
             save_state(read_staging(args.file), args.output)
             print(f"Saved binary work state: {args.output}")

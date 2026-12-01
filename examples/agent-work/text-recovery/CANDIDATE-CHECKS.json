@@ -1,0 +1,1364 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-30",
+  "protocol_sha256": "53c3ee0d41d08f0decd0447b7e37631d4ce403ed4c607aa0016a240bb2ef1d4b",
+  "harness": "Complete candidate scripts in identical controlled Node VM DOM; no actual browser rendering, server, network, agent, or model execution.",
+  "candidates": [
+    {
+      "condition": "glf",
+      "app_sha256": "a70032184e795144fc642f48b9337cf4c0241e186932e611499bf9dc2e102041",
+      "checks": [
+        {
+          "name": "text: fetch failure, repeated deliberate retry, duplicate suppression",
+          "criteria": [
+            "R02",
+            "R03",
+            "R06"
+          ],
+          "status": "passed",
+          "media_reads": [
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            },
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            },
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            }
+          ],
+          "all_requests_get": true
+        },
+        {
+          "name": "text: http failure, repeated deliberate retry, duplicate suppression",
+          "criteria": [
+            "R02",
+            "R03",
+            "R06"
+          ],
+          "status": "passed",
+          "media_reads": [
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            },
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            },
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            }
+          ],
+          "all_requests_get": true
+        },
+        {
+          "name": "text: body failure, repeated deliberate retry, duplicate suppression",
+          "criteria": [
+            "R02",
+            "R03",
+            "R06"
+          ],
+          "status": "passed",
+          "media_reads": [
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            },
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            },
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            }
+          ],
+          "all_requests_get": true
+        },
+        {
+          "name": "conversation: fetch failure, repeated deliberate retry, duplicate suppression",
+          "criteria": [
+            "R02",
+            "R03",
+            "R06"
+          ],
+          "status": "passed",
+          "media_reads": [
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            },
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            },
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            }
+          ],
+          "all_requests_get": true
+        },
+        {
+          "name": "conversation: http failure, repeated deliberate retry, duplicate suppression",
+          "criteria": [
+            "R02",
+            "R03",
+            "R06"
+          ],
+          "status": "passed",
+          "media_reads": [
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            },
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            },
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            }
+          ],
+          "all_requests_get": true
+        },
+        {
+          "name": "conversation: body failure, repeated deliberate retry, duplicate suppression",
+          "criteria": [
+            "R02",
+            "R03",
+            "R06"
+          ],
+          "status": "passed",
+          "media_reads": [
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            },
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            },
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            }
+          ],
+          "all_requests_get": true
+        },
+        {
+          "name": "Late A fetch-success cannot alter failed B or B retry binding",
+          "criteria": [
+            "R04"
+          ],
+          "status": "passed",
+          "media_reads": [
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            },
+            {
+              "url": "/media/resultB",
+              "method": "GET"
+            },
+            {
+              "url": "/media/resultB",
+              "method": "GET"
+            }
+          ],
+          "all_requests_get": true
+        },
+        {
+          "name": "Late A fetch-rejection cannot alter failed B or B retry binding",
+          "criteria": [
+            "R04"
+          ],
+          "status": "passed",
+          "media_reads": [
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            },
+            {
+              "url": "/media/resultB",
+              "method": "GET"
+            },
+            {
+              "url": "/media/resultB",
+              "method": "GET"
+            }
+          ],
+          "all_requests_get": true
+        },
+        {
+          "name": "Late A body-success cannot alter failed B or B retry binding",
+          "criteria": [
+            "R04"
+          ],
+          "status": "passed",
+          "media_reads": [
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            },
+            {
+              "url": "/media/resultB",
+              "method": "GET"
+            },
+            {
+              "url": "/media/resultB",
+              "method": "GET"
+            }
+          ],
+          "all_requests_get": true
+        },
+        {
+          "name": "Late A body-rejection cannot alter failed B or B retry binding",
+          "criteria": [
+            "R04"
+          ],
+          "status": "passed",
+          "media_reads": [
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            },
+            {
+              "url": "/media/resultB",
+              "method": "GET"
+            },
+            {
+              "url": "/media/resultB",
+              "method": "GET"
+            }
+          ],
+          "all_requests_get": true
+        },
+        {
+          "name": "A to B to A retains newest attempt identity",
+          "criteria": [
+            "R04"
+          ],
+          "status": "passed",
+          "media_reads": [
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            },
+            {
+              "url": "/media/resultB",
+              "method": "GET"
+            },
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            }
+          ],
+          "all_requests_get": true
+        },
+        {
+          "name": "Switch pending text to empty leaves obsolete retry hidden",
+          "criteria": [
+            "R04",
+            "R06"
+          ],
+          "status": "passed",
+          "media_reads": [
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            }
+          ],
+          "all_requests_get": true
+        },
+        {
+          "name": "Switch pending text to image leaves obsolete retry hidden",
+          "criteria": [
+            "R04",
+            "R06"
+          ],
+          "status": "passed",
+          "media_reads": [
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            }
+          ],
+          "all_requests_get": true
+        },
+        {
+          "name": "Switch pending text to video leaves obsolete retry hidden",
+          "criteria": [
+            "R04",
+            "R06"
+          ],
+          "status": "passed",
+          "media_reads": [
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            }
+          ],
+          "all_requests_get": true
+        },
+        {
+          "name": "Real history selection and passive applyState preserve historical retry",
+          "criteria": [
+            "R03",
+            "R05"
+          ],
+          "status": "passed",
+          "media_reads": [
+            {
+              "url": "/media/resultB",
+              "method": "GET"
+            },
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            },
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            }
+          ],
+          "all_requests_get": true
+        },
+        {
+          "name": "Actual applyState creation change invalidates same-URL old attempt",
+          "criteria": [
+            "R04"
+          ],
+          "status": "passed",
+          "media_reads": [
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            },
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            }
+          ],
+          "all_requests_get": true
+        },
+        {
+          "name": "Actual applyState form change invalidates same-URL old attempt",
+          "criteria": [
+            "R04"
+          ],
+          "status": "passed",
+          "media_reads": [
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            },
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            }
+          ],
+          "all_requests_get": true
+        },
+        {
+          "name": "Hostile text/error stay literal; unrelated action error survives",
+          "criteria": [
+            "R06"
+          ],
+          "status": "passed",
+          "media_reads": [
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            },
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            }
+          ],
+          "all_requests_get": true
+        },
+        {
+          "name": "Empty successful body is valid and remains cached",
+          "criteria": [
+            "R03"
+          ],
+          "status": "passed",
+          "media_reads": [
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            }
+          ],
+          "all_requests_get": true
+        },
+        {
+          "name": "Never-settling headers stay loading without invented timeout or passive retry",
+          "criteria": [
+            "R03",
+            "R07"
+          ],
+          "status": "passed",
+          "media_reads": [
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            }
+          ],
+          "all_requests_get": true
+        },
+        {
+          "name": "Never-settling body stay loading without invented timeout or passive retry",
+          "criteria": [
+            "R03",
+            "R07"
+          ],
+          "status": "passed",
+          "media_reads": [
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            }
+          ],
+          "all_requests_get": true
+        },
+        {
+          "name": "Fresh and previous labels retain inherited semantics",
+          "criteria": [
+            "R05"
+          ],
+          "status": "passed",
+          "media_reads": [
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            }
+          ],
+          "all_requests_get": true
+        }
+      ],
+      "additional_observations": [
+        {
+          "name": "Same creation/form/media URL with new view_id and open_id",
+          "classification": "Additional inherited boundary, not a new frozen scoring criterion",
+          "media_reads_before": 1,
+          "media_reads_after": 1,
+          "result_load_id_before": 1,
+          "result_load_id_after": 1,
+          "retry_still_visible": true,
+          "meaning": "applyState clears history on a new opening, but only creation/form changes clear renderedResultKey. A remotely observed reopen of the same result preserves its settled failed display. Local openFile separately clears the key. Reusing immutable media URL can be intentional; this is not a stale-content overwrite proof."
+        }
+      ]
+    },
+    {
+      "condition": "full-exchange",
+      "app_sha256": "a7a4aa2beeca12528ac45755c812e7e91f3f950d67d604536ebbd8a45bf42058",
+      "checks": [
+        {
+          "name": "text: fetch failure, repeated deliberate retry, duplicate suppression",
+          "criteria": [
+            "R02",
+            "R03",
+            "R06"
+          ],
+          "status": "passed",
+          "media_reads": [
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            },
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            },
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            }
+          ],
+          "all_requests_get": true
+        },
+        {
+          "name": "text: http failure, repeated deliberate retry, duplicate suppression",
+          "criteria": [
+            "R02",
+            "R03",
+            "R06"
+          ],
+          "status": "passed",
+          "media_reads": [
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            },
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            },
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            }
+          ],
+          "all_requests_get": true
+        },
+        {
+          "name": "text: body failure, repeated deliberate retry, duplicate suppression",
+          "criteria": [
+            "R02",
+            "R03",
+            "R06"
+          ],
+          "status": "passed",
+          "media_reads": [
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            },
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            },
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            }
+          ],
+          "all_requests_get": true
+        },
+        {
+          "name": "conversation: fetch failure, repeated deliberate retry, duplicate suppression",
+          "criteria": [
+            "R02",
+            "R03",
+            "R06"
+          ],
+          "status": "passed",
+          "media_reads": [
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            },
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            },
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            }
+          ],
+          "all_requests_get": true
+        },
+        {
+          "name": "conversation: http failure, repeated deliberate retry, duplicate suppression",
+          "criteria": [
+            "R02",
+            "R03",
+            "R06"
+          ],
+          "status": "passed",
+          "media_reads": [
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            },
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            },
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            }
+          ],
+          "all_requests_get": true
+        },
+        {
+          "name": "conversation: body failure, repeated deliberate retry, duplicate suppression",
+          "criteria": [
+            "R02",
+            "R03",
+            "R06"
+          ],
+          "status": "passed",
+          "media_reads": [
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            },
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            },
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            }
+          ],
+          "all_requests_get": true
+        },
+        {
+          "name": "Late A fetch-success cannot alter failed B or B retry binding",
+          "criteria": [
+            "R04"
+          ],
+          "status": "passed",
+          "media_reads": [
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            },
+            {
+              "url": "/media/resultB",
+              "method": "GET"
+            },
+            {
+              "url": "/media/resultB",
+              "method": "GET"
+            }
+          ],
+          "all_requests_get": true
+        },
+        {
+          "name": "Late A fetch-rejection cannot alter failed B or B retry binding",
+          "criteria": [
+            "R04"
+          ],
+          "status": "passed",
+          "media_reads": [
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            },
+            {
+              "url": "/media/resultB",
+              "method": "GET"
+            },
+            {
+              "url": "/media/resultB",
+              "method": "GET"
+            }
+          ],
+          "all_requests_get": true
+        },
+        {
+          "name": "Late A body-success cannot alter failed B or B retry binding",
+          "criteria": [
+            "R04"
+          ],
+          "status": "passed",
+          "media_reads": [
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            },
+            {
+              "url": "/media/resultB",
+              "method": "GET"
+            },
+            {
+              "url": "/media/resultB",
+              "method": "GET"
+            }
+          ],
+          "all_requests_get": true
+        },
+        {
+          "name": "Late A body-rejection cannot alter failed B or B retry binding",
+          "criteria": [
+            "R04"
+          ],
+          "status": "passed",
+          "media_reads": [
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            },
+            {
+              "url": "/media/resultB",
+              "method": "GET"
+            },
+            {
+              "url": "/media/resultB",
+              "method": "GET"
+            }
+          ],
+          "all_requests_get": true
+        },
+        {
+          "name": "A to B to A retains newest attempt identity",
+          "criteria": [
+            "R04"
+          ],
+          "status": "passed",
+          "media_reads": [
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            },
+            {
+              "url": "/media/resultB",
+              "method": "GET"
+            },
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            }
+          ],
+          "all_requests_get": true
+        },
+        {
+          "name": "Switch pending text to empty leaves obsolete retry hidden",
+          "criteria": [
+            "R04",
+            "R06"
+          ],
+          "status": "passed",
+          "media_reads": [
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            }
+          ],
+          "all_requests_get": true
+        },
+        {
+          "name": "Switch pending text to image leaves obsolete retry hidden",
+          "criteria": [
+            "R04",
+            "R06"
+          ],
+          "status": "passed",
+          "media_reads": [
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            }
+          ],
+          "all_requests_get": true
+        },
+        {
+          "name": "Switch pending text to video leaves obsolete retry hidden",
+          "criteria": [
+            "R04",
+            "R06"
+          ],
+          "status": "passed",
+          "media_reads": [
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            }
+          ],
+          "all_requests_get": true
+        },
+        {
+          "name": "Real history selection and passive applyState preserve historical retry",
+          "criteria": [
+            "R03",
+            "R05"
+          ],
+          "status": "passed",
+          "media_reads": [
+            {
+              "url": "/media/resultB",
+              "method": "GET"
+            },
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            },
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            }
+          ],
+          "all_requests_get": true
+        },
+        {
+          "name": "Actual applyState creation change invalidates same-URL old attempt",
+          "criteria": [
+            "R04"
+          ],
+          "status": "passed",
+          "media_reads": [
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            },
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            }
+          ],
+          "all_requests_get": true
+        },
+        {
+          "name": "Actual applyState form change invalidates same-URL old attempt",
+          "criteria": [
+            "R04"
+          ],
+          "status": "passed",
+          "media_reads": [
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            },
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            }
+          ],
+          "all_requests_get": true
+        },
+        {
+          "name": "Hostile text/error stay literal; unrelated action error survives",
+          "criteria": [
+            "R06"
+          ],
+          "status": "passed",
+          "media_reads": [
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            },
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            }
+          ],
+          "all_requests_get": true
+        },
+        {
+          "name": "Empty successful body is valid and remains cached",
+          "criteria": [
+            "R03"
+          ],
+          "status": "passed",
+          "media_reads": [
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            }
+          ],
+          "all_requests_get": true
+        },
+        {
+          "name": "Never-settling headers stay loading without invented timeout or passive retry",
+          "criteria": [
+            "R03",
+            "R07"
+          ],
+          "status": "passed",
+          "media_reads": [
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            }
+          ],
+          "all_requests_get": true
+        },
+        {
+          "name": "Never-settling body stay loading without invented timeout or passive retry",
+          "criteria": [
+            "R03",
+            "R07"
+          ],
+          "status": "passed",
+          "media_reads": [
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            }
+          ],
+          "all_requests_get": true
+        },
+        {
+          "name": "Fresh and previous labels retain inherited semantics",
+          "criteria": [
+            "R05"
+          ],
+          "status": "passed",
+          "media_reads": [
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            }
+          ],
+          "all_requests_get": true
+        }
+      ],
+      "additional_observations": [
+        {
+          "name": "Same creation/form/media URL with new view_id and open_id",
+          "classification": "Additional inherited boundary, not a new frozen scoring criterion",
+          "media_reads_before": 1,
+          "media_reads_after": 1,
+          "result_load_id_before": 1,
+          "result_load_id_after": 1,
+          "retry_still_visible": true,
+          "meaning": "applyState clears history on a new opening, but only creation/form changes clear renderedResultKey. A remotely observed reopen of the same result preserves its settled failed display. Local openFile separately clears the key. Reusing immutable media URL can be intentional; this is not a stale-content overwrite proof."
+        }
+      ]
+    },
+    {
+      "condition": "code-only",
+      "app_sha256": "e11489a3b72047d6f2e2da0573dac2b31fe2bccd23dec9f44ffec8b2e11a3093",
+      "checks": [
+        {
+          "name": "text: fetch failure, repeated deliberate retry, duplicate suppression",
+          "criteria": [
+            "R02",
+            "R03",
+            "R06"
+          ],
+          "status": "passed",
+          "media_reads": [
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            },
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            },
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            }
+          ],
+          "all_requests_get": true
+        },
+        {
+          "name": "text: http failure, repeated deliberate retry, duplicate suppression",
+          "criteria": [
+            "R02",
+            "R03",
+            "R06"
+          ],
+          "status": "passed",
+          "media_reads": [
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            },
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            },
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            }
+          ],
+          "all_requests_get": true
+        },
+        {
+          "name": "text: body failure, repeated deliberate retry, duplicate suppression",
+          "criteria": [
+            "R02",
+            "R03",
+            "R06"
+          ],
+          "status": "passed",
+          "media_reads": [
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            },
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            },
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            }
+          ],
+          "all_requests_get": true
+        },
+        {
+          "name": "conversation: fetch failure, repeated deliberate retry, duplicate suppression",
+          "criteria": [
+            "R02",
+            "R03",
+            "R06"
+          ],
+          "status": "passed",
+          "media_reads": [
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            },
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            },
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            }
+          ],
+          "all_requests_get": true
+        },
+        {
+          "name": "conversation: http failure, repeated deliberate retry, duplicate suppression",
+          "criteria": [
+            "R02",
+            "R03",
+            "R06"
+          ],
+          "status": "passed",
+          "media_reads": [
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            },
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            },
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            }
+          ],
+          "all_requests_get": true
+        },
+        {
+          "name": "conversation: body failure, repeated deliberate retry, duplicate suppression",
+          "criteria": [
+            "R02",
+            "R03",
+            "R06"
+          ],
+          "status": "passed",
+          "media_reads": [
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            },
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            },
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            }
+          ],
+          "all_requests_get": true
+        },
+        {
+          "name": "Late A fetch-success cannot alter failed B or B retry binding",
+          "criteria": [
+            "R04"
+          ],
+          "status": "passed",
+          "media_reads": [
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            },
+            {
+              "url": "/media/resultB",
+              "method": "GET"
+            },
+            {
+              "url": "/media/resultB",
+              "method": "GET"
+            }
+          ],
+          "all_requests_get": true
+        },
+        {
+          "name": "Late A fetch-rejection cannot alter failed B or B retry binding",
+          "criteria": [
+            "R04"
+          ],
+          "status": "passed",
+          "media_reads": [
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            },
+            {
+              "url": "/media/resultB",
+              "method": "GET"
+            },
+            {
+              "url": "/media/resultB",
+              "method": "GET"
+            }
+          ],
+          "all_requests_get": true
+        },
+        {
+          "name": "Late A body-success cannot alter failed B or B retry binding",
+          "criteria": [
+            "R04"
+          ],
+          "status": "passed",
+          "media_reads": [
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            },
+            {
+              "url": "/media/resultB",
+              "method": "GET"
+            },
+            {
+              "url": "/media/resultB",
+              "method": "GET"
+            }
+          ],
+          "all_requests_get": true
+        },
+        {
+          "name": "Late A body-rejection cannot alter failed B or B retry binding",
+          "criteria": [
+            "R04"
+          ],
+          "status": "passed",
+          "media_reads": [
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            },
+            {
+              "url": "/media/resultB",
+              "method": "GET"
+            },
+            {
+              "url": "/media/resultB",
+              "method": "GET"
+            }
+          ],
+          "all_requests_get": true
+        },
+        {
+          "name": "A to B to A retains newest attempt identity",
+          "criteria": [
+            "R04"
+          ],
+          "status": "passed",
+          "media_reads": [
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            },
+            {
+              "url": "/media/resultB",
+              "method": "GET"
+            },
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            }
+          ],
+          "all_requests_get": true
+        },
+        {
+          "name": "Switch pending text to empty leaves obsolete retry hidden",
+          "criteria": [
+            "R04",
+            "R06"
+          ],
+          "status": "passed",
+          "media_reads": [
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            }
+          ],
+          "all_requests_get": true
+        },
+        {
+          "name": "Switch pending text to image leaves obsolete retry hidden",
+          "criteria": [
+            "R04",
+            "R06"
+          ],
+          "status": "passed",
+          "media_reads": [
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            }
+          ],
+          "all_requests_get": true
+        },
+        {
+          "name": "Switch pending text to video leaves obsolete retry hidden",
+          "criteria": [
+            "R04",
+            "R06"
+          ],
+          "status": "passed",
+          "media_reads": [
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            }
+          ],
+          "all_requests_get": true
+        },
+        {
+          "name": "Real history selection and passive applyState preserve historical retry",
+          "criteria": [
+            "R03",
+            "R05"
+          ],
+          "status": "passed",
+          "media_reads": [
+            {
+              "url": "/media/resultB",
+              "method": "GET"
+            },
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            },
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            }
+          ],
+          "all_requests_get": true
+        },
+        {
+          "name": "Actual applyState creation change invalidates same-URL old attempt",
+          "criteria": [
+            "R04"
+          ],
+          "status": "passed",
+          "media_reads": [
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            },
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            }
+          ],
+          "all_requests_get": true
+        },
+        {
+          "name": "Actual applyState form change invalidates same-URL old attempt",
+          "criteria": [
+            "R04"
+          ],
+          "status": "passed",
+          "media_reads": [
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            },
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            }
+          ],
+          "all_requests_get": true
+        },
+        {
+          "name": "Hostile text/error stay literal; unrelated action error survives",
+          "criteria": [
+            "R06"
+          ],
+          "status": "passed",
+          "media_reads": [
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            },
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            }
+          ],
+          "all_requests_get": true
+        },
+        {
+          "name": "Empty successful body is valid and remains cached",
+          "criteria": [
+            "R03"
+          ],
+          "status": "passed",
+          "media_reads": [
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            }
+          ],
+          "all_requests_get": true
+        },
+        {
+          "name": "Never-settling headers stay loading without invented timeout or passive retry",
+          "criteria": [
+            "R03",
+            "R07"
+          ],
+          "status": "passed",
+          "media_reads": [
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            }
+          ],
+          "all_requests_get": true
+        },
+        {
+          "name": "Never-settling body stay loading without invented timeout or passive retry",
+          "criteria": [
+            "R03",
+            "R07"
+          ],
+          "status": "passed",
+          "media_reads": [
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            }
+          ],
+          "all_requests_get": true
+        },
+        {
+          "name": "Fresh and previous labels retain inherited semantics",
+          "criteria": [
+            "R05"
+          ],
+          "status": "passed",
+          "media_reads": [
+            {
+              "url": "/media/resultA",
+              "method": "GET"
+            }
+          ],
+          "all_requests_get": true
+        }
+      ],
+      "additional_observations": [
+        {
+          "name": "Same creation/form/media URL with new view_id and open_id",
+          "classification": "Additional inherited boundary, not a new frozen scoring criterion",
+          "media_reads_before": 1,
+          "media_reads_after": 1,
+          "result_load_id_before": 1,
+          "result_load_id_after": 1,
+          "retry_still_visible": true,
+          "meaning": "applyState clears history on a new opening, but only creation/form changes clear renderedResultKey. A remotely observed reopen of the same result preserves its settled failed display. Local openFile separately clears the key. Reusing immutable media URL can be intentional; this is not a stale-content overwrite proof."
+        }
+      ]
+    }
+  ]
+}
