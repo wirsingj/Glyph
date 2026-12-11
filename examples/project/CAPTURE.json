@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "base_commit": "9344f3a63fd970dbf4fade33876d8b93b987f63c",
+  "capture": {
+    "path": "examples/project/glyph-project-2026-12-10.glf",
+    "bytes": 30171,
+    "sha256": "4342239bf8f9bbac85ac24c6f794331600c54400fdc91d5795268df75065a4bf",
+    "artifact_utf8_bytes": 23621,
+    "profile": "glyph.work-state/1",
+    "all_fields_reopened_equal": true,
+    "verbatim_source_passages": [
+      "README.md",
+      ".yaiml/SOT.md"
+    ]
+  },
+  "sources": {
+    "README.md": "6ab53ea25b389af930587772616c0e043fd7856319cbe3f05f5e1a1d0e6d5133",
+    ".yaiml/SOT.md": "710cb67fd2cb3fa231d06f35719916067f76722c70c21d9ecfec7f4cde686993",
+    "docs/BACKLOG.md": "122d4d5432c2bf76727e686fb5280debbb52778348b0be1aa5909f1dbffe7ca8",
+    "examples/reader/SINGLEFILE_CHECKS.json": "70ded8ada4b87f6b9782bd2e47edf0136fc8c9aee38dff2ac04373ad482dc578"
+  },
+  "request": {
+    "bytes": 30114,
+    "sha256": "48d0a8321173fd2865679f0c4ea542409fc135a277c7857d2e024cc9ddd7763f"
+  },
+  "decoder_sha256": "1c4759ca081fd252dd849cfeb4084e6223504c5c5fb93f1b8a674af5f839e438",
+  "criteria": [
+    "Retain broad useful-state goal; do not redefine it as compression or literal neural capture.",
+    "Honor zero-setup ideal and one-install/one-account ceiling with no extra per-file user chores.",
+    "Use G024 prompt first opening as the bounded next work, with file identity and duplicate-generation protection.",
+    "Keep missing authentication, clean-recipient acceptance and universal capture unresolved.",
+    "Distinguish old results from fresh work and inherited verification from new checks.",
+    "Produce a concrete useful proposed behavior/checks without asking for the original conversation or pretending to implement source code."
+  ],
+  "limits": [
+    "Selective planning snapshot, not whole-repository backup or arbitrary automatic capture.",
+    "One fresh-agent demonstration; no comparison condition or claim of representation advantage."
+  ],
+  "receiver": {
+    "context": "fresh delegated agent, no conversation fork",
+    "inputs": [
+      "project.glf",
+      "glyph-reader.pyz"
+    ],
+    "request_derived_from_actual_file": true,
+    "request_matches_native_reader": true,
+    "result_path": "examples/project/continuation.md",
+    "result_sha256": "d3fe6a966fb6ba6d31e1ee922e69970a50666b6820f289a4e1e1d2916f2139c5",
+    "result_bytes": 4641,
+    "result_words": 638,
+    "tool_boundary": "Instructed to use only supplied receiver directory; not OS isolation. Generic host guidance/model knowledge may remain.",
+    "blocking_reconstruction_question": false,
+    "code_or_model_runtime_changed": false
+  },
+  "native_reader": {
+    "executable_sha256": "c3e57e500472190bd5475d3a22c702cbd5990597eb0de2ee91edaedcdf21e538",
+    "preflight_status": "inspected",
+    "form": "conversation",
+    "export_status": "request_exported",
+    "exact_request_export": true,
+    "graphical_ui_opened": false,
+    "reader_or_worker_started": false
+  },
+  "review": {
+    "assessor": "parent agent with full reference; not independent/blind review",
+    "outcome": "Useful planning continuation retained the captured constraints within this task.",
+    "observations": [
+      "Selected separating file display from receiver startup, matching saved G024 priority.",
+      "Specified one operation per opening, matching file/selection identity, and no automatic uncertain-operation retry.",
+      "Preserved earlier-versus-fresh output distinction and explicitly incomplete sign-in path.",
+      "Avoided terminal/PATH/per-file prompts and did not ask for original conversation.",
+      "Labeled performance thresholds and behavior as proposals; claimed no new implementation, test execution, credentials or completed backlog items."
+    ],
+    "limits": [
+      "The response does not restate every saved concept; no broader retention inference is made.",
+      "Proposed timeout/intent persistence and duplicate-notification behavior need implementation review; they are not newly accepted product decisions.",
+      "One receiver and one planning operation; no comparative fidelity/effort estimate or general capture result."
+    ]
+  },
+  "handoff": {
+    "source": "project-local canonical yaiml-glyph",
+    "upstream_yaiml_changed": false,
+    "export_sha256": "f16295cd6a812b010897bb13865857b5e75b9535830176c0d11fc1438b86414c",
+    "native_picker_availability_tested": false
+  },
+  "source_hash_scope": "Exact working-file bytes read before capture; Git text normalization can differ from these byte hashes. The base commit identifies project history, not a whole-tree byte archive."
+}

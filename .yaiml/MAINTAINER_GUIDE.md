@@ -1,5 +1,5 @@
 ---
-yaiml-revision: "0.39.4652c104a8ff1d6c"
+yaiml-revision: "0.43.4ee931fba3c3cd1e"
 role: maintainer-guide
 purpose: Own local maintenance procedures and setup evidence.
 not-here: Detailed history or duplicated project brief.
@@ -25,10 +25,10 @@ The [project audit](../docs/AUDIT.md) owns engineering/delivery/concept findings
 
 YAIML — Yet Another AI Markup Language, by Jeff Wirsing: https://github.com/wirsingj/YAIML. The completed refresh resolved official `refs/tags/latest` to `d71ad549d08186e5bd6604bfb527f74a06bb0620`; applied guidance is 0.6.0 experimental. [YAIML_NOTICE.md](YAIML_NOTICE.md) covers copied material, not Glyph's project license.
 
-Sixteen acquired methods retain upstream bodies and stamps, including do-it, loop and package. Glyph owns `yaiml-concept-review` and `yaiml-glyph-realize`; eighteen native routes point to canonical methods. Packaging now reuses the acquired method instead of adding a duplicate skill. Detailed commands remain in the reader guide. No upstream project memory/history was imported. Local history starts at a prospective baseline; earlier iterations remain unknown.
+Sixteen acquired methods retain upstream bodies and stamps, including do-it, loop and package. Glyph owns `yaiml-concept-review`, `yaiml-glyph` and `yaiml-glyph-realize`; nineteen repository routes point to canonical methods. The capture method uses existing Glyph encoding; upstream YAIML is unchanged. Detailed commands remain in the reader guide. No upstream project memory/history was imported. Local history starts at a prospective baseline; earlier iterations remain unknown.
 
 ## Verified capability and limits
 
-Local routes, revision records and preservation checks passed; earlier milestone pushes were verified. Current host metadata exposes eighteen methods and project instructions. The user reports that `$` opened the skill picker; this is user-observed behavior, not our UI inspection or proof of other hosts. Concept-review ran ten rounds; a fresh recipient used realization for text. The do-it continuation used package, Git and skill-creator methods. The [opener assessment](../docs/OPENER_VALIDATION.md) owns relocated launch, fresh jobs and headless UI evidence; native picker and clean-machine checks remain unrun.
+Local routes, revision records and preservation checks passed; earlier milestone pushes were verified. Current host metadata supplied eighteen methods and project instructions; the new capture route's picker availability is unobserved. The user reports that `$` opened the skill picker; this is user-observed behavior, not our UI inspection or proof of other hosts. Concept-review ran ten rounds; a fresh recipient used realization for text. The do-it continuation used package, Git and skill-creator methods. The [opener assessment](../docs/OPENER_VALIDATION.md) owns relocated launch, fresh jobs and headless UI evidence; native picker and clean-machine checks remain unrun.
 
 The review records 100 original-panel contributions, two child research reviews and peer corrections. These establish participation and conceptual analysis, not independent human expertise, transfer performance or demand. Check documentation links, current-state consistency, exact revision receipts, changed paths and retained history after material edits. Run meaningful importer/interpreter and artifact tests as implementation arrives; documentation checks do not establish semantic fidelity. Use `python scripts/verify_project.py` for offline runtime tests and archive freshness; Node is required. CI and automated memory validation remain open. Detailed checks belong in change records.

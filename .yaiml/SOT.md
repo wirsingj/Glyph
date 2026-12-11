@@ -1,5 +1,5 @@
 ---
-yaiml-revision: "0.42.dbb1d759ef12f240"
+yaiml-revision: "0.43.4ee931fba3c3cd1e"
 role: state
 purpose: Own approved direction and current priorities.
 not-here: Detailed history or duplicated project brief.
@@ -25,7 +25,7 @@ The [concept review](../docs/CONCEPT_VALIDATION.md) and [landscape](../docs/LAND
 
 The [retention model](../docs/RETENTION_AND_FIDELITY.md) separates capture coverage and interpretation evidence. The [harness](../docs/HARNESS.md) supports several forms over one binary state. A [single-file Windows reader](../docs/READER.md) bundles its runtime, verifies private cached copies, exposes agent-free inspection and offers typed connection readiness/recheck. The [four-kind assessment](../docs/OPENER_VALIDATION.md) owns opening and fidelity results. Fresh realization still requires a capable agent; onboarding remains unfinished.
 
-The [Fiona comparison](../docs/FIONA_COMPARISON.md) retained main relationships with particularity drift. The [writing comparison](../docs/WRITING_COMPARISON.md) preserved opposed decisions in four file continuations; four informed transcripts matched them, while both draft-only outputs missed complete states. Neither established semantic encoding advantage. [Real engineering work](../docs/AGENT_WORK_COMPARISON.md) now continues through a saved file, checked code and a parent-linked child producing passing tests. Text controls also succeed. Automatic capture and Glyph Stable remain unproved.
+The [Fiona comparison](../docs/FIONA_COMPARISON.md) retained main relationships with particularity drift. The [writing comparison](../docs/WRITING_COMPARISON.md) preserved opposed decisions in four file continuations; four informed transcripts matched them, while both draft-only outputs missed complete states. Neither established semantic encoding advantage. [Real engineering work](../docs/AGENT_WORK_COMPARISON.md) now continues through a saved file, checked code and a parent-linked child producing passing tests. Text controls also succeed. A [project snapshot](../docs/WORK_STATE.md#project-capture-trial) yielded a useful fresh planning continuation. Automatic capture and Glyph Stable remain unproved.
 
 The optional [neural trial](../docs/NEURAL_STATE_EXPERIMENT.md) qualified Qwen3-8B, recovered six full states and matched 18 live replays. Suffixes retained courier decisions without task completion. Failures remain retained; no cross-model bridge ran.
 

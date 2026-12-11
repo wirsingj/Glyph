@@ -8,3 +8,4 @@
 examples/writing/*.json -text
 examples/agent-work/text-recovery/** -text
 tests/fixtures/text_result_loading.cjs text eol=lf
+examples/project/continuation.md -text

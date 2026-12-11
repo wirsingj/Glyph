@@ -1,4 +1,4 @@
-<!-- yaiml-revision: 0.38.4b41b02abf61fc6a -->
+<!-- yaiml-revision: 0.43.4ee931fba3c3cd1e -->
 # Saving and reopening useful work
 
 The experimental `glyph.work-state/1` profile saves an unfinished text artifact together with accepted and rejected decisions, their reasons, relationships, unresolved questions, the next operation and provenance. `glyph.work-state/2` adds an immediate-parent link and computed change attribution while retaining complete current content. A receiving agent can continue from either file without the original conversation. The [writing comparison](WRITING_COMPARISON.md) owns the first experiment; the [real-work comparison](AGENT_WORK_COMPARISON.md) tests checked engineering work and a fresh child continuation.
@@ -18,6 +18,16 @@ python -m glyph run closed.glf --as conversation --output continuation.txt
 The last two commands are alternatives: each creates its output exclusively and neither runs a model. The portable [reader archive](../examples/reader/glyph-reader.pyz) exposes the same commands without a checkout or installed packages. A capable receiving agent supplies the resulting request to its text capability. The user-facing workflow should hide those developer steps behind save/open; the current staging API does not yet capture decisions automatically from any host.
 
 The normal [local reader](READER.md) recognizes the conversation form. Its Codex worker validates this exact profile before using its text generator, retaining the same artifact/request identity, lease and result checks. Generic conversation graphs and unknown work-state profiles receive an explicit unsupported result. The new route has an isolated reader-store/worker delivery test; this iteration did not manipulate the user's windows or restart their live reader.
+
+## Project capture trial
+
+Say **“glyph this project”** to use the project-local [yaiml-glyph method](../.yaiml/skills/yaiml-glyph/SKILL.md). It selects a supported capture route, authors the state, saves and reopens the actual binary, and supplies the file. Opening/continuation remains [yaiml-glyph-realize](../.yaiml/skills/yaiml-glyph-realize/SKILL.md). These methods require a compatible Glyph encoder/decoder; adding skill text to another YAIML project does not itself install that runtime. The upstream YAIML project has not been changed.
+
+The first [project snapshot](../examples/project/glyph-project-2026-12-10.glf) captures Glyph at commit `9344f3a`: the complete approved brief/current SoT, five selected backlog entries, recorded decisions/reasons/relationships, unresolved questions and a proposed next planning operation. It is 30,171 bytes and reopens with every supplied field unchanged. It contains selected project understanding, not the repository code, whole history or model state. The filename records when this capture task began.
+
+A fresh delegated receiver received only the file and portable decoder, derived the request from the actual bytes, and produced this [638-word continuation](../examples/project/continuation.md). It proposed separating initial file presentation from agent startup, protected file/operation identity and uncertain delivery, and retained the unfinished sign-in/clean-recipient limits without asking for the original conversation. Its deadlines and intent-persistence suggestions remain proposals, not accepted implementation or completed backlog work. A parent-agent review found useful continuity within that planning task. This is one demonstration without a comparison condition, blind independent assessment or OS isolation; it establishes no general fidelity or encoding advantage.
+
+The existing single-executable reader also inspected the same file and exported exactly the same request. Those calls used an isolated cache without a graphical window, reader service, worker or account. The [capture receipt](../examples/project/CAPTURE.json) pins inputs, output and check scope. Direct binary upload in arbitrary chat products and native skill-picker refresh remain untested; this chat used its available decoder tools.
 
 ## Supported authoring contract
 
